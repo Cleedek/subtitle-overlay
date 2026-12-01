@@ -478,6 +478,13 @@
       .ask .minor div { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
       .ask .minor b { font-weight: 600; font-size: 12.5px; }
       .ask .minor small { font-size: 10.5px; color: rgba(255,255,255,.55); }
+      /* Copied: the same white button, only the check is green; the new words fade in, the check pops in. */
+      .ask .copied svg { color: #4ade80 !important; vertical-align: -2px; margin-inline-end: 4px; animation: copied-pop .4s cubic-bezier(.25, 1, .5, 1) both; }
+      .ask .minor > .copied svg { margin: 0; }
+      .ask .minor > .copied > div, .ask .links > .copied { animation: copied-in .3s cubic-bezier(.25, 1, .5, 1) both; }
+      @keyframes copied-pop { from { opacity: 0; transform: scale(.4); } }
+      @keyframes copied-in { from { opacity: 0; transform: translateY(3px); } }
+      @media (prefers-reduced-motion: reduce) { .ask .copied svg, .ask .minor > .copied > div, .ask .links > .copied { animation: none; } }
       .ask .gh { display: inline-flex; align-items: center; justify-content: center; gap: 6px; align-self: center; padding: 2px 8px; color: rgba(255,255,255,.65); font-size: 11.5px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
       .ask .gh:hover { color: #fff; text-decoration-color: currentColor; }
       .ask .once { margin: -2px 0 0; text-align: center; font-size: 10.5px; color: rgba(255,255,255,.5); }
@@ -2772,6 +2779,7 @@
     share: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3.5 8v5.5h9V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     star: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.95 4.02 4.43.62-3.22 3.1.78 4.4L8 11.65l-3.94 2.09.78-4.4L1.62 6.24l4.43-.62L8 1.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
     github: '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
+    check: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     close: '<svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   };
   // The cards are two, each shown once (SubSettings.supportAskPick picks): after
@@ -2859,12 +2867,20 @@
       a.addEventListener('click', () => endAsk(via));
       return a;
     };
-    const share = (cls) => {
+    // Copies the store link and turns green with a check for a moment, so it's
+    // clear the link is ready to paste; then the card ends.
+    const share = (cls, copied) => {
       const b = el('button', cls);
       b.addEventListener('click', async () => {
-        endAsk('share');
-        try { await navigator.clipboard.writeText(STORE); toast(t('The link is copied. Send it to someone who’d like it.'), 3500); }
-        catch (e) { toast(STORE, 6000); }
+        if (b.classList.contains('copied')) return;
+        try { await navigator.clipboard.writeText(STORE); }
+        catch (e) { endAsk('share'); toast(STORE, 6000); return; }
+        b.classList.add('copied');
+        b.innerHTML = ICON.check;
+        b.append(copied);
+        askHold = true; // the switches (and the card under them) stay while it shows
+        const key = askNow && askNow.key;
+        setTimeout(() => { if (!(askData && askData[key] || {}).done) endAsk('share', key); }, 2200);
       });
       return b;
     };
@@ -2934,8 +2950,8 @@
     cMain.innerHTML = ICON.heart;
     cMain.append(t('Support the creator'));
     const links = el('div', 'links');
-    const cShare = share('');
-    cShare.textContent = t('Share with a friend');
+    const cShare = share('', t('Copied'));
+    cShare.textContent = t('Share the link');
     const cReview = link('', STORE + '/reviews', 'review');
     cReview.textContent = t('Write a review');
     const cGh = link('', GITHUB, 'github');
@@ -2950,9 +2966,9 @@
     }
 
     const minor = el('div', 'minor');
-    const shareBtn = share('');
+    const shareBtn = share('', two(t('Copied'), t('Send it to a friend')));
     shareBtn.innerHTML = ICON.share;
-    shareBtn.append(two(t('Share with a friend'), t('Copies the link')));
+    shareBtn.append(two(t('Share the link'), t('Send it to a friend')));
     const review = link('', STORE + '/reviews', 'review');
     review.innerHTML = ICON.star;
     review.append(two(t('Write a review'), t('In the Chrome Web Store')));
