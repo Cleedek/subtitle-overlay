@@ -299,6 +299,10 @@ const PICTURES_URL = /(storyboard|thumbnails?|thumbs)[^/]*\.(web)?vtt$/i;
 // So do chapter titles ("chapters.vtt", "chapters-en.vtt"). Only a file name that
 // starts with "chapters" counts, so "chapter-3.en.vtt" or "Book chapters.vtt" stay subtitles.
 const CHAPTERS_URL = /\/chapters([-_.][^/]*)?\.(web)?vtt$/i;
+// Bilibili's JSON subtitles (see SubLib.parseBilibili): bilibili.com keeps them on
+// hdslb.com (".../bfs/subtitle/….json", AI ones ".../bfs/ai_subtitle/prod/…" without
+// an ending), bilibili.tv on bstarstatic.com (".../ogv/subtitle/….json").
+const BILI_SUB_URL = /^https:\/\/[^/]+\.(hdslb\.com|bstarstatic\.com)\/[^?#]*\/(ai_)?subtitles?\//i;
 
 // Sites the user turned the extension off on: nothing is collected there.
 let offSites = [];
@@ -322,6 +326,8 @@ chrome.webRequest.onCompleted.addListener((d) => {
   } else if (PICTURES_URL.test(path) || CHAPTERS_URL.test(path)) {
     // Not subtitles: see PICTURES_URL and CHAPTERS_URL.
   } else if (VTT_URL.test(path) || ctype.includes('text/vtt') || SRT_URL.test(path) || ctype.includes('x-subrip') || ASS_URL.test(path) || /x-(ssa|ass)\b/.test(ctype)) {
+    addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, lang: guessLanguage(d.url) });
+  } else if (BILI_SUB_URL.test(d.url) && !/image|video|audio/.test(ctype)) {
     addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, lang: guessLanguage(d.url) });
   } else if (M3U8_URL.test(path) || ctype.includes('mpegurl')) {
     inspectPlaylist(d.tabId, d.frameId, d.url);
@@ -531,7 +537,7 @@ async function loadItem(tabId, item) {
 
 function fileName(item) {
   if (item.yt) return ('youtube-' + item.yt + (item.lang ? '.' + item.lang : '')).replace(/[^\w.\-]+/g, '_');
-  const base = stripQuery(item.url).split('/').pop().replace(SubLib.SUB_FILE, '').replace(/\.m3u8$/i, '') || 'subtitles';
+  const base = stripQuery(item.url).split('/').pop().replace(SubLib.SUB_FILE, '').replace(/\.(m3u8|json)$/i, '') || 'subtitles';
   return (base + (item.lang && !base.includes(item.lang) ? '.' + item.lang : '')).replace(/[^\w.\-]+/g, '_');
 }
 

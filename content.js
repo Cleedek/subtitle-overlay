@@ -4666,7 +4666,11 @@
         return;
       case 'fetch-url':
         // Fallback download from inside the page, with the page's own cookies.
+        // A server that allows every site ("*") must be asked without cookies,
+        // or the browser blocks the answer (megaplay.buzz players on kotoplay.to):
+        // a blocked request ends in a TypeError, so that one is tried again so.
         fetch(msg.url, { credentials: 'include' })
+          .catch((e) => { if (e instanceof TypeError) return fetch(msg.url, { credentials: 'omit' }); throw e; })
           .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
           .then((buf) => reply({ ok: true, b64: SubLib.bytesToBase64(new Uint8Array(buf)) }))
           .catch((e) => reply({ ok: false, error: String(e.message || e) }));
