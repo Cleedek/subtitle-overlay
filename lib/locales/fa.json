@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "ترجمهٔ هوش مصنوعی متوقف شد، نسخهٔ Google می‌ماند: {error}",
   "Add your Gemini API key in the extension popup.": "کلید API ‏Gemini را در پنجرهٔ افزونه وارد کنید.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "به مدل محلی در {url} دسترسی نیست. آیا Ollama یا LM Studio در حال اجراست؟",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "این Ollama نمی‌تواند {model} را در قالبی که افزونه نیاز دارد اجرا کند. Ollama را از ollama.com نصب کنید یا اندازهٔ دیگری از مدل را انتخاب کنید.",
   "The API key was not accepted.": "کلید API پذیرفته نشد.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "مدل محلی افزونه را رد کرد. در Ollama اجازه‌اش را بدهید (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "سرور مدل با HTTP {status} پاسخ داد.",
@@ -786,5 +787,19 @@
   "Yours": "مال شما",
   "New": "جدید",
   "Size": "اندازه",
-  "{model} takes {size}": "{model} {size} جا گرفته است"
+  "{model} takes {size}": "{model} {size} جا گرفته است",
+  "For learning": "برای یادگیری",
+  "Together": "با هم",
+  "A second set of subtitles, in any language or the original.": "یک زیرنویس دوم، به هر زبانی یا زبان اصلی.",
+  "Both together, one above the other. Good for learning a language.": "هر دو با هم، یکی بالای دیگری. مناسب برای یادگیری زبان.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "یکی بالای ویدیو و یکی پایین آن. مناسب وقتی دو نفر با هم تماشا می‌کنند.",
+  "Above main": "بالای زیرنویس اصلی",
+  "Below main": "زیر زیرنویس اصلی",
+  "Size compared to main": "اندازه نسبت به زیرنویس اصلی",
+  "Gap between them": "فاصلهٔ بین آن‌ها",
+  "Same as main": "مثل زیرنویس اصلی",
+  "Second subtitles: size in %": "زیرنویس دوم: اندازه به درصد",
+  "Second subtitles: size": "زیرنویس دوم: اندازه",
+  "Second subtitles: gap in px": "زیرنویس دوم: فاصلهٔ میانی به پیکسل",
+  "Second subtitles: gap": "زیرنویس دوم: فاصلهٔ میانی"
 }

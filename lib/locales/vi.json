@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Dịch bằng AI đã dừng, giữ bản của Google: {error}",
   "Add your Gemini API key in the extension popup.": "Hãy thêm khóa API Gemini trong cửa sổ tiện ích.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Mô hình cục bộ tại {url} không phản hồi. Ollama hoặc LM Studio có đang chạy không?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ollama này không thể chạy {model} theo định dạng mà tiện ích cần. Hãy cài Ollama từ ollama.com, hoặc chọn kích thước mô hình khác.",
   "The API key was not accepted.": "Khóa API không được chấp nhận.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Mô hình cục bộ đã từ chối tiện ích. Hãy cho phép trong Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Máy chủ mô hình trả về HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Của bạn",
   "New": "Mới",
   "Size": "Kích thước",
-  "{model} takes {size}": "{model} chiếm {size}"
+  "{model} takes {size}": "{model} chiếm {size}",
+  "For learning": "Để học",
+  "Together": "Cùng xem",
+  "A second set of subtitles, in any language or the original.": "Bộ phụ đề thứ hai, bằng bất kỳ ngôn ngữ nào hoặc bản gốc.",
+  "Both together, one above the other. Good for learning a language.": "Cả hai cùng nhau, cái này trên cái kia. Phù hợp để học ngoại ngữ.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Một ở trên, một ở dưới video. Tiện khi hai người cùng xem.",
+  "Above main": "Phía trên phụ đề chính",
+  "Below main": "Phía dưới phụ đề chính",
+  "Size compared to main": "Kích thước so với phụ đề chính",
+  "Gap between them": "Khoảng cách giữa hai dòng",
+  "Same as main": "Giống phụ đề chính",
+  "Second subtitles: size in %": "Phụ đề thứ hai: kích thước (%)",
+  "Second subtitles: size": "Phụ đề thứ hai: kích thước",
+  "Second subtitles: gap in px": "Phụ đề thứ hai: giãn cách (px)",
+  "Second subtitles: gap": "Phụ đề thứ hai: giãn cách"
 }

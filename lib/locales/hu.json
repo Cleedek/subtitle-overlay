@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Az MI-fordítás leállt, a Google verziója marad: {error}",
   "Add your Gemini API key in the extension popup.": "Add meg a Gemini API-kulcsodat a bővítmény ablakában.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Nem érhető el a helyi modell itt: {url}. Fut az Ollama vagy az LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ez az Ollama nem tudja a(z) {model} modellt a bővítmény által igényelt formátumban futtatni. Telepítse az Ollamát az ollama.com oldalról, vagy válasszon másik modellméretet.",
   "The API key was not accepted.": "Az API-kulcs nem lett elfogadva.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "A helyi modell elutasította a bővítményt. Engedélyezd az Ollamában (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "A modell szervere ezt válaszolta: HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Tiéd",
   "New": "Új",
   "Size": "Méret",
-  "{model} takes {size}": "A(z) {model} {size} helyet foglal"
+  "{model} takes {size}": "A(z) {model} {size} helyet foglal",
+  "For learning": "Tanuláshoz",
+  "Together": "Együtt",
+  "A second set of subtitles, in any language or the original.": "Egy második felirat, bármilyen nyelven vagy az eredeti.",
+  "Both together, one above the other. Good for learning a language.": "A kettő együtt, egymás fölött. Nyelvtanuláshoz jó.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Az egyik a videó tetején, a másik az alján. Hasznos, ha ketten néznek együtt.",
+  "Above main": "A fő felirat fölött",
+  "Below main": "A fő felirat alatt",
+  "Size compared to main": "Méret a fő felirathoz képest",
+  "Gap between them": "Térköz a kettő között",
+  "Same as main": "Ugyanaz, mint a fő feliratnál",
+  "Second subtitles: size in %": "Második felirat: méret (%)",
+  "Second subtitles: size": "Második felirat: méret",
+  "Second subtitles: gap in px": "Második felirat: térköz (px)",
+  "Second subtitles: gap": "Második felirat: térköz"
 }

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual subtitles: modes in settings</title>
+<link rel="stylesheet" href="../popup.css">
+<link rel="stylesheet" href="../batch.css">
+<style>
+  body { width: auto; max-width: 1240px; margin: 0 auto; padding: 40px 20px 64px; font-size: 14px; line-height: 1.5; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  h2.t { font-size: 15px; margin: 40px 0 4px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  p.d { margin: 0 0 16px; font-size: 13px; color: var(--muted); max-width: 80ch; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--accent-tint); color: var(--accent-text); vertical-align: 2px; }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 1100px) { .ways { grid-template-columns: 1fr; } }
+  .way h3 { margin: 0 0 4px; font-size: 14px; }
+  .way > p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .way ul { margin: 12px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+  .way li { margin: 3px 0; }
+  .way li b { color: var(--text); font-weight: 600; }
+  .way.pick .pop { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* the popup */
+  .pop { width: 380px; max-width: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 14px; padding: 10px 16px 12px; font-size: 13px; line-height: 1.4; }
+  .pop .crumb { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); padding: 4px 0 2px; }
+  .pop .segmented { margin: 0; }
+  .seg2 { grid-template-columns: repeat(2, 1fr) !important; }
+  .seg3 { grid-template-columns: repeat(3, 1fr) !important; }
+  .fake-select { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 12.5px; color: var(--text); background: var(--panel); white-space: nowrap; }
+  .fake-select::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg) translateY(-2px); }
+  .slider { height: 4px; border-radius: 2px; background: var(--line); position: relative; }
+  .slider b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+  .slider b::after { content: ""; position: absolute; right: -7px; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .num { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
+  .num i { font-style: normal; display: inline-block; width: 40px; padding: 3px 6px; text-align: right; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text); background: var(--panel); }
+  .sw { width: 30px; height: 18px; border-radius: 9px; background: var(--accent); position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+
+  /* mode cards with a tiny picture */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card { border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+  .card.on { border-color: var(--accent); background: var(--accent-soft); }
+  .card b { font-weight: 600; }
+  .card small { color: var(--muted); font-size: 11px; line-height: 1.3; }
+  .card.off { opacity: 1; }
+  .mini { position: relative; aspect-ratio: 16 / 9; border-radius: 5px; background: radial-gradient(circle at 30% 40%, #3b3346, #15131a 75%); }
+  .mini i { position: absolute; left: 20%; right: 20%; height: 3px; border-radius: 2px; background: #fff; }
+  .mini i.s { left: 28%; right: 28%; background: #b9b3c6; height: 2.5px; }
+  .card .row1 { display: flex; align-items: center; gap: 6px; }
+  .radio { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line-strong); flex: none; }
+  .card.on .radio { border: 4px solid var(--accent); width: 6px; height: 6px; }
+
+  /* the Style tab group, shared by all three */
+  .style-wrap { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .style-wrap { grid-template-columns: 1fr; } }
+  .notes { font-size: 13px; color: var(--muted); margin: 0; padding-left: 18px; max-width: 64ch; }
+  .notes li { margin: 5px 0; }
+  .notes b { color: var(--text); font-weight: 600; }
+  .preview-mini { aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; position: relative; container-type: size; margin: 6px 0 4px;
+    background: radial-gradient(circle at 70% 35%, #4a4038, transparent 55%), radial-gradient(circle at 25% 60%, #2f3a48, #121116 75%); }
+  .preview-mini .stack { position: absolute; left: 5%; right: 5%; bottom: 10%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #fff; font-weight: 600; text-shadow: 0 1px 2px #000, 0 0 3px #000; line-height: 1.25; }
+  .preview-mini .o { font-size: 6.4cqh; color: #e2deeb; font-weight: 500; font-family: Georgia, serif; }
+  .preview-mini .m { font-size: 8cqh; margin-top: 2cqh; font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  .indent { padding-left: 0; }
+  .font-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .font-row .fv { color: var(--muted); font-size: 12.5px; }
+</style>
+<script src="../lib/theme.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dvojí titulky: "Učení" a "Společné sledování" v nastavení</h1>
+    <p class="lede">Režim přepne rozložení (pod sebou, nebo na opačných okrajích) a s ním rozumná výchozí čísla. Jemné ladění je pak na záložce Styl a je pro všechny tři způsoby stejné (dole na stránce). Každý režim si pamatuje svoje vlastní doladění, takže přepnutí tam a zpátky nic nesmaže.</p>
+  </header>
+
+  <h2 class="t">Kde se režim vybírá: tři způsoby (záložka Subtitles, kde je dnes "Second subtitles")</h2>
+  <div class="ways">
+
+    <div class="way pick">
+      <h3>1 · Dvě karty s obrázkem pod přepínačem <span class="tag">doporučuji</span></h3>
+      <p>Přepínač zůstane, jak je. Když je zapnutý, objeví se pod ním dvě karty s malým obrázkem rozložení. Člověk vidí, co dostane, dřív než klikne.</p>
+      <div class="pop">
+        <div class="crumb">Subtitles</div>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Second subtitles</span><span class="sw"></span></div>
+          <div class="cards">
+            <div class="card on">
+              <div class="mini"><i class="s" style="bottom:30%"></i><i style="bottom:14%"></i></div>
+              <div class="row1"><span class="radio"></span><b>For learning</b></div>
+              <small>Both together, original above</small>
+            </div>
+            <div class="card">
+              <div class="mini"><i style="top:12%"></i><i style="bottom:14%"></i></div>
+              <div class="row1"><span class="radio"></span><b>Watching together</b></div>
+              <small>One at the top, one at the bottom</small>
+            </div>
+          </div>
+        </div>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Second language</span><span class="fake-select">English (original)</span></div>
+        </div>
+      </div>
+      <ul>
+        <li><b>Plus:</b> nejsrozumitelnější, obrázek vysvětlí víc než slova, funguje i v jazycích, kde jsou popisky dlouhé.</li>
+        <li><b>Minus:</b> zabere nejvíc místa (zhruba o 90 px vyšší).</li>
+      </ul>
+    </div>
+
+    <div class="way">
+      <h3>2 · Jeden přepínač se třemi polohami</h3>
+      <p>Místo zapínače a režimu zvlášť jedna řada: Off / Learning / Together. Nejméně kliknutí, žádný řádek navíc.</p>
+      <div class="pop">
+        <div class="crumb">Subtitles</div>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Second subtitles</span></div>
+          <div class="segmented seg3" role="radiogroup">
+            <button>Off</button><button aria-selected="true">For learning</button><button>Together</button>
+          </div>
+          <p class="hint">Both at the bottom, the original above the translation.</p>
+        </div>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Second language</span><span class="fake-select">English (original)</span></div>
+        </div>
+      </div>
+      <ul>
+        <li><b>Plus:</b> nejkompaktnější; hint pod ním se mění podle polohy a říká, co se stane.</li>
+        <li><b>Minus:</b> mizí zapínač, na který jsou dnešní uživatelé zvyklí; "Together" bez obrázku je méně jasné.</li>
+      </ul>
+    </div>
+
+    <div class="way">
+      <h3>3 · Režim až na záložce Styl, v nové skupině</h3>
+      <p>Záložka Subtitles zůstane úplně beze změny. Na záložce Styl přibude skupina "Second subtitles" a v ní jako první řádek rozložení, pojmenované podle účelu.</p>
+      <div class="pop">
+        <div class="crumb">Style</div>
+        <div class="settings">
+          <p class="group">Second subtitles</p>
+          <div class="setting">
+            <div class="setting-head"><span class="setting-label">Layout</span><span class="fake-select">Stacked, for learning</span></div>
+            <p class="hint">Other choice: "Top and bottom, for watching together".</p>
+          </div>
+          <div class="setting">
+            <div class="setting-head"><span class="setting-label">On top</span></div>
+            <div class="segmented seg2"><button aria-selected="true">Original</button><button>Translation</button></div>
+          </div>
+        </div>
+      </div>
+      <ul>
+        <li><b>Plus:</b> nic se nehýbe tam, kde to lidé znají; všechno o vzhledu je pohromadě.</li>
+        <li><b>Minus:</b> nejhůř se objeví. Kdo zapne dvojí titulky, nedozví se, že jde i "pod sebou", dokud nezajde do Stylu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="t">Jemné ladění na záložce Styl (stejné pro všechny tři způsoby)</h2>
+  <p class="d">Nová skupina "Second subtitles" hned pod "Size and position". Ukázaná je pro režim Učení; v režimu Společné sledování zůstane jen dnešní "distance from top" a písmo.</p>
+  <div class="style-wrap">
+    <div class="pop">
+      <div class="crumb">Style</div>
+      <div class="preview-mini"><div class="stack"><span class="o">I can't believe you actually came.</span><span class="m">本当に来てくれたなんて信じられない。</span></div></div>
+      <div class="settings">
+        <p class="group">Size and position</p>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Distance from bottom</span><span class="num"><i>56</i>px</span></div>
+          <div class="slider"><b style="width:19%"></b></div>
+        </div>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Text size</span><span class="num"><i>40</i>px</span></div>
+          <div class="slider"><b style="width:31%"></b></div>
+        </div>
+
+        <p class="group">Second subtitles · For learning</p>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">On top</span></div>
+          <div class="segmented seg2"><button aria-selected="true">Original</button><button>Translation</button></div>
+        </div>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Second line size</span><span class="num"><i>80</i>%</span></div>
+          <div class="slider"><b style="width:60%"></b></div>
+        </div>
+        <div class="setting">
+          <div class="setting-head"><span class="setting-label">Gap between them</span><span class="num"><i>6</i>px</span></div>
+          <div class="slider"><b style="width:15%"></b></div>
+        </div>
+        <div class="setting">
+          <div class="font-row"><span class="setting-label">Font</span><span class="fv">Same as main ›</span></div>
+          <p class="hint">Pick another one when a language reads better in its own font.</p>
+        </div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li><b>Distance from bottom</b> je dnešní posuvník a posouvá celý blok (oba řádky najednou).</li>
+      <li><b>On top</b>: originál nahoře, nebo překlad nahoře (tvoje "A s překladem nahoře").</li>
+      <li><b>Second line size</b>: poměr druhých titulků k hlavním v procentech, třeba 50 až 120 %. Procenta místo pixelů, aby poměr držel, i když změníš hlavní velikost nebo zapneš "Scale with player".</li>
+      <li><b>Gap between them</b>: mezera mezi bloky v pixelech, 0 až 60 px, stejně jako ostatní vzdálenosti.</li>
+      <li><b>Font</b>: "Same as main", nebo vlastní písmo pro druhé titulky, se stejným výběrem a hledáním Google Fonts jako u hlavních. Japonštinu tak můžeš mít třeba v Noto Sans JP a angličtinu v jiném písmu.</li>
+      <li>Druhé titulky by měly i vlastní <b>barvu textu</b>? V mockupu ji nemám; řekni, jestli ji chceš (varianta B z minula, žlutý originál).</li>
+      <li>Náhled nahoře na záložce Styl ukáže oba řádky, jak budou vypadat, takže ladění je vidět hned.</li>
+      <li>Výchozí hodnoty režimu Učení: originál nahoře, 80 %, mezera 6 px, stejné písmo. Režim Společné sledování: dnešní chování beze změny.</li>
+    </ul>
+  </div>
+</body>
+</html>

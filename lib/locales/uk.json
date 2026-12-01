@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "ШІ-переклад зупинився, залишається версія Google: {error}",
   "Add your Gemini API key in the extension popup.": "Додай свій ключ API для Gemini у вікні розширення.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Не вдається зв’язатися з локальною моделлю на {url}. Ollama або LM Studio запущено?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ця Ollama не може запустити {model} у форматі, потрібному розширенню. Установіть Ollama з ollama.com або виберіть інший розмір моделі.",
   "The API key was not accepted.": "Ключ API не прийнято.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Локальна модель відхилила розширення. Дозволь його в Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Сервер моделі відповів HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Ваша",
   "New": "Нова",
   "Size": "Розмір",
-  "{model} takes {size}": "{model} займає {size}"
+  "{model} takes {size}": "{model} займає {size}",
+  "For learning": "Для навчання",
+  "Together": "Разом",
+  "A second set of subtitles, in any language or the original.": "Другий набір субтитрів, будь-якою мовою або оригінал.",
+  "Both together, one above the other. Good for learning a language.": "Обидва разом, одні над одними. Зручно для вивчення мови.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Одні вгорі, інші внизу відео. Зручно, коли дивляться вдвох.",
+  "Above main": "Над основними",
+  "Below main": "Під основними",
+  "Size compared to main": "Розмір відносно основних",
+  "Gap between them": "Відстань між ними",
+  "Same as main": "Як в основних",
+  "Second subtitles: size in %": "Другі субтитри: розмір у %",
+  "Second subtitles: size": "Другі субтитри: розмір",
+  "Second subtitles: gap in px": "Другі субтитри: проміжок у px",
+  "Second subtitles: gap": "Другі субтитри: проміжок"
 }

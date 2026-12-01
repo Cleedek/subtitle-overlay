@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokální AI: výkon počítače, 3 podoby posuvníku</title>
+<!-- The real popup styles, so every variant looks like the extension. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  /* ---------- the mockup page only (not for the extension) ---------- */
+  body { width: auto; padding: 32px 24px 64px; background: oklch(0.13 0.006 290); }
+  :root[data-theme="light"] body { background: oklch(0.92 0.004 290); }
+  .doc { max-width: 1280px; margin: 0 auto; }
+  .doc > h1 { font-size: 22px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 14px; max-width: 100ch; }
+  .note { border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 14px; color: var(--muted); max-width: 100ch; margin: 0 0 22px; font-size: 12.5px; }
+  .note b { color: var(--text); }
+  .tools { float: right; display: flex; gap: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .col { width: 380px; display: flex; flex-direction: column; gap: 10px; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .why { color: var(--muted); font-size: 12px; margin: 0; }
+  .pc { margin: 0; font-size: 11.5px; color: var(--faint); }
+  .pc b { color: var(--text); font-weight: 600; }
+  .popup { width: 380px; box-sizing: border-box; background: var(--bg); border-radius: 12px; padding: 16px 16px 20px; box-shadow: 0 0 0 1px var(--line); }
+  .popup section { margin: 0; }
+  .mark .new-part { outline: 1.5px dashed oklch(0.84 0.16 84); outline-offset: 4px; border-radius: 6px; }
+
+  /* ---------- new parts (would move into popup.css) ---------- */
+  /* Shared: a range that snaps to five dots. The dots sit under the track, 7 px in (half the thumb). */
+  .stops { position: relative; height: 18px; }
+  .stops > span { position: absolute; top: 5px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--line-strong); transition: background .15s var(--ease); pointer-events: none; }
+  .stops > span.on { background: var(--accent); }
+  .stops > span:nth-child(1) { left: 7px; }
+  .stops > span:nth-child(2) { left: calc(7px + (100% - 14px) * .25); }
+  .stops > span:nth-child(3) { left: 50%; }
+  .stops > span:nth-child(4) { left: calc(7px + (100% - 14px) * .75); }
+  .stops > span:nth-child(5) { left: calc(100% - 7px); }
+  .stops input { position: relative; }
+  .pw-name { font-size: 12.5px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+  .pw-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text); font-size: 11.5px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pw-icon { flex: none; color: var(--faint); }
+
+  /* A: a folded row inside AI settings; open, labels under every stop. */
+  .pa-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; text-align: start; min-height: 26px; }
+  .pa-row .setting-label { flex: 1; }
+  .pa-row .chev { flex: none; width: 10px; height: 6px; background: var(--chevron) no-repeat center; transform: rotate(-90deg); transition: transform .2s var(--ease); }
+  .pa[data-open] .pa-row .chev { transform: none; }
+  .pa-body { display: none; flex-direction: column; gap: 6px; padding-top: 8px; }
+  .pa[data-open] .pa-body { display: flex; }
+  .pa-ticks { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 -14px; font-size: 11px; color: var(--faint); text-align: center; }
+  .pa-ticks button { padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .pa-ticks button:hover { color: var(--muted); }
+  .pa-ticks button.on { color: var(--text); font-weight: 600; }
+  .pa-say { margin-top: 4px; padding: 8px 10px; border-radius: 8px; background: var(--panel); font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+  /* B: its own folded section, like Sharing subtitles; gauges at both ends. */
+  .ai-details.pb summary::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2.5 11.5a5.5 5.5 0 1 1 11 0'/%3E%3Cpath d='M8 11.5l3-3.5'/%3E%3C/svg%3E");
+  }
+  .pb summary .pw-name { margin-inline-start: auto; font-size: 11.5px; }
+  .ai-details.pb summary:has(.pw-name)::after { margin-inline-start: 0; }
+  /* Open, the big name below says it: the fold keeps it only while closed. */
+  .ai-details.pb[open] summary .pw-name { visibility: hidden; }
+  .pb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .pb-top b { font-size: 15px; font-weight: 600; }
+  .pb-slide { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; margin-top: 4px; }
+
+  /* C: inside AI settings, a track in five steps with the level floating above the thumb. */
+  .pc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
+  .pc-track { position: relative; margin-top: 30px; height: 22px; }
+  .pc-seg { position: absolute; inset: 7px 11px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; pointer-events: none; }
+  .pc-seg i { border-radius: 999px; background: var(--line-strong); transition: background .15s var(--ease); }
+  .pc-seg i.on { background: var(--accent); }
+  .pc-track input { position: absolute; inset: 0; height: 22px; }
+  .pc-track input::-webkit-slider-runnable-track { background: transparent; height: 8px; }
+  .pc-track input::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -7px; border: 3px solid var(--accent); box-sizing: border-box; position: relative; z-index: 1; }
+  .pc-bubble { position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%); padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 600; white-space: nowrap; pointer-events: none; transition: left .15s var(--ease); }
+  .pc-bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -4px; border: 4px solid transparent; border-top-color: var(--accent); }
+  .pc-ends { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11.5px; color: var(--faint); }
+  .pc-ends span { display: inline-flex; align-items: center; gap: 4px; }
+</style>
+</head>
+<body class="mark">
+<div class="doc">
+  <div class="tools">
+    <button type="button" onclick="document.body.classList.toggle('mark')">Zvýraznit novou část</button>
+    <button type="button" onclick="const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light'">Světlé / tmavé</button>
+  </div>
+  <h1>Lokální AI: výkon počítače, 3 podoby posuvníku</h1>
+  <p class="lead">Posuvník s pěti zastávkami, výchozí High. Tři podoby a umístění: A je sbalitelný řádek v AI settings, B je vlastní sbalitelná sekce jako Sharing subtitles, C je výraznější posuvník přímo v AI settings. Nová část je orámovaná žlutě. Všechno je klikací, A a B se dají rozbalit a sbalit. Texty v UI jsou anglicky jako v extension.</p>
+  <div class="note"><b>Čísla "kolikrát pomaleji" jsou z testu 28. 11. na Macu M4 Pro, Gemma 3 12B:</b> 1×, 1,4×, 1,7×, 3,3×, 4,3×. Na jiném počítači budou jiná. Věty o tom, jak plynule poběží ostatní aplikace, jsou zatím úsudek, ne měření.</div>
+
+  <div class="row">
+    <div class="col">
+      <div class="tag">A · Sbalitelný řádek v AI settings</div>
+      <p class="why">Sbalené: jeden řádek "Computer power · High ›" mezi modelem a AI messages. Rozbalené: posuvník, pod každou tečkou její název (dá se kliknout i na název) a pod tím rámeček s rychlostí a jednou větou.</p>
+      <div class="popup" data-variant="A"></div>
+      <p class="pc"><b>Plus:</b> zabere jeden řádek, dokud ho nechcete. <b>Mínus:</b> schované v AI settings, takže ho méně lidí najde.</p>
+    </div>
+    <div class="col">
+      <div class="tag">B · Vlastní sekce jako Sharing subtitles</div>
+      <p class="why">Samostatný sbalitelný blok pod AI settings, se stejným rámečkem jako Sharing subtitles. Na sbaleném řádku je vidět úroveň. Uvnitř velký název úrovně, rychlost a posuvník s ikonou tachometru na obou koncích.</p>
+      <div class="popup" data-variant="B"></div>
+      <p class="pc"><b>Plus:</b> nejvíc vidět, sbalené ukazuje, co je nastavené. <b>Mínus:</b> další blok v už dlouhém okně.</p>
+    </div>
+    <div class="col">
+      <div class="tag">C · Výrazný posuvník v AI settings</div>
+      <p class="why">Stopa rozdělená na čtyři úseky, které se barví až k jezdci. Nad jezdcem bublina s úrovní, vpravo rychlost. Bez sbalování, ale nejvíc "na hraní".</p>
+      <div class="popup" data-variant="C"></div>
+      <p class="pc"><b>Plus:</b> nejhezčí a nejjasnější na první pohled. <b>Mínus:</b> nesbaluje se a je vyšší než ostatní řádky v AI settings.</p>
+    </div>
+  </div>
+</div>
+
+<template id="popupTpl">
+  <section>
+    <h2>Translation</h2>
+    <div class="settings">
+      <div class="setting first">
+        <div class="setting-head"><label class="setting-label">Translate to</label><select class="compact"><option>Čeština</option></select></div>
+      </div>
+      <div class="setting">
+        <div class="setting-head"><span class="setting-label">Translate automatically</span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+        <p class="hint">Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.</p>
+      </div>
+      <div class="setting">
+        <div class="setting-head"><span class="setting-label">Improve with AI</span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+        <div class="segmented translator" role="radiogroup">
+          <button role="radio" aria-selected="true">Local<span class="seg-free">Free</span></button>
+          <button role="radio">Gemini</button>
+          <button role="radio">Claude</button>
+          <button role="radio">OpenAI</button>
+        </div>
+        <p class="hint">Google translates at once. Click Improve and an AI on your own computer rewrites it, so it reads like real speech. Free, and nothing leaves your computer.</p>
+        <details class="ai-details" open>
+          <summary><span>AI settings</span></summary>
+          <div class="ai-body">
+            <div class="ai-fields">
+              <div id="sizeField">
+                <div class="setting-head"><label class="setting-label">Model size</label><select class="compact"><option>Most accurate · 8.1 GB</option><option>Balanced · 6.6 GB</option><option>Smallest · 3.3 GB</option></select></div>
+                <p class="hint">Gemma 3, our pick for Czech.</p>
+              </div>
+              <div class="setting-head"><label class="setting-label">Model</label><select class="compact"><option>Gemma 3 12B</option></select></div>
+              <div class="model-disk"><p class="info-strip"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 10h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>In Ollama · 8.1 GB</span><button class="danger-link" type="button">Delete</button></p></div>
+              <div class="ai-group new-part" data-slot hidden></div>
+              <div class="ai-group">
+                <div class="setting-head"><span class="setting-label">AI messages</span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+                <p class="hint">Says over the video when the AI starts and finishes improving. Problems always show.</p>
+              </div>
+              <div class="ai-group">
+                <div class="setting-head"><span class="setting-label">Save improved subtitles</span><label class="toggle"><input type="checkbox" role="switch"><span></span></label></div>
+                <p class="hint">When the AI finishes, the improved .srt goes to your Downloads folder.</p>
+                <div class="setting-head"><label class="setting-label">Keep improved subtitles</label><select class="compact"><option>Forever</option></select></div>
+                <p class="hint">Stores them in the extension, under Saved subtitles. Nothing is downloaded.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="setting new-part" data-section hidden></div>
+      <div class="setting">
+        <details class="ai-details">
+          <summary><span>Sharing subtitles</span></summary>
+        </details>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  // Lowest to highest. slower: how much longer than Highest, measured 2026-11-28 (M4 Pro, Gemma 3 12B).
+  const LEVELS = [
+    { name: 'Lowest', slower: 4.3, hint: 'Uses little of your computer’s power, so videos and games keep running smoothly.' },
+    { name: 'Low', slower: 3.3, hint: 'Leaves room for most other apps.' },
+    { name: 'Medium', slower: 1.7, hint: 'Leaves room for everyday work.' },
+    { name: 'High', slower: 1.4, hint: 'Heavy apps may slow down a bit meanwhile.' },
+    { name: 'Highest', slower: 1, hint: 'Uses all of your computer’s power, so other apps may slow down meanwhile.' },
+  ];
+  const START = 3; // High
+  const speed = (l) => l.slower === 1 ? 'Fastest' : '~' + l.slower + '× slower';
+  const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
+  const gauge = (dir) => `<svg class="pw-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 11.5a5.5 5.5 0 1 1 11 0"/><path d="${dir === 'slow' ? 'M8 11.5 4.8 8.6' : 'M8 11.5l3.2-2.9'}"/></svg>`;
+  const stops = () => `<div class="stops"><span></span><span></span><span></span><span></span><span></span><input type="range" min="0" max="4" step="1" value="${START}" aria-label="Computer power for the AI"></div>`;
+  // Wires a .stops range: paint() gets the level on every move.
+  function wire(root, paint) {
+    const r = root.querySelector('.stops input'), dots = root.querySelectorAll('.stops > span');
+    const set = (i) => { r.value = i; r.style.setProperty('--fill', i * 25 + '%'); dots.forEach((d, n) => d.classList.toggle('on', n <= i)); paint(i); };
+    r.addEventListener('input', () => set(+r.value));
+    set(START);
+    return set;
+  }
+
+  const VARIANTS = {
+    A(box) {
+      const slot = box.querySelector('[data-slot]');
+      slot.hidden = false;
+      slot.append(el(`<div class="pa">
+        <button type="button" class="pa-row" aria-expanded="false"><span class="setting-label">Computer power</span><span class="pw-name" data-name></span><span class="chev"></span></button>
+        <div class="pa-body">${stops()}
+          <div class="pa-ticks">${LEVELS.map((l, i) => `<button type="button" data-i="${i}">${l.name}</button>`).join('')}</div>
+          <div class="pa-say"><span class="pw-chip" data-speed></span><span data-hint></span></div>
+          <p class="hint" style="margin:0">More power translates faster, less leaves your computer free.</p>
+        </div></div>`));
+      const pa = slot.querySelector('.pa'), row = slot.querySelector('.pa-row');
+      row.addEventListener('click', () => { pa.toggleAttribute('data-open'); row.setAttribute('aria-expanded', pa.hasAttribute('data-open')); });
+      const set = wire(slot, (i) => {
+        slot.querySelector('[data-name]').textContent = LEVELS[i].name;
+        slot.querySelector('[data-speed]').textContent = speed(LEVELS[i]);
+        slot.querySelector('[data-hint]').textContent = LEVELS[i].hint;
+        slot.querySelectorAll('.pa-ticks button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
+      });
+      slot.querySelectorAll('.pa-ticks button').forEach((b) => b.addEventListener('click', () => set(+b.dataset.i)));
+      pa.setAttribute('data-open', ''); row.setAttribute('aria-expanded', 'true');
+    },
+    B(box) {
+      const sec = box.querySelector('[data-section]');
+      sec.hidden = false;
+      sec.append(el(`<details class="ai-details pb" open>
+        <summary><span>Computer power</span><span class="pw-name" data-name2></span></summary>
+        <div class="ai-body">
+          <div class="pb-top"><b data-name></b><span class="pw-chip" data-speed></span></div>
+          <div class="pb-slide">${gauge('slow')}${stops()}${gauge('fast')}</div>
+          <p class="hint" style="margin:0" data-hint></p>
+        </div></details>`));
+      wire(sec, (i) => {
+        sec.querySelector('[data-name]').textContent = LEVELS[i].name;
+        sec.querySelector('[data-name2]').textContent = LEVELS[i].name;
+        sec.querySelector('[data-speed]').textContent = speed(LEVELS[i]);
+        sec.querySelector('[data-hint]').textContent = 'More power translates faster. ' + LEVELS[i].hint;
+      });
+    },
+    C(box) {
+      const slot = box.querySelector('[data-slot]');
+      slot.hidden = false;
+      slot.append(el(`<div class="pc-head"><span class="setting-label">Computer power for the AI</span><span class="pw-chip" data-speed></span></div>
+        <div class="pc-track"><div class="pc-seg"><i></i><i></i><i></i><i></i></div>
+          <input type="range" min="0" max="4" step="1" value="${START}" aria-label="Computer power for the AI"><span class="pc-bubble" data-name></span></div>
+        <div class="pc-ends"><span>${gauge('slow')}Slower</span><span>Faster${gauge('fast')}</span></div>
+        <p class="hint" style="margin:4px 0 0" data-hint></p>`));
+      const r = slot.querySelector('.pc-track input'), segs = slot.querySelectorAll('.pc-seg i'), bub = slot.querySelector('.pc-bubble');
+      const set = () => {
+        const i = +r.value, l = LEVELS[i];
+        segs.forEach((s, n) => s.classList.toggle('on', n < i));
+        bub.textContent = l.name;
+        bub.style.left = `calc(11px + (100% - 22px) * ${i / 4})`;
+        slot.querySelector('[data-speed]').textContent = speed(l);
+        slot.querySelector('[data-hint]').textContent = l.hint;
+      };
+      r.addEventListener('input', set); set();
+    },
+  };
+
+  for (const box of document.querySelectorAll('.popup')) {
+    box.append(document.getElementById('popupTpl').content.cloneNode(true));
+    VARIANTS[box.dataset.variant](box);
+  }
+  document.querySelectorAll('.segmented.translator button').forEach((b) => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('button').forEach((x) => x === b ? x.setAttribute('aria-selected', 'true') : x.removeAttribute('aria-selected'));
+  }));
+</script>
+</body>
+</html>

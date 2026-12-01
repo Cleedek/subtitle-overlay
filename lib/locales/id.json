@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Terjemahan AI berhenti, versi Google tetap dipakai: {error}",
   "Add your Gemini API key in the extension popup.": "Tambahkan kunci API Gemini-mu di jendela ekstensi.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Tidak bisa menghubungi model lokal di {url}. Apakah Ollama atau LM Studio berjalan?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ollama ini tidak dapat menjalankan {model} dalam format yang dibutuhkan ekstensi. Instal Ollama dari ollama.com, atau pilih ukuran model lain.",
   "The API key was not accepted.": "Kunci API tidak diterima.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Model lokal menolak ekstensi. Izinkan di Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Server model menjawab HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Punyamu",
   "New": "Baru",
   "Size": "Ukuran",
-  "{model} takes {size}": "{model} memakai {size}"
+  "{model} takes {size}": "{model} memakai {size}",
+  "For learning": "Untuk belajar",
+  "Together": "Bersama",
+  "A second set of subtitles, in any language or the original.": "Set subtitle kedua, dalam bahasa apa pun atau bahasa aslinya.",
+  "Both together, one above the other. Good for learning a language.": "Keduanya bersama, satu di atas yang lain. Cocok untuk belajar bahasa.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Satu di atas dan satu di bawah video. Praktis saat dua orang menonton bersama.",
+  "Above main": "Di atas yang utama",
+  "Below main": "Di bawah yang utama",
+  "Size compared to main": "Ukuran dibanding yang utama",
+  "Gap between them": "Jarak di antaranya",
+  "Same as main": "Sama dengan yang utama",
+  "Second subtitles: size in %": "Subtitle kedua: ukuran dalam %",
+  "Second subtitles: size": "Subtitle kedua: ukuran",
+  "Second subtitles: gap in px": "Subtitle kedua: celah dalam px",
+  "Second subtitles: gap": "Subtitle kedua: celah"
 }

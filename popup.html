@@ -523,9 +523,15 @@
         </div>
         </details>
       </div>
+      <!-- Off, or on in one of two layouts named by what they are for; the hint under it says what each does. -->
       <div class="setting">
-        <div class="setting-head"><span class="setting-label">Second subtitles</span><label class="toggle"><input type="checkbox" role="switch" data-key="dual" aria-label="Second subtitles"><span></span></label></div>
-        <p class="hint">A second set at the other edge of the video, in any language or the original. Handy when two people watch together.</p>
+        <div class="setting-head"><span class="setting-label" id="dualModeLabel">Second subtitles</span></div>
+        <div class="segmented three" id="dualMode" role="radiogroup" aria-labelledby="dualModeLabel">
+          <button type="button" role="radio" data-mode="off">Off</button>
+          <button type="button" role="radio" data-mode="stacked">For learning</button>
+          <button type="button" role="radio" data-mode="apart">Together</button>
+        </div>
+        <p class="hint" id="dualHint"></p>
       </div>
       <div class="setting" id="secondLangSetting">
         <div class="setting-head">
@@ -571,10 +577,6 @@
         <div class="setting-head"><span class="setting-label" id="distanceLabel">Distance from bottom</span><span class="value"><input type="number" data-key="bottom" min="0" max="300" aria-label="Distance from bottom in px"><span>px</span></span></div>
         <input type="range" data-key="bottom" min="0" max="300" aria-label="Distance from bottom">
       </div>
-      <div class="setting" id="dualSetting">
-        <div class="setting-head"><span class="setting-label" id="dualLabel">Second subtitles: distance from top</span><span class="value"><input type="number" data-key="dualDistance" min="0" max="300" aria-label="Second subtitles: distance in px"><span>px</span></span></div>
-        <input type="range" data-key="dualDistance" min="0" max="300" aria-label="Second subtitles: distance">
-      </div>
       <div class="setting">
         <div class="setting-head"><span class="setting-label">Text size</span><span class="value"><input type="number" data-key="size" min="14" max="96" aria-label="Text size in px"><span>px</span></span></div>
         <input type="range" data-key="size" min="14" max="96" aria-label="Text size">
@@ -591,11 +593,39 @@
         </div>
       </details>
 
+      <!-- Shown while second subtitles are on: the rows of the layout picked on the Subtitles tab, and their font. -->
+      <div class="settings" id="dualGroup">
+        <p class="group">Second subtitles</p>
+        <div class="setting" id="dualSetting">
+          <div class="setting-head"><span class="setting-label" id="dualLabel">Second subtitles: distance from top</span><span class="value"><input type="number" data-key="dualDistance" min="0" max="300" aria-label="Second subtitles: distance in px"><span>px</span></span></div>
+          <input type="range" data-key="dualDistance" min="0" max="300" aria-label="Second subtitles: distance">
+        </div>
+        <div class="setting" data-stacked>
+          <div class="setting-head"><span class="setting-label" id="dualAboveLabel">Position</span></div>
+          <div class="segmented two" id="dualAbove" role="radiogroup" aria-labelledby="dualAboveLabel">
+            <button type="button" role="radio" data-above="1">Above main</button>
+            <button type="button" role="radio" data-above="0">Below main</button>
+          </div>
+        </div>
+        <div class="setting" data-stacked>
+          <div class="setting-head"><span class="setting-label">Size compared to main</span><span class="value"><input type="number" data-key="dualScale" min="50" max="150" aria-label="Second subtitles: size in %"><span>%</span></span></div>
+          <input type="range" data-key="dualScale" min="50" max="150" aria-label="Second subtitles: size">
+        </div>
+        <div class="setting" data-stacked>
+          <div class="setting-head"><span class="setting-label">Gap between them</span><span class="value"><input type="number" data-key="dualGap" min="0" max="60" aria-label="Second subtitles: gap in px"><span>px</span></span></div>
+          <input type="range" data-key="dualGap" min="0" max="60" aria-label="Second subtitles: gap">
+        </div>
+        <!-- The font picker of the main font moves in here while this one is open. -->
+        <details class="setting fold font-fold" id="dualFontFold">
+          <summary class="setting-head"><span class="setting-label">Font</span><span id="dualFontNow" class="fold-value"></span></summary>
+        </details>
+      </div>
+
       <p class="group">Text</p>
       <!-- One row with the font's name; the search and list open under it. -->
-      <details class="setting fold font-fold">
+      <details class="setting fold font-fold" id="fontFold">
         <summary class="setting-head"><span class="setting-label">Font</span><span id="fontNow" class="fold-value"></span></summary>
-        <div class="font-picker">
+        <div class="font-picker" id="fontPicker">
           <input id="fontSearch" type="search" placeholder="Search Google Fonts" autocomplete="off" aria-label="Search Google Fonts">
           <div class="chips" id="fontCats">
             <button data-cat="" class="on">All</button>

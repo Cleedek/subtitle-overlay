@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Tłumaczenie AI zatrzymane, zostaje wersja Google: {error}",
   "Add your Gemini API key in the extension popup.": "Dodaj swój klucz API Gemini w oknie rozszerzenia.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Brak połączenia z modelem lokalnym pod adresem {url}. Czy Ollama lub LM Studio działa?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ta Ollama nie może uruchomić {model} w formacie, którego potrzebuje rozszerzenie. Zainstaluj Ollamę z ollama.com albo wybierz inny rozmiar modelu.",
   "The API key was not accepted.": "Klucz API nie został zaakceptowany.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Model lokalny odrzucił rozszerzenie. Zezwól na nie w Ollamie (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Serwer modelu odpowiedział HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Twój",
   "New": "Nowy",
   "Size": "Rozmiar",
-  "{model} takes {size}": "{model} zajmuje {size}"
+  "{model} takes {size}": "{model} zajmuje {size}",
+  "For learning": "Do nauki",
+  "Together": "Razem",
+  "A second set of subtitles, in any language or the original.": "Drugi zestaw napisów, w dowolnym języku lub oryginalny.",
+  "Both together, one above the other. Good for learning a language.": "Oba razem, jedne nad drugimi. Dobre do nauki języka.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Jedne u góry, drugie u dołu wideo. Wygodne, gdy oglądają dwie osoby.",
+  "Above main": "Nad głównymi",
+  "Below main": "Pod głównymi",
+  "Size compared to main": "Rozmiar względem głównych",
+  "Gap between them": "Odstęp między nimi",
+  "Same as main": "Jak w głównych",
+  "Second subtitles: size in %": "Drugie napisy: rozmiar w %",
+  "Second subtitles: size": "Drugie napisy: rozmiar",
+  "Second subtitles: gap in px": "Drugie napisy: przerwa w px",
+  "Second subtitles: gap": "Drugie napisy: przerwa"
 }

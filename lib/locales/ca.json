@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "La traducció amb IA s'ha aturat, es queda la versió de Google: {error}",
   "Add your Gemini API key in the extension popup.": "Afegeix la teva clau d'API de Gemini a la finestra de l'extensió.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "No es pot accedir al model local a {url}. Funciona Ollama o LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Aquest Ollama no pot executar {model} en el format que necessita l’extensió. Instal·leu Ollama des d’ollama.com o trieu una altra mida de model.",
   "The API key was not accepted.": "La clau d'API no s'ha acceptat.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "El model local ha rebutjat l'extensió. Permet-la a Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "El servidor del model ha respost HTTP {status}.",
@@ -787,5 +788,19 @@
   "Yours": "El teu",
   "New": "Nou",
   "Size": "Mida",
-  "{model} takes {size}": "{model} ocupa {size}"
+  "{model} takes {size}": "{model} ocupa {size}",
+  "For learning": "Per aprendre",
+  "Together": "Junts",
+  "A second set of subtitles, in any language or the original.": "Un segon joc de subtítols, en qualsevol idioma o l’original.",
+  "Both together, one above the other. Good for learning a language.": "Tots dos junts, l’un sobre l’altre. Ideal per aprendre un idioma.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Uns a dalt i els altres a baix del vídeo. Pràctic quan dues persones miren junts.",
+  "Above main": "Sobre els principals",
+  "Below main": "Sota els principals",
+  "Size compared to main": "Mida respecte als principals",
+  "Gap between them": "Espai entre ells",
+  "Same as main": "Com els principals",
+  "Second subtitles: size in %": "Segons subtítols: mida en %",
+  "Second subtitles: size": "Segons subtítols: mida",
+  "Second subtitles: gap in px": "Segons subtítols: espai en px",
+  "Second subtitles: gap": "Segons subtítols: espai"
 }

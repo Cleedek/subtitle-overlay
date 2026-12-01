@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "תרגום ה-AI נעצר, הגרסה של Google נשארת: {error}",
   "Add your Gemini API key in the extension popup.": "הוסיפו את מפתח ה-API של Gemini בחלון התוסף.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "אין גישה למודל המקומי בכתובת {url}. האם Ollama או LM Studio פועלים?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "ה-Ollama הזה לא יכול להריץ את {model} בפורמט שהתוסף צריך. התקינו את Ollama מ-ollama.com, או בחרו גודל מודל אחר.",
   "The API key was not accepted.": "מפתח ה-API לא התקבל.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "המודל המקומי דחה את התוסף. אשרו אותו ב-Ollama ‏(OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "שרת המודל השיב HTTP {status}.",
@@ -787,5 +788,19 @@
   "Yours": "שלך",
   "New": "חדש",
   "Size": "גודל",
-  "{model} takes {size}": "{model} תופס {size}"
+  "{model} takes {size}": "{model} תופס {size}",
+  "For learning": "ללמידה",
+  "Together": "ביחד",
+  "A second set of subtitles, in any language or the original.": "סט שני של כתוביות, בכל שפה או בשפת המקור.",
+  "Both together, one above the other. Good for learning a language.": "שתיהן יחד, אחת מעל השנייה. טוב ללימוד שפה.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "אחת בראש הסרטון ואחת בתחתיתו. נוח כששני אנשים צופים יחד.",
+  "Above main": "מעל הראשיות",
+  "Below main": "מתחת לראשיות",
+  "Size compared to main": "גודל ביחס לראשיות",
+  "Gap between them": "רווח ביניהן",
+  "Same as main": "כמו הראשיות",
+  "Second subtitles: size in %": "כתוביות שניות: גודל ב-%",
+  "Second subtitles: size": "כתוביות שניות: גודל",
+  "Second subtitles: gap in px": "כתוביות שניות: רווח ב-px",
+  "Second subtitles: gap": "כתוביות שניות: רווח"
 }

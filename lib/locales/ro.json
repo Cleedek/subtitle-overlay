@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Traducerea cu AI s-a oprit, rămâne versiunea Google: {error}",
   "Add your Gemini API key in the extension popup.": "Adaugă cheia ta API Gemini în fereastra extensiei.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Nu pot accesa modelul local la {url}. Rulează Ollama sau LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Această Ollama nu poate rula {model} în formatul de care are nevoie extensia. Instalează Ollama de pe ollama.com sau alege altă dimensiune de model.",
   "The API key was not accepted.": "Cheia API nu a fost acceptată.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Modelul local a refuzat extensia. Permite-o în Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Serverul modelului a răspuns HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Al tău",
   "New": "Nou",
   "Size": "Dimensiune",
-  "{model} takes {size}": "{model} ocupă {size}"
+  "{model} takes {size}": "{model} ocupă {size}",
+  "For learning": "Învățare",
+  "Together": "Împreună",
+  "A second set of subtitles, in any language or the original.": "Un al doilea set de subtitrări, în orice limbă sau originalul.",
+  "Both together, one above the other. Good for learning a language.": "Amândouă împreună, una deasupra celeilalte. Bun pentru învățarea unei limbi.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Una sus, cealaltă jos în videoclip. Util când doi oameni se uită împreună.",
+  "Above main": "Deasupra",
+  "Below main": "Dedesubt",
+  "Size compared to main": "Mărime față de cele principale",
+  "Gap between them": "Spațiu între ele",
+  "Same as main": "Ca la cele principale",
+  "Second subtitles: size in %": "Subtitrări secundare: mărime în %",
+  "Second subtitles: size": "Subtitrări secundare: mărime",
+  "Second subtitles: gap in px": "Subtitrări secundare: spațiu în px",
+  "Second subtitles: gap": "Subtitrări secundare: spațiu"
 }

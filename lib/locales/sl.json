@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Prevajanje z UI se je ustavilo, ostane Googlova različica: {error}",
   "Add your Gemini API key in the extension popup.": "Dodaj svoj ključ API za Gemini v oknu razširitve.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Lokalni model na {url} ni dosegljiv. Ali Ollama ali LM Studio teče?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ta Ollama ne more zagnati modela {model} v obliki, ki jo razširitev potrebuje. Namestite Ollamo s strani ollama.com ali izberite drugo velikost modela.",
   "The API key was not accepted.": "Ključ API ni bil sprejet.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Lokalni model je zavrnil razširitev. Dovoli jo v Ollami (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Strežnik modela je odgovoril HTTP {status}.",
@@ -787,5 +788,19 @@
   "Yours": "Tvoj",
   "New": "Nov",
   "Size": "Velikost",
-  "{model} takes {size}": "{model} zaseda {size}"
+  "{model} takes {size}": "{model} zaseda {size}",
+  "For learning": "Za učenje",
+  "Together": "Skupaj",
+  "A second set of subtitles, in any language or the original.": "Drugi komplet podnapisov, v katerem koli jeziku ali izvirnik.",
+  "Both together, one above the other. Good for learning a language.": "Oboji skupaj, eni nad drugimi. Dobro za učenje jezika.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Eni na vrhu, drugi na dnu videa. Priročno, ko gledata dva skupaj.",
+  "Above main": "Nad glavnimi",
+  "Below main": "Pod glavnimi",
+  "Size compared to main": "Velikost glede na glavne",
+  "Gap between them": "Razmik med njimi",
+  "Same as main": "Kot glavni",
+  "Second subtitles: size in %": "Drugi podnapisi: velikost v %",
+  "Second subtitles: size": "Drugi podnapisi: velikost",
+  "Second subtitles: gap in px": "Drugi podnapisi: razmik v px",
+  "Second subtitles: gap": "Drugi podnapisi: razmik"
 }

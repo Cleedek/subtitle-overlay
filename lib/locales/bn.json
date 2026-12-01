@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI অনুবাদ থেমে গেছে, Google-এর সংস্করণ থাকছে: {error}",
   "Add your Gemini API key in the extension popup.": "এক্সটেনশনের পপআপে আপনার Gemini API কী যোগ করুন।",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "{url}-এ লোকাল মডেলে পৌঁছানো যাচ্ছে না। Ollama বা LM Studio চলছে কি?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "এই Ollama এক্সটেনশনের প্রয়োজনীয় ফরম্যাটে {model} চালাতে পারে না। ollama.com থেকে Ollama ইনস্টল করুন, অথবা অন্য মডেলের আকার বেছে নিন।",
   "The API key was not accepted.": "API কী গ্রহণ করা হয়নি।",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "লোকাল মডেল এক্সটেনশনটিকে প্রত্যাখ্যান করেছে। Ollama-তে অনুমতি দিন (OLLAMA_ORIGINS)।",
   "The model server answered HTTP {status}.": "মডেল সার্ভার HTTP {status} উত্তর দিয়েছে।",
@@ -786,5 +787,19 @@
   "Yours": "আপনার",
   "New": "নতুন",
   "Size": "আকার",
-  "{model} takes {size}": "{model} {size} জায়গা নিচ্ছে"
+  "{model} takes {size}": "{model} {size} জায়গা নিচ্ছে",
+  "For learning": "শেখার জন্য",
+  "Together": "একসাথে",
+  "A second set of subtitles, in any language or the original.": "সাবটাইটেলের দ্বিতীয় সেট, যেকোনো ভাষায় বা মূল ভাষায়।",
+  "Both together, one above the other. Good for learning a language.": "দুটোই একসাথে, একটির উপরে অন্যটি। ভাষা শেখার জন্য ভালো।",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "একটি ভিডিওর উপরে, একটি নিচে। দুজন একসাথে দেখলে কাজে লাগে।",
+  "Above main": "মূলটির উপরে",
+  "Below main": "মূলটির নিচে",
+  "Size compared to main": "মূলটির তুলনায় আকার",
+  "Gap between them": "দুটির মাঝের ফাঁক",
+  "Same as main": "মূলটির মতো",
+  "Second subtitles: size in %": "দ্বিতীয় সাবটাইটেল: আকার (%)",
+  "Second subtitles: size": "দ্বিতীয় সাবটাইটেল: আকার",
+  "Second subtitles: gap in px": "দ্বিতীয় সাবটাইটেল: ফাঁক (px)",
+  "Second subtitles: gap": "দ্বিতীয় সাবটাইটেল: ফাঁক"
 }

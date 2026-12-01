@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "TI tõlge peatus, jääb Google'i versioon: {error}",
   "Add your Gemini API key in the extension popup.": "Lisa oma Gemini API-võti laienduse aknas.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Kohalikku mudelit aadressil {url} ei saa kätte. Kas Ollama või LM Studio töötab?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "See Ollama ei saa käitada mudelit {model} vormingus, mida laiendus vajab. Paigalda Ollama aadressilt ollama.com või vali muu mudeli suurus.",
   "The API key was not accepted.": "API-võtit ei aktsepteeritud.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Kohalik mudel keeldus laiendusest. Luba see Ollamas (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Mudeli server vastas HTTP {status}.",
@@ -787,5 +788,19 @@
   "Yours": "Sinu",
   "New": "Uus",
   "Size": "Suurus",
-  "{model} takes {size}": "{model} võtab {size}"
+  "{model} takes {size}": "{model} võtab {size}",
+  "For learning": "Õppimiseks",
+  "Together": "Koos",
+  "A second set of subtitles, in any language or the original.": "Teine subtiitrite komplekt, mis tahes keeles või originaal.",
+  "Both together, one above the other. Good for learning a language.": "Mõlemad koos, üks teise kohal. Hea keeleõppeks.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Üks video üleval, teine all. Mugav, kui kaks inimest vaatavad koos.",
+  "Above main": "Põhisubtiitrite kohal",
+  "Below main": "Põhisubtiitrite all",
+  "Size compared to main": "Suurus võrreldes põhisubtiitritega",
+  "Gap between them": "Vahe nende vahel",
+  "Same as main": "Nagu põhisubtiitritel",
+  "Second subtitles: size in %": "Teised subtiitrid: suurus %-des",
+  "Second subtitles: size": "Teised subtiitrid: suurus",
+  "Second subtitles: gap in px": "Teised subtiitrid: vahe px-des",
+  "Second subtitles: gap": "Teised subtiitrid: vahe"
 }

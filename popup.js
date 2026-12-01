@@ -1720,7 +1720,8 @@
     $('offsetReset').disabled = !settings.offset;
     $('distanceSetting').hidden = settings.place === 'middle';
     $('distanceLabel').textContent = t(settings.place === 'top' ? 'Distance from top' : 'Distance from bottom');
-    $('dualSetting').hidden = $('secondLangSetting').hidden = !settings.dual;
+    $('secondLangSetting').hidden = $('dualGroup').hidden = !settings.dual;
+    showDual();
     $('dualLabel').textContent = t(settings.place === 'top' ? 'Second subtitles: distance from bottom' : 'Second subtitles: distance from top');
     showStyleSummary();
     renderPreview();
@@ -1734,7 +1735,9 @@
   function showStyleSummary() {
     const f = settings.font;
     const builtIn = { sans: 'System sans', serif: 'Serif', mono: 'Monospace' };
-    $('fontNow').textContent = SubRender.isGoogle(f) ? SubRender.googleName(f) : t(builtIn[f] || 'System sans');
+    const fontName = (v) => SubRender.isGoogle(v) ? SubRender.googleName(v) : t(builtIn[v] || 'System sans');
+    $('fontNow').textContent = fontName(f);
+    $('dualFontNow').textContent = settings.dualFont ? fontName(settings.dualFont) : t('Same as main');
     const sums = {
       outline: `${settings.outlineOpacity}% · ${settings.outlineWidth} px`,
       shadow: `${settings.shadowOpacity}% · ${settings.shadowBlur} px`,
@@ -1778,6 +1781,41 @@
       if (c.type === 'number' && c.value === '') return;
       queueSave({ [key]: c.type === 'number' || c.type === 'range' ? SubSettings.clamp(key, value) : value });
     });
+  }
+
+  // ---------- second subtitles ----------
+
+  // One switch for whether they show and how: stacked by the main ones (for
+  // learning) or at the other edge (watching together). Each layout keeps its
+  // own fine-tuning, so switching back and forth loses nothing.
+  function showDual() {
+    const DUAL_HINTS = {
+      off: 'A second set of subtitles, in any language or the original.',
+      stacked: 'Both together, one above the other. Good for learning a language.',
+      apart: 'One at the top, one at the bottom of the video. Handy when two people watch together.',
+    };
+    const mode = settings.dual ? (settings.dualLayout === 'stacked' ? 'stacked' : 'apart') : 'off';
+    for (const b of $('dualMode').querySelectorAll('button')) {
+      const on = b.dataset.mode === mode;
+      // aria-checked for screen readers, aria-selected for the shared segmented style.
+      b.setAttribute('aria-checked', String(on));
+      b.setAttribute('aria-selected', String(on));
+    }
+    $('dualHint').textContent = t(DUAL_HINTS[mode]);
+    for (const b of $('dualAbove').querySelectorAll('button')) {
+      const on = (b.dataset.above === '1') === !!settings.dualAbove;
+      b.setAttribute('aria-checked', String(on));
+      b.setAttribute('aria-selected', String(on));
+    }
+    const stacked = mode === 'stacked';
+    $('dualSetting').hidden = stacked;
+    for (const row of document.querySelectorAll('[data-stacked]')) row.hidden = !stacked;
+  }
+  for (const b of $('dualMode').querySelectorAll('button')) {
+    b.addEventListener('click', () => queueSave(b.dataset.mode === 'off' ? { dual: false } : { dual: true, dualLayout: b.dataset.mode }));
+  }
+  for (const b of $('dualAbove').querySelectorAll('button')) {
+    b.addEventListener('click', () => queueSave({ dualAbove: b.dataset.above === '1' }));
   }
 
   for (const b of document.querySelectorAll('[data-offset]')) {
@@ -1987,6 +2025,7 @@
 
   const SYSTEM_FONTS = [['sans', t('System sans')], ['serif', t('Serif')], ['mono', t('Monospace')]];
   const CATEGORY = { s: t('Sans'), r: t('Serif'), d: t('Display'), h: t('Handwriting'), m: t('Mono') };
+  let fontKey = 'font';
   let googleFonts = [];
   fetch('lib/google-fonts.json').then((r) => r.json()).then((list) => { googleFonts = list; renderFonts(); });
   const fontFilter = { cat: '', cs: true, lang: true };
@@ -2003,12 +2042,29 @@
     $('needLang').classList.toggle('on', fontFilter.lang);
   }
 
+  // The one font picker serves the main subtitles' font and, moved into its own
+  // row, the second subtitles' font: fontKey (above) is the setting it changes.
+  function pickerFor(key) {
+    fontKey = key;
+    const fold = key === 'dualFont' ? $('dualFontFold') : $('fontFold');
+    if ($('fontPicker').parentElement !== fold) fold.append($('fontPicker'));
+    $('fontStatus').hidden = true;
+    renderFonts();
+  }
+  for (const [id, key, other] of [['fontFold', 'font', 'dualFontFold'], ['dualFontFold', 'dualFont', 'fontFold']]) {
+    $(id).addEventListener('toggle', () => {
+      if (!$(id).open) return;
+      $(other).open = false;
+      pickerFor(key);
+    });
+  }
+
   function renderFonts() {
     const q = $('fontSearch').value.trim().toLowerCase();
     const rows = [];
     const row = (value, label, tags) => {
       const b = document.createElement('button');
-      b.className = 'font-row' + (settings.font === value ? ' on' : '');
+      b.className = 'font-row' + (settings[fontKey] === value ? ' on' : '');
       b.setAttribute('role', 'option');
       const n = document.createElement('span');
       n.className = 'name';
@@ -2023,12 +2079,13 @@
       b.addEventListener('click', () => pickFont(value));
       rows.push(b);
     };
+    if (!q && !fontFilter.cat && fontKey === 'dualFont') row('', t('Same as main'), []);
     if (!q && !fontFilter.cat) for (const [v, l] of SYSTEM_FONTS) row(v, l, [t('built in')]);
     const hits = googleFonts.filter((f) => (!q || f[0].toLowerCase().includes(q))
       && (!fontFilter.cat || f[1] === fontFilter.cat) && (!fontFilter.cs || f[3])
       && ($('needLang').hidden || !fontFilter.lang || hasAlphabet(f, langNeed())));
     // The current font stays visible at the top even when the filters hide it.
-    const current = SubRender.isGoogle(settings.font) && googleFonts.find((f) => f[0] === SubRender.googleName(settings.font));
+    const current = SubRender.isGoogle(settings[fontKey]) && googleFonts.find((f) => f[0] === SubRender.googleName(settings[fontKey]));
     const shown = hits.slice(0, 60);
     if (current && !shown.includes(current) && !q) shown.unshift(current);
     const code = lang.split('-')[0].toUpperCase();
@@ -2054,10 +2111,11 @@
   // whether it really reached the video (an old copy of the page script, left
   // over after the extension was updated, never answers).
   async function pickFont(value) {
-    queueSave({ font: value });
+    const key = fontKey;
+    queueSave({ [key]: value });
     const status = $('fontStatus');
     const say = (text, kind) => {
-      if (settings.font !== value) return; // another font was picked meanwhile
+      if (settings[key] !== value || fontKey !== key) return; // another font was picked meanwhile
       status.hidden = false;
       status.className = 'font-status' + (kind ? ' ' + kind : '');
       status.textContent = text;

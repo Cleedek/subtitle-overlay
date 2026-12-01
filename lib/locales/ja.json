@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI 翻訳が停止しました。Google の翻訳のままです：{error}",
   "Add your Gemini API key in the extension popup.": "拡張機能のウィンドウで Gemini の API キーを追加してください。",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "{url} のローカルモデルに接続できません。Ollama または LM Studio は起動していますか？",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "この Ollama では、拡張機能に必要な形式で {model} を実行できません。ollama.com から Ollama をインストールするか、別のモデルサイズを選んでください。",
   "The API key was not accepted.": "API キーが受け付けられませんでした。",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "ローカルモデルが拡張機能を拒否しました。Ollama で許可してください（OLLAMA_ORIGINS）。",
   "The model server answered HTTP {status}.": "モデルのサーバーの応答：HTTP {status}。",
@@ -786,5 +787,19 @@
   "Yours": "今のモデル",
   "New": "新しいモデル",
   "Size": "サイズ",
-  "{model} takes {size}": "{model} が {size} を使っています"
+  "{model} takes {size}": "{model} が {size} を使っています",
+  "For learning": "学習向け",
+  "Together": "一緒に見る",
+  "A second set of subtitles, in any language or the original.": "2 つ目の字幕。どの言語でも、元の言語でも表示できます。",
+  "Both together, one above the other. Good for learning a language.": "2 つを上下に並べて表示します。語学学習に最適です。",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "動画の上と下に 1 つずつ表示します。2 人で一緒に見るときに便利です。",
+  "Above main": "メイン字幕の上",
+  "Below main": "メイン字幕の下",
+  "Size compared to main": "メイン字幕に対するサイズ",
+  "Gap between them": "字幕の間隔",
+  "Same as main": "メイン字幕と同じ",
+  "Second subtitles: size in %": "第 2 字幕：サイズ（%）",
+  "Second subtitles: size": "第 2 字幕：サイズ",
+  "Second subtitles: gap in px": "第 2 字幕：間隔（px）",
+  "Second subtitles: gap": "第 2 字幕：間隔"
 }

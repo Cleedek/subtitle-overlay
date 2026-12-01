@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI-översättningen stoppades, Googles version blir kvar: {error}",
   "Add your Gemini API key in the extension popup.": "Lägg till din API-nyckel för Gemini i tilläggets fönster.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Kan inte nå den lokala modellen på {url}. Körs Ollama eller LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Den här Ollama kan inte köra {model} i det format som tillägget behöver. Installera Ollama från ollama.com eller välj en annan modellstorlek.",
   "The API key was not accepted.": "API-nyckeln godkändes inte.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Den lokala modellen nekade tillägget. Tillåt det i Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Modellservern svarade HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Din",
   "New": "Ny",
   "Size": "Storlek",
-  "{model} takes {size}": "{model} tar {size}"
+  "{model} takes {size}": "{model} tar {size}",
+  "For learning": "För inlärning",
+  "Together": "Tillsammans",
+  "A second set of subtitles, in any language or the original.": "En andra uppsättning undertexter, på valfritt språk eller originalet.",
+  "Both together, one above the other. Good for learning a language.": "Båda tillsammans, den ena ovanför den andra. Bra för att lära sig ett språk.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "En överst och en nederst i videon. Praktiskt när två tittar tillsammans.",
+  "Above main": "Ovanför de primära",
+  "Below main": "Under de primära",
+  "Size compared to main": "Storlek jämfört med de primära",
+  "Gap between them": "Avstånd mellan dem",
+  "Same as main": "Som de primära",
+  "Second subtitles: size in %": "Andra undertexter: storlek i %",
+  "Second subtitles: size": "Andra undertexter: storlek",
+  "Second subtitles: gap in px": "Andra undertexter: mellanrum i px",
+  "Second subtitles: gap": "Andra undertexter: mellanrum"
 }

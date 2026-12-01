@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI अनुवाद रुक गया, Google का संस्करण रहेगा: {error}",
   "Add your Gemini API key in the extension popup.": "एक्सटेंशन विंडो में अपनी Gemini API कुंजी जोड़ें।",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "{url} पर लोकल मॉडल तक नहीं पहुंचा जा सका। क्या Ollama या LM Studio चल रहा है?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "यह Ollama {model} को उस फ़ॉर्मैट में नहीं चला सकता जिसकी एक्सटेंशन को ज़रूरत है। ollama.com से Ollama इंस्टॉल करें, या मॉडल का कोई दूसरा आकार चुनें।",
   "The API key was not accepted.": "API कुंजी स्वीकार नहीं हुई।",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "लोकल मॉडल ने एक्सटेंशन को अस्वीकार किया। इसे Ollama में अनुमति दें (OLLAMA_ORIGINS)।",
   "The model server answered HTTP {status}.": "मॉडल सर्वर का जवाब: HTTP {status}।",
@@ -786,5 +787,19 @@
   "Yours": "आपका",
   "New": "नया",
   "Size": "आकार",
-  "{model} takes {size}": "{model} {size} जगह लेता है"
+  "{model} takes {size}": "{model} {size} जगह लेता है",
+  "For learning": "सीखने के लिए",
+  "Together": "साथ में",
+  "A second set of subtitles, in any language or the original.": "सबटाइटल का दूसरा सेट, किसी भी भाषा में या मूल भाषा में।",
+  "Both together, one above the other. Good for learning a language.": "दोनों साथ, एक के ऊपर एक। भाषा सीखने के लिए अच्छा।",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "एक वीडियो में ऊपर, दूसरा नीचे। जब दो लोग साथ देखें तब काम का।",
+  "Above main": "मुख्य के ऊपर",
+  "Below main": "मुख्य के नीचे",
+  "Size compared to main": "मुख्य की तुलना में आकार",
+  "Gap between them": "दोनों के बीच का अंतर",
+  "Same as main": "मुख्य जैसा",
+  "Second subtitles: size in %": "दूसरे सबटाइटल: आकार (%)",
+  "Second subtitles: size": "दूसरे सबटाइटल: आकार",
+  "Second subtitles: gap in px": "दूसरे सबटाइटल: अंतर (px)",
+  "Second subtitles: gap": "दूसरे सबटाइटल: अंतर"
 }

@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI prijevod je zaustavljen, ostaje verzija Googlea: {error}",
   "Add your Gemini API key in the extension popup.": "Dodaj svoj Gemini API ključ u prozoru proširenja.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Lokalni model na {url} nije dostupan. Radi li Ollama ili LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ova Ollama ne može pokrenuti {model} u formatu koji proširenje treba. Instalirajte Ollamu s ollama.com ili odaberite drugu veličinu modela.",
   "The API key was not accepted.": "API ključ nije prihvaćen.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Lokalni model odbio je proširenje. Dopusti ga u Ollami (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Poslužitelj modela odgovorio je HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Tvoj",
   "New": "Novi",
   "Size": "Veličina",
-  "{model} takes {size}": "{model} zauzima {size}"
+  "{model} takes {size}": "{model} zauzima {size}",
+  "For learning": "Za učenje",
+  "Together": "Zajedno",
+  "A second set of subtitles, in any language or the original.": "Drugi komplet titlova, na bilo kojem jeziku ili izvorni.",
+  "Both together, one above the other. Good for learning a language.": "Oboje zajedno, jedni iznad drugih. Dobro za učenje jezika.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Jedni na vrhu, drugi na dnu videa. Zgodno kad dvoje gledaju zajedno.",
+  "Above main": "Iznad glavnih",
+  "Below main": "Ispod glavnih",
+  "Size compared to main": "Veličina u odnosu na glavne",
+  "Gap between them": "Razmak između njih",
+  "Same as main": "Kao glavni",
+  "Second subtitles: size in %": "Drugi titlovi: veličina u %",
+  "Second subtitles: size": "Drugi titlovi: veličina",
+  "Second subtitles: gap in px": "Drugi titlovi: razmak u px",
+  "Second subtitles: gap": "Drugi titlovi: razmak"
 }

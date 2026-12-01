@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Tekoälykäännös pysähtyi, Googlen versio jää: {error}",
   "Add your Gemini API key in the extension popup.": "Lisää Gemini-API-avaimesi laajennuksen ikkunassa.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Paikalliseen malliin osoitteessa {url} ei saada yhteyttä. Onko Ollama tai LM Studio käynnissä?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Tämä Ollama ei pysty ajamaan mallia {model} laajennuksen tarvitsemassa muodossa. Asenna Ollama osoitteesta ollama.com tai valitse toinen mallin koko.",
   "The API key was not accepted.": "API-avainta ei hyväksytty.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Paikallinen malli torjui laajennuksen. Salli se Ollamassa (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Mallin palvelin vastasi HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Sinun",
   "New": "Uusi",
   "Size": "Koko",
-  "{model} takes {size}": "{model} vie {size}"
+  "{model} takes {size}": "{model} vie {size}",
+  "For learning": "Oppimiseen",
+  "Together": "Yhdessä",
+  "A second set of subtitles, in any language or the original.": "Toinen tekstitys millä tahansa kielellä tai alkuperäinen.",
+  "Both together, one above the other. Good for learning a language.": "Molemmat yhdessä, toinen toisen yläpuolella. Hyvä kielen opiskeluun.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Toinen videon ylä- ja toinen alareunassa. Kätevä, kun kaksi katsoo yhdessä.",
+  "Above main": "Yläpuolella",
+  "Below main": "Alapuolella",
+  "Size compared to main": "Koko suhteessa päätekstitykseen",
+  "Gap between them": "Väli niiden välissä",
+  "Same as main": "Sama kuin päätekstityksessä",
+  "Second subtitles: size in %": "Toinen tekstitys: koko (%)",
+  "Second subtitles: size": "Toinen tekstitys: koko",
+  "Second subtitles: gap in px": "Toinen tekstitys: väli (px)",
+  "Second subtitles: gap": "Toinen tekstitys: väli"
 }

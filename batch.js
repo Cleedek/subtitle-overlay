@@ -892,7 +892,14 @@
     $('empty').hidden = jobs.length > 0 || live.length > 0;
     $('pause').hidden = !waiting && !paused;
     $('sort').hidden = jobs.filter((j) => j.status === 'waiting').length < 2;
-    $('pause').textContent = t(paused ? 'Resume' : 'Pause');
+    // Running: an icon alone (its name for screen readers and on hover). Paused: icon and word, filled.
+    const pause = $('pause');
+    pause.classList.toggle('primary', paused);
+    pause.classList.toggle('ghost', !paused);
+    pause.classList.toggle('paused', paused);
+    pause.querySelector('span').textContent = paused ? t('Resume') : '';
+    pause.title = paused ? '' : t('Pause');
+    pause.setAttribute('aria-label', t(paused ? 'Resume' : 'Pause'));
     $('saveAll').hidden = !done;
     $('clearDone').hidden = !done;
     // The list is drawn anew: an arrow that had the focus keeps it, on the file

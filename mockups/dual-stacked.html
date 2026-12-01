@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual subtitles stacked</title>
+<link rel="stylesheet" href="../popup.css">
+<link rel="stylesheet" href="../batch.css">
+<style>
+  body { max-width: 980px; }
+  h2.t { font-size: 15px; margin: 32px 0 10px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .col h3 { margin: 0 0 4px; font-size: 14px; }
+  .col > p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .col.pick { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--accent-tint); color: var(--accent-text); vertical-align: 1px; }
+
+  /* the video frame */
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; container-type: size;
+    background: radial-gradient(circle at 70% 35%, #4a4038, transparent 55%), radial-gradient(circle at 25% 60%, #2f3a48, #121116 75%); }
+  .video .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+  .video .bar::after { content: ""; position: absolute; left: 3%; right: 3%; bottom: 38%; height: 2px; border-radius: 1px; background: linear-gradient(90deg, #e33 38%, rgba(255,255,255,.3) 38%); }
+  .s { position: absolute; left: 5%; right: 5%; text-align: center; color: #fff; font-weight: 600; line-height: 1.28;
+    text-shadow: 0 1px 2px #000, 0 0 3px #000; font-size: 6.2cqh; }
+  .s .o { display: block; }
+  .s.top { top: 6%; }
+  .s.bottom { bottom: 13%; }
+  .stack { position: absolute; left: 5%; right: 5%; bottom: 13%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .stack .s { position: static; }
+  .gap { height: var(--gap, 1.2cqh); }
+  .small { font-size: 5cqh !important; }
+  .dim { color: #dcd8e6 !important; font-weight: 500 !important; }
+  .tint { color: #ffe08a !important; }
+  .boxed .s span { background: rgba(0,0,0,.62); border-radius: 4px; padding: .05em .4em; text-shadow: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .rule { width: 18%; height: 1px; background: rgba(255,255,255,.35); margin: .9cqh 0; }
+
+  /* popup settings mock */
+  .pop { width: 340px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 14px; padding: 6px 16px 10px; }
+  .pop .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .pop .row:last-child { border-bottom: 0; }
+  .pop .row.sub { padding-left: 14px; }
+  .pop .row.gone { opacity: .35; text-decoration: line-through; }
+  .seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+  .seg span { padding: 4px 10px; font-size: 12px; color: var(--muted); }
+  .seg span.on { background: var(--accent); color: oklch(0.99 0.003 290); font-weight: 600; }
+  .range { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .range i { width: 110px; height: 4px; border-radius: 2px; background: var(--line); position: relative; display: block; }
+  .range i b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+  .range i b::after { content: ""; position: absolute; right: -6px; top: -4px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--line-strong); }
+  .toggle { width: 30px; height: 18px; border-radius: 9px; background: var(--accent); position: relative; }
+  .toggle::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .side { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .side { grid-template-columns: 1fr; } }
+  .notes { font-size: 13px; color: var(--muted); margin: 0; padding-left: 18px; }
+  .notes li { margin: 4px 0; }
+  .notes b { color: var(--text); font-weight: 600; }
+</style>
+<script src="../lib/theme.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dvojí titulky pod sebou</h1>
+    <p class="lede">Nápad z feedbacku #98 (uživatel z Japonska): originál a překlad dole pohromadě jako dva řádky, místo nahoře a dole. Ukázka: anglický originál, japonský překlad.</p>
+  </header>
+
+  <h2 class="t">Teď</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Na opačných okrajích</h3>
+      <p>Zůstane jako výchozí. Oči musí skákat mezi horním a dolním okrajem.</p>
+      <div class="video">
+        <div class="s top">I can't believe you actually came.</div>
+        <div class="s bottom">本当に来てくれたなんて信じられない。</div>
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="t">Tři varianty "Pod sebou"</h2>
+  <div class="cols">
+    <div class="col pick">
+      <h3>A · Originál nahoře, menší a tlumený <span class="tag">doporučuji</span></h3>
+      <p>Jak to chce uživatel a jak to má Language Reactor. Překlad je hlavní řádek dole, originál nad ním na 80 % velikosti a v trochu šedší bílé.</p>
+      <div class="video">
+        <div class="stack">
+          <div class="s small dim">I can't believe you actually came.</div>
+          <div class="gap"></div>
+          <div class="s">本当に来てくれたなんて信じられない。</div>
+        </div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>B · Stejná velikost, originál barevně</h3>
+      <p>Oba řádky stejně velké, originál ve žluté, aby se jazyky na první pohled nepletly. Lepší pro ty, kdo se učí a čtou oba stejně pozorně.</p>
+      <div class="video">
+        <div class="stack">
+          <div class="s tint">I can't believe you actually came.</div>
+          <div class="gap"></div>
+          <div class="s">本当に来てくれたなんて信じられない。</div>
+        </div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>C · Každý řádek ve vlastním boxu, s oddělovačem</h3>
+      <p>Pro styl s pozadím za textem. Tenká čára mezi bloky drží jasnou hranici, i když má každý jazyk víc řádků.</p>
+      <div class="video boxed">
+        <div class="stack">
+          <div class="s small"><span>I can't believe you actually came.<br>After everything that happened.</span></div>
+          <div class="rule"></div>
+          <div class="s"><span>本当に来てくれたなんて信じられない。<br>あんなことがあった後なのに。</span></div>
+        </div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>A s překladem nahoře</h3>
+      <p>Volba "Nahoře: Překlad". Stejný vzhled jako A, jen otočené pořadí, pro ty, kdo originál čtou jen pro kontrolu.</p>
+      <div class="video">
+        <div class="stack">
+          <div class="s">本当に来てくれたなんて信じられない。</div>
+          <div class="gap"></div>
+          <div class="s small dim">I can't believe you actually came.</div>
+        </div>
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="t">Nastavení v popupu (záložka Styl, u dvojích titulků)</h2>
+  <div class="side">
+    <div class="pop">
+      <div class="row"><span>Dual subtitles</span><span class="toggle"></span></div>
+      <div class="row sub"><span>Layout</span><span class="seg"><span>Apart</span><span class="on">Stacked</span></span></div>
+      <div class="row sub"><span>On top</span><span class="seg"><span class="on">Original</span><span>Translation</span></span></div>
+      <div class="row sub"><span>Original size</span><span class="range"><i><b style="width:60%"></b></i>80 %</span></div>
+      <div class="row sub"><span>Gap</span><span class="range"><i><b style="width:25%"></b></i>6 px</span></div>
+      <div class="row sub gone"><span>Original from the edge</span><span class="range"><i><b style="width:30%"></b></i>40 px</span></div>
+    </div>
+    <ul class="notes">
+      <li><b>Layout</b>: "Apart" je dnešní chování a zůstane výchozí.</li>
+      <li><b>On top</b>, <b>Original size</b> a <b>Gap</b> se ukážou jen u "Stacked".</li>
+      <li>Varianta B by místo velikosti měla volbu barvy originálu; C nepotřebuje nic navíc, řídí se stylem s pozadím.</li>
+      <li>Posuvník "Original from the edge" (přeškrtnutý) se u "Stacked" schová: pozici celého bloku dává běžná pozice titulků.</li>
+      <li>Když lišta YouTube nebo Netflixu zvedne titulky, zvedne se celý blok najednou.</li>
+      <li>Nové texty: 5 řetězců do všech 42 jazyků.</li>
+    </ul>
+  </div>
+</body>
+</html>

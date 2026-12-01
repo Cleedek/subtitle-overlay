@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI-oversættelsen stoppede, Googles version bliver: {error}",
   "Add your Gemini API key in the extension popup.": "Tilføj din Gemini API-nøgle i udvidelsens vindue.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Kan ikke nå den lokale model på {url}. Kører Ollama eller LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Denne Ollama kan ikke køre {model} i det format, udvidelsen har brug for. Installer Ollama fra ollama.com, eller vælg en anden modelstørrelse.",
   "The API key was not accepted.": "API-nøglen blev ikke godkendt.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Den lokale model afviste udvidelsen. Tillad den i Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Modelserveren svarede HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Din",
   "New": "Ny",
   "Size": "Størrelse",
-  "{model} takes {size}": "{model} fylder {size}"
+  "{model} takes {size}": "{model} fylder {size}",
+  "For learning": "Til læring",
+  "Together": "Sammen",
+  "A second set of subtitles, in any language or the original.": "Et ekstra sæt undertekster, på et hvilket som helst sprog eller originalen.",
+  "Both together, one above the other. Good for learning a language.": "Begge samlet, den ene over den anden. Godt til at lære et sprog.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Én øverst og én nederst i videoen. Praktisk, når to ser med sammen.",
+  "Above main": "Over de primære",
+  "Below main": "Under de primære",
+  "Size compared to main": "Størrelse i forhold til de primære",
+  "Gap between them": "Afstand mellem dem",
+  "Same as main": "Som de primære",
+  "Second subtitles: size in %": "Andre undertekster: størrelse i %",
+  "Second subtitles: size": "Andre undertekster: størrelse",
+  "Second subtitles: gap in px": "Andre undertekster: afstand i px",
+  "Second subtitles: gap": "Andre undertekster: afstand"
 }

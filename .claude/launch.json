@@ -14,6 +14,20 @@
       "port": 8765
     },
     {
+      "name": "overlay-mockups",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/filip/subtitle-overlay"
+      ],
+      "port": 8766
+    },
+    {
       "name": "hem",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

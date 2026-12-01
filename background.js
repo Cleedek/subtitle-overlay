@@ -1067,6 +1067,12 @@ async function aiChat(cfg, body, signal, info = {}) {
       delete body.temperature;
       continue;
     }
+    // Homebrew's Ollama runs gemma4 / qwen3.5 on its MLX engine without
+    // structured output (ollama#18597). Without the schema those models lose
+    // the lines too, so say what helps instead of retrying.
+    if (ollama && /structured output is unavailable/i.test(said)) {
+      throw new Error(tr('This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.', { model: (SubSettings.LOCAL_MODELS[body.model] || {}).name || body.model }));
+    }
     if (r.status === 400 && body.response_format && /response_format|schema|structured/i.test(said)) {
       noSchema.add(body.model);
       delete body.response_format;

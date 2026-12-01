@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "KI-Übersetzung abgebrochen, Googles Version bleibt: {error}",
   "Add your Gemini API key in the extension popup.": "Trage im Erweiterungsfenster deinen Gemini-API-Schlüssel ein.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Das lokale Modell unter {url} antwortet nicht. Läuft Ollama oder LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Diese Ollama kann {model} nicht im Format ausführen, das die Erweiterung braucht. Installiere Ollama von ollama.com oder wähle eine andere Modellgröße.",
   "The API key was not accepted.": "Der API-Schlüssel wurde nicht akzeptiert.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Das lokale Modell hat die Erweiterung abgelehnt. Erlaube sie in Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Der Modellserver antwortete mit HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Deins",
   "New": "Neu",
   "Size": "Größe",
-  "{model} takes {size}": "{model} belegt {size}"
+  "{model} takes {size}": "{model} belegt {size}",
+  "For learning": "Zum Lernen",
+  "Together": "Gemeinsam",
+  "A second set of subtitles, in any language or the original.": "Ein zweiter Satz Untertitel, in jeder Sprache oder im Original.",
+  "Both together, one above the other. Good for learning a language.": "Beide zusammen, übereinander. Gut zum Sprachenlernen.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Oben und unten im Video je einer. Praktisch, wenn zwei zusammen schauen.",
+  "Above main": "Darüber",
+  "Below main": "Darunter",
+  "Size compared to main": "Größe im Vergleich zu den Hauptuntertiteln",
+  "Gap between them": "Abstand dazwischen",
+  "Same as main": "Wie die Hauptuntertitel",
+  "Second subtitles: size in %": "Zweite Untertitel: Größe in %",
+  "Second subtitles: size": "Zweite Untertitel: Größe",
+  "Second subtitles: gap in px": "Zweite Untertitel: Abstand in px",
+  "Second subtitles: gap": "Zweite Untertitel: Abstand"
 }

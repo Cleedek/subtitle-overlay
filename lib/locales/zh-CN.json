@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI 翻译已停止，保留 Google 的译文：{error}",
   "Add your Gemini API key in the extension popup.": "请在扩展窗口中添加你的 Gemini API 密钥。",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "无法连接 {url} 上的本地模型。Ollama 或 LM Studio 是否在运行？",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "此 Ollama 无法以扩展所需的格式运行 {model}。请从 ollama.com 安装 Ollama，或选择其他模型大小。",
   "The API key was not accepted.": "API 密钥未被接受。",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "本地模型拒绝了此扩展。请在 Ollama 中允许它（OLLAMA_ORIGINS）。",
   "The model server answered HTTP {status}.": "模型服务器返回 HTTP {status}。",
@@ -788,5 +789,19 @@
   "Yours": "你的",
   "New": "新的",
   "Size": "大小",
-  "{model} takes {size}": "{model} 占用 {size}"
+  "{model} takes {size}": "{model} 占用 {size}",
+  "For learning": "学习用",
+  "Together": "一起看",
+  "A second set of subtitles, in any language or the original.": "第二套字幕，可以是任何语言或原文。",
+  "Both together, one above the other. Good for learning a language.": "两者上下叠在一起，适合学习语言。",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "一个在视频顶部，一个在底部。两人一起看时很方便。",
+  "Above main": "在主字幕上方",
+  "Below main": "在主字幕下方",
+  "Size compared to main": "相对主字幕的大小",
+  "Gap between them": "两者间距",
+  "Same as main": "与主字幕相同",
+  "Second subtitles: size in %": "第二字幕：大小（%）",
+  "Second subtitles: size": "第二字幕：大小",
+  "Second subtitles: gap in px": "第二字幕：间距（px）",
+  "Second subtitles: gap": "第二字幕：间距"
 }

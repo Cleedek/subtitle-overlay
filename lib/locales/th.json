@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "การแปลด้วย AI หยุดลง ใช้ฉบับของ Google ต่อ: {error}",
   "Add your Gemini API key in the extension popup.": "เพิ่มคีย์ API ของ Gemini ในหน้าต่างส่วนขยาย",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "เชื่อมต่อโมเดลในเครื่องที่ {url} ไม่ได้ Ollama หรือ LM Studio ทำงานอยู่หรือไม่",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ollama นี้ไม่สามารถเรียกใช้ {model} ในรูปแบบที่ส่วนขยายต้องการได้ ติดตั้ง Ollama จาก ollama.com หรือเลือกขนาดโมเดลอื่น",
   "The API key was not accepted.": "คีย์ API ไม่ได้รับการยอมรับ",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "โมเดลในเครื่องปฏิเสธส่วนขยาย อนุญาตได้ใน Ollama (OLLAMA_ORIGINS)",
   "The model server answered HTTP {status}.": "เซิร์ฟเวอร์โมเดลตอบกลับ HTTP {status}",
@@ -786,5 +787,19 @@
   "Yours": "ของคุณ",
   "New": "ใหม่",
   "Size": "ขนาด",
-  "{model} takes {size}": "{model} ใช้พื้นที่ {size}"
+  "{model} takes {size}": "{model} ใช้พื้นที่ {size}",
+  "For learning": "เรียนภาษา",
+  "Together": "ดูด้วยกัน",
+  "A second set of subtitles, in any language or the original.": "คำบรรยายชุดที่สอง เป็นภาษาใดก็ได้หรือภาษาต้นฉบับ",
+  "Both together, one above the other. Good for learning a language.": "ทั้งสองชุดอยู่ด้วยกัน ชุดหนึ่งอยู่เหนืออีกชุด เหมาะสำหรับเรียนภาษา",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "ชุดหนึ่งอยู่ด้านบน อีกชุดอยู่ด้านล่างของวิดีโอ สะดวกเมื่อดูด้วยกันสองคน",
+  "Above main": "เหนือชุดหลัก",
+  "Below main": "ใต้ชุดหลัก",
+  "Size compared to main": "ขนาดเทียบกับชุดหลัก",
+  "Gap between them": "ระยะห่างระหว่างกัน",
+  "Same as main": "เหมือนชุดหลัก",
+  "Second subtitles: size in %": "คำบรรยายชุดที่สอง: ขนาด (%)",
+  "Second subtitles: size": "คำบรรยายชุดที่สอง: ขนาด",
+  "Second subtitles: gap in px": "คำบรรยายชุดที่สอง: ระยะห่างระหว่างกัน (px)",
+  "Second subtitles: gap": "คำบรรยายชุดที่สอง: ระยะห่างระหว่างกัน"
 }

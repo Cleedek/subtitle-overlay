@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "AI překlad se zastavil, zůstává verze od Googlu: {error}",
   "Add your Gemini API key in the extension popup.": "Přidej v okně rozšíření svůj API klíč pro Gemini.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Lokální model na {url} neodpovídá. Běží Ollama nebo LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Tahle Ollama neumí spustit {model} ve formátu, který rozšíření potřebuje. Nainstalujte Ollamu z ollama.com, nebo zvolte jinou velikost modelu.",
   "The API key was not accepted.": "API klíč nebyl přijat.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Lokální model rozšíření odmítl. Povol ho v Ollamě (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Server s modelem odpověděl HTTP {status}.",
@@ -793,5 +794,19 @@
   "Yours": "Tvůj",
   "New": "Nový",
   "Size": "Velikost",
-  "{model} takes {size}": "{model} zabírá {size}"
+  "{model} takes {size}": "{model} zabírá {size}",
+  "For learning": "Na učení",
+  "Together": "Spolu",
+  "A second set of subtitles, in any language or the original.": "Druhé titulky v libovolném jazyce, nebo originál.",
+  "Both together, one above the other. Good for learning a language.": "Oboje pohromadě, jedny nad druhými. Dobré na učení jazyka.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Jedny nahoře, druhé dole ve videu. Hodí se, když se dívají dva lidé spolu.",
+  "Above main": "Nad hlavními",
+  "Below main": "Pod hlavními",
+  "Size compared to main": "Velikost oproti hlavním",
+  "Gap between them": "Mezera mezi nimi",
+  "Same as main": "Stejné jako hlavní",
+  "Second subtitles: size in %": "Druhé titulky: velikost v %",
+  "Second subtitles: size": "Druhé titulky: velikost",
+  "Second subtitles: gap in px": "Druhé titulky: mezera v px",
+  "Second subtitles: gap": "Druhé titulky: mezera"
 }

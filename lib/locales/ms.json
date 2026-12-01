@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Terjemahan AI berhenti, versi Google dikekalkan: {error}",
   "Add your Gemini API key in the extension popup.": "Tambah kunci API Gemini anda dalam tetingkap sambungan.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Tidak dapat mencapai model tempatan di {url}. Adakah Ollama atau LM Studio berjalan?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ollama ini tidak dapat menjalankan {model} dalam format yang diperlukan oleh sambungan. Pasang Ollama dari ollama.com, atau pilih saiz model lain.",
   "The API key was not accepted.": "Kunci API tidak diterima.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Model tempatan menolak sambungan. Benarkannya dalam Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Pelayan model menjawab HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Model anda",
   "New": "Baharu",
   "Size": "Saiz",
-  "{model} takes {size}": "{model} menggunakan {size}"
+  "{model} takes {size}": "{model} menggunakan {size}",
+  "For learning": "Untuk belajar",
+  "Together": "Bersama",
+  "A second set of subtitles, in any language or the original.": "Set sari kata kedua, dalam apa-apa bahasa atau bahasa asal.",
+  "Both together, one above the other. Good for learning a language.": "Kedua-duanya bersama, satu di atas yang lain. Sesuai untuk belajar bahasa.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Satu di bahagian atas dan satu di bawah video. Berguna apabila dua orang menonton bersama.",
+  "Above main": "Di atas yang utama",
+  "Below main": "Di bawah yang utama",
+  "Size compared to main": "Saiz berbanding yang utama",
+  "Gap between them": "Jarak antara keduanya",
+  "Same as main": "Sama seperti yang utama",
+  "Second subtitles: size in %": "Sari kata kedua: saiz dalam %",
+  "Second subtitles: size": "Sari kata kedua: saiz",
+  "Second subtitles: gap in px": "Sari kata kedua: ruang dalam px",
+  "Second subtitles: gap": "Sari kata kedua: ruang"
 }

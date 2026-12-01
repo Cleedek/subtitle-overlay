@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "Huminto ang AI na pagsasalin, mananatili ang bersyon ng Google: {error}",
   "Add your Gemini API key in the extension popup.": "Idagdag ang iyong Gemini API key sa window ng extension.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Hindi maabot ang lokal na model sa {url}. Tumatakbo ba ang Ollama o LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Hindi kayang patakbuhin ng Ollama na ito ang {model} sa format na kailangan ng extension. I-install ang Ollama mula sa ollama.com, o pumili ng ibang laki ng model.",
   "The API key was not accepted.": "Hindi tinanggap ang API key.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Tinanggihan ng lokal na model ang extension. Payagan ito sa Ollama (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Sumagot ang server ng model ng HTTP {status}.",
@@ -786,5 +787,19 @@
   "Yours": "Iyo",
   "New": "Bago",
   "Size": "Laki",
-  "{model} takes {size}": "Gumagamit ang {model} ng {size}"
+  "{model} takes {size}": "Gumagamit ang {model} ng {size}",
+  "For learning": "Pag-aaral",
+  "Together": "Magkasama",
+  "A second set of subtitles, in any language or the original.": "Pangalawang set ng subtitles, sa kahit anong wika o ang orihinal.",
+  "Both together, one above the other. Good for learning a language.": "Magkasama ang dalawa, isa sa ibabaw ng isa. Maganda sa pag-aaral ng wika.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Isa sa itaas at isa sa ibaba ng video. Madali kapag dalawang tao ang sabay na nanonood.",
+  "Above main": "Sa ibabaw",
+  "Below main": "Sa ilalim",
+  "Size compared to main": "Laki kumpara sa pangunahin",
+  "Gap between them": "Pagitan nila",
+  "Same as main": "Kapareho ng pangunahin",
+  "Second subtitles: size in %": "Pangalawang subtitles: laki sa %",
+  "Second subtitles: size": "Pangalawang subtitles: laki",
+  "Second subtitles: gap in px": "Pangalawang subtitles: pagitan sa px",
+  "Second subtitles: gap": "Pangalawang subtitles: pagitan"
 }

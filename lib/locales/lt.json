@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "DI vertimas sustojo, lieka Google versija: {error}",
   "Add your Gemini API key in the extension popup.": "Įvesk savo Gemini API raktą plėtinio lange.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Nepavyksta pasiekti vietinio modelio adresu {url}. Ar veikia Ollama arba LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ši Ollama negali paleisti {model} plėtiniui reikalingu formatu. Įdiekite Ollama iš ollama.com arba pasirinkite kitą modelio dydį.",
   "The API key was not accepted.": "API raktas nepriimtas.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Vietinis modelis atmetė plėtinį. Leisk jį Ollama nustatymuose (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Modelio serveris atsakė HTTP {status}.",
@@ -787,5 +788,19 @@
   "Yours": "Jūsų",
   "New": "Naujas",
   "Size": "Dydis",
-  "{model} takes {size}": "{model} užima {size}"
+  "{model} takes {size}": "{model} užima {size}",
+  "For learning": "Mokymuisi",
+  "Together": "Kartu",
+  "A second set of subtitles, in any language or the original.": "Antrasis subtitrų rinkinys bet kuria kalba arba originalo.",
+  "Both together, one above the other. Good for learning a language.": "Abu kartu, vieni virš kitų. Tinka kalbai mokytis.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Vieni vaizdo viršuje, kiti apačioje. Patogu, kai žiūri du žmonės kartu.",
+  "Above main": "Virš pagrindinių",
+  "Below main": "Po pagrindiniais",
+  "Size compared to main": "Dydis, palyginti su pagrindiniais",
+  "Gap between them": "Tarpas tarp jų",
+  "Same as main": "Kaip pagrindinių",
+  "Second subtitles: size in %": "Antrieji subtitrai: dydis, %",
+  "Second subtitles: size": "Antrieji subtitrai: dydis",
+  "Second subtitles: gap in px": "Antrieji subtitrai: tarpas, px",
+  "Second subtitles: gap": "Antrieji subtitrai: tarpas"
 }

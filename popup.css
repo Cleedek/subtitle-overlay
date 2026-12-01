@@ -531,6 +531,13 @@ body.support #supportView { display: block !important; }
 .support .segmented { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; }
 .support .segmented button { white-space: nowrap; padding-inline: 6px; }
 .segmented button[hidden] { display: none; }
+/* Second subtitles: Off / For learning / Together, and Above / Below main. */
+.segmented.three { grid-template-columns: repeat(3, 1fr); margin: 0; }
+.segmented.two { grid-template-columns: repeat(2, 1fr); margin: 0; }
+#dualGroup { margin: 0; }
+#dualGroup[hidden], #dualGroup [hidden] { display: none; }
+/* The distance row is hidden while stacked: no line right under the group's name. */
+#dualGroup .group + [hidden] + .setting { border-top: 0; }
 .pay-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 16px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
 /* QR codes straight on the card, which is their quiet zone: white in dark mode, black in light mode. */
 .qr { display: block; width: 196px; height: 196px; filter: var(--qr-filter); }

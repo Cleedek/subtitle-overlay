@@ -659,8 +659,10 @@
     toastEl.textContent = text;
     toastEl.classList.toggle('long', text.length > 70 || text.includes('\n'));
     // Out of the subtitles' way: low when they sit at the top, mid-height when both edges are taken.
-    toastEl.classList.toggle('low', settings.place === 'top' && !dualOn());
-    toastEl.classList.toggle('mid', dualOn());
+    // Stacked dual subtitles take one edge, like single ones.
+    const bothEdges = dualOn() && !stacked();
+    toastEl.classList.toggle('low', settings.place === 'top' && !bothEdges);
+    toastEl.classList.toggle('mid', bothEdges);
     toastEl.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('on'), ms || 1500);
@@ -744,6 +746,7 @@
     const placeBefore = [subsEl.dataset.place, dualEl.dataset.place];
     SubRender.applyStyle(subsEl, settings, r.height, r.width);
     SubRender.applyStyle(dualEl, dualSettings(), r.height, r.width);
+    stackLayers();
     const jumped = [subsEl, dualEl].filter((layer, i) => placeBefore[i] && layer.dataset.place !== placeBefore[i]);
     for (const layer of jumped) layer.style.transition = 'none';
     liftForControls();
@@ -764,7 +767,7 @@
     const b = shows && bar.getBoundingClientRect(), f = fsShows && fsBtn.getBoundingClientRect();
     const h = (shows || fsShows) && picEl.getBoundingClientRect();
     // Each layer by its own distance (with dual subtitles the bottom one may be the original).
-    for (const layer of [subsEl, dualEl]) {
+    const moves = [subsEl, dualEl].map((layer) => {
       const dist = parseFloat(layer.style.getPropertyValue('--bottom')) || 0;
       let lift = 0, drop = 0;
       if (layer.dataset.place === 'top') {
@@ -772,9 +775,17 @@
       } else if (shows && b.height && b.top < h.bottom && b.bottom > h.top) {
         lift = Math.max(0, Math.round(h.bottom - b.top + 8 - dist));
       }
-      layer.style.setProperty('--lift', lift + 'px');
-      layer.style.setProperty('--drop', drop + 'px');
+      return { lift, drop };
+    });
+    // Stacked, the two move as one block: both by what the one nearest the edge needs.
+    if (stacked()) {
+      const lift = Math.max(moves[0].lift, moves[1].lift), drop = Math.max(moves[0].drop, moves[1].drop);
+      for (const m of moves) Object.assign(m, { lift, drop });
     }
+    [subsEl, dualEl].forEach((layer, i) => {
+      layer.style.setProperty('--lift', moves[i].lift + 'px');
+      layer.style.setProperty('--drop', moves[i].drop + 'px');
+    });
   }
 
   // The player's own control bar while it shows, or null. Netflix fades its
@@ -822,10 +833,13 @@
 
   // A Google font is only downloaded once the overlay is actually used on a page.
   function useFont() {
-    if (!SubRender.isGoogle(settings.font)) return;
-    SubRender.ensureFont(document, settings.font)
-      .then(() => position(true))
-      .catch(() => toast(t('Font "{name}" could not load', { name: SubRender.googleName(settings.font) })));
+    // The second subtitles may have a font of their own.
+    for (const font of new Set([settings.font, settings.dualFont])) {
+      if (!SubRender.isGoogle(font)) continue;
+      SubRender.ensureFont(document, font)
+        .then(() => position(true))
+        .catch(() => toast(t('Font "{name}" could not load', { name: SubRender.googleName(font) })));
+    }
   }
 
   // ---------- timing ----------
@@ -868,13 +882,48 @@
 
   let shownCues = []; // the lines on screen, in the order renderCues draws them
   // Dual subtitles: while a translation shows, the original goes to the
-  // opposite edge (top when the translation is at the bottom or middle).
+  // opposite edge (top when the translation is at the bottom or middle), or,
+  // stacked (for learning), right above or below the translation.
   const dualOn = () => !!secondCues();
-  // With the main ones switched off in the language panel, the second ones
-  // take their place (usually the bottom): no reason to keep them at the other edge.
-  const dualSettings = () => (!visible && dualVisible ? settings : Object.assign({}, settings, {
-    place: settings.place === 'top' ? 'bottom' : 'top', bottom: settings.dualDistance,
-  }));
+  const stacked = () => settings.dualLayout === 'stacked';
+  // The second ones keep their own font (and, stacked, their own size). With the
+  // main ones switched off in the language panel, they take their place (usually
+  // the bottom): no reason to keep them at the other edge.
+  const dualSettings = () => {
+    const own = { font: settings.dualFont || settings.font };
+    if (stacked()) own.size = settings.size * settings.dualScale / 100;
+    else if (visible || !dualVisible) Object.assign(own, { place: settings.place === 'top' ? 'bottom' : 'top', bottom: settings.dualDistance });
+    return Object.assign({}, settings, own);
+  };
+
+  // Stacked dual subtitles sit together as one block where the main ones go,
+  // the second ones above or below. Each layer keeps its own style; only its
+  // distance from the edge is worked out here, from how tall the other one is
+  // right now, so this runs again whenever the lines change.
+  function stackLayers() {
+    if (!subsEl || !stacked()) return;
+    const h = parseFloat(picEl.style.height) || 0;
+    const k = settings.scale && h > 0 ? h / 1080 : 1;
+    const [upper, lower] = settings.dualAbove ? [dualEl, subsEl] : [subsEl, dualEl];
+    const upH = upper.offsetHeight, lowH = lower.offsetHeight;
+    const gap = upH && lowH ? settings.dualGap * k : 0;
+    const put = (layer, place, px) => {
+      layer.dataset.place = place;
+      layer.style.setProperty('--bottom', px.toFixed(1) + 'px');
+    };
+    if (settings.place === 'middle') {
+      // The block centred: both measured from the top.
+      const top = (h - (upH + gap + lowH)) / 2;
+      put(upper, 'top', top);
+      put(lower, 'top', top + upH + gap);
+    } else if (settings.place === 'top') {
+      put(upper, 'top', settings.bottom * k);
+      put(lower, 'top', settings.bottom * k + upH + gap);
+    } else {
+      put(lower, 'bottom', settings.bottom * k);
+      put(upper, 'bottom', settings.bottom * k + lowH + gap);
+    }
+  }
   let shownDual = [];
 
   function render(force) {
@@ -899,6 +948,8 @@
     for (const layer of [subsEl, dualEl]) layer.classList.toggle('copy', !!settings.clickCopy);
     SubRender.renderCues(subsEl, shownCues);
     SubRender.renderCues(dualEl, shownDual);
+    // Stacked, each one's place depends on how tall the other one is now.
+    if (stacked()) { stackLayers(); liftForControls(); }
     if (!siteStyle) return; // none of ours on: the site's own subtitles show
     // The site draws its line a moment after ours, so look a little later.
     startSiteWatch();

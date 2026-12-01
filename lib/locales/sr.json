@@ -291,6 +291,7 @@
   "AI translation stopped, Google’s version stays: {error}": "ВИ превод је заустављен, остаје Google верзија: {error}",
   "Add your Gemini API key in the extension popup.": "Унеси свој Gemini API кључ у прозору додатка.",
   "Can’t reach the local model at {url}. Is Ollama or LM Studio running?": "Локални модел на {url} није доступан. Да ли ради Ollama или LM Studio?",
+  "This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.": "Ova Ollama ne može da pokrene {model} u formatu koji je potreban proširenju. Instalirajte Ollamu sa ollama.com ili izaberite drugu veličinu modela.",
   "The API key was not accepted.": "API кључ није прихваћен.",
   "The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).": "Локални модел је одбио додатак. Дозволи га у Ollama-и (OLLAMA_ORIGINS).",
   "The model server answered HTTP {status}.": "Сервер модела је одговорио HTTP {status}.",
@@ -787,5 +788,19 @@
   "Yours": "Твој",
   "New": "Нови",
   "Size": "Величина",
-  "{model} takes {size}": "{model} заузима {size}"
+  "{model} takes {size}": "{model} заузима {size}",
+  "For learning": "За учење",
+  "Together": "Заједно",
+  "A second set of subtitles, in any language or the original.": "Други комплет титлова, на било ком језику или изворни.",
+  "Both together, one above the other. Good for learning a language.": "Оба заједно, једни изнад других. Добро за учење језика.",
+  "One at the top, one at the bottom of the video. Handy when two people watch together.": "Једни на врху, други на дну видеа. Згодно кад двоје гледају заједно.",
+  "Above main": "Изнад главних",
+  "Below main": "Испод главних",
+  "Size compared to main": "Величина у односу на главне",
+  "Gap between them": "Размак између њих",
+  "Same as main": "Као главни",
+  "Second subtitles: size in %": "Други титлови: величина у %",
+  "Second subtitles: size": "Други титлови: величина",
+  "Second subtitles: gap in px": "Други титлови: размак у px",
+  "Second subtitles: gap": "Други титлови: размак"
 }
