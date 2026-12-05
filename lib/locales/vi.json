@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Phụ đề thứ hai: kích thước (%)",
   "Second subtitles: size": "Phụ đề thứ hai: kích thước",
   "Second subtitles: gap in px": "Phụ đề thứ hai: giãn cách (px)",
-  "Second subtitles: gap": "Phụ đề thứ hai: giãn cách"
+  "Second subtitles: gap": "Phụ đề thứ hai: giãn cách",
+  "Fixing the transcript": "Đang sửa bản chép lời",
+  "Reading all the lines first": "Đang đọc hết các dòng trước",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Phụ đề dài sẽ mất một lúc: mô hình đọc hết các dòng trước để tên và cách xưng hô giữ nguyên, rồi dịch mỗi lần 30 dòng.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Phụ đề dài sẽ mất một lúc: mô hình sửa từ nghe nhầm trong từng dòng trước, rồi đọc hết và dịch mỗi lần 30 dòng.",
+  "Their size, position and font:": "Cỡ chữ, vị trí và phông chữ:",
+  "Step {n} of {total}": "Bước {n}/{total}",
+  "Translation starts in about {n} min": "Bắt đầu dịch sau khoảng {n} phút",
+  "Translation starts in a moment": "Sắp bắt đầu dịch",
+  "About {n} min left": "Còn khoảng {n} phút",
+  "Less than a minute left": "Còn chưa đến một phút"
 }

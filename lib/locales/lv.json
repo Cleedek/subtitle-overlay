@@ -804,5 +804,15 @@
   "Second subtitles: size in %": "Otrie subtitri: izmērs, %",
   "Second subtitles: size": "Otrie subtitri: izmērs",
   "Second subtitles: gap in px": "Otrie subtitri: atstarpe, px",
-  "Second subtitles: gap": "Otrie subtitri: atstarpe"
+  "Second subtitles: gap": "Otrie subtitri: atstarpe",
+  "Fixing the transcript": "Laboju pierakstu",
+  "Reading all the lines first": "Vispirms lasu visas rindas",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Gari subtitri aizņem laiku: modelis vispirms izlasa visas rindas, lai vārdi un uzrunas formas paliktu vienādas, un tad tulko tās pa 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Gari subtitri aizņem laiku: modelis vispirms katrā rindā izlabo nepareizi sadzirdētus vārdus, tad tās visas izlasa un tulko pa 30.",
+  "Their size, position and font:": "Izmērs, novietojums un fonts:",
+  "Step {n} of {total}": "{n}. solis no {total}",
+  "Translation starts in about {n} min": "Tulkošana sāksies pēc aptuveni {n} min",
+  "Translation starts in a moment": "Tulkošana tūlīt sāksies",
+  "About {n} min left": "Atlikušas aptuveni {n} min",
+  "Less than a minute left": "Atlikusi mazāk nekā minūte"
 }

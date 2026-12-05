@@ -804,5 +804,15 @@
   "Second subtitles: size in %": "Teised subtiitrid: suurus %-des",
   "Second subtitles: size": "Teised subtiitrid: suurus",
   "Second subtitles: gap in px": "Teised subtiitrid: vahe px-des",
-  "Second subtitles: gap": "Teised subtiitrid: vahe"
+  "Second subtitles: gap": "Teised subtiitrid: vahe",
+  "Fixing the transcript": "Parandan kirjapanekut",
+  "Reading all the lines first": "Loen kõigepealt kõik read läbi",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Pikad subtiitrid võtavad aega: mudel loeb kõigepealt kõik read läbi, et nimed ja pöördumisviisid jääksid samaks, ning tõlgib need siis 30 kaupa.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Pikad subtiitrid võtavad aega: mudel parandab kõigepealt igas reas valesti kuuldud sõnad, loeb siis kõik läbi ja tõlgib need 30 kaupa.",
+  "Their size, position and font:": "Suurus, asukoht ja font:",
+  "Step {n} of {total}": "Samm {n}/{total}",
+  "Translation starts in about {n} min": "Tõlkimine algab umbes {n} min pärast",
+  "Translation starts in a moment": "Tõlkimine algab kohe",
+  "About {n} min left": "Jäänud umbes {n} min",
+  "Less than a minute left": "Jäänud alla minuti"
 }

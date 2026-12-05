@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Tweede ondertitels: grootte in %",
   "Second subtitles: size": "Tweede ondertitels: grootte",
   "Second subtitles: gap in px": "Tweede ondertitels: ruimte in px",
-  "Second subtitles: gap": "Tweede ondertitels: ruimte"
+  "Second subtitles: gap": "Tweede ondertitels: ruimte",
+  "Fixing the transcript": "Transcriptie verbeteren",
+  "Reading all the lines first": "Eerst alle regels lezen",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Lange ondertitels duren even: het model leest eerst alle regels, zodat namen en aanspreekvormen gelijk blijven, en vertaalt ze daarna per 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Lange ondertitels duren even: het model verbetert eerst verkeerd verstane woorden in elke regel, leest ze dan allemaal en vertaalt ze per 30.",
+  "Their size, position and font:": "Grootte, positie en lettertype:",
+  "Step {n} of {total}": "Stap {n} van {total}",
+  "Translation starts in about {n} min": "Vertaling begint over ongeveer {n} min",
+  "Translation starts in a moment": "Vertaling begint zo",
+  "About {n} min left": "Nog ongeveer {n} min",
+  "Less than a minute left": "Nog minder dan een minuut"
 }

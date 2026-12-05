@@ -986,3 +986,11 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 #localPick > .wide { margin-top: 6px; }
 .size-done { display: grid; gap: 8px; }
 #lsNotYet { margin: -2px 0 10px; }
+
+/* "Style ›" in a hint: a link that switches tabs. */
+.hint-link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; cursor: pointer; }
+.hint-link:hover { background: none; text-decoration: underline; }
+/* The group "Style ›" leads to lights up for a moment. */
+.settings.flash { animation: group-flash 1.6s ease-out; border-radius: 10px; outline: 2px solid transparent; outline-offset: 4px; }
+@keyframes group-flash { 0%, 30% { outline-color: var(--link); } 100% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .settings.flash { animation: none; } }

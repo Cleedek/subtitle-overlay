@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "İkinci altyazılar: boyut (%)",
   "Second subtitles: size": "İkinci altyazılar: boyut",
   "Second subtitles: gap in px": "İkinci altyazılar: aradaki boşluk (px)",
-  "Second subtitles: gap": "İkinci altyazılar: aradaki boşluk"
+  "Second subtitles: gap": "İkinci altyazılar: aradaki boşluk",
+  "Fixing the transcript": "Yazıya döküm düzeltiliyor",
+  "Reading all the lines first": "Önce tüm satırlar okunuyor",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Uzun altyazılar biraz zaman alır: model önce tüm satırları okur, böylece isimler ve hitap şekilleri aynı kalır, sonra onları 30’ar 30’ar çevirir.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Uzun altyazılar biraz zaman alır: model önce her satırda yanlış duyulan kelimeleri düzeltir, sonra hepsini okur ve 30’ar 30’ar çevirir.",
+  "Their size, position and font:": "Boyut, konum ve yazı tipi:",
+  "Step {n} of {total}": "Adım {n}/{total}",
+  "Translation starts in about {n} min": "Çeviri yaklaşık {n} dk sonra başlıyor",
+  "Translation starts in a moment": "Çeviri birazdan başlıyor",
+  "About {n} min left": "Yaklaşık {n} dk kaldı",
+  "Less than a minute left": "Bir dakikadan az kaldı"
 }

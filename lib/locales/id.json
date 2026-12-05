@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Subtitle kedua: ukuran dalam %",
   "Second subtitles: size": "Subtitle kedua: ukuran",
   "Second subtitles: gap in px": "Subtitle kedua: celah dalam px",
-  "Second subtitles: gap": "Subtitle kedua: celah"
+  "Second subtitles: gap": "Subtitle kedua: celah",
+  "Fixing the transcript": "Memperbaiki transkripsi",
+  "Reading all the lines first": "Membaca semua baris dulu",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Subtitle panjang butuh waktu: model membaca semua baris dulu agar nama dan sapaan tetap sama, lalu menerjemahkannya 30 baris sekaligus.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Subtitle panjang butuh waktu: model memperbaiki dulu kata yang salah dengar di setiap baris, lalu membaca semuanya dan menerjemahkannya 30 baris sekaligus.",
+  "Their size, position and font:": "Ukuran, posisi, dan font:",
+  "Step {n} of {total}": "Langkah {n} dari {total}",
+  "Translation starts in about {n} min": "Terjemahan dimulai sekitar {n} menit lagi",
+  "Translation starts in a moment": "Terjemahan segera dimulai",
+  "About {n} min left": "Sekitar {n} menit lagi",
+  "Less than a minute left": "Kurang dari semenit lagi"
 }

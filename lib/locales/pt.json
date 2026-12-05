@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Segundas legendas: tamanho em %",
   "Second subtitles: size": "Segundas legendas: tamanho",
   "Second subtitles: gap in px": "Segundas legendas: espaço em px",
-  "Second subtitles: gap": "Segundas legendas: espaço"
+  "Second subtitles: gap": "Segundas legendas: espaço",
+  "Fixing the transcript": "Corrigindo a transcrição",
+  "Reading all the lines first": "Lendo todas as linhas primeiro",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Legendas longas demoram um pouco: o modelo primeiro lê todas as linhas, para manter os mesmos nomes e formas de tratamento, e depois traduz de 30 em 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Legendas longas demoram um pouco: o modelo primeiro corrige palavras mal ouvidas em cada linha, depois lê todas e traduz de 30 em 30.",
+  "Their size, position and font:": "Tamanho, posição e fonte:",
+  "Step {n} of {total}": "Etapa {n} de {total}",
+  "Translation starts in about {n} min": "A tradução começa em cerca de {n} min",
+  "Translation starts in a moment": "A tradução começa já",
+  "About {n} min left": "Faltam cerca de {n} min",
+  "Less than a minute left": "Falta menos de um minuto"
 }

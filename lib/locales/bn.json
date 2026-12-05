@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "দ্বিতীয় সাবটাইটেল: আকার (%)",
   "Second subtitles: size": "দ্বিতীয় সাবটাইটেল: আকার",
   "Second subtitles: gap in px": "দ্বিতীয় সাবটাইটেল: ফাঁক (px)",
-  "Second subtitles: gap": "দ্বিতীয় সাবটাইটেল: ফাঁক"
+  "Second subtitles: gap": "দ্বিতীয় সাবটাইটেল: ফাঁক",
+  "Fixing the transcript": "লেখা ঠিক করা হচ্ছে",
+  "Reading all the lines first": "আগে সব লাইন পড়া হচ্ছে",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "লম্বা সাবটাইটেলে একটু সময় লাগে: মডেল আগে সব লাইন পড়ে, যাতে নাম আর সম্বোধন একই থাকে, তারপর ৩০টি করে অনুবাদ করে।",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "লম্বা সাবটাইটেলে একটু সময় লাগে: মডেল আগে প্রতিটি লাইনে ভুল শোনা শব্দ ঠিক করে, তারপর সব পড়ে ৩০টি করে অনুবাদ করে।",
+  "Their size, position and font:": "আকার, অবস্থান ও ফন্ট:",
+  "Step {n} of {total}": "ধাপ {n}/{total}",
+  "Translation starts in about {n} min": "প্রায় {n} মিনিটে অনুবাদ শুরু হবে",
+  "Translation starts in a moment": "অনুবাদ এখনই শুরু হবে",
+  "About {n} min left": "প্রায় {n} মিনিট বাকি",
+  "Less than a minute left": "এক মিনিটেরও কম বাকি"
 }

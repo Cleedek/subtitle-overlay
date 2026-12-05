@@ -805,5 +805,15 @@
   "Second subtitles: size in %": "第二字幕：大小（%）",
   "Second subtitles: size": "第二字幕：大小",
   "Second subtitles: gap in px": "第二字幕：間距（px）",
-  "Second subtitles: gap": "第二字幕：間距"
+  "Second subtitles: gap": "第二字幕：間距",
+  "Fixing the transcript": "正在修正轉錄",
+  "Reading all the lines first": "先讀完所有行",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "長字幕需要一點時間：模型會先讀完所有行,讓人名和稱呼保持一致,再每次翻譯 30 行。",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "長字幕需要一點時間：模型會先修正每行裡聽錯的詞,再讀完所有行,然後每次翻譯 30 行。",
+  "Their size, position and font:": "大小、位置和字型：",
+  "Step {n} of {total}": "第 {n} 步，共 {total} 步",
+  "Translation starts in about {n} min": "約 {n} 分鐘後開始翻譯",
+  "Translation starts in a moment": "即將開始翻譯",
+  "About {n} min left": "還剩約 {n} 分鐘",
+  "Less than a minute left": "還剩不到一分鐘"
 }

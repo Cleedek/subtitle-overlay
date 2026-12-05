@@ -301,6 +301,14 @@
 
   // Lines a chunk-by-chunk pass went through, so a finished file is 100 %.
   const linesDone = (job) => job.chunks.reduce((n, i) => n + Math.min(CHUNK, job.lines.length - i), 0);
+  // While the model fixes a transcript, the bar shows how far that got.
+  const cleanDone = (job) => (job.cleanChunks || []).reduce((n, i) => n + Math.min(CHUNK, job.lines.length - i), 0);
+  // Time per 30-line request, smoothed: one slow answer (a model loading) doesn't swing it.
+  const timed = (job, ms) => { job.msPer = job.msPer ? Math.round(job.msPer * 0.7 + ms * 0.3) : ms; };
+  // What reading a whole file took each model last time: { model: ms }.
+  const NOTES_MS = 'aiNotesMs';
+  // From this many lines on, a running job says why it takes a while.
+  const LONG_LINES = 300;
 
   const outName = (job) => job.name.replace(SubLib.SUB_FILE, '') + '.' + job.lang + '.srt';
   // A line left empty (nothing heard, or the model gave nothing) would only flash an empty box.
@@ -376,14 +384,22 @@
       if (job.audio && !job.heard && !job.cleaned && !(job.cleanChunks && job.cleanChunks.length)) {
         job.heard = job.lines.map((c) => Object.assign({ start: c.start, end: c.end, text: c.text }, c.doubt ? { doubt: true } : {}, typeof c.speech === 'number' ? { speech: c.speech } : {}));
       }
-      if (job.audio && job.spoken && !job.cleaned && !job.chunks.length && isAi() && (improve === 'both' || improve === 'transcript')) {
+      // The steps ahead, for the bar and the time left (SubSettings.jobProgress).
+      const willClean = !!(job.audio && job.spoken && !job.cleaned && !job.chunks.length && isAi() && (improve === 'both' || improve === 'transcript'));
+      const willTranslate = isAi() && (improve === 'both' || improve === 'translation') && !(job.audio && job.spoken === job.lang.split('-')[0]);
+      // Steps done before a restart stay in it, so "Step 2 of 3" doesn't turn into "Step 1 of 2".
+      job.plan = [(willClean || (job.audio && job.cleaned && isAi())) && 'clean', willTranslate && 'notes', willTranslate && 'translate'].filter(Boolean);
+      if (!job.notesMs) job.notesMs = ((await chrome.storage.local.get(NOTES_MS))[NOTES_MS] || {})[modelName()] || 0;
+      if (willClean) {
         job.cleanChunks = job.cleanChunks || [];
+        job.phase = 'clean';
         const notes = await showNotes(job);
         for (let i = 0; i < job.lines.length; i += CHUNK) {
           if (job.cleanChunks.includes(i)) continue;
           if (halted(job)) { job.status = 'waiting'; return; }
           if (!isAi()) break;
           job.model = modelName();
+          const t0 = Date.now();
           const res = await request(job, { type: 'ai-translate', to: job.spoken, clean: 'audio',
             texts: job.lines.slice(i, i + CHUNK).map((c) => toHtml(c.text)),
             doubt: job.lines.slice(i, i + CHUNK).map((c) => !!c.doubt),
@@ -401,6 +417,7 @@
             job.lines[i + k].text = '';
             if (heard) heard.cut = true;
           });
+          if (res && res.ok) timed(job, Date.now() - t0);
           job.cleanChunks.push(i);
           await save();
           render();
@@ -411,18 +428,30 @@
           await save();
         }
       }
+      if (job.phase === 'clean') job.phase = 'translate';
       const src = job.lines.map((c) => toHtml(c.text));
       // Spoken in the language it's wanted in: the (fixed) transcript is the result.
       if (job.audio && job.spoken === job.lang.split('-')[0]) src.forEach((s, i) => { job.out[i] = job.out[i] || job.lines[i].text; });
       if (isAi() && (improve === 'both' || improve === 'translation')) {
         // Who is who, from the whole file, kept with the job so a restart doesn't ask again.
         if (job.sheet === undefined && src.some((s, i) => !job.out[i])) {
+          job.phase = 'notes';
+          job.notesFrom = Date.now();
+          await save();
+          render();
           const res = await ask({ type: 'ai-sheet', to: job.lang, texts: src, earlier: await showNotes(job) });
           if (res && res.stopped) { job.status = 'waiting'; return; }
+          // How long this model took to read a whole file: the next one's bar runs on it.
+          if (res && res.sheet) {
+            job.notesMs = Date.now() - job.notesFrom;
+            const kept = (await chrome.storage.local.get(NOTES_MS))[NOTES_MS] || {};
+            await chrome.storage.local.set({ [NOTES_MS]: Object.assign(kept, { [modelName()]: job.notesMs }) });
+          }
           job.sheet = (res && res.sheet) || '';
           await save();
           await keepShowNotes(job);
         }
+        job.phase = 'translate';
         for (let i = 0; i < src.length; i += CHUNK) {
           if (job.chunks.includes(i)) continue;
           if (halted(job)) { job.status = 'waiting'; return; }
@@ -431,12 +460,14 @@
           if (!isAi()) break;
           job.model = modelName();
           if (!src.slice(i, i + CHUNK).some((x, k) => !job.out[i + k])) { job.chunks.push(i); continue; }
+          const t0 = Date.now();
           const res = await request(job, { type: 'ai-translate', to: job.lang,
             texts: src.slice(i, i + CHUNK), before: src.slice(Math.max(0, i - 4), i), sheet: job.sheet });
           // Paused, removed or overtaken while the model worked on it: this chunk is asked again later.
           if (res && res.stopped) { job.status = 'waiting'; return; }
           if (!res || !res.ok) throw new Error((res && res.error) || t('Translation failed.'));
           res.texts.forEach((text, k) => { job.out[i + k] = fromHtml(text) || null; });
+          timed(job, Date.now() - t0);
           job.chunks.push(i);
           await save();
           render();
@@ -453,6 +484,7 @@
       }
       if (!jobs.includes(job)) return;
       job.status = 'done';
+      delete job.phase;
       if (prefs.aiSaveFile) download(job);
       // With the original's fingerprint: the same subtitles on a video get this copy instead of a new translation.
       const srcKey = await SubSettings.sourceKey(job.lines).catch(() => '');
@@ -945,16 +977,23 @@
     head.append(name, ...(job.audio ? [audioChip()] : []), el('span', 'job-lang', (SubSettings.flag(job.lang) + ' ' + SubSettings.languageName(job.lang)).trim()), x);
 
     const total = job.lines.length;
-    const n = job.status === 'done' ? total : linesDone(job);
+    const fixing = job.status === 'running' && job.phase === 'clean';
+    const n = job.status === 'done' ? total : fixing ? cleanDone(job) : linesDone(job);
+    const prog = job.status === 'running' && !job.retry ? SubSettings.jobProgress(job) : null;
     const bar = el('div', 'job-bar');
     const fill = el('span');
-    fill.style.width = Math.floor((n / total) * 100) + '%';
+    // Reading the whole file: the bar runs on how long it took this model last time.
+    fill.style.width = Math.floor((prog && prog.reading != null ? prog.reading : n / total) * 100) + '%';
     bar.append(fill);
 
     const lines = n + ' / ' + t('{n} lines', { n: total });
     const note = job.status === 'done' ? t('Done') + ' · ' + t('{n} lines', { n: total }) + (job.model ? ' · ' + job.model : '')
       : job.status === 'error' ? t('Stopped') + ': ' + job.error
-        : job.status === 'running' ? (job.retry ? t('Didn’t work, trying again soon: {error}', { error: job.retry }) : t('Translating') + ' · ' + lines)
+        : job.status === 'running' ? (job.retry ? t('Didn’t work, trying again soon: {error}', { error: job.retry })
+          : (prog && prog.steps > 1 ? t('Step {n} of {total}', { n: prog.step, total: prog.steps }) + ' · ' : '')
+            + (fixing ? t('Fixing the transcript') + ' · ' + lines
+              : job.phase === 'notes' ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: total })
+                : t('Translating') + ' · ' + lines))
           : (paused ? t('Paused') : t('Waiting')) + (n ? ' · ' + lines : '');
     const foot = el('div', 'job-foot');
     foot.append(job.status === 'done' ? shownNote(job.id, el('span', 'job-note', note)) : el('span', 'job-note', note));
@@ -981,6 +1020,12 @@
       }
     }
     li.append(head, bar, foot);
+    const eta = SubSettings.etaText(prog, t);
+    if (eta) li.append(el('p', 'job-eta', eta));
+    // A long file with a model: why it takes a while.
+    if (job.status === 'running' && job.phase && total >= LONG_LINES) li.append(el('p', 'job-why', t(job.audio && job.phase === 'clean'
+      ? 'Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.'
+      : 'Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.')));
     if (job.status === 'done' && job.audio) {
       const removed = removedBlock(job.id, job.heard, jobOps(job));
       if (removed) li.append(removed);
@@ -1258,5 +1303,13 @@
   }
   followHash();
   addEventListener('hashchange', followHash);
+  // A running job's bar and time left move on by themselves: every 2 s while
+  // the model reads the whole file (that bar runs on time), else every 30 s.
+  let ticks = 0;
+  setInterval(() => {
+    ticks++;
+    if (!current || current.status !== 'running' || document.hidden) return;
+    if (current.phase === 'notes' || ticks % 15 === 0) render();
+  }, 2000);
   run();
 })();

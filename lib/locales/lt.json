@@ -804,5 +804,15 @@
   "Second subtitles: size in %": "Antrieji subtitrai: dydis, %",
   "Second subtitles: size": "Antrieji subtitrai: dydis",
   "Second subtitles: gap in px": "Antrieji subtitrai: tarpas, px",
-  "Second subtitles: gap": "Antrieji subtitrai: tarpas"
+  "Second subtitles: gap": "Antrieji subtitrai: tarpas",
+  "Fixing the transcript": "Taisomas užrašymas",
+  "Reading all the lines first": "Pirmiausia skaitomos visos eilutės",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Ilgi subtitrai užtrunka: modelis pirmiausia perskaito visas eilutes, kad vardai ir kreipiniai liktų tokie patys, o tada verčia jas po 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Ilgi subtitrai užtrunka: modelis pirmiausia kiekvienoje eilutėje ištaiso blogai išgirstus žodžius, tada visas perskaito ir verčia po 30.",
+  "Their size, position and font:": "Dydis, vieta ir šriftas:",
+  "Step {n} of {total}": "{n} žingsnis iš {total}",
+  "Translation starts in about {n} min": "Vertimas prasidės maždaug po {n} min.",
+  "Translation starts in a moment": "Vertimas tuoj prasidės",
+  "About {n} min left": "Liko maždaug {n} min.",
+  "Less than a minute left": "Liko mažiau nei minutė"
 }

@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Toinen tekstitys: koko (%)",
   "Second subtitles: size": "Toinen tekstitys: koko",
   "Second subtitles: gap in px": "Toinen tekstitys: väli (px)",
-  "Second subtitles: gap": "Toinen tekstitys: väli"
+  "Second subtitles: gap": "Toinen tekstitys: väli",
+  "Fixing the transcript": "Korjataan litterointia",
+  "Reading all the lines first": "Luetaan ensin kaikki rivit",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Pitkät tekstitykset vievät hetken: malli lukee ensin kaikki rivit, jotta nimet ja puhuttelumuodot pysyvät samoina, ja kääntää ne sitten 30 kerrallaan.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Pitkät tekstitykset vievät hetken: malli korjaa ensin väärin kuullut sanat joka riviltä, lukee sitten kaikki ja kääntää ne 30 kerrallaan.",
+  "Their size, position and font:": "Koko, sijainti ja fontti:",
+  "Step {n} of {total}": "Vaihe {n}/{total}",
+  "Translation starts in about {n} min": "Käännös alkaa noin {n} min kuluttua",
+  "Translation starts in a moment": "Käännös alkaa hetken päästä",
+  "About {n} min left": "Noin {n} min jäljellä",
+  "Less than a minute left": "Alle minuutti jäljellä"
 }

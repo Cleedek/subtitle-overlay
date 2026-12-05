@@ -804,5 +804,15 @@
   "Second subtitles: size in %": "Други титлови: величина у %",
   "Second subtitles: size": "Други титлови: величина",
   "Second subtitles: gap in px": "Други титлови: размак у px",
-  "Second subtitles: gap": "Други титлови: размак"
+  "Second subtitles: gap": "Други титлови: размак",
+  "Fixing the transcript": "Исправљам запис",
+  "Reading all the lines first": "Прво читам све линије",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Дуги титлови потрају: модел прво прочита све линије, да имена и облици обраћања остану исти, а затим их преводи по 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Дуги титлови потрају: модел прво у свакој линији исправи погрешно чуте речи, затим их све прочита и преводи по 30.",
+  "Their size, position and font:": "Величина, положај и фонт:",
+  "Step {n} of {total}": "Корак {n} од {total}",
+  "Translation starts in about {n} min": "Превод почиње за отприлике {n} мин",
+  "Translation starts in a moment": "Превод ускоро почиње",
+  "About {n} min left": "Остало је отприлике {n} мин",
+  "Less than a minute left": "Остало је мање од минута"
 }

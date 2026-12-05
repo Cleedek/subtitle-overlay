@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "두 번째 자막: 크기(%)",
   "Second subtitles: size": "두 번째 자막: 크기",
   "Second subtitles: gap in px": "두 번째 자막: 간격(px)",
-  "Second subtitles: gap": "두 번째 자막: 간격"
+  "Second subtitles: gap": "두 번째 자막: 간격",
+  "Fixing the transcript": "받아쓰기 고치는 중",
+  "Reading all the lines first": "먼저 모든 줄을 읽는 중",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "긴 자막은 시간이 걸립니다. 이름과 호칭을 똑같이 유지하려고 모델이 먼저 모든 줄을 읽은 다음 30줄씩 번역합니다.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "긴 자막은 시간이 걸립니다. 모델이 먼저 줄마다 잘못 들은 단어를 고치고, 모두 읽은 다음 30줄씩 번역합니다.",
+  "Their size, position and font:": "크기, 위치, 글꼴:",
+  "Step {n} of {total}": "{total}단계 중 {n}단계",
+  "Translation starts in about {n} min": "약 {n}분 후 번역이 시작됩니다",
+  "Translation starts in a moment": "곧 번역이 시작됩니다",
+  "About {n} min left": "약 {n}분 남음",
+  "Less than a minute left": "1분 미만 남음"
 }

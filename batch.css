@@ -171,3 +171,7 @@ a.job-name:hover { text-decoration: underline; }
 .speech.talk i b { background: var(--success); }
 .removed.flash { animation: flash 1.6s var(--ease); }
 @keyframes flash { 0%, 40% { background: var(--accent-tint); } 100% { background: transparent; } }
+/* Why a long file takes a while, under a running job. */
+.job-why { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.4; }
+/* How long a running job still takes. */
+.job-eta { margin: 4px 0 0; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }

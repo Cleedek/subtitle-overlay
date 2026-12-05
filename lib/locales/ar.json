@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "الترجمة المصاحبة الثانية: الحجم بالنسبة المئوية",
   "Second subtitles: size": "الترجمة المصاحبة الثانية: الحجم",
   "Second subtitles: gap in px": "الترجمة المصاحبة الثانية: الفاصل بالبكسل",
-  "Second subtitles: gap": "الترجمة المصاحبة الثانية: الفاصل"
+  "Second subtitles: gap": "الترجمة المصاحبة الثانية: الفاصل",
+  "Fixing the transcript": "جارٍ تصحيح التفريغ النصي",
+  "Reading all the lines first": "قراءة كل الأسطر أولًا",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "تستغرق الترجمات الطويلة بعض الوقت: يقرأ النموذج أولًا كل الأسطر حتى تبقى الأسماء وصيغ المخاطبة كما هي، ثم يترجمها 30 سطرًا في كل مرة.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "تستغرق الترجمات الطويلة بعض الوقت: يصحح النموذج أولًا الكلمات التي سُمعت خطأ في كل سطر، ثم يقرؤها كلها ويترجمها 30 سطرًا في كل مرة.",
+  "Their size, position and font:": "الحجم والموضع والخط:",
+  "Step {n} of {total}": "الخطوة {n} من {total}",
+  "Translation starts in about {n} min": "تبدأ الترجمة بعد نحو {n} د",
+  "Translation starts in a moment": "تبدأ الترجمة بعد لحظات",
+  "About {n} min left": "يتبقى نحو {n} د",
+  "Less than a minute left": "يتبقى أقل من دقيقة"
 }

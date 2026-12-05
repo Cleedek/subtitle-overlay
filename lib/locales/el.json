@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Δεύτεροι υπότιτλοι: μέγεθος σε %",
   "Second subtitles: size": "Δεύτεροι υπότιτλοι: μέγεθος",
   "Second subtitles: gap in px": "Δεύτεροι υπότιτλοι: κενό σε px",
-  "Second subtitles: gap": "Δεύτεροι υπότιτλοι: κενό"
+  "Second subtitles: gap": "Δεύτεροι υπότιτλοι: κενό",
+  "Fixing the transcript": "Διορθώνω την απομαγνητοφώνηση",
+  "Reading all the lines first": "Πρώτα διαβάζω όλες τις γραμμές",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Οι μεγάλοι υπότιτλοι θέλουν λίγη ώρα: το μοντέλο πρώτα διαβάζει όλες τις γραμμές, ώστε τα ονόματα και οι προσφωνήσεις να μένουν ίδια, και μετά τις μεταφράζει ανά 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Οι μεγάλοι υπότιτλοι θέλουν λίγη ώρα: το μοντέλο πρώτα διορθώνει λέξεις που ακούστηκαν λάθος σε κάθε γραμμή, μετά τις διαβάζει όλες και τις μεταφράζει ανά 30.",
+  "Their size, position and font:": "Μέγεθος, θέση και γραμματοσειρά:",
+  "Step {n} of {total}": "Βήμα {n} από {total}",
+  "Translation starts in about {n} min": "Η μετάφραση ξεκινά σε περίπου {n} λεπτά",
+  "Translation starts in a moment": "Η μετάφραση ξεκινά σε λίγο",
+  "About {n} min left": "Απομένουν περίπου {n} λεπτά",
+  "Less than a minute left": "Απομένει λιγότερο από ένα λεπτό"
 }

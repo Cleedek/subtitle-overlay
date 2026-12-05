@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Sari kata kedua: saiz dalam %",
   "Second subtitles: size": "Sari kata kedua: saiz",
   "Second subtitles: gap in px": "Sari kata kedua: ruang dalam px",
-  "Second subtitles: gap": "Sari kata kedua: ruang"
+  "Second subtitles: gap": "Sari kata kedua: ruang",
+  "Fixing the transcript": "Membetulkan transkripsi",
+  "Reading all the lines first": "Membaca semua baris dahulu",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Sari kata panjang mengambil masa: model membaca semua baris dahulu supaya nama dan cara panggilan kekal sama, kemudian menterjemahkannya 30 baris sekali gus.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Sari kata panjang mengambil masa: model membetulkan dahulu perkataan yang tersalah dengar dalam setiap baris, kemudian membaca semuanya dan menterjemahkannya 30 baris sekali gus.",
+  "Their size, position and font:": "Saiz, kedudukan dan fon:",
+  "Step {n} of {total}": "Langkah {n} daripada {total}",
+  "Translation starts in about {n} min": "Terjemahan bermula dalam kira-kira {n} minit",
+  "Translation starts in a moment": "Terjemahan akan bermula sebentar lagi",
+  "About {n} min left": "Kira-kira {n} minit lagi",
+  "Less than a minute left": "Kurang daripada seminit lagi"
 }

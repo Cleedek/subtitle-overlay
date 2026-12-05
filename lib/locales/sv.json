@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Andra undertexter: storlek i %",
   "Second subtitles: size": "Andra undertexter: storlek",
   "Second subtitles: gap in px": "Andra undertexter: mellanrum i px",
-  "Second subtitles: gap": "Andra undertexter: mellanrum"
+  "Second subtitles: gap": "Andra undertexter: mellanrum",
+  "Fixing the transcript": "Rättar transkriberingen",
+  "Reading all the lines first": "Läser först alla rader",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Långa undertexter tar en stund: modellen läser först alla rader, så att namn och tilltal förblir desamma, och översätter dem sedan 30 åt gången.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Långa undertexter tar en stund: modellen rättar först felhörda ord på varje rad, läser sedan alla och översätter dem 30 åt gången.",
+  "Their size, position and font:": "Storlek, placering och typsnitt:",
+  "Step {n} of {total}": "Steg {n} av {total}",
+  "Translation starts in about {n} min": "Översättningen börjar om cirka {n} min",
+  "Translation starts in a moment": "Översättningen börjar strax",
+  "About {n} min left": "Cirka {n} min kvar",
+  "Less than a minute left": "Mindre än en minut kvar"
 }

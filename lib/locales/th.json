@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "คำบรรยายชุดที่สอง: ขนาด (%)",
   "Second subtitles: size": "คำบรรยายชุดที่สอง: ขนาด",
   "Second subtitles: gap in px": "คำบรรยายชุดที่สอง: ระยะห่างระหว่างกัน (px)",
-  "Second subtitles: gap": "คำบรรยายชุดที่สอง: ระยะห่างระหว่างกัน"
+  "Second subtitles: gap": "คำบรรยายชุดที่สอง: ระยะห่างระหว่างกัน",
+  "Fixing the transcript": "กำลังแก้คำถอดความ",
+  "Reading all the lines first": "กำลังอ่านทุกบรรทัดก่อน",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "คำบรรยายยาวจะใช้เวลาสักพัก: โมเดลจะอ่านทุกบรรทัดก่อน เพื่อให้ชื่อและคำเรียกขานคงเดิม แล้วจึงแปลทีละ 30 บรรทัด",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "คำบรรยายยาวจะใช้เวลาสักพัก: โมเดลจะแก้คำที่ได้ยินผิดในทุกบรรทัดก่อน แล้วอ่านทั้งหมดและแปลทีละ 30 บรรทัด",
+  "Their size, position and font:": "ขนาด ตำแหน่ง และฟอนต์:",
+  "Step {n} of {total}": "ขั้นที่ {n} จาก {total}",
+  "Translation starts in about {n} min": "จะเริ่มแปลในอีกประมาณ {n} นาที",
+  "Translation starts in a moment": "จะเริ่มแปลในอีกสักครู่",
+  "About {n} min left": "เหลืออีกประมาณ {n} นาที",
+  "Less than a minute left": "เหลือไม่ถึงหนึ่งนาที"
 }

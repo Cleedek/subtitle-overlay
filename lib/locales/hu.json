@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Második felirat: méret (%)",
   "Second subtitles: size": "Második felirat: méret",
   "Second subtitles: gap in px": "Második felirat: térköz (px)",
-  "Second subtitles: gap": "Második felirat: térköz"
+  "Second subtitles: gap": "Második felirat: térköz",
+  "Fixing the transcript": "Javítom az átírást",
+  "Reading all the lines first": "Először elolvasom az összes sort",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "A hosszú feliratok eltartanak egy ideig: a modell először elolvassa az összes sort, hogy a nevek és a megszólítások ugyanazok maradjanak, majd 30-asával fordítja őket.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "A hosszú feliratok eltartanak egy ideig: a modell először minden sorban kijavítja a félrehallott szavakat, aztán elolvassa mindet, és 30-asával fordítja őket.",
+  "Their size, position and font:": "Méret, hely és betűtípus:",
+  "Step {n} of {total}": "{n}/{total}. lépés",
+  "Translation starts in about {n} min": "A fordítás kb. {n} perc múlva indul",
+  "Translation starts in a moment": "A fordítás mindjárt indul",
+  "About {n} min left": "Még kb. {n} perc",
+  "Less than a minute left": "Kevesebb mint egy perc van hátra"
 }

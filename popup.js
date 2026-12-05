@@ -1802,6 +1802,7 @@
       b.setAttribute('aria-selected', String(on));
     }
     $('dualHint').textContent = t(DUAL_HINTS[mode]);
+    $('dualStyleHint').hidden = mode === 'off';
     for (const b of $('dualAbove').querySelectorAll('button')) {
       const on = (b.dataset.above === '1') === !!settings.dualAbove;
       b.setAttribute('aria-checked', String(on));
@@ -1814,6 +1815,15 @@
   for (const b of $('dualMode').querySelectorAll('button')) {
     b.addEventListener('click', () => queueSave(b.dataset.mode === 'off' ? { dual: false } : { dual: true, dualLayout: b.dataset.mode }));
   }
+  // "Style ›" under the switch: the Style tab, scrolled to the Second subtitles group, which lights up briefly.
+  $('dualStyleLink').addEventListener('click', () => {
+    showTab($('tabStyle'));
+    const group = $('dualGroup');
+    group.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    group.classList.remove('flash');
+    void group.offsetWidth; // restarts the animation on a second click
+    group.classList.add('flash');
+  });
   for (const b of $('dualAbove').querySelectorAll('button')) {
     b.addEventListener('click', () => queueSave({ dualAbove: b.dataset.above === '1' }));
   }

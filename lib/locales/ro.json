@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Subtitrări secundare: mărime în %",
   "Second subtitles: size": "Subtitrări secundare: mărime",
   "Second subtitles: gap in px": "Subtitrări secundare: spațiu în px",
-  "Second subtitles: gap": "Subtitrări secundare: spațiu"
+  "Second subtitles: gap": "Subtitrări secundare: spațiu",
+  "Fixing the transcript": "Corectez transcrierea",
+  "Reading all the lines first": "Mai întâi citesc toate rândurile",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Subtitrările lungi durează un pic: modelul citește mai întâi toate rândurile, ca numele și formele de adresare să rămână la fel, apoi le traduce câte 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Subtitrările lungi durează un pic: modelul corectează mai întâi cuvintele auzite greșit în fiecare rând, apoi le citește pe toate și le traduce câte 30.",
+  "Their size, position and font:": "Mărime, poziție și font:",
+  "Step {n} of {total}": "Pasul {n} din {total}",
+  "Translation starts in about {n} min": "Traducerea începe în aproximativ {n} min",
+  "Translation starts in a moment": "Traducerea începe imediat",
+  "About {n} min left": "Au mai rămas aproximativ {n} min",
+  "Less than a minute left": "A mai rămas mai puțin de un minut"
 }

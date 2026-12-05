@@ -804,5 +804,15 @@
   "Second subtitles: size in %": "כתוביות שניות: גודל ב-%",
   "Second subtitles: size": "כתוביות שניות: גודל",
   "Second subtitles: gap in px": "כתוביות שניות: רווח ב-px",
-  "Second subtitles: gap": "כתוביות שניות: רווח"
+  "Second subtitles: gap": "כתוביות שניות: רווח",
+  "Fixing the transcript": "מתקן את התמלול",
+  "Reading all the lines first": "קורא קודם את כל השורות",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "כתוביות ארוכות לוקחות זמן: המודל קורא קודם את כל השורות, כדי שהשמות וצורות הפנייה יישארו זהים, ואז מתרגם אותן 30 בכל פעם.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "כתוביות ארוכות לוקחות זמן: המודל מתקן קודם מילים ששמע לא נכון בכל שורה, אחר כך קורא את כולן ומתרגם אותן 30 בכל פעם.",
+  "Their size, position and font:": "גודל, מיקום וגופן:",
+  "Step {n} of {total}": "שלב {n} מתוך {total}",
+  "Translation starts in about {n} min": "התרגום יתחיל בעוד כ-{n} דק׳",
+  "Translation starts in a moment": "התרגום יתחיל עוד רגע",
+  "About {n} min left": "נותרו כ-{n} דק׳",
+  "Less than a minute left": "נותרה פחות מדקה"
 }

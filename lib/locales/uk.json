@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Другі субтитри: розмір у %",
   "Second subtitles: size": "Другі субтитри: розмір",
   "Second subtitles: gap in px": "Другі субтитри: проміжок у px",
-  "Second subtitles: gap": "Другі субтитри: проміжок"
+  "Second subtitles: gap": "Другі субтитри: проміжок",
+  "Fixing the transcript": "Виправляю транскрибування",
+  "Reading all the lines first": "Спершу читаю всі рядки",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Довгі субтитри потребують часу: модель спершу читає всі рядки, щоб імена й звертання лишалися однаковими, а потім перекладає їх по 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Довгі субтитри потребують часу: модель спершу виправляє неправильно почуті слова в кожному рядку, потім читає всі й перекладає їх по 30.",
+  "Their size, position and font:": "Розмір, положення і шрифт:",
+  "Step {n} of {total}": "Крок {n} з {total}",
+  "Translation starts in about {n} min": "Переклад почнеться приблизно за {n} хв",
+  "Translation starts in a moment": "Переклад незабаром почнеться",
+  "About {n} min left": "Лишилося приблизно {n} хв",
+  "Less than a minute left": "Лишилося менше хвилини"
 }

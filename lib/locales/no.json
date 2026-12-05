@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Andre undertekster: størrelse i %",
   "Second subtitles: size": "Andre undertekster: størrelse",
   "Second subtitles: gap in px": "Andre undertekster: mellomrom i px",
-  "Second subtitles: gap": "Andre undertekster: mellomrom"
+  "Second subtitles: gap": "Andre undertekster: mellomrom",
+  "Fixing the transcript": "Retter transkripsjonen",
+  "Reading all the lines first": "Leser først alle linjene",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Lange undertekster tar litt tid: modellen leser først alle linjene, så navn og tiltaleformer forblir de samme, og oversetter dem deretter 30 om gangen.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Lange undertekster tar litt tid: modellen retter først feilhørte ord i hver linje, leser dem så alle og oversetter dem 30 om gangen.",
+  "Their size, position and font:": "Størrelse, plassering og skrift:",
+  "Step {n} of {total}": "Trinn {n} av {total}",
+  "Translation starts in about {n} min": "Oversettelsen starter om omtrent {n} min",
+  "Translation starts in a moment": "Oversettelsen starter snart",
+  "About {n} min left": "Omtrent {n} min igjen",
+  "Less than a minute left": "Under ett minutt igjen"
 }

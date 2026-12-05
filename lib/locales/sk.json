@@ -803,5 +803,15 @@
   "Second subtitles: size in %": "Druhé titulky: veľkosť v %",
   "Second subtitles: size": "Druhé titulky: veľkosť",
   "Second subtitles: gap in px": "Druhé titulky: medzera v px",
-  "Second subtitles: gap": "Druhé titulky: medzera"
+  "Second subtitles: gap": "Druhé titulky: medzera",
+  "Fixing the transcript": "Opravujem prepis",
+  "Reading all the lines first": "Najprv čítam všetky riadky",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Dlhé titulky chvíľu trvajú: model si najprv prečíta všetky riadky, aby mená a oslovenia zostali rovnaké, a potom ich prekladá po 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Dlhé titulky chvíľu trvajú: model najprv v každom riadku opraví zle počuté slová, potom si ich všetky prečíta a prekladá po 30.",
+  "Their size, position and font:": "Veľkosť, umiestnenie a písmo:",
+  "Step {n} of {total}": "Krok {n} z {total}",
+  "Translation starts in about {n} min": "Preklad začne asi o {n} min",
+  "Translation starts in a moment": "Preklad začne o chvíľu",
+  "About {n} min left": "Zostáva asi {n} min",
+  "Less than a minute left": "Zostáva menej ako minúta"
 }

@@ -804,5 +804,15 @@
   "Second subtitles: size in %": "Drugi podnapisi: velikost v %",
   "Second subtitles: size": "Drugi podnapisi: velikost",
   "Second subtitles: gap in px": "Drugi podnapisi: razmik v px",
-  "Second subtitles: gap": "Drugi podnapisi: razmik"
+  "Second subtitles: gap": "Drugi podnapisi: razmik",
+  "Fixing the transcript": "Popravljam prepis",
+  "Reading all the lines first": "Najprej berem vse vrstice",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Dolgi podnapisi trajajo nekaj časa: model najprej prebere vse vrstice, da imena in oblike nagovora ostanejo enaki, nato pa jih prevaja po 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Dolgi podnapisi trajajo nekaj časa: model najprej v vsaki vrstici popravi napačno slišane besede, nato jih vse prebere in prevaja po 30.",
+  "Their size, position and font:": "Velikost, položaj in pisava:",
+  "Step {n} of {total}": "Korak {n} od {total}",
+  "Translation starts in about {n} min": "Prevod se začne čez približno {n} min",
+  "Translation starts in a moment": "Prevod se kmalu začne",
+  "About {n} min left": "Še približno {n} min",
+  "Less than a minute left": "Še manj kot minuta"
 }

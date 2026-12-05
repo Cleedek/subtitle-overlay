@@ -424,6 +424,9 @@
       .ai-foot.wrap { flex-wrap: wrap; gap: 6px; }
       .shared-chip { margin-inline-start: auto; flex: none; padding: 1px 6px; border-radius: 5px; background: rgba(134,239,172,.16); color: #86efac; font-size: 10.5px; font-weight: 650; letter-spacing: .02em; text-transform: uppercase; }
       .ai.error .ai-note { color: #fca5a5; opacity: 1; }
+      .ai-eta { font-weight: 500; font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; }
+      /* Why a long file takes a while: under a divider, so it reads as a note, not a status. */
+      .ai-why { margin-top: 2px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11px; line-height: 1.4; opacity: .65; max-width: 240px; white-space: normal; }
       /* A problem gets the whole width, its button goes under it. */
       .ai.error .ai-foot, .ai-foot.stack { flex-direction: column; align-items: flex-start; gap: 7px; }
       .ai-acts { display: flex; gap: 6px; }
@@ -2437,10 +2440,10 @@
     const stillWanted = () => baseOf().file === base.file && improving.get(to) === run &&
       !!aiOf() && aiModel() === model;
     const shown = () => original && cues === list && file.translatedTo === to;
-    // Only a language on screen gets translated: one switched off (over the
-    // video, Alt + S, YouTube's CC button, dual subtitles off) waits and carries on when it's back.
-    const onScreen = () => (visible && list === cues) || (dualVisible && list === secondCues());
-    const mayRun = () => onScreen() && Date.now() >= queueFirstUntil;
+    // A pass you started carries on also while its language is off screen
+    // (another language shown, Alt + S, dual subtitles off): you may watch in
+    // one language and have another one improved for later. Stop ends it.
+    const mayRun = () => Date.now() >= queueFirstUntil;
     // Remembered at once, so a reload right after Improve carries on.
     if (shown()) showTranslation(to, list, true); else rememberFile();
     let said = quiet, savedAt = Date.now();
@@ -2449,7 +2452,21 @@
       // How long the model worked on it (state.ms, pauses not counted): said when it's done.
       let t0 = Date.now();
       // Cleaning up captions in their own language needs no notes on who calls whom what.
+      // Reading the whole file: its bar runs on what this model took last time (queue page measures it too).
+      if (!clean && !state.done) {
+        const kept = await chrome.storage.local.get('aiNotesMs').then((r) => r.aiNotesMs || {}, () => ({}));
+        Object.assign(state, { reading: true, readFrom: Date.now(), notesMs: kept[model] || 60000 });
+        refreshLangs();
+      }
       const sheetRes = clean ? null : await chrome.runtime.sendMessage({ type: 'ai-sheet', to, texts: src }).catch(() => null);
+      if (state.reading) {
+        state.reading = false;
+        if (sheetRes && sheetRes.sheet) {
+          const kept = await chrome.storage.local.get('aiNotesMs').then((r) => r.aiNotesMs || {}, () => ({}));
+          chrome.storage.local.set({ aiNotesMs: Object.assign(kept, { [model]: Date.now() - state.readFrom }) }).catch(() => {});
+        }
+        refreshLangs();
+      }
       state.ms = (state.ms || 0) + Date.now() - t0;
       if (!stillWanted()) return;
       const sheet = (sheetRes && sheetRes.sheet) || '';
@@ -2486,6 +2503,8 @@
           throw err;
         }
         state.ms += Date.now() - t0;
+        // Time per chunk, smoothed, for "About 12 min left" in the card.
+        state.msPer = state.msPer ? Math.round(state.msPer * 0.7 + (Date.now() - t0) * 0.3) : Date.now() - t0;
         res.texts.forEach((text, k) => { const c = list[i + k]; if (c) c.text = fromHtml(text) || c.text; });
         state.chunks.add(i);
         state.done += res.texts.length;
@@ -3728,7 +3747,8 @@
     if (!s || (aiReady() && s.model !== aiModel() && !s.running)) return offerRow(lang, list, s);
     // A finished pass is all of it, also for a count saved before the count went by lines gone through.
     const done = aiFinished(s) ? s.total : Math.min(s.done, s.total);
-    const share = Math.floor((done / s.total) * 100) / 100;
+    const readShare = s.running && s.reading ? Math.min(0.95, (Date.now() - s.readFrom) / s.notesMs) : null;
+    const share = Math.floor(((readShare != null ? readShare : done / s.total)) * 100) / 100;
     const finished = aiFinished(s);
     const row = el('div', 'ai' + (s.running && !s.paused ? ' running' : '') + (s.error ? ' error' : '') + (finished ? ' done' : ''));
     const head = el('div', 'ai-head');
@@ -3743,6 +3763,7 @@
     const note = s.error ? t('Stopped') + ': ' + s.error
       : fromQueue ? t('Done') + ' · ' + t('{n} lines', { n: s.total })
       : finished && s.kept ? t('Improved on this computer · {date}', { date: new Intl.DateTimeFormat(SubI18n.lang, { day: 'numeric', month: 'numeric' }).format(s.kept) })
+      : s.running && s.reading ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: s.total })
       : t(s.running ? (s.paused ? 'Paused' : 'Improving') : aiFinished(s) ? 'Improved' : 'Stopped') + ' · ' + done + ' / ' + t('{n} lines', { n: s.total });
     const foot = el('div', 'ai-foot');
     foot.append(el('div', 'ai-note', note));
@@ -3785,6 +3806,14 @@
       foot.append(b);
     }
     row.append(head, bar, foot);
+    // How long it still takes: the chunks left at the measured pace, plus the reading if it's still on.
+    if (s.running && !s.paused) {
+      const chunksLeft = Math.max(0, Math.ceil(s.total / AI_CHUNK) - s.chunks.size);
+      const readLeft = s.reading ? Math.max(0, s.notesMs - (Date.now() - s.readFrom)) : 0;
+      const eta = SubSettings.etaText({ startsIn: null, left: s.msPer ? chunksLeft * s.msPer + readLeft : null }, t);
+      if (eta) row.append(el('div', 'ai-eta', eta));
+    }
+    if (s.running && !s.paused && s.total >= LONG_LINES) row.append(whyLong(false));
     return row;
   }
 
@@ -3863,6 +3892,16 @@
       refreshLangs();
     }).catch(() => {});
   });
+  // The card's bar and time left move on by themselves while it's open: every
+  // 2 s while a model reads a whole file (that bar runs on time), else every 30 s.
+  let etaTicks = 0;
+  setInterval(() => {
+    etaTicks++;
+    if (!langsEl || !langsEl.classList.contains('on') || document.hidden) return;
+    const reading = queueJobs.some((j) => j && j.status === 'running' && j.phase === 'notes') || [...translations.values()].some((l) => { const st = aiState.get(l); return st && st.reading; });
+    const busy = reading || improving.size || queueJobs.some((j) => j && j.status === 'running');
+    if (reading || (busy && etaTicks % 15 === 0)) refreshLangs();
+  }, 2000);
   // The newest job for this page in `lang`, with lines matching what's on screen.
   function queueJobFor(lang) {
     if (!cues.length || !lang) return null;
@@ -3877,8 +3916,16 @@
     }
     return null;
   }
+  // While the model fixes a transcript (phase "clean"), how far that got.
   const queueDone = (j) => (j.status === 'done' ? j.lines.length
-    : (j.chunks || []).reduce((n, i) => n + Math.min(AI_CHUNK, j.lines.length - i), 0));
+    : ((j.status === 'running' && j.phase === 'clean' ? j.cleanChunks : j.chunks) || []).reduce((n, i) => n + Math.min(AI_CHUNK, j.lines.length - i), 0));
+  // From this many lines on, a running model pass says why it takes a while.
+  const LONG_LINES = 300;
+  function whyLong(audio) {
+    return el('div', 'ai-why', t(audio
+      ? 'Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.'
+      : 'Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.'));
+  }
   // The queue's lines as a translation of what's on screen (with its AI state).
   function applyQueued(lang, j) {
     const base = baseOf();
@@ -3918,18 +3965,22 @@
     const n = queueDone(j);
     const share = Math.floor((n / total) * 100) / 100;
     const running = j.status === 'running' && !queuePaused;
+    const prog = running && !j.retry ? SubSettings.jobProgress(j) : null;
     const row = el('div', 'ai' + (running ? ' running' : '') + (j.status === 'error' ? ' error' : '') + (done ? ' done' : ''));
     const head = el('div', 'ai-head');
     head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + (j.model || (done ? 'Google' : aiModel() || 'Google'))).trim()),
       done ? el('span', 'ai-check', '✓') : el('span', 'pct', new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(share)));
     const bar = el('div', 'ai-bar');
     const fill = el('span');
-    fill.style.width = (done ? 100 : share * 100) + '%';
+    // Reading the whole file: the bar runs on how long it took this model last time.
+    fill.style.width = (done ? 100 : (prog && prog.reading != null ? prog.reading : share) * 100) + '%';
     bar.append(fill);
     const lines = n + ' / ' + t('{n} lines', { n: total });
     const note = done ? t('Done') + ' · ' + t('{n} lines', { n: total })
       : j.status === 'error' ? t('Stopped') + ': ' + j.error
-        : j.status === 'running' && !queuePaused ? t('Translating') + ' · ' + lines
+        : j.status === 'running' && !queuePaused ? (prog && prog.steps > 1 ? t('Step {n} of {total}', { n: prog.step, total: prog.steps }) + ' · ' : '')
+          + (j.phase === 'clean' ? t('Fixing the transcript') + ' · ' + lines
+            : j.phase === 'notes' ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: total }) : t('Translating') + ' · ' + lines)
           : (queuePaused ? t('Paused') : t('Waiting')) + (n ? ' · ' + lines : '');
     const foot = el('div', 'ai-foot');
     foot.append(el('div', 'ai-note', note));
@@ -3950,6 +4001,9 @@
     }
     if (acts.childNodes.length) { foot.classList.add('stack'); foot.append(acts); }
     row.append(head, bar, foot);
+    const eta = SubSettings.etaText(prog, t);
+    if (eta) row.append(el('div', 'ai-eta', eta));
+    if (running && j.phase && total >= LONG_LINES) row.append(whyLong(j.audio && j.phase === 'clean'));
     return row;
   }
 

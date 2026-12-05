@@ -804,5 +804,15 @@
   "Second subtitles: size in %": "Segons subtítols: mida en %",
   "Second subtitles: size": "Segons subtítols: mida",
   "Second subtitles: gap in px": "Segons subtítols: espai en px",
-  "Second subtitles: gap": "Segons subtítols: espai"
+  "Second subtitles: gap": "Segons subtítols: espai",
+  "Fixing the transcript": "Corregint la transcripció",
+  "Reading all the lines first": "Primer llegeixo totes les línies",
+  "Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.": "Els subtítols llargs triguen una mica: el model primer llegeix totes les línies, perquè els noms i el tractament es mantinguin, i després les tradueix de 30 en 30.",
+  "Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.": "Els subtítols llargs triguen una mica: el model primer corregeix les paraules mal sentides de cada línia, després les llegeix totes i les tradueix de 30 en 30.",
+  "Their size, position and font:": "Mida, posició i lletra:",
+  "Step {n} of {total}": "Pas {n} de {total}",
+  "Translation starts in about {n} min": "La traducció comença d’aquí a uns {n} min",
+  "Translation starts in a moment": "La traducció comença de seguida",
+  "About {n} min left": "Queden uns {n} min",
+  "Less than a minute left": "Queda menys d’un minut"
 }
