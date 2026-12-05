@@ -4,32 +4,33 @@ Subtitle Overlay zeigt Untertitel über dem Videoplayer jeder Website an, auch i
 
 ★ DAS WICHTIGSTE
 ★ Jede Seite, jedes Video: Untertitel über dem Player, im Fenster oder im Vollbild, immer synchron
-★ Übersetzung in 42 Sprachen mit einem Klick, oder ganz automatisch, sobald du die Untertitel im Player der Seite einschaltest
-★ NEU: Gar keine Untertitel? Ein kostenloses Spracherkennungsmodell auf deinem Computer schreibt auf, was gesagt wird, und dann wird es in deine Sprache übersetzt (Beta)
+★ Übersetzung in 43 Sprachen mit einem Klick, oder ganz automatisch, sobald du die Untertitel im Player der Seite einschaltest
+★ Gar keine Untertitel? Ein kostenloses Spracherkennungsmodell auf deinem Computer schreibt auf, was gesagt wird, und dann wird es in deine Sprache übersetzt (Beta)
 ★ Geteilte Untertitel: Hat jemand dieselben Untertitel schon mit KI verbessert, bekommst du sofort seine Version, und ob du deine teilst, entscheidest du
 ★ KI lässt die Übersetzung natürlich klingen, gratis auf deinem eigenen Rechner (Gemma) oder mit deinem eigenen Schlüssel für Gemini, Claude oder OpenAI
 ★ Hat die Seite schon Untertitel in deiner Sprache, bekommst du diese, und übersetzt wird nur, wenn es keine gibt
-★ Zwei Sprachen gleichzeitig: eine oben, eine unten, zum gemeinsamen Schauen oder zum Sprachenlernen
+★ Zwei Sprachen gleichzeitig: eine oben, eine unten zum gemeinsamen Schauen, oder NEU: direkt übereinander zum Sprachenlernen
 ★ Findet die Untertitel, die die Seite lädt, auch auf YouTube, sodass du meist gar keine Datei brauchst
 ★ Dein Stil: über 1.800 Google Fonts, Kontur, Schatten, Hintergrundbox, Größe und Position
 ★ Kostenlos und Open Source: keine Werbung, kein Konto, kein Tracking, und jede Zeile Code ist öffentlich
 
 ━━━━━━━━━━━━━━━━━━━━
 
-ÜBERSETZUNG IN 42 SPRACHEN
+ÜBERSETZUNG IN 43 SPRACHEN
 • Ein Klick übersetzt die geladenen Untertitel mit Google Translate, direkt in der Erweiterung
 • Optional: Klicke auf Verbessern, und KI (Gemma auf deinem Rechner, oder Gemini, Claude oder OpenAI) schreibt Googles schnelle Version neu, damit sie natürlich klingt (mehr dazu unten). Fahr mit der Maus über das Video, um zu sehen, wie weit sie schon ist
 • Wähl deine Sprache einmal aus; sie bleibt dein Favorit für jeden Übersetzen-Button
 • Automatischer Modus: Schalte die Untertitel im Player der Seite ein, und sie erscheinen schon übersetzt über dem Video, mit einem kurzen Hinweis "Auf … übersetzt" statt eines Pop-ups. Bei neuen Installationen ist er eingeschaltet und übersetzt in die Sprache deines Browsers
 • Hat die Seite Untertitel in deiner Sprache (YouTube und Streamingdienste), kommen diese zuerst; Google oder KI übersetzen nur, wenn es keine gibt
+• Untertitel in GROSSBUCHSTABEN werden zuerst in normale Sätze umgewandelt, damit die Übersetzung natürlich klingt
 • Die eigenen Untertitel der Seite werden ausgeblendet, solange unsere laufen, und kommen zurück, sobald du unsere ausschaltest
 • Wechsle jederzeit zurück zum Original, oder speichere die Übersetzung als .srt-Datei
-• Sprachen: Arabisch, Bengalisch, Bulgarisch, Chinesisch (vereinfacht und traditionell), Dänisch, Deutsch, Englisch, Estnisch, Filipino, Finnisch, Französisch, Griechisch, Hebräisch, Hindi, Indonesisch, Italienisch, Japanisch, Katalanisch, Koreanisch, Kroatisch, Lettisch, Litauisch, Malaiisch, Niederländisch, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Thailändisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch, Vietnamesisch
+• Sprachen: Arabisch, Bengalisch, Bulgarisch, Chinesisch (vereinfacht und traditionell), Dänisch, Deutsch, Englisch, Estnisch, Filipino, Finnisch, Französisch, Griechisch, Hebräisch, Hindi, Indonesisch, Italienisch, Japanisch, Katalanisch, Koreanisch, Kroatisch, Lettisch, Litauisch, Malaiisch, Mongolisch, Niederländisch, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Thailändisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch, Vietnamesisch
 
 NATÜRLICHE ÜBERSETZUNG MIT KI (OPTIONAL)
 Google Translate ist schnell, geht aber Zeile für Zeile vor, Wort für Wort. Klicke auf Verbessern, und ein KI-Modell schreibt die Untertitel mit Blick auf die ganze Szene neu, ab der Stelle, an der du gerade schaust.
-• Kostenlos: Gemma, das offene Modell von Google, läuft mit Ollama oder LM Studio auf deinem eigenen Rechner, also bleibt der KI-Schritt auf deinem Rechner. Du brauchst einen recht leistungsstarken Rechner und etwa 8 GB Speicherplatz.
-• Das Popup führt dich durch die Einrichtung: Installiere Ollama von ollama.com und lade Gemma mit einem Klick herunter (braucht mindestens 16 GB RAM). Mehr dazu und das Modell, das wir gerade empfehlen (auf Englisch): cleedek.com/subtitle-overlay/ai
+• Kostenlos: Gemma, das offene Modell von Google, läuft mit Ollama oder LM Studio auf deinem eigenen Rechner, also bleibt der KI-Schritt auf deinem Rechner.
+• Das Popup führt dich durch die Einrichtung: Installiere Ollama von ollama.com, wähle dann eine Modellgröße für deine Sprache und lade das Modell mit einem Klick herunter. Bei jeder Größe steht, wie groß der Download ist (etwa 3 bis 8 GB) und wie viel Arbeitsspeicher es braucht (8 bis 16 GB RAM). Mehr zu den Modellen, die wir gerade empfehlen (auf Englisch): cleedek.com/subtitle-overlay/ai
 • Oder nutze deinen eigenen API-Schlüssel: Gemini (mit kostenlosem Kontingent), Claude oder OpenAI (kostenpflichtig).
 • Bevor es losgeht, überfliegt es die ganze Datei und notiert, wer wer ist, damit Geschlecht, Anrede und Namen von der ersten bis zur letzten Zeile gleich bleiben.
 • Es startet nie von selbst: Ohne deinen Klick läuft nichts und es entstehen keine Kosten.
@@ -43,9 +44,8 @@ GETEILTE UNTERTITEL
 • Eine schlechte Kopie? "Problem melden" > "Übersetzung ist falsch" meldet sie, und nach drei Meldungen wird sie ausgeblendet
 
 ZWEI SPRACHEN GLEICHZEITIG
-• Schalte zweite Untertitel in einer beliebigen Sprache ein: Englisch oben für dich, Vietnamesisch unten für deine Partnerin oder deinen Partner
-• Oder lass das Original neben der Übersetzung stehen, ideal zum Lernen
-• Jede Untertitelspur hat ihren eigenen Abstand zum Rand
+• Gemeinsam: zweite Untertitel in einer beliebigen Sprache, Englisch oben für dich, Vietnamesisch unten für deine Partnerin oder deinen Partner, jeweils mit eigenem Abstand zum Rand
+• NEU, zum Lernen: Das Original steht direkt über oder unter der Übersetzung, auf Wunsch kleiner und in eigener Schrift, sodass deine Augen im Nu zwischen beiden wechseln
 • Ein kleines Panel über dem Video schaltet jede Sprache neben ihrer Flagge ein oder aus; die andere rückt an die gewohnte Stelle
 
 FINDET DIE UNTERTITEL, DIE EINE SEITE LÄDT
@@ -104,8 +104,8 @@ Alt + [ / ] synchronisieren · Alt + Shift + [ / ] um 1 s synchronisieren · Alt
 Unter Windows und Linux: Alt + Enter Vollbild mit Untertiteln · Alt + , / Alt + . Synchronisieren um 1 s
 Jedes Tastenkürzel lässt sich im Tab Verhalten ändern oder abschalten.
 
-OBERFLÄCHE IN 42 SPRACHEN
-Arabisch, Bengalisch, Bulgarisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Dänisch, Deutsch, Englisch, Estnisch, Filipino, Finnisch, Französisch, Griechisch, Hebräisch, Hindi, Indonesisch, Italienisch, Japanisch, Katalanisch, Koreanisch, Kroatisch, Lettisch, Litauisch, Malaiisch, Niederländisch, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Thailändisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch und Vietnamesisch. Sie folgt deinem Browser, oder du wählst unten im Popup eine aus.
+OBERFLÄCHE IN 43 SPRACHEN
+Arabisch, Bengalisch, Bulgarisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Dänisch, Deutsch, Englisch, Estnisch, Filipino, Finnisch, Französisch, Griechisch, Hebräisch, Hindi, Indonesisch, Italienisch, Japanisch, Katalanisch, Koreanisch, Kroatisch, Lettisch, Litauisch, Malaiisch, Mongolisch, Niederländisch, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Thailändisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch und Vietnamesisch. Sie folgt deinem Browser, oder du wählst unten im Popup eine aus.
 
 FÜR TÜFTLER
 Ein Tab "Subtitles" in den DevTools listet jede Untertiteldatei auf, die die Seite geladen hat, und speichert sie als .vtt oder .srt.

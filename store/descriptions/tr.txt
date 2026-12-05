@@ -4,32 +4,33 @@ Subtitle Overlay, altyazıları her sitenin video oynatıcısının üzerinde, t
 
 ★ ÖNE ÇIKANLAR
 ★ Her site, her video: oynatıcının üzerinde altyazı, pencerede veya tam ekranda, her zaman senkronize
-★ Tek tıkla 42 dile çeviri ya da sitenin oynatıcısında altyazıyı açtığın anda tamamen otomatik
-★ YENİ: hiç altyazı yok mu? Bilgisayarındaki ücretsiz bir konuşma modeli söyleneni yazar, sonra bu senin diline çevrilir (beta)
+★ Tek tıkla 43 dile çeviri ya da sitenin oynatıcısında altyazıyı açtığın anda tamamen otomatik
+★ Hiç altyazı yok mu? Bilgisayarındaki ücretsiz bir konuşma modeli söyleneni yazar, sonra bu senin diline çevrilir (beta)
 ★ Paylaşılan altyazılar: aynı altyazıları biri yapay zekâ ile zaten iyileştirdiyse onun sürümünü hemen alırsın, kendi altyazılarını paylaşıp paylaşmamak da sana kalmış
 ★ Yapay zekâ ile çeviri doğal dursun, kendi bilgisayarında ücretsiz (Gemma) ya da kendi Gemini, Claude veya OpenAI anahtarınla
 ★ Sitede zaten senin dilinde altyazı varsa onu alırsın, çeviri yalnızca hiç yoksa devreye girer
-★ Aynı anda iki dil: biri üstte, biri altta; birlikte izlemek ya da dil öğrenmek için
+★ Aynı anda iki dil: birlikte izlemek için biri üstte, biri altta ya da YENİ: dil öğrenmek için hemen alt alta
 ★ Sayfanın yüklediği altyazıları bulur, YouTube dahil; yani çoğu zaman dosyaya hiç gerek kalmaz
 ★ Senin tarzın: 1.800+ Google Fonts yazı tipi, kontur, gölge, arka plan kutusu, boyut ve konum
 ★ Ücretsiz ve açık kaynak: reklam yok, hesap yok, takip yok; kodun her satırı herkese açık
 
 ━━━━━━━━━━━━━━━━━━━━
 
-42 DİLE ÇEVİRİ
+43 DİLE ÇEVİRİ
 • Tek tıkla yüklenen altyazıları Google Translate ile, doğrudan uzantının içinde çevir
 • İsteğe bağlı: İyileştir'e tıkla, yapay zekâ (bilgisayarındaki Gemma ya da Gemini, Claude veya OpenAI) Google'ın hızlı çevirisini doğal duyulacak şekilde yeniden yazsın (ayrıntılar aşağıda). Ne kadar ilerlediğini görmek için fareyi videonun üzerine getir
 • Dilini bir kez seç; her Çevir düğmesi için favorin olarak kalır
 • Otomatik mod: sitenin oynatıcısında altyazıyı aç, altyazılar videonun üzerinde zaten çevrilmiş olarak görünsün; açılır pencere yerine kısa bir "Çevrildi: …" notu çıkar. Yeni kurulumlarda açık gelir ve tarayıcının diline çevirir
 • Sitede senin dilinde altyazı varsa (YouTube ve yayın hizmetleri) önce o gelir; Google ya da yapay zekâ yalnızca hiç yoksa çevirir
+• Tamamı BÜYÜK HARFLE yazılmış altyazılar önce normal cümlelere dönüştürülür, böylece çeviri doğal okunur
 • Sitenin kendi altyazıları bizimkiler açıkken gizlenir ve bizimkileri kapattığın anda geri gelir
 • İstediğin an orijinale dön ya da çeviriyi .srt dosyası olarak kaydet
-• Diller: Almanca, Arapça, Bengalce, Bulgarca, Çekçe, Çince (Basitleştirilmiş ve Geleneksel), Danca, Endonezce, Estonca, Farsça, Felemenkçe, Filipince, Fince, Fransızca, Hırvatça, Hintçe, İbranice, İngilizce, İspanyolca, İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Macarca, Malayca, Norveççe, Portekizce, Rumence, Rusça, Sırpça, Slovakça, Slovence, Tayca, Türkçe, Ukraynaca, Vietnamca, Yunanca
+• Diller: Almanca, Arapça, Bengalce, Bulgarca, Çekçe, Çince (Basitleştirilmiş ve Geleneksel), Danca, Endonezce, Estonca, Farsça, Felemenkçe, Filipince, Fince, Fransızca, Hırvatça, Hintçe, İbranice, İngilizce, İspanyolca, İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Macarca, Malayca, Moğolca, Norveççe, Portekizce, Rumence, Rusça, Sırpça, Slovakça, Slovence, Tayca, Türkçe, Ukraynaca, Vietnamca, Yunanca
 
 YAPAY ZEKÂ İLE DOĞAL ÇEVİRİ (İSTEĞE BAĞLI)
 Google Translate hızlıdır ama satır satır, kelime kelime çevirir. İyileştir'e tıkla; bir yapay zekâ modeli altyazıları tüm sahneyi göz önünde bulundurarak, izlediğin yerden başlayıp yeniden yazsın.
-• Ücretsiz: Google'ın açık modeli Gemma, Ollama veya LM Studio ile kendi bilgisayarında çalışır; böylece yapay zekâ adımı bilgisayarından dışarı çıkmaz. Oldukça güçlü bir bilgisayara ve yaklaşık 8 GB disk alanına ihtiyacın var.
-• Uzantı penceresi seni adım adım yönlendirir: ollama.com'dan Ollama'yı kur ve tek tıkla Gemma'yı indir (en az 16 GB RAM gerekir). Ayrıntılar ve şu an önerdiğimiz model (sayfa İngilizce): cleedek.com/subtitle-overlay/ai
+• Ücretsiz: Google'ın açık modeli Gemma, Ollama veya LM Studio ile kendi bilgisayarında çalışır; böylece yapay zekâ adımı bilgisayarından dışarı çıkmaz.
+• Uzantı penceresi seni adım adım yönlendirir: ollama.com'dan Ollama'yı kur, sonra dilin için bir model boyutu seç ve tek tıkla indir. Her boyutta indirmenin ne kadar büyük olduğu (yaklaşık 3 ile 8 GB arası) ve ne kadar bellek gerektiği (8 ile 16 GB arası RAM) görünür. Şu an önerdiğimiz modeller hakkında daha fazlası (sayfa İngilizce): cleedek.com/subtitle-overlay/ai
 • Ya da kendi API anahtarını kullan: Gemini (ücretsiz katmanı var), Claude veya OpenAI (ücretli).
 • Başlamadan önce tüm dosyaya göz atar ve kimin kim olduğunu not eder; böylece cinsiyet, hitap şekli ve isimler ilk satırdan son satıra kadar tutarlı kalır.
 • Asla kendiliğinden başlamaz: sen tıklamadan hiçbir şey çalışmaz, hiçbir ücret harcanmaz.
@@ -43,9 +44,8 @@ PAYLAŞILAN ALTYAZILAR
 • Kötü bir kopya mı? "Sorun bildir" > "Çeviri yanlış" ile bildirirsin, üç bildirimden sonra gizlenir
 
 AYNI ANDA İKİ DİL
-• Herhangi bir dilde ikinci altyazıyı aç: üstte senin için İngilizce, altta partnerin için Türkçe
-• Ya da orijinali çevirinin yanında tut; dil öğrenmek için harika
-• Her altyazının kenardan kendi mesafesi var
+• Birlikte: herhangi bir dilde ikinci altyazı, üstte senin için İngilizce, altta partnerin için Türkçe; her birinin kenardan kendi mesafesi var
+• YENİ, öğrenmek için: orijinal çevirinin hemen üstünde ya da altında durur, istersen daha küçük ve kendi yazı tipiyle; gözlerin ikisi arasında bir anda gidip gelir
 • Videonun üzerindeki küçük bir panel, her dili bayrağının yanından açıp kapatır; diğeri her zamanki yerine geçer
 
 SİTENİN YÜKLEDİĞİ ALTYAZILARI BULUR
@@ -104,8 +104,8 @@ Alt + [ / ] senkron · Alt + Shift + [ / ] 1 sn senkron · Alt + 0 senkronu sıf
 Windows ve Linux’ta: Alt + Enter altyazılı tam ekran · Alt + , / Alt + . 1 sn senkron
 Her kısayol Davranış sekmesinde değiştirilebilir veya kapatılabilir.
 
-42 DİLDE ARAYÜZ
-Almanca, Arapça, Bengalce, Bulgarca, Çekçe, Basitleştirilmiş Çince, Geleneksel Çince, Danca, Endonezce, Estonca, Farsça, Felemenkçe, Filipince, Fince, Fransızca, Hırvatça, Hintçe, İbranice, İngilizce, İspanyolca, İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Macarca, Malayca, Norveççe, Portekizce, Rumence, Rusça, Sırpça, Slovakça, Slovence, Tayca, Türkçe, Ukraynaca, Vietnamca ve Yunanca. Tarayıcının dilini izler ya da uzantı penceresinin altından bir dil seçebilirsin.
+43 DİLDE ARAYÜZ
+Almanca, Arapça, Bengalce, Bulgarca, Çekçe, Basitleştirilmiş Çince, Geleneksel Çince, Danca, Endonezce, Estonca, Farsça, Felemenkçe, Filipince, Fince, Fransızca, Hırvatça, Hintçe, İbranice, İngilizce, İspanyolca, İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Macarca, Malayca, Moğolca, Norveççe, Portekizce, Rumence, Rusça, Sırpça, Slovakça, Slovence, Tayca, Türkçe, Ukraynaca, Vietnamca ve Yunanca. Tarayıcının dilini izler ya da uzantı penceresinin altından bir dil seçebilirsin.
 
 MERAKLISINA
 DevTools'taki "Subtitles" sekmesi, sayfanın yüklediği her altyazı dosyasını listeler ve .vtt veya .srt olarak kaydeder.

@@ -2,6 +2,77 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro další verzi po 1.2.1 (návrh 4. 12. 2026, nic z toho ještě není v kódu)
+
+**Výchozí stav (ověřeno 4. 12.):** v obchodě je 1.2.1 (aktualizováno 28. 11.). dist/subtitle-overlay-1.2.1.zip se soubor po souboru shoduje s commitem afe4d91. Nová verze tedy ponese 7 commitů 14f495f až adfea75. manifest.json se od 1.2.1 nezměnil (jen číslo verze se zvedne), takže žádné nové oprávnění ani varování; v kódu nepřibyla žádná nová internetová adresa.
+
+**Číslo verze:** návrh 1.3.0 (nové viditelné funkce), 1.2.2 jde taky.
+
+### Co je nového (pro uživatele)
+
+1. **Druhé titulky "Pro učení":** přepínač Vypnuto / Pro učení / Spolu. "Pro učení" dá druhé titulky hned nad nebo pod hlavní, menší (v %), s mezerou a vlastním písmem. Nová skupina "Second subtitles" na kartě Style. Nápad z feedbacku #98.
+2. **Velikost lokálního modelu podle jazyka:** Most accurate (Gemma 3 12B, 8,1 GB, 16 GB RAM) / Balanced (Gemma 4 E4B, 6,6 GB, 12 GB RAM) / Smallest (Gemma 3 4B, 3,3 GB, 8 GB RAM), jen tam, kde v testu obstál. Karta "New pick", když přijde lepší model.
+3. **Titulky VELKÝMI PÍSMENY** (časté u anglických CC, např. Prime Video) se před překladem převedou na běžný text, takže překlad už není v kapitálkách a je přesnější.
+4. **Mongolština** jako jazyk překladu (rozhraní ne). Překlad je tedy do 43 jazyků, rozhraní dál 42.
+5. **Bilibili** (JSON titulky, bilibili.tv otestované, bilibili.com zatím ne) a oprava jednoho přehrávače (megaplay).
+6. Drobnosti: pauza fronty jako ikona u nadpisu, Sort vždy vpravo; "Share the link" na kartě podpory ukáže zelenou fajfku "Copied".
+
+### Karta "Co je nového" (návrh k odsouhlasení)
+
+Kdo přijde z 1.2.1, uvidí jen tento záznam; kdo z 1.2.0, uvidí i body 1.2.1 (jazyky jen pro své čtenáře). 5 bodů pro většinu lidí = 2 stránky.
+
+```js
+{
+  version: '1.3.0',
+  items: [
+    '**For learning**: second subtitles right above or below the main ones, smaller and in their own font',
+    'Local AI: pick the **Model size** that fits your computer, chosen for your language',
+    'Captions in CAPITALS are now translated into normal sentences',
+    { langs: ['mn'], text: 'You can now translate into **Mongolian**' },
+    'Subtitles now also load on **Bilibili**',
+    SMALLER,
+  ],
+},
+```
+
+- Bod 5 (Bilibili) jen pokud ho před vydáním vyzkoušíš na bilibili.com s přihlášením; jinak vynechat.
+- Pauzu fronty a "Copied" do karty nedávám: drobnosti, schová je SMALLER.
+- Práce: 5 nových vět přeložit do 41 jazyků a zkontrolovat limit 3 řádků v každém jazyce (jako u 1.2.0).
+
+### Screenshoty
+
+- **Screenshot 3 (dva jazyky): zastaralý.** Popup na něm ukazuje přepínač zapnuto/vypnuto a posuvník "distance from top" na kartě Subtitles. Teď je tam trojice Off / For learning / Together a posuvník je na kartě Style. Nutné přegenerovat ve všech 43 sadách. Rozhodnout: (a) jen opravit popup ("Together" vybrané, zpráva "pro partnera" zůstane), nebo (b) ukázat nový režim "For learning" (titulky nad sebou dole). Doporučuji (b) jako novou funkci, s textem pro studenty jazyků.
+- **Screenshot 1** ("Translated into 42 languages"): pořád pravda pro rozhraní, překlad je teď do 43. Volitelné; "42" je jen podhodnocení, není to chyba.
+- Screenshoty 2, 4, 5 a banner: beze změny (gemma3:12b na 2 a 4 pořád existuje jako Most accurate).
+
+### Popisy v obchodě (volitelné, ale doporučené)
+
+- Řádek 31-32 en.txt: "about 8 GB of disk space ... at least 16 GB of RAM" platí jen pro nejpřesnější model. Návrh: "pick the size that fits your computer (3 to 8 GB, from 8 GB of RAM)".
+- Řádek 46: doplnit režim pro učení ("or right under the main ones, smaller, for learning a language").
+- Pokud se mění popis, tak ve všech 43 jazycích naráz (jinak "Mismatching metadata", viz 1.0.17).
+- **Nepsat** do obchodu, karty ani changelogu název kotoplay.to ani jiných neoficiálních webů s filmy: riziko u kontroly (můj úsudek, ne ověřené pravidlo).
+
+### Zásady ochrany soukromí a Privacy practices
+
+Beze změny (můj úsudek): nová nastavení (rozložení druhých titulků, velikost modelu) jsou "style settings" a "translator choice", která už storage text pokrývá. Model se stahuje do Ollamy na počítači jako dřív. Nic nového neodchází z počítače.
+
+### Rizika a na co si dát pozor
+
+- **Gemma 4 + Ollama z Homebrew:** Homebrew verze Ollamy na Macu neumí structured output pro Gemma 4, takže Balanced tam selže (je na to jasná hláška). Týká se i tvého Macu. Před vydáním vyzkoušet hlášku i cestu zpět na Most accurate.
+- **Překlady** 14 + 5 nových textů psal Claude, rodilí mluvčí je nečetli.
+- **Bilibili.com** neotestované s přihlášením.
+- **Režim Pro učení** v celé obrazovce, na malém videu (kompaktní karta) a s pravo-levými jazyky (ar, he, fa) zatím nevyzkoušený mnou; stojí za ruční kontrolu.
+- store/dashboard/__pycache__ je omylem v gitu (do balíčku nejde, ale patří do .gitignore).
+- Balíček stavět přes `git archive` z commitu s novou verzí a porovnat soubor po souboru (jako 1.2.1: 146 souborů).
+
+### Pořadí při vydání
+
+1. Ty: odsouhlasit kartu, číslo verze a variantu screenshotu 3.
+2. Claude: záznam do lib/whats-new.js + překlady, verze v manifestu, screenshot 3 (43 sad), případně popisy; commit; zip + kontrola obsahu.
+3. Ty: vyzkoušet zip v Arcu (Pro učení, velikost modelu, karta Co je nového).
+4. Dashboard: balíček, screenshot 3, popisy (fill.py), Submit for review (ty).
+5. Po schválení: changelog na cleedek.com, README, odpověď autorovi feedbacku #98, že jeho nápad je venku.
+
 ## Postup pro 1.2.1 (příprava 26. 11. 2026, necommitnuto)
 
 Nové jazyky rozhraní i překladu: ruština a bulharština (commit 10fe19a) a nově hebrejština (zprava doleva), srbština (cyrilice), katalánština, slovinština, litevština, lotyština a estonština. Celkem 42 jazyků.

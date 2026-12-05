@@ -277,6 +277,26 @@
 
   let host, shadow, picEl, subsEl, dualEl, toastEl, hintEl, restoreEl, fsBtn, fsKeyEl, dropEl, foundEl, siteNoteEl, langsEl;
 
+  // The accent colour picked in the popup ("Theme & color", lib/theme.js). The cards are always
+  // dark, so these are the dark-theme values of popup.css; yellow takes dark text.
+  const CARD_ACCENTS = {
+    violet: { acc: '#7a41e4', hover: '#8b5cf6', strong: '#6d28d9', ink: '#fff', soft: '#c4b5fd', focus: '#a78bfa' },
+    blue: { acc: '#0162d4', hover: '#196ee0', strong: '#0162d4', ink: '#fff', soft: '#afc8ee', focus: '#7aa3df' },
+    teal: { acc: '#007374', hover: '#067f7f', strong: '#007374', ink: '#fff', soft: '#abd0cf', focus: '#6dacab' },
+    pink: { acc: '#bf1c80', hover: '#c9368a', strong: '#bf1c80', ink: '#fff', soft: '#e6b5cb', focus: '#d789ae' },
+    orange: { acc: '#9d5403', hover: '#ad5d04', strong: '#9d5403', ink: '#fff', soft: '#e2bea4', focus: '#cd9569' },
+    yellow: { acc: '#ffc927', hover: '#ffe29b', strong: '#ffc927', ink: '#201a09', soft: '#d4c5a1', focus: '#ffc927' },
+  };
+  let accent = 'violet';
+  const paintAccent = () => {
+    if (!host) return;
+    for (const [k, v] of Object.entries(CARD_ACCENTS[accent] || CARD_ACCENTS.violet)) host.style.setProperty('--so-' + k, v);
+  };
+  chrome.storage.local.get('uiAccent').then(({ uiAccent }) => { accent = uiAccent || 'violet'; paintAccent(); }).catch(() => {});
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.uiAccent) { accent = changes.uiAccent.newValue || 'violet'; paintAccent(); }
+  });
+
   function ensureHost() {
     if (host) { host.toggleAttribute('data-rtl', SubI18n.rtl); return; }
     host = document.createElement('subtitle-overlay-root');
@@ -286,11 +306,13 @@
       'z-index': '2147483647', 'pointer-events': 'none', display: 'block', overflow: 'visible',
       contain: 'layout style',
     })) hs.setProperty(k, v, 'important');
+    paintAccent();
     shadow = host.attachShadow({ mode: 'closed' });
     SubFlags.addFlagFont(); // Windows: flags instead of the letters "CZ"
     const style = document.createElement('style');
     style.textContent = SubRender.CSS + `
       :host { all: initial; }
+      .found button.main, .found-lang, .langs .ai-act.main, .langs .ai.error .ai-acts .ai-act:first-child, .ask .main, .ask.share .pair button.main { color: var(--so-ink); }
       :host([data-rtl]) :is(.toast, .hint, .fs, .drop, .found, .langs, .ask) { direction: rtl; }
       :host([data-rtl]) .langs button[aria-checked=true] .sw::after { transform: translateX(-12px); }
       .toast, .hint, .fs, .drop { font: 600 14px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
@@ -363,14 +385,14 @@
       .found-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
       .found-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
       .found-name { flex: 1 1 120px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; opacity: .85; }
-      .found-lang { font-size: 11px; text-transform: uppercase; background: #6d28d9; border-radius: 5px; padding: 1px 6px; }
+      .found-lang { font-size: 11px; text-transform: uppercase; background: var(--so-strong); border-radius: 5px; padding: 1px 6px; }
       .found button {
         font: inherit; color: #fff; background: rgba(255,255,255,.16); border: 0;
         border-radius: 7px; padding: 4px 10px; cursor: pointer; white-space: nowrap;
       }
       .found button:hover { background: rgba(255,255,255,.28); }
-      .found button.main { background: #7c3aed; }
-      .found button.main:hover { background: #8b5cf6; }
+      .found button.main { background: var(--so-acc); }
+      .found button.main:hover { background: var(--so-hover); }
       .found .x { background: transparent; padding: 2px 6px; }
       .found-msg { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-weight: 500; font-size: 12px; }
       .found-msg > span { opacity: .85; }
@@ -391,7 +413,7 @@
       .langs button[aria-checked=false] .name { opacity: .55; }
       .langs .sw { position: relative; flex: none; width: 28px; height: 16px; border-radius: 999px; background: rgba(255,255,255,.28); transition: background .15s; }
       .langs .sw::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
-      .langs button[aria-checked=true] .sw { background: #7a41e4; }
+      .langs button[aria-checked=true] .sw { background: var(--so-acc); }
       .langs button[aria-checked=true] .sw::after { transform: translateX(12px); }
       /* How far the AI pass got: model and share, a bar, then the line count or what stopped it. */
       .langs .ai { display: flex; flex-direction: column; gap: 5px; padding: 6px 10px 7px; max-width: 240px; }
@@ -407,17 +429,30 @@
       .ai-check { color: #86efac; font-weight: 700; }
       .ai.done .ai-bar span { background: #86efac; }
       .ai-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
-      .ai-bar span { display: block; height: 100%; border-radius: inherit; background: #7a41e4; }
+      .ai-bar span { display: block; height: 100%; border-radius: inherit; background: var(--so-acc); }
       .ai.running .ai-bar span { animation: ai-pulse 1.4s ease-in-out infinite; }
       @keyframes ai-pulse { 50% { opacity: .5; } }
       .ai.waiting .ai-bar span { width: 38%; animation: ai-sweep 1.6s ease-in-out infinite; }
       @keyframes ai-sweep { from { transform: translateX(-100%); } to { transform: translateX(270%); } }
-      @media (prefers-reduced-motion: reduce) { .ai.running .ai-bar span { animation: none; } }
+      /* A queue job with a model: the bar split into its steps. */
+      .ai-steps { display: flex; gap: 3px; }
+      .ai-steps > span { height: 4px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+      .ai-steps > span i { display: block; height: 100%; background: var(--so-acc); }
+      .ai-steps .w2 { flex: 2; } .ai-steps .w3 { flex: 3; }
+      .ai.running .ai-steps .now i { animation: ai-pulse 1.4s ease-in-out infinite; }
+      .ai-note.ai-step { align-self: stretch; display: flex; justify-content: space-between; gap: 10px; opacity: 1; color: rgba(255,255,255,.7); }
+      .ai-step b { font-weight: 600; color: #fff; }
+      .ai-step span[title] { cursor: help; }
+      .ai-step .of { flex: none; font-variant-numeric: tabular-nums; }
+      /* The model's name keeps its room (up to 125 px); a long time wraps under itself, at the right. */
+      .ai-head:has(.when) .name { flex: none; max-width: 125px; }
+      .ai-head .when { flex: 1; min-width: 0; text-align: end; text-wrap: balance; font-weight: 500; font-size: 11.5px; line-height: 1.3; opacity: .7; }
+      @media (prefers-reduced-motion: reduce) { .ai.running .ai-bar span, .ai.running .ai-steps .now i { animation: none; } }
       .ai-foot { display: flex; align-items: center; gap: 10px; }
       .ai-note { flex: 1; font-weight: 500; font-size: 11.5px; opacity: .7; }
       .langs .ai-act { flex: none; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 11.5px; }
       .langs .ai-act:hover { background: rgba(255,255,255,.24); }
-      .langs .ai-act.main { background: #7a41e4; }
+      .langs .ai-act.main { background: var(--so-acc); }
       .langs .ai-act.main:hover { background: #8b55f0; }
       .langs .ai-act.ghost { background: transparent; color: rgba(255,255,255,.6); }
       .langs .ai-act.ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
@@ -425,12 +460,10 @@
       .shared-chip { margin-inline-start: auto; flex: none; padding: 1px 6px; border-radius: 5px; background: rgba(134,239,172,.16); color: #86efac; font-size: 10.5px; font-weight: 650; letter-spacing: .02em; text-transform: uppercase; }
       .ai.error .ai-note { color: #fca5a5; opacity: 1; }
       .ai-eta { font-weight: 500; font-size: 11px; opacity: .7; font-variant-numeric: tabular-nums; }
-      /* Why a long file takes a while: under a divider, so it reads as a note, not a status. */
-      .ai-why { margin-top: 2px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11px; line-height: 1.4; opacity: .65; max-width: 240px; white-space: normal; }
       /* A problem gets the whole width, its button goes under it. */
       .ai.error .ai-foot, .ai-foot.stack { flex-direction: column; align-items: flex-start; gap: 7px; }
       .ai-acts { display: flex; gap: 6px; }
-      .langs .ai.error .ai-acts .ai-act:first-child { background: #7a41e4; }
+      .langs .ai.error .ai-acts .ai-act:first-child { background: var(--so-acc); }
       .langs .ai.error .ai-acts .ai-act:first-child:hover { background: #8b55f0; }
       .found-msg .saved::before { content: "\\2713"; color: #86efac; font-weight: 700; margin-inline-end: 6px; }
       /* The one-time "support the creator" card, under the language switches (same dark card). */
@@ -470,8 +503,8 @@
       .ask .who strong { font-weight: 650; font-size: 13.5px; }
       .ask .who span { font-size: 11.5px; color: rgba(255,255,255,.65); }
       .ask .logos { display: block; width: 200px; height: auto; max-width: 100%; }
-      .ask .main { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border-radius: 8px; background: #7c3aed; font-weight: 650; font-size: 13.5px; }
-      .ask .main:hover { background: #8b5cf6; }
+      .ask .main { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border-radius: 8px; background: var(--so-acc); font-weight: 650; font-size: 13.5px; }
+      .ask .main:hover { background: var(--so-hover); }
       .ask .main:active { transform: scale(.985); }
       .ask .more { font-size: 11px; color: rgba(255,255,255,.6); }
       .ask .minor { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -518,8 +551,8 @@
       .ask.share .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
       .ask.share .pair button { justify-content: center; padding: 9px 12px; border: 0; border-radius: 8px; background: rgba(255,255,255,.12); font-weight: 650; font-size: 13.5px; }
       .ask.share .pair button:hover { background: rgba(255,255,255,.2); }
-      .ask.share .pair button.main { background: #7c3aed; }
-      .ask.share .pair button.main:hover { background: #8b5cf6; }
+      .ask.share .pair button.main { background: var(--so-acc); }
+      .ask.share .pair button.main:hover { background: var(--so-hover); }
       .ask.share .never { align-self: center; border: 0; background: none; padding: 2px 6px; font-size: 11.5px; color: rgba(255,255,255,.55); text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 3px; }
       .ask.share .never:hover { color: #fff; }
       .ask.compact > :not(.compact, .x) { display: none; }
@@ -2306,13 +2339,16 @@
       const srt = SubLib.toSRT(list).replace(/<\/?(?!(?:i|b|u)\b)[a-z][^>]*>/gi, '');
       const job = { src, lang: to, model: state.model, lines: list.length, ms: Math.round(state.ms || 0), srt };
       if (prefs.shareMine) { send({ type: 'share-send', job }); return; }
-      const got = await chrome.storage.local.get(['shareAsk', 'shareImproved']);
+      const got = await chrome.storage.local.get(['shareAsk', 'shareImproved', 'askLast', 'supportAsk', 'supportAskAudio', 'rateAsk']);
       const n = (got.shareImproved || 0) + 1;
       await chrome.storage.local.set({ shareImproved: n });
       const a = got.shareAsk;
       if (a === 'never' || a === 'yes' || (a && a.next && n < a.next)) return;
+      // At most one asking card a month (SubSettings.askAllowed): this one waits for its turn.
+      if (!SubSettings.askAllowed(got, 'shareAsk')) return;
       job.tag = await SubSettings.shareTag(await SubSettings.shareOwner());
       shareAsking = job;
+      send({ type: 'ask-shown', key: 'shareAsk' });
       shareEl.replaceChildren();
       if (list === cues || list === secondCues()) showLangs(20000);
     } catch (e) { /* nothing shared, nothing asked */ }
@@ -2427,6 +2463,8 @@
     aiState.set(list, state);
     state.running = true;
     state.error = '';
+    // Two steps on the card (read all, then improve), unless it only cleans up captions in their own language.
+    state.twoSteps = !clean;
     state.found = null;
     refreshLangs();
     reportLive(to, state);
@@ -2806,7 +2844,7 @@
   // Each comes as 'full' (the other one never ended), 'short' (it ended without
   // a tip: only the tip part) or 'thanks' (it ended in a tip: a thank-you that
   // goes away by itself, with a quiet link to tip again).
-  const ASK_KEYS = ['stats', 'installedAt', 'supportAsk', 'supportAskAudio', 'rateAsk'];
+  const ASK_KEYS = ['stats', 'installedAt', 'supportAsk', 'supportAskAudio', 'rateAsk', 'askLast'];
   let askData = null; // those keys from storage
   let askNow = null;  // { key, look } the card is filled for
   let askHold = false; // a thank-you on screen: the language switches stay until its bar runs out
@@ -2825,12 +2863,15 @@
     if (stageOf(video).getBoundingClientRect().height < 300) return null;
     const pick = SubSettings.supportAskPick(askData, { main: !!original, audio: fromAudio(original) || fromAudio({ file }) });
     if (!pick) return null;
+    // At most one asking card a month, whichever it is (SubSettings.askAllowed).
+    if (!SubSettings.askAllowed(askData, pick.key)) return null;
     const a = askData[pick.key] || {};
     const pages = a.pages || [];
     const id = SubSettings.fingerprint(String(pageOfSubs()));
     if (!pages.includes(id)) {
       if (pages.length >= SubSettings.SUPPORT_ASK.pages) { endAsk('auto', pick.key); return null; }
       askData[pick.key] = Object.assign({}, a, { pages: pages.concat(id) });
+      askData.askLast = SubSettings.askMark(askData.askLast, pick.key); // here at once; the background stores it
       send({ type: 'support-ask', key: pick.key, page: id });
     }
     return pick;
@@ -3034,6 +3075,7 @@
     if (!pages.includes(page)) {
       if (pages.length >= SubSettings.RATE_ASK.pages) { endRate('auto'); return; }
       askData.rateAsk = Object.assign({}, r, { pages: pages.concat(page) });
+      askData.askLast = SubSettings.askMark(askData.askLast, 'rateAsk');
       send({ type: 'support-ask', key: 'rateAsk', page });
     }
     rateShown = page;
@@ -3050,7 +3092,7 @@
       duration: Number.isFinite(d) ? d : 0,
       trouble: rateTrouble === page,
     });
-    if (!due) return false;
+    if (!due || !SubSettings.askAllowed(askData, 'rateAsk')) return false;
     // The support card or "Share it with others?" on this video go first.
     if (askEl.classList.contains('on') || shareAsking || SubSettings.supportAskPick(askData, { main: !!original, audio: false })) return false;
     return stageOf(video).getBoundingClientRect().height >= 300;
@@ -3158,6 +3200,7 @@
 
   const HELP_CSS = `
     :host([data-rtl]) .help { direction: rtl; }
+    .help .btn.main, .help .pill i { color: var(--so-ink); }
     .help {
       position: absolute; inset-inline-end: 12px; bottom: max(76px, 14%); display: none; pointer-events: auto;
       font: 500 13px/1.4 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
@@ -3170,8 +3213,8 @@
       background: rgba(20,20,20,.86); font-weight: 600; font-size: 12.5px;
     }
     .help .pill:hover { background: rgba(40,40,40,.95); }
-    .help .pill i { font-style: normal; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #7a41e4; font-size: 11px; font-weight: 800; }
-    .help .pill u { text-decoration: none; color: #c4b5fd; }
+    .help .pill i { font-style: normal; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--so-acc); font-size: 11px; font-weight: 800; }
+    .help .pill u { text-decoration: none; color: var(--so-soft); }
     .help .card {
       position: relative; width: 300px; max-width: calc(100vw - 24px); max-height: var(--help-max, 420px); overflow: auto;
       display: flex; flex-direction: column; gap: 10px; padding: 14px 12px 12px; border-radius: 12px;
@@ -3192,8 +3235,8 @@
     .help .acts { display: flex; gap: 6px; flex-wrap: wrap; }
     .help .btn { padding: 7px 12px; border-radius: 8px; background: rgba(255,255,255,.14); font-weight: 600; font-size: 12.5px; }
     .help .btn:hover { background: rgba(255,255,255,.24); }
-    .help .btn.main { background: #7c3aed; }
-    .help .btn.main:hover { background: #8b5cf6; }
+    .help .btn.main { background: var(--so-acc); }
+    .help .btn.main:hover { background: var(--so-hover); }
     .help .btn:disabled { opacity: .6; cursor: default; }
     .help .link { align-self: flex-start; padding: 2px 4px; margin: -4px -4px 0; border-radius: 5px; background: none; color: rgba(255,255,255,.55); font-size: 11.5px; }
     .help .link:hover { color: #fff; background: rgba(255,255,255,.1); }
@@ -3217,8 +3260,8 @@
       resize: vertical; min-height: 56px; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16);
       background: rgba(255,255,255,.06); font-size: 12.5px;
     }
-    .help textarea:focus { outline: 2px solid #7c3aed; outline-offset: 0; border-color: transparent; }
-    .help button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+    .help textarea:focus { outline: 2px solid var(--so-acc); outline-offset: 0; border-color: transparent; }
+    .help button:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
   `;
   const BACK_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -3752,13 +3795,24 @@
     const finished = aiFinished(s);
     const row = el('div', 'ai' + (s.running && !s.paused ? ' running' : '') + (s.error ? ' error' : '') + (finished ? ' done' : ''));
     const head = el('div', 'ai-head');
+    // Running in two steps: a split bar and the step under it, as for a queue job (queueRow), and
+    // the time at the top: "Translation starts in a moment" while it reads, then the time left.
+    const steps = s.running && !s.paused && s.twoSteps && !s.error;
+    const prog = steps && { step: s.reading ? 1 : 2, steps: 2, reading: readShare };
+    const chunksLeft = Math.max(0, Math.ceil(s.total / AI_CHUNK) - s.chunks.size);
+    const readLeft = s.reading ? Math.max(0, s.notesMs - (Date.now() - s.readFrom)) : 0;
+    const when = steps && (s.reading ? SubSettings.etaText({ startsIn: readLeft }, t)
+      : s.msPer ? SubSettings.etaText({ left: chunksLeft * s.msPer }, t) : '');
     // Finished: a green bar and a check, as the queue shows a finished file.
     head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + s.model).trim()),
-      finished ? el('span', 'ai-check', '✓') : el('span', 'pct', new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(share)));
-    const bar = el('div', 'ai-bar');
-    const fill = el('span');
-    fill.style.width = share * 100 + '%';
-    bar.append(fill);
+      finished ? el('span', 'ai-check', '✓') : when ? el('span', 'pct when', when) : el('span', 'pct', new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(share)));
+    const plan = { plan: ['notes', 'improve'] };
+    const bar = steps ? stepBars(plan, prog, done / s.total) : el('div', 'ai-bar');
+    if (!steps) {
+      const fill = el('span');
+      fill.style.width = share * 100 + '%';
+      bar.append(fill);
+    }
     const fromQueue = finished && q && q.status === 'done' && queueApplied.has(q.id);
     const note = s.error ? t('Stopped') + ': ' + s.error
       : fromQueue ? t('Done') + ' · ' + t('{n} lines', { n: s.total })
@@ -3766,7 +3820,7 @@
       : s.running && s.reading ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: s.total })
       : t(s.running ? (s.paused ? 'Paused' : 'Improving') : aiFinished(s) ? 'Improved' : 'Stopped') + ' · ' + done + ' / ' + t('{n} lines', { n: s.total });
     const foot = el('div', 'ai-foot');
-    foot.append(el('div', 'ai-note', note));
+    foot.append(steps ? stepLine(plan, prog, done + ' / ' + s.total) : el('div', 'ai-note', note));
     // Stop a pass (a local model can keep the computer busy for minutes), or carry on with a stopped one.
     if (!aiFinished(s) && (s.running || aiReady())) {
       const b = el('button', 'ai-act', t(s.running ? 'Stop' : s.error ? 'Try again' : 'Continue'));
@@ -3806,14 +3860,11 @@
       foot.append(b);
     }
     row.append(head, bar, foot);
-    // How long it still takes: the chunks left at the measured pace, plus the reading if it's still on.
-    if (s.running && !s.paused) {
-      const chunksLeft = Math.max(0, Math.ceil(s.total / AI_CHUNK) - s.chunks.size);
-      const readLeft = s.reading ? Math.max(0, s.notesMs - (Date.now() - s.readFrom)) : 0;
+    // How long it still takes (a pass in two steps says it at the top): the chunks left at the measured pace, plus the reading if it's still on.
+    if (s.running && !s.paused && !steps) {
       const eta = SubSettings.etaText({ startsIn: null, left: s.msPer ? chunksLeft * s.msPer + readLeft : null }, t);
       if (eta) row.append(el('div', 'ai-eta', eta));
     }
-    if (s.running && !s.paused && s.total >= LONG_LINES) row.append(whyLong(false));
     return row;
   }
 
@@ -3919,13 +3970,6 @@
   // While the model fixes a transcript (phase "clean"), how far that got.
   const queueDone = (j) => (j.status === 'done' ? j.lines.length
     : ((j.status === 'running' && j.phase === 'clean' ? j.cleanChunks : j.chunks) || []).reduce((n, i) => n + Math.min(AI_CHUNK, j.lines.length - i), 0));
-  // From this many lines on, a running model pass says why it takes a while.
-  const LONG_LINES = 300;
-  function whyLong(audio) {
-    return el('div', 'ai-why', t(audio
-      ? 'Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.'
-      : 'Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.'));
-  }
   // The queue's lines as a translation of what's on screen (with its AI state).
   function applyQueued(lang, j) {
     const base = baseOf();
@@ -3968,22 +4012,29 @@
     const prog = running && !j.retry ? SubSettings.jobProgress(j) : null;
     const row = el('div', 'ai' + (running ? ' running' : '') + (j.status === 'error' ? ' error' : '') + (done ? ' done' : ''));
     const head = el('div', 'ai-head');
+    // A model job runs in steps: a split bar, the step under it, and the time at the top
+    // instead of the share ("Translation starts in a moment" while it reads, then the time left).
+    const steps = prog && prog.steps > 1 && j.plan.length === prog.steps;
+    const when = steps && (prog.startsIn != null ? SubSettings.etaText({ startsIn: prog.startsIn }, t)
+      : prog.left != null ? SubSettings.etaText({ left: prog.left }, t) : '');
     head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + (j.model || (done ? 'Google' : aiModel() || 'Google'))).trim()),
-      done ? el('span', 'ai-check', '✓') : el('span', 'pct', new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(share)));
-    const bar = el('div', 'ai-bar');
-    const fill = el('span');
-    // Reading the whole file: the bar runs on how long it took this model last time.
-    fill.style.width = (done ? 100 : (prog && prog.reading != null ? prog.reading : share) * 100) + '%';
-    bar.append(fill);
+      done ? el('span', 'ai-check', '✓') : when ? el('span', 'pct when', when) : el('span', 'pct', new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(share)));
+    const bar = steps ? stepBars(j, prog, n / total) : el('div', 'ai-bar');
+    if (!steps) {
+      const fill = el('span');
+      // Reading the whole file: the bar runs on how long it took this model last time.
+      fill.style.width = (done ? 100 : (prog && prog.reading != null ? prog.reading : share) * 100) + '%';
+      bar.append(fill);
+    }
     const lines = n + ' / ' + t('{n} lines', { n: total });
-    const note = done ? t('Done') + ' · ' + t('{n} lines', { n: total })
+    const note = steps ? stepLine(j, prog, n + ' / ' + total) : done ? t('Done') + ' · ' + t('{n} lines', { n: total })
       : j.status === 'error' ? t('Stopped') + ': ' + j.error
         : j.status === 'running' && !queuePaused ? (prog && prog.steps > 1 ? t('Step {n} of {total}', { n: prog.step, total: prog.steps }) + ' · ' : '')
           + (j.phase === 'clean' ? t('Fixing the transcript') + ' · ' + lines
             : j.phase === 'notes' ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: total }) : t('Translating') + ' · ' + lines)
           : (queuePaused ? t('Paused') : t('Waiting')) + (n ? ' · ' + lines : '');
     const foot = el('div', 'ai-foot');
-    foot.append(el('div', 'ai-note', note));
+    foot.append(steps ? note : el('div', 'ai-note', note));
     const acts = el('div', 'ai-acts');
     if (done && !queueApplied.has(j.id)) {
       const show = el('button', 'ai-act', t('Show'));
@@ -4001,10 +4052,42 @@
     }
     if (acts.childNodes.length) { foot.classList.add('stack'); foot.append(acts); }
     row.append(head, bar, foot);
-    const eta = SubSettings.etaText(prog, t);
+    const eta = !steps && SubSettings.etaText(prog, t);
     if (eta) row.append(el('div', 'ai-eta', eta));
-    if (running && j.phase && total >= LONG_LINES) row.append(whyLong(j.audio && j.phase === 'clean'));
     return row;
+  }
+  // A model pass's steps over the video (queue job or Improve): how wide each part of the bar is (not their
+  // real length: reading would be a sliver), its name, and why it's there.
+  const STEPS = {
+    clean: { w: 2, name: 'Fixing the transcript', why: 'Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.' },
+    notes: { w: 2, name: 'Reading all the lines first', why: 'Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.' },
+    translate: { w: 3, name: 'Translating', why: '' },
+    improve: { w: 3, name: 'Improving', why: '' }, // Improve over the video: Google's lines stay until each is done
+  };
+  // ▬▬ ▬▬▬▬: the steps done are full, the one running fills up, the rest are empty.
+  function stepBars(j, prog, part) {
+    const box = el('div', 'ai-steps');
+    j.plan.forEach((p, i) => {
+      const s = el('span', 'w' + STEPS[p].w + (i === prog.step - 1 ? ' now' : ''));
+      const fill = el('i');
+      // Reading runs on how long it took this model last time; the others on lines done.
+      const at = i < prog.step - 1 ? 1 : i > prog.step - 1 ? 0 : p === 'notes' ? prog.reading || 0 : part;
+      fill.style.width = Math.floor(at * 100) + '%';
+      s.append(fill);
+      box.append(s);
+    });
+    return box;
+  }
+  // "Translating · 128 / 460" on the left, "2/3" on the right.
+  function stepLine(j, prog, lines) {
+    const p = j.plan[prog.step - 1];
+    const line = el('div', 'ai-note ai-step');
+    const left = el('span');
+    const name = el('b', '', t(STEPS[p].name));
+    if (STEPS[p].why) left.title = t(STEPS[p].why);
+    left.append(name, p === 'notes' ? '' : ' · ' + lines);
+    line.append(left, el('span', 'of', prog.step + '/' + prog.steps));
+    return line;
   }
 
   function showLangs(ms) {

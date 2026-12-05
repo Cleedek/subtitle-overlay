@@ -4,32 +4,33 @@ Subtitle Overlay hiển thị phụ đề ngay trên trình phát video của b�
 
 ★ ĐIỂM NỔI BẬT
 ★ Mọi trang web, mọi video: phụ đề hiện trên trình phát, trong cửa sổ hay toàn màn hình, luôn khớp thời gian
-★ Dịch sang 42 ngôn ngữ chỉ với một cú nhấp, hoặc hoàn toàn tự động ngay khi bạn bật phụ đề trong trình phát của trang
-★ MỚI: không có phụ đề nào? Một mô hình giọng nói miễn phí trên máy tính của bạn ghi lại lời nói, rồi dịch sang ngôn ngữ của bạn (beta)
+★ Dịch sang 43 ngôn ngữ chỉ với một cú nhấp, hoặc hoàn toàn tự động ngay khi bạn bật phụ đề trong trình phát của trang
+★ Không có phụ đề nào? Một mô hình giọng nói miễn phí trên máy tính của bạn ghi lại lời nói, rồi dịch sang ngôn ngữ của bạn (beta)
 ★ Phụ đề chia sẻ: nếu đã có người cải thiện cùng bộ phụ đề đó bằng AI, bạn nhận ngay bản của họ, còn có chia sẻ bản của bạn hay không là do bạn quyết định
 ★ Dùng AI để bản dịch nghe tự nhiên hơn, miễn phí ngay trên máy tính của bạn (Gemma) hoặc bằng khóa Gemini, Claude hay OpenAI của riêng bạn
 ★ Nếu trang đã có phụ đề bằng ngôn ngữ của bạn, bạn sẽ nhận ngay bộ đó, và chỉ dịch khi không có
-★ Hai ngôn ngữ cùng lúc: một ở trên, một ở dưới, để cùng nhau xem phim hoặc để học ngoại ngữ
+★ Hai ngôn ngữ cùng lúc: một ở trên, một ở dưới để cùng nhau xem phim, hoặc MỚI: xếp sát nhau để học ngoại ngữ
 ★ Tự tìm phụ đề mà trang tải về, kể cả trên YouTube, nên bạn hầu như chẳng cần đến tệp phụ đề nào
 ★ Phong cách của riêng bạn: hơn 1.800 phông Google Fonts, viền chữ, đổ bóng, nền chữ, cỡ chữ và vị trí
 ★ Miễn phí và mã nguồn mở: không quảng cáo, không tài khoản, không theo dõi, từng dòng mã đều công khai
 
 ━━━━━━━━━━━━━━━━━━━━
 
-DỊCH SANG 42 NGÔN NGỮ
+DỊCH SANG 43 NGÔN NGỮ
 • Chỉ một cú nhấp là phụ đề đã tải được dịch bằng Google Translate, ngay trong tiện ích
 • Tùy chọn: bấm Cải thiện, AI (Gemma trên máy tính của bạn, hoặc Gemini, Claude hay OpenAI) sẽ viết lại bản dịch nhanh của Google cho tự nhiên hơn (xem thêm bên dưới). Di chuột lên video để xem đã làm được tới đâu
 • Chọn ngôn ngữ một lần, ngôn ngữ đó sẽ được dùng cho mọi nút Dịch
 • Chế độ tự động: bật phụ đề trong trình phát của trang, phụ đề sẽ hiện trên video và đã được dịch sẵn, chỉ kèm một dòng nhắc ngắn "Đã dịch sang …" thay vì cửa sổ bật lên. Khi mới cài, chế độ này đã được bật và dịch sang ngôn ngữ của trình duyệt
 • Nếu trang có phụ đề bằng ngôn ngữ của bạn (YouTube và các dịch vụ xem phim trực tuyến), bộ đó được dùng trước; Google hoặc AI chỉ dịch khi không có
+• Phụ đề viết toàn CHỮ IN HOA được chuyển thành câu bình thường trước, nên bản dịch đọc tự nhiên
 • Phụ đề gốc của trang được ẩn khi phụ đề của chúng tôi đang bật, và hiện lại ngay khi bạn tắt phụ đề của chúng tôi
 • Quay lại bản gốc bất cứ lúc nào, hoặc lưu bản dịch thành tệp .srt
-• Ngôn ngữ: tiếng Anh, tiếng Ả Rập, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovakia, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (giản thể và phồn thể), tiếng Ukraina, tiếng Việt, tiếng Ý
+• Ngôn ngữ: tiếng Anh, tiếng Ả Rập, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovakia, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (giản thể và phồn thể), tiếng Ukraina, tiếng Việt, tiếng Ý
 
 BẢN DỊCH TỰ NHIÊN HƠN VỚI AI (TÙY CHỌN)
 Google Translate dịch nhanh, nhưng dịch từng dòng, từng chữ. Bấm Cải thiện, một mô hình AI sẽ viết lại phụ đề dựa trên ngữ cảnh của cả cảnh phim, bắt đầu từ đoạn bạn đang xem.
-• Miễn phí: Gemma, mô hình mở của Google, chạy ngay trên máy tính của bạn qua Ollama hoặc LM Studio, nên bước AI chỉ diễn ra trên máy của bạn. Bạn cần một máy tính khá mạnh và khoảng 8 GB dung lượng ổ đĩa.
-• Cửa sổ tiện ích hướng dẫn bạn từng bước: cài Ollama từ ollama.com, rồi tải Gemma chỉ với một cú nhấp (cần ít nhất 16 GB RAM). Thêm thông tin và mô hình chúng tôi đang khuyên dùng: cleedek.com/subtitle-overlay/ai
+• Miễn phí: Gemma, mô hình mở của Google, chạy ngay trên máy tính của bạn qua Ollama hoặc LM Studio, nên bước AI chỉ diễn ra trên máy của bạn.
+• Cửa sổ tiện ích hướng dẫn bạn từng bước: cài Ollama từ ollama.com, rồi chọn kích cỡ mô hình cho ngôn ngữ của bạn và tải về chỉ với một cú nhấp. Mỗi kích cỡ đều cho biết dung lượng tải về (khoảng 3 đến 8 GB) và bộ nhớ cần có (8 đến 16 GB RAM). Thêm thông tin về các mô hình chúng tôi đang khuyên dùng: cleedek.com/subtitle-overlay/ai
 • Hoặc dùng khóa API của riêng bạn: Gemini (có gói miễn phí), Claude hoặc OpenAI (trả phí).
 • Trước khi bắt đầu, nó đọc lướt cả tệp và ghi chú ai là ai, để giới tính, cách xưng hô và tên riêng thống nhất từ dòng đầu tới dòng cuối.
 • Không bao giờ tự chạy: nếu bạn không bấm thì không có gì chạy và không tốn đồng nào.
@@ -43,9 +44,8 @@ PHỤ ĐỀ ĐƯỢC CHIA SẺ
 • Bản kém chất lượng? "Báo cáo sự cố" > "Bản dịch sai" sẽ báo cáo nó, và đủ ba lượt báo cáo thì nó bị ẩn
 
 HAI NGÔN NGỮ CÙNG LÚC
-• Bật phụ đề thứ hai bằng bất kỳ ngôn ngữ nào: tiếng Anh ở trên cho bạn, tiếng Việt ở dưới cho nửa kia của bạn
-• Hoặc giữ bản gốc bên cạnh bản dịch, rất tiện để học ngoại ngữ
-• Mỗi bộ phụ đề có khoảng cách riêng tới mép video
+• Cùng xem: phụ đề thứ hai bằng bất kỳ ngôn ngữ nào, tiếng Anh ở trên cho bạn, tiếng Việt ở dưới cho nửa kia của bạn, mỗi bộ có khoảng cách riêng tới mép video
+• MỚI, để học: bản gốc nằm ngay trên hoặc dưới bản dịch, nhỏ hơn nếu bạn muốn và có phông chữ riêng, nên mắt bạn chuyển qua lại giữa hai dòng trong tích tắc
 • Một bảng nhỏ trên video giúp bật hoặc tắt từng ngôn ngữ, ngay cạnh lá cờ của ngôn ngữ đó; ngôn ngữ còn lại sẽ về vị trí quen thuộc
 
 TỰ TÌM PHỤ ĐỀ MÀ TRANG WEB TẢI
@@ -104,8 +104,8 @@ Alt + [ / ] chỉnh đồng bộ · Alt + Shift + [ / ] chỉnh đồng bộ 1 g
 Trên Windows và Linux: Alt + Enter toàn màn hình kèm phụ đề · Alt + , / Alt + . chỉnh 1 giây
 Mọi phím tắt đều có thể đổi hoặc tắt trong tab Hành vi.
 
-GIAO DIỆN 42 NGÔN NGỮ
-Tiếng Anh, tiếng Ả Rập, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Italy, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovak, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Ukraina và tiếng Việt. Tự theo ngôn ngữ của trình duyệt, hoặc bạn chọn ở cuối cửa sổ tiện ích.
+GIAO DIỆN 43 NGÔN NGỮ
+Tiếng Anh, tiếng Ả Rập, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Italy, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovak, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Ukraina và tiếng Việt. Tự theo ngôn ngữ của trình duyệt, hoặc bạn chọn ở cuối cửa sổ tiện ích.
 
 DÀNH CHO NGƯỜI THÍCH VỌC VẠCH
 Tab "Subtitles" trong DevTools liệt kê mọi tệp phụ đề mà trang đã tải và lưu thành .vtt hoặc .srt.

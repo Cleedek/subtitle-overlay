@@ -4,32 +4,33 @@ Subtitle Overlay rodo subtitrus virš bet kurios svetainės vaizdo grotuvo, taip
 
 ★ SVARBIAUSIA
 ★ Bet kuri svetainė, bet kuris vaizdo įrašas: subtitrai virš grotuvo, lange ar visame ekrane, visada sinchroniški
-★ Vertimas į 42 kalbas vienu spustelėjimu arba visiškai automatiškai, vos įjungus subtitrus svetainės grotuve
-★ NAUJA: visai nėra subtitrų? Nemokamas kalbos modelis tavo kompiuteryje užrašo, kas pasakyta, ir tai išverčiama į tavo kalbą (beta)
+★ Vertimas į 43 kalbas vienu spustelėjimu arba visiškai automatiškai, vos įjungus subtitrus svetainės grotuve
+★ Visai nėra subtitrų? Nemokamas kalbos modelis tavo kompiuteryje užrašo, kas pasakyta, ir tai išverčiama į tavo kalbą (beta)
 ★ Bendrinti subtitrai: jei kas nors jau patobulino tuos pačius subtitrus su DI, iš karto gauni jo versiją, o dalytis savo yra tavo pasirinkimas
 ★ Su DI vertimas skamba natūraliai, nemokamai tavo kompiuteryje (Gemma) arba su tavo Gemini, Claude ar OpenAI raktu
 ★ Jei svetainė jau turi subtitrus tavo kalba, gausi juos, o vertimas įsijungia tik tada, kai jų nėra
-★ Dvi kalbos vienu metu: viena viršuje, kita apačioje, žiūrėti kartu ar mokytis kalbos
+★ Dvi kalbos vienu metu: viena viršuje, kita apačioje žiūrint kartu, arba NAUJA: sudėtos tiesiai viena prie kitos kalbai mokytis
 ★ Randa subtitrus, kuriuos įkelia puslapis, įskaitant YouTube, todėl failo prireikia retai
 ★ Tavo stilius: daugiau nei 1 800 Google Fonts šriftų, kontūras, šešėlis, fono rėmelis, dydis ir vieta
 ★ Nemokamas ir atvirojo kodo: be reklamų, be paskyros, be sekimo, o kiekviena kodo eilutė vieša
 
 ━━━━━━━━━━━━━━━━━━━━
 
-VERTIMAS Į 42 KALBAS
+VERTIMAS Į 43 KALBAS
 • Vienas spustelėjimas išverčia įkeltus subtitrus Google Vertėju, tiesiai plėtinyje
 • Pasirinktinai: spustelėk Patobulinti ir DI (Gemma tavo kompiuteryje arba Gemini, Claude ar OpenAI) perrašys greitą Google versiją, kad ji skambėtų natūraliai (daugiau žemiau). Užvesk pelę ant vaizdo įrašo ir pamatysi, kiek jau padaryta
 • Kalbą pasirenki vieną kartą; ji lieka mėgstamiausia visiems mygtukams Versti
 • Automatinis režimas: įjunk subtitrus svetainės grotuve ir jie pasirodys virš vaizdo įrašo jau išversti, su trumpa pastaba "Išversta į …" vietoj iššokančio lango. Naujai įdiegus jis būna įjungtas ir verčia į tavo naršyklės kalbą
 • Jei svetainė turi subtitrus tavo kalba (YouTube ir srautinės paslaugos), pirmiausia naudojami jie; Google ar DI verčia tik tada, kai jų nėra
+• DIDŽIOSIOMIS RAIDĖMIS parašyti subtitrai pirmiausia paverčiami įprastais sakiniais, todėl vertimas skamba natūraliai
 • Svetainės subtitrai paslepiami, kol įjungti mūsiškiai, ir sugrįžta, vos juos išjungi
 • Bet kada grįžk prie originalo arba išsaugok vertimą kaip .srt failą
-• Kalbos: anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, katalonų, kinų (supaprastinta ir tradicinė), korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių, vokiečių
+• Kalbos: anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, katalonų, kinų (supaprastinta ir tradicinė), korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, mongolų, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių, vokiečių
 
 KAD SKAMBĖTŲ NATŪRALIAI (PASIRINKTINAI)
 Google Vertėjas greitas, bet verčia eilutę po eilutės, žodis į žodį. Spustelėk Patobulinti ir DI modelis perrašys subtitrus atsižvelgdamas į visą sceną, pradedant nuo vietos, kurią žiūri.
-• Nemokamai: Gemma, atviras Google modelis, veikia tavo kompiuteryje su Ollama arba LM Studio, todėl DI žingsnis lieka tavo kompiuteryje. Reikia gana galingo kompiuterio ir apie 8 GB vietos diske.
-• Plėtinio langas tave nuves per viską: įdiek Ollama iš ollama.com, tada vienu spustelėjimu atsisiųsk Gemma (reikia bent 16 GB RAM). Daugiau apie tai ir šiuo metu rekomenduojamą modelį: cleedek.com/subtitle-overlay/ai
+• Nemokamai: Gemma, atviras Google modelis, veikia tavo kompiuteryje su Ollama arba LM Studio, todėl DI žingsnis lieka tavo kompiuteryje.
+• Plėtinio langas tave nuves per viską: įdiek Ollama iš ollama.com, tada pasirink modelio dydį savo kalbai ir atsisiųsk jį vienu spustelėjimu. Prie kiekvieno dydžio matyti, kiek sveria atsisiuntimas (nuo maždaug 3 iki 8 GB) ir kiek atminties reikia (nuo 8 iki 16 GB RAM). Daugiau apie šiuo metu rekomenduojamus modelius: cleedek.com/subtitle-overlay/ai
 • Arba naudok savo API raktą: Gemini (turi nemokamą planą), Claude ar OpenAI (mokami).
 • Prieš pradėdamas jis peržvelgia visą failą ir užsirašo, kas yra kas, kad giminė, kreipiniai ir vardai išliktų tie patys nuo pirmos iki paskutinės eilutės.
 • Jis niekada nepasileidžia pats: be tavo spustelėjimo niekas neveikia ir niekas neišleidžiama.
@@ -43,9 +44,8 @@ BENDRINTI SUBTITRAI
 • Bloga kopija? "Pranešti apie problemą" > "Vertimas neteisingas" apie ją praneša, o po trijų pranešimų ji paslepiama
 
 DVI KALBOS VIENU METU
-• Įjunk antruosius subtitrus bet kuria kalba: anglų viršuje tau, vietnamiečių apačioje tavo partneriui
-• Arba palik originalą šalia vertimo, puiku mokantis
-• Kiekvienas rinkinys turi savo atstumą nuo krašto
+• Kartu: antrieji subtitrai bet kuria kalba, anglų viršuje tau, vietnamiečių apačioje tavo partneriui, kiekvieni su savo atstumu nuo krašto
+• NAUJA, mokymuisi: originalas tiesiai virš vertimo arba po juo, jei nori, mažesnis ir savo šriftu, todėl akys akimirksniu peršoka nuo vieno prie kito
 • Mažas skydelis virš vaizdo įrašo įjungia ar išjungia kiekvieną kalbą šalia jos vėliavos; kita persikelia į įprastą vietą
 
 RANDA SUBTITRUS, KURIUOS ĮKELIA SVETAINĖ
@@ -104,8 +104,8 @@ Alt + [ / ] sinchronizavimas · Alt + Shift + [ / ] sinchronizavimas 1 s · Alt 
 Windows ir Linux sistemose: Alt + Enter visas ekranas su subtitrais · Alt + , / Alt + . sinchronizavimas 1 s
 Kiekvieną spartųjį klavišą gali pakeisti ar išjungti skirtuke Elgsena.
 
-SĄSAJA 42 KALBOMIS
-Anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, katalonų, supaprastintoji kinų, tradicinė kinų, korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių ir vokiečių. Ji seka tavo naršyklę, arba pasirink kalbą plėtinio lango apačioje.
+SĄSAJA 43 KALBOMIS
+Anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, katalonų, supaprastintoji kinų, tradicinė kinų, korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, mongolų, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių ir vokiečių. Ji seka tavo naršyklę, arba pasirink kalbą plėtinio lango apačioje.
 
 SMALSIEMS
 Skirtukas "Subtitles" DevTools įrankiuose išvardija visus puslapio įkeltus subtitrų failus ir išsaugo juos kaip .vtt ar .srt.

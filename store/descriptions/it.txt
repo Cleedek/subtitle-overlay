@@ -4,32 +4,33 @@ Subtitle Overlay mostra i sottotitoli sopra il player video di qualsiasi sito, a
 
 ★ IN EVIDENZA
 ★ Qualsiasi sito, qualsiasi video: sottotitoli sopra il player, in finestra o a schermo intero, sempre sincronizzati
-★ Traduzione in 42 lingue con un clic, o del tutto automatica non appena attivi i sottotitoli nel player del sito
-★ NOVITÀ: nessun sottotitolo? Un modello vocale gratuito sul tuo computer scrive ciò che viene detto e poi lo traduce nella tua lingua (beta)
+★ Traduzione in 43 lingue con un clic, o del tutto automatica non appena attivi i sottotitoli nel player del sito
+★ Nessun sottotitolo? Un modello vocale gratuito sul tuo computer scrive ciò che viene detto e poi lo traduce nella tua lingua (beta)
 ★ Sottotitoli condivisi: se qualcuno ha già migliorato gli stessi sottotitoli con l’IA, ricevi subito la sua versione, e se condividere i tuoi lo decidi tu
 ★ Traduzioni dal suono naturale con l’IA, gratis sul tuo computer (Gemma) o con la tua chiave Gemini, Claude o OpenAI
 ★ Se il sito ha già i sottotitoli nella tua lingua, ricevi quelli, e si traduce solo quando mancano
-★ Due lingue insieme: una in alto, una in basso, per guardare in compagnia o imparare una lingua
+★ Due lingue insieme: una in alto e una in basso per guardare in compagnia, o NOVITÀ: una subito sopra l’altra per imparare una lingua
 ★ Trova i sottotitoli che la pagina carica, anche su YouTube, così raramente ti serve un file
 ★ Il tuo stile: oltre 1.800 Google Fonts, contorno, ombra, riquadro di sfondo, dimensione e posizione
 ★ Gratuito e open source: niente pubblicità, nessun account, nessun tracciamento, e ogni riga di codice è pubblica
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRADUCI IN 42 LINGUE
+TRADUCI IN 43 LINGUE
 • Un clic traduce i sottotitoli caricati con Google Traduttore, direttamente nell’estensione
 • Facoltativo: clicca Migliora e l’IA (Gemma sul tuo computer, oppure Gemini, Claude o OpenAI) riscrive la versione rapida di Google perché suoni naturale (dettagli più sotto). Passa il mouse sul video per vedere a che punto è
 • Scegli la lingua una volta sola; resta la tua preferita per ogni pulsante Traduci
 • Modalità automatica: attiva i sottotitoli nel player del sito e compaiono sul video già tradotti, con una breve nota "Tradotto in …" invece di un pop-up. Nelle nuove installazioni è attiva fin da subito e traduce nella lingua del tuo browser
 • Se il sito ha i sottotitoli nella tua lingua (YouTube e servizi di streaming), vengono prima quelli; Google o l’IA traducono solo quando mancano
+• I sottotitoli scritti in MAIUSCOLO vengono prima trasformati in frasi normali, così la traduzione suona naturale
 • I sottotitoli del sito vengono nascosti finché i nostri sono attivi e tornano appena spegni i nostri
 • Torna all’originale quando vuoi, o salva la traduzione come file .srt
-• Lingue: arabo, bengalese, bulgaro, catalano, ceco, cinese (semplificato e tradizionale), coreano, croato, danese, ebraico, estone, filippino, finlandese, francese, giapponese, greco, hindi, indonesiano, inglese, italiano, lettone, lituano, malese, norvegese, olandese, persiano, polacco, portoghese, rumeno, russo, serbo, slovacco, sloveno, spagnolo, svedese, tedesco, thailandese, turco, ucraino, ungherese, vietnamita
+• Lingue: arabo, bengalese, bulgaro, catalano, ceco, cinese (semplificato e tradizionale), coreano, croato, danese, ebraico, estone, filippino, finlandese, francese, giapponese, greco, hindi, indonesiano, inglese, italiano, lettone, lituano, malese, mongolo, norvegese, olandese, persiano, polacco, portoghese, rumeno, russo, serbo, slovacco, sloveno, spagnolo, svedese, tedesco, thailandese, turco, ucraino, ungherese, vietnamita
 
 UNA TRADUZIONE PIÙ NATURALE (FACOLTATIVO)
 Google Traduttore è veloce, ma procede riga per riga, parola per parola. Clicca Migliora e un modello di IA riscrive i sottotitoli tenendo conto dell’intera scena, a partire dal punto in cui stai guardando.
-• Gratis: Gemma, il modello aperto di Google, gira sul tuo computer con Ollama o LM Studio, quindi il passaggio con l’IA resta sul tuo computer. Ti serve un computer abbastanza potente e circa 8 GB di spazio su disco.
-• Il popup ti guida passo passo: installa Ollama da ollama.com e scarica Gemma con un clic (servono almeno 16 GB di RAM). Di più e il modello che consigliamo ora (pagina in inglese): cleedek.com/subtitle-overlay/ai
+• Gratis: Gemma, il modello aperto di Google, gira sul tuo computer con Ollama o LM Studio, quindi il passaggio con l’IA resta sul tuo computer.
+• Il popup ti guida passo passo: installa Ollama da ollama.com, poi scegli una dimensione del modello per la tua lingua e scaricalo con un clic. Ogni dimensione indica quanto pesa il download (circa da 3 a 8 GB) e quanta memoria serve (da 8 a 16 GB di RAM). Di più sui modelli che consigliamo ora (pagina in inglese): cleedek.com/subtitle-overlay/ai
 • Oppure usa la tua chiave API: Gemini (ha un livello gratuito), Claude o OpenAI (a pagamento).
 • Prima di iniziare, scorre l’intero file e annota chi è chi, così genere, forme di cortesia e nomi restano coerenti dalla prima all’ultima battuta.
 • Non parte mai da solo: senza un tuo clic non si avvia nulla e non si spende nulla.
@@ -43,9 +44,8 @@ SOTTOTITOLI CONDIVISI
 • Una copia sbagliata? "Segnala un problema" > "La traduzione è sbagliata" la segnala, e dopo tre segnalazioni viene nascosta
 
 DUE LINGUE INSIEME
-• Attiva un secondo set di sottotitoli in qualsiasi lingua: inglese in alto per te, vietnamita in basso per il tuo partner
-• Oppure tieni l’originale accanto alla traduzione, ottimo per imparare
-• Ogni set ha la sua distanza dal bordo
+• Insieme: un secondo set di sottotitoli in qualsiasi lingua, inglese in alto per te, vietnamita in basso per il tuo partner, ognuno con la sua distanza dal bordo
+• NOVITÀ, per imparare: l’originale sta subito sopra o sotto la traduzione, più piccolo se vuoi e con il suo font, così gli occhi passano dall’uno all’altra in un attimo
 • Un piccolo pannello sul video attiva o disattiva ogni lingua, accanto alla sua bandiera; l’altra si sposta nella posizione abituale
 
 TROVA I SOTTOTITOLI CHE UN SITO CARICA
@@ -104,8 +104,8 @@ Alt + [ / ] sincronizza · Alt + Shift + [ / ] sincronizza di 1 s · Alt + 0 azz
 Su Windows e Linux: Alt + Invio schermo intero con sottotitoli · Alt + , / Alt + . sincronizzazione di 1 s
 Ogni scorciatoia si può cambiare o disattivare nella scheda Comportamento.
 
-INTERFACCIA IN 42 LINGUE
-Arabo, bengalese, bulgaro, catalano, ceco, cinese semplificato, cinese tradizionale, coreano, croato, danese, ebraico, estone, filippino, finlandese, francese, giapponese, greco, hindi, indonesiano, inglese, italiano, lettone, lituano, malese, norvegese, olandese, persiano, polacco, portoghese, rumeno, russo, serbo, slovacco, sloveno, spagnolo, svedese, tedesco, thailandese, turco, ucraino, ungherese e vietnamita. Segue la lingua del browser, oppure scegline una in fondo al popup.
+INTERFACCIA IN 43 LINGUE
+Arabo, bengalese, bulgaro, catalano, ceco, cinese semplificato, cinese tradizionale, coreano, croato, danese, ebraico, estone, filippino, finlandese, francese, giapponese, greco, hindi, indonesiano, inglese, italiano, lettone, lituano, malese, mongolo, norvegese, olandese, persiano, polacco, portoghese, rumeno, russo, serbo, slovacco, sloveno, spagnolo, svedese, tedesco, thailandese, turco, ucraino, ungherese e vietnamita. Segue la lingua del browser, oppure scegline una in fondo al popup.
 
 PER SMANETTONI
 Una scheda "Subtitles" in DevTools elenca ogni file di sottotitoli caricato dalla pagina e lo salva come .vtt o .srt.

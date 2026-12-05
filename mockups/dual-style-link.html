@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second subtitles: the way to their look</title>
+<link rel="stylesheet" href="../popup.css">
+<style>
+  body { width: auto; max-width: 1320px; margin: 0 auto; padding: 40px 20px 64px; font-size: 14px; line-height: 1.5; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  p.d { margin: 0 0 24px; font-size: 13px; color: var(--muted); max-width: 86ch; }
+  .ways { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 1250px) { .ways { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) { .ways { grid-template-columns: 1fr; } }
+  .way h3 { margin: 0 0 4px; font-size: 14px; }
+  .way > p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); min-height: 3.2em; }
+  .way ul { margin: 12px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+  .way li { margin: 3px 0; }
+  .way li b { color: var(--text); font-weight: 600; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--accent-tint); color: var(--accent-text); vertical-align: 2px; }
+
+  .pop { width: 300px; max-width: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 14px; padding: 12px 16px 14px; font-size: 13px; line-height: 1.4; }
+  .pop .lbl { font-weight: 500; margin-bottom: 8px; }
+  .pop .segmented { grid-template-columns: repeat(3, 1fr); margin: 0 0 8px; }
+  .pop .segmented.two { grid-template-columns: repeat(2, 1fr); }
+  .pop .hint { margin: 0 0 6px; font-size: 11.5px; color: var(--faint); }
+  .pop .sep { border-top: 1px solid var(--line); margin: 12px 0; }
+  .pop .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .fake-select { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 8px; font-size: 12.5px; background: var(--panel); }
+  .link { color: var(--link); font-weight: 600; }
+
+  /* B: a row like "Sharing subtitles" that says what's set now */
+  .nav-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; margin-top: 4px; }
+  .nav-row .t { flex: 1; min-width: 0; }
+  .nav-row .t b { display: block; font-weight: 500; }
+  .nav-row .t small { color: var(--muted); font-size: 11.5px; }
+  .chev { width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-top: 1.5px solid var(--muted); transform: rotate(45deg); flex: none; margin-right: 3px; }
+
+  /* C: the two settings people change most, right here */
+  .mini-set { display: grid; gap: 8px; margin-top: 4px; }
+  .slider { height: 4px; border-radius: 2px; background: var(--line); position: relative; margin: 6px 0 2px; }
+  .slider b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+  .slider b::after { content: ""; position: absolute; right: -6px; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .num { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* D: a small picture of how it looks, the picture is the button */
+  .shot { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; margin-top: 4px; border: 1px solid var(--line-strong);
+    background: radial-gradient(circle at 30% 35%, #4a3f5a, #16141b 72%); container-type: size; }
+  .shot .lines { position: absolute; left: 0; right: 0; bottom: 9cqh; text-align: center; color: #fff; text-shadow: 0 1px 2px #000; }
+  .shot .o { font-size: 6.6cqh; color: #d9d4e4; font-family: Georgia, serif; }
+  .shot .m { font-size: 8.4cqh; font-weight: 600; margin-top: 1.5cqh; }
+  .shot .edit { position: absolute; right: 6px; top: 6px; padding: 3px 9px; border-radius: 99px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; font-weight: 600; backdrop-filter: blur(4px); }
+
+  /* E: folded like Sharing subtitles */
+  .way.wide { grid-column: 1 / -1; }
+  .pair { display: flex; gap: 20px; flex-wrap: wrap; align-items: start; }
+  .pop .ai-details { margin-top: 4px; }
+  .pop .ai-details summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pop .ai-summary { color: var(--muted); font-size: 11.5px; font-weight: 400; margin-inline-start: auto; }
+  .fold-body { display: grid; gap: 10px; padding: 0 12px 12px; }
+  .fold-body .segmented { margin: 0; }
+  .font-row { display: flex; justify-content: space-between; align-items: center; }
+  .font-row span:last-child { color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<h1>Druhé titulky: cesta k jejich vzhledu</h1>
+<p class="d">V záložce Titulky se druhé titulky zapínají, ale jejich velikost, umístění a písmo jsou ve Vzhledu. Čtyři způsoby, jak to propojit. A je to, co je teď ve verzi (df4095a). Všechny varianty vedou do stejné skupiny ve Vzhledu, ta se při příchodu na chvíli orámuje.</p>
+
+<div class="ways">
+  <div class="way">
+    <h3>A · Odkaz v nápovědě <span class="tag">teď ve verzi</span></h3>
+    <p>Jeden řádek pod popisem režimu.</p>
+    <div class="pop">
+      <div class="lbl">Second subtitles</div>
+      <div class="segmented" role="presentation"><button>Off</button><button aria-selected="true">For learning</button><button>Together</button></div>
+      <p class="hint">Both together, one above the other. Good for learning a language.</p>
+      <p class="hint">Their size, position and font: <span class="link">Style ›</span></p>
+      <div class="sep"></div>
+      <div class="row"><span>Second language</span><span class="fake-select">Original</span></div>
+    </div>
+    <ul>
+      <li><b>Plus:</b> nejtišší, nic nepřidává do už tak dlouhého panelu.</li>
+      <li><b>Minus:</b> šedý text se snadno přehlédne.</li>
+    </ul>
+  </div>
+
+  <div class="way">
+    <h3>B · Řádek s tím, co je nastavené</h3>
+    <p>Jako "Sharing subtitles": řádek ukazuje aktuální vzhled a vede do Vzhledu.</p>
+    <div class="pop">
+      <div class="lbl">Second subtitles</div>
+      <div class="segmented" role="presentation"><button>Off</button><button aria-selected="true">For learning</button><button>Together</button></div>
+      <p class="hint">Both together, one above the other. Good for learning a language.</p>
+      <div class="nav-row"><span class="t"><b>Their look</b><small>Above main · 80 % · Same font</small></span><span class="chev"></span></div>
+      <div class="sep"></div>
+      <div class="row"><span>Second language</span><span class="fake-select">Original</span></div>
+    </div>
+    <ul>
+      <li><b>Plus:</b> je to vidět a hned je jasné, co se dá měnit.</li>
+      <li><b>Plus:</b> stejný vzor jako Sharing subtitles, nic nového.</li>
+      <li><b>Minus:</b> o řádek delší panel.</li>
+    </ul>
+  </div>
+
+  <div class="way">
+    <h3>C · Nejčastější nastavení přímo tady</h3>
+    <p>Nad/pod a velikost hned pod přepínačem, zbytek ve Vzhledu.</p>
+    <div class="pop">
+      <div class="lbl">Second subtitles</div>
+      <div class="segmented" role="presentation"><button>Off</button><button aria-selected="true">For learning</button><button>Together</button></div>
+      <div class="mini-set">
+        <div class="segmented two" role="presentation"><button aria-selected="true">Above main</button><button>Below main</button></div>
+        <div><div class="row"><span>Size</span><span class="num">80 %</span></div><div class="slider"><b style="width:30%"></b></div></div>
+        <p class="hint">Font and gap: <span class="link">Style ›</span></p>
+      </div>
+      <div class="sep"></div>
+      <div class="row"><span>Second language</span><span class="fake-select">Original</span></div>
+    </div>
+    <ul>
+      <li><b>Plus:</b> to hlavní se nastaví bez přepínání záložek.</li>
+      <li><b>Minus:</b> stejná nastavení na dvou místech, panel o hodně delší.</li>
+    </ul>
+  </div>
+
+  <div class="way">
+    <h3>D · Malý náhled, který je zároveň tlačítkem</h3>
+    <p>Obrázek ukáže, jak budou titulky vypadat; klik vede do Vzhledu.</p>
+    <div class="pop">
+      <div class="lbl">Second subtitles</div>
+      <div class="segmented" role="presentation"><button>Off</button><button aria-selected="true">For learning</button><button>Together</button></div>
+      <span class="shot"><span class="edit">Style ›</span><span class="lines"><div class="o">Je jí čtrnáct a táta ji prudí.</div><div class="m">She's fourteen and her dad nags her.</div></span></span>
+      <div class="sep"></div>
+      <div class="row"><span>Second language</span><span class="fake-select">Original</span></div>
+    </div>
+    <ul>
+      <li><b>Plus:</b> rozdíl mezi For learning a Together je hned vidět, popis skoro není potřeba.</li>
+      <li><b>Minus:</b> největší zásah do panelu; náhled musí sledovat skutečné nastavení.</li>
+    </ul>
+  </div>
+  <div class="way wide">
+    <h3>E · Zabalené jako Sharing subtitles <span class="tag">nápad</span></h3>
+    <p>Zavřené ukazuje, co je nastavené; po otevření jsou všechna nastavení druhých titulků přímo tady. Vlevo zavřené, vpravo otevřené.</p>
+    <div class="pair">
+    <div class="pop">
+      <div class="lbl">Second subtitles</div>
+      <div class="segmented" role="presentation"><button>Off</button><button aria-selected="true">For learning</button><button>Together</button></div>
+      <p class="hint">Both together, one above the other. Good for learning a language.</p>
+      <details class="ai-details"><summary><span>Their look</span><span class="ai-summary">Above · 80 % · Same font</span></summary></details>
+      <div class="sep"></div>
+      <div class="row"><span>Second language</span><span class="fake-select">Original</span></div>
+    </div>
+    <div class="pop">
+      <div class="lbl">Second subtitles</div>
+      <div class="segmented" role="presentation"><button>Off</button><button aria-selected="true">For learning</button><button>Together</button></div>
+      <p class="hint">Both together, one above the other. Good for learning a language.</p>
+      <details class="ai-details" open><summary><span>Their look</span><span class="ai-summary">Above · 80 % · Same font</span></summary>
+        <div class="fold-body">
+          <div class="segmented two" role="presentation"><button aria-selected="true">Above main</button><button>Below main</button></div>
+          <div><div class="row"><span>Size compared to main</span><span class="num">80 %</span></div><div class="slider"><b style="width:30%"></b></div></div>
+          <div><div class="row"><span>Gap between them</span><span class="num">6 px</span></div><div class="slider"><b style="width:10%"></b></div></div>
+          <div class="font-row"><span>Font</span><span>Same as main ›</span></div>
+        </div>
+      </details>
+      <div class="sep"></div>
+      <div class="row"><span>Second language</span><span class="fake-select">Original</span></div>
+    </div>
+    </div>
+    <ul>
+      <li><b>Plus:</b> známý vzor, žádné přepínání záložek, zavřené nezabere víc než B.</li>
+      <li><b>Rozhodnutí:</b> buď se skupina z Vzhledu <b>přesune</b> sem (jedno místo, Vzhled pak druhé titulky nemá), nebo zůstane <b>na obou místech</b> (propojené, ale dvakrát totéž).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

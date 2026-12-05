@@ -4,32 +4,33 @@ Subtitle Overlay afișează subtitrări peste playerul video de pe orice site, i
 
 ★ PE SCURT
 ★ Orice site, orice videoclip: subtitrări peste player, în fereastră sau pe ecran complet, mereu sincronizate
-★ Traducere în 42 de limbi dintr-un clic, sau complet automat, imediat ce pornești subtitrările în playerul site-ului
-★ NOU: un videoclip fără nicio subtitrare? Un model de vorbire gratuit de pe computerul tău scrie ce se spune, apoi textul e tradus în limba ta (beta)
+★ Traducere în 43 de limbi dintr-un clic, sau complet automat, imediat ce pornești subtitrările în playerul site-ului
+★ Un videoclip fără nicio subtitrare? Un model de vorbire gratuit de pe computerul tău scrie ce se spune, apoi textul e tradus în limba ta (beta)
 ★ Subtitrări partajate: dacă cineva a îmbunătățit deja aceleași subtitrări cu AI, primești imediat versiunea lui, iar dacă le partajezi pe ale tale decizi tu
 ★ Traducerea sună natural cu AI, gratuit pe propriul calculator (Gemma) sau cu propria cheie Gemini, Claude ori OpenAI
 ★ Dacă site-ul are deja subtitrări în limba ta, le primești pe acelea, iar traducerea intervine doar când nu există
-★ Două limbi deodată: una sus, una jos, pentru vizionat împreună sau pentru învățat o limbă
+★ Două limbi deodată: una sus și una jos pentru vizionat împreună, sau NOU: una chiar lângă cealaltă pentru învățat o limbă
 ★ Găsește subtitrările pe care le încarcă pagina, inclusiv pe YouTube, așa că rareori ai nevoie de un fișier
 ★ Stilul tău: peste 1.800 de fonturi Google Fonts, contur, umbră, fundal, mărime și poziție
 ★ Gratuit și open source: fără reclame, fără cont, fără urmărire, iar fiecare linie de cod este publică
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRADUCERE ÎN 42 DE LIMBI
+TRADUCERE ÎN 43 DE LIMBI
 • Un singur clic traduce subtitrările încărcate cu Google Traducere, direct în extensie
 • Opțional: dă clic pe Îmbunătățește și AI-ul (Gemma pe calculatorul tău, sau Gemini, Claude ori OpenAI) rescrie versiunea rapidă de la Google ca să sune natural (mai multe mai jos). Mișcă mouse-ul peste videoclip ca să vezi cât a progresat
 • Alegi limba o singură dată; rămâne favorita ta pentru fiecare buton Tradu
 • Mod automat: pornește subtitrările în playerul site-ului și apar peste videoclip deja traduse, cu o scurtă notă "Tradus în …" în loc de o fereastră pop-up. La instalările noi este pornit din start și traduce în limba browserului tău
 • Dacă site-ul are subtitrări în limba ta (YouTube și servicii de streaming), acelea vin primele; Google sau AI-ul traduc doar când nu există
+• Subtitrările scrise cu MAJUSCULE sunt transformate mai întâi în propoziții normale, ca traducerea să sune natural
 • Subtitrările proprii ale site-ului sunt ascunse cât timp ale noastre sunt pornite și revin imediat ce le oprești pe ale noastre
 • Revii oricând la original sau salvezi traducerea ca fișier .srt
-• Limbi: arabă, bengaleză, bulgară, catalană, cehă, chineză (simplificată și tradițională), coreeană, croată, daneză, ebraică, engleză, estonă, filipineză, finlandeză, franceză, germană, greacă, hindi, indoneziană, italiană, japoneză, letonă, lituaniană, maghiară, malaieză, neerlandeză, norvegiană, persană, poloneză, portugheză, română, rusă, sârbă, slovacă, slovenă, spaniolă, suedeză, thailandeză, turcă, ucraineană, vietnameză
+• Limbi: arabă, bengaleză, bulgară, catalană, cehă, chineză (simplificată și tradițională), coreeană, croată, daneză, ebraică, engleză, estonă, filipineză, finlandeză, franceză, germană, greacă, hindi, indoneziană, italiană, japoneză, letonă, lituaniană, maghiară, malaieză, mongolă, neerlandeză, norvegiană, persană, poloneză, portugheză, română, rusă, sârbă, slovacă, slovenă, spaniolă, suedeză, thailandeză, turcă, ucraineană, vietnameză
 
 TRADUCERE NATURALĂ CU AI (OPȚIONAL)
 Google Traducere e rapid, dar traduce rând cu rând, cuvânt cu cuvânt. Dă clic pe Îmbunătățește și un model AI rescrie subtitrările ținând cont de toată scena, începând de unde te uiți.
-• Gratuit: Gemma, modelul deschis de la Google, rulează pe propriul calculator cu Ollama sau LM Studio, așa că etapa AI rămâne pe calculatorul tău. Ai nevoie de un calculator destul de puternic și de aproximativ 8 GB de spațiu pe disc.
-• Fereastra extensiei te ghidează: instalează Ollama de pe ollama.com și descarcă Gemma cu un clic (are nevoie de cel puțin 16 GB RAM). Mai multe și modelul pe care îl recomandăm acum (în engleză): cleedek.com/subtitle-overlay/ai
+• Gratuit: Gemma, modelul deschis de la Google, rulează pe propriul calculator cu Ollama sau LM Studio, așa că etapa AI rămâne pe calculatorul tău.
+• Fereastra extensiei te ghidează: instalează Ollama de pe ollama.com, apoi alege o mărime de model pentru limba ta și descarc-o cu un clic. Fiecare mărime arată cât de mare e descărcarea (aproximativ 3 până la 8 GB) și câtă memorie îi trebuie (8 până la 16 GB RAM). Mai multe despre modelele pe care le recomandăm acum (în engleză): cleedek.com/subtitle-overlay/ai
 • Sau folosește propria cheie API: Gemini (are un nivel gratuit), Claude sau OpenAI (cu plată).
 • Înainte să înceapă, parcurge tot fișierul și notează cine este cine, astfel încât genul, formele de adresare și numele rămân aceleași de la primul rând până la ultimul.
 • Nu pornește niciodată singur: nimic nu rulează și nu se cheltuiește nimic fără clicul tău.
@@ -43,9 +44,8 @@ SUBTITRĂRI PARTAJATE
 • O copie proastă? O raportezi prin "Raportează o problemă" > "Traducerea e greșită", iar după trei raportări dispare
 
 DOUĂ LIMBI DEODATĂ
-• Pornește a doua subtitrare în orice limbă: engleză sus pentru tine, vietnameză jos pentru partenerul sau partenera ta
-• Sau păstrează originalul lângă traducere, excelent pentru învățat
-• Fiecare set are propria distanță față de margine
+• Împreună: a doua subtitrare în orice limbă, engleză sus pentru tine, vietnameză jos pentru partenerul sau partenera ta, fiecare cu propria distanță față de margine
+• NOU, pentru învățare: originalul stă chiar deasupra sau dedesubtul traducerii, mai mic dacă vrei și cu fontul lui, așa că ochii sar între ele într-o clipă
 • Un mic panou peste videoclip pornește sau oprește fiecare limbă, lângă steagul ei; cealaltă se mută în locul obișnuit
 
 GĂSEȘTE SUBTITRĂRILE PE CARE LE ÎNCARCĂ UN SITE
@@ -104,8 +104,8 @@ Alt + [ / ] sincronizare · Alt + Shift + [ / ] sincronizare cu 1 s · Alt + 0 r
 Pe Windows și Linux: Alt + Enter ecran complet cu subtitrări · Alt + , / Alt + . sincronizare cu 1 s
 Fiecare comandă rapidă poate fi schimbată sau dezactivată în fila Comportament.
 
-INTERFAȚĂ ÎN 42 DE LIMBI
-Arabă, bengaleză, bulgară, catalană, cehă, chineză simplificată, chineză tradițională, coreeană, croată, daneză, ebraică, engleză, estonă, filipineză, finlandeză, franceză, germană, greacă, hindi, indoneziană, italiană, japoneză, letonă, lituaniană, maghiară, malaieză, neerlandeză, norvegiană, persană, poloneză, portugheză, română, rusă, sârbă, slovacă, slovenă, spaniolă, suedeză, thailandeză, turcă, ucraineană și vietnameză. Urmează limba browserului, sau alege una în partea de jos a ferestrei extensiei.
+INTERFAȚĂ ÎN 43 DE LIMBI
+Arabă, bengaleză, bulgară, catalană, cehă, chineză simplificată, chineză tradițională, coreeană, croată, daneză, ebraică, engleză, estonă, filipineză, finlandeză, franceză, germană, greacă, hindi, indoneziană, italiană, japoneză, letonă, lituaniană, maghiară, malaieză, mongolă, neerlandeză, norvegiană, persană, poloneză, portugheză, română, rusă, sârbă, slovacă, slovenă, spaniolă, suedeză, thailandeză, turcă, ucraineană și vietnameză. Urmează limba browserului, sau alege una în partea de jos a ferestrei extensiei.
 
 PENTRU CURIOȘI
 O filă "Subtitles" în DevTools listează fiecare fișier de subtitrare încărcat de pagină și îl salvează ca .vtt sau .srt.

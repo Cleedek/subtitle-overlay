@@ -4,32 +4,33 @@ Subtitle Overlay prikazuje titlove preko video playera na bilo kojoj web-stranic
 
 ★ NAJVAŽNIJE
 ★ Bilo koja stranica, bilo koji video: titlovi preko playera, u prozoru ili na cijelom zaslonu, uvijek usklađeni
-★ Prijevod na 42 jezika jednim klikom ili potpuno automatski, čim uključiš titlove u playeru stranice
-★ NOVO: video bez ikakvih titlova? Besplatni model govora na tvom računalu zapisuje što je rečeno, a zatim se to prevodi na tvoj jezik (beta)
+★ Prijevod na 43 jezika jednim klikom ili potpuno automatski, čim uključiš titlove u playeru stranice
+★ Video bez ikakvih titlova? Besplatni model govora na tvom računalu zapisuje što je rečeno, a zatim se to prevodi na tvoj jezik (beta)
 ★ Dijeljeni titlovi: ako je netko već poboljšao iste titlove pomoću AI-ja, odmah dobivaš njegovu verziju, a hoćeš li dijeliti svoje, odlučuješ ti
 ★ Uz AI prijevod zvuči prirodno, besplatno na tvom računalu (Gemma) ili s tvojim vlastitim ključem za Gemini, Claude ili OpenAI
 ★ Ako stranica već ima titlove na tvom jeziku, dobivaš njih, a prijevod uskače samo kad ih nema
-★ Dva jezika odjednom: jedan gore, drugi dolje, za zajedničko gledanje ili učenje jezika
+★ Dva jezika odjednom: jedan gore i drugi dolje za zajedničko gledanje, ili NOVO: jedan tik iznad drugog za učenje jezika
 ★ Pronalazi titlove koje stranica učita, i na YouTubeu, pa datoteka rijetko kad uopće treba
 ★ Tvoj stil: više od 1.800 fontova iz Google Fonts, obrub, sjena, pozadinski okvir, veličina i položaj
 ★ Besplatno i otvorenog koda: bez oglasa, bez računa, bez praćenja, a svaki redak koda je javan
 
 ━━━━━━━━━━━━━━━━━━━━
 
-PRIJEVOD NA 42 JEZIKA
+PRIJEVOD NA 43 JEZIKA
 • Jednim klikom prevodiš učitane titlove pomoću Google Prevoditelja, izravno u proširenju
 • Po želji: klikni Poboljšaj i AI (Gemma na tvom računalu ili Gemini, Claude ili OpenAI) prepisat će Googleovu brzu verziju da zvuči prirodno (više u nastavku). Pomakni miš preko videa i vidjet ćeš dokle je stigao
 • Jezik odabereš jednom i ostaje tvoj favorit za svaki gumb Prevedi
 • Automatski način: uključi titlove u playeru stranice i pojavit će se preko videa već prevedeni, uz kratku napomenu "Prevedeno: …" umjesto skočnog prozora. Nove instalacije počinju s uključenim načinom i prevode na jezik tvog preglednika
 • Ako stranica ima titlove na tvom jeziku (YouTube i streaming servisi), oni idu prvi; Google ili AI prevode samo kad ih nema
+• Titlovi napisani VELIKIM SLOVIMA najprije se pretvaraju u normalne rečenice, kako bi prijevod zvučao prirodno
 • Titlovi same stranice skriveni su dok su naši uključeni i vraćaju se čim isključiš naše
 • Vrati se na izvornik kad god želiš ili spremi prijevod kao .srt datoteku
-• Jezici: arapski, bengalski, bugarski, češki, danski, engleski, estonski, filipinski, finski, francuski, grčki, hebrejski, hindski, hrvatski, indonezijski, japanski, katalonski, kineski (pojednostavljeni i tradicionalni), korejski, latvijski, litavski, mađarski, malajski, nizozemski, norveški, njemački, perzijski, poljski, portugalski, rumunjski, ruski, slovački, slovenski, srpski, španjolski, švedski, tajlandski, talijanski, turski, ukrajinski, vijetnamski
+• Jezici: arapski, bengalski, bugarski, češki, danski, engleski, estonski, filipinski, finski, francuski, grčki, hebrejski, hindski, hrvatski, indonezijski, japanski, katalonski, kineski (pojednostavljeni i tradicionalni), korejski, latvijski, litavski, mađarski, malajski, mongolski, nizozemski, norveški, njemački, perzijski, poljski, portugalski, rumunjski, ruski, slovački, slovenski, srpski, španjolski, švedski, tajlandski, talijanski, turski, ukrajinski, vijetnamski
 
 NEKA ZVUČI PRIRODNO (PO ŽELJI)
 Google Prevoditelj je brz, ali prevodi redak po redak, riječ po riječ. Klikni Poboljšaj i AI model prepisat će titlove uzimajući u obzir cijelu scenu, počevši od mjesta na kojem gledaš.
-• Besplatno: Gemma, Googleov otvoreni model, radi na tvom računalu uz Ollamu ili LM Studio, pa AI korak ostaje na tvom računalu. Trebaš prilično snažno računalo i oko 8 GB prostora na disku.
-• Prozor proširenja vodi te kroz postavljanje: instaliraj Ollamu s ollama.com i preuzmi Gemmu jednim klikom (treba barem 16 GB RAM-a). Više o tome i model koji trenutačno preporučujemo (na engleskom): cleedek.com/subtitle-overlay/ai
+• Besplatno: Gemma, Googleov otvoreni model, radi na tvom računalu uz Ollamu ili LM Studio, pa AI korak ostaje na tvom računalu.
+• Prozor proširenja vodi te kroz postavljanje: instaliraj Ollamu s ollama.com, zatim odaberi veličinu modela za svoj jezik i preuzmi ga jednim klikom. Uz svaku veličinu piše koliko je veliko preuzimanje (oko 3 do 8 GB) i koliko memorije treba (8 do 16 GB RAM-a). Više o modelima koje trenutačno preporučujemo (na engleskom): cleedek.com/subtitle-overlay/ai
 • Ili koristi vlastiti API ključ: Gemini (ima besplatnu razinu), Claude ili OpenAI (plaćeno).
 • Prije nego što počne, prođe cijelu datoteku i zabilježi tko je tko, pa rod, oblici obraćanja i imena ostaju isti od prvog do zadnjeg retka.
 • Nikad ne počinje sam: bez tvog klika ništa se ne pokreće i ništa se ne troši.
@@ -43,9 +44,8 @@ DIJELJENI TITLOVI
 • Loša kopija? "Prijavi problem" > "Prijevod je pogrešan" je prijavljuje, a nakon tri prijave skriva se
 
 DVA JEZIKA ODJEDNOM
-• Uključi druge titlove na bilo kojem jeziku: engleski gore za tebe, vijetnamski dolje za tvog partnera
-• Ili zadrži izvornik uz prijevod, što je odlično za učenje
-• Svaki komplet ima vlastitu udaljenost od ruba
+• Zajedno: drugi titlovi na bilo kojem jeziku, engleski gore za tebe, vijetnamski dolje za tvog partnera, svaki s vlastitom udaljenošću od ruba
+• NOVO, za učenje: izvornik stoji tik iznad ili ispod prijevoda, po želji manji i u vlastitom fontu, pa oči u trenu skaču s jednog na drugi
 • Mala ploča preko videa uključuje ili isključuje svaki jezik, pokraj njegove zastave; drugi se pomiče na uobičajeno mjesto
 
 PRONALAZI TITLOVE KOJE STRANICA UČITA
@@ -104,8 +104,8 @@ Alt + [ / ] usklađivanje · Alt + Shift + [ / ] usklađivanje za 1 s · Alt + 0
 Na Windowsu i Linuxu: Alt + Enter cijeli zaslon s titlovima · Alt + , / Alt + . pomak za 1 s
 Svaki prečac možeš promijeniti ili isključiti na kartici Ponašanje.
 
-SUČELJE NA 42 JEZIKA
-Arapski, bengalski, bugarski, češki, danski, engleski, estonski, filipinski, finski, francuski, grčki, hebrejski, hindski, hrvatski, indonezijski, japanski, katalonski, pojednostavljeni kineski, tradicionalni kineski, korejski, latvijski, litavski, mađarski, malajski, nizozemski, norveški, njemački, perzijski, poljski, portugalski, rumunjski, ruski, slovački, slovenski, srpski, španjolski, švedski, tajlandski, talijanski, turski, ukrajinski i vijetnamski. Prati jezik tvog preglednika, a možeš ga odabrati i na dnu prozora proširenja.
+SUČELJE NA 43 JEZIKA
+Arapski, bengalski, bugarski, češki, danski, engleski, estonski, filipinski, finski, francuski, grčki, hebrejski, hindski, hrvatski, indonezijski, japanski, katalonski, pojednostavljeni kineski, tradicionalni kineski, korejski, latvijski, litavski, mađarski, malajski, mongolski, nizozemski, norveški, njemački, perzijski, poljski, portugalski, rumunjski, ruski, slovački, slovenski, srpski, španjolski, švedski, tajlandski, talijanski, turski, ukrajinski i vijetnamski. Prati jezik tvog preglednika, a možeš ga odabrati i na dnu prozora proširenja.
 
 ZA ZNATIŽELJNE
 Kartica "Subtitles" u DevToolsu prikazuje svaku datoteku titlova koju je stranica učitala i sprema je kao .vtt ili .srt.

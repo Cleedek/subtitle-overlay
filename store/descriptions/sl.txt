@@ -4,32 +4,33 @@ Subtitle Overlay izriše podnapise čez predvajalnik videa na katerem koli splet
 
 ★ NAJPOMEMBNEJŠE
 ★ Katero koli spletno mesto, kateri koli video: podnapisi čez predvajalnik, v oknu ali na celem zaslonu, vedno usklajeni
-★ Prevod v 42 jezikov z enim klikom ali povsem samodejno, takoj ko vklopiš podnapise v predvajalniku spletnega mesta
-★ NOVO: sploh ni podnapisov? Brezplačen govorni model na tvojem računalniku zapiše, kar je izrečeno, nato se prevede v tvoj jezik (beta)
+★ Prevod v 43 jezikov z enim klikom ali povsem samodejno, takoj ko vklopiš podnapise v predvajalniku spletnega mesta
+★ Sploh ni podnapisov? Brezplačen govorni model na tvojem računalniku zapiše, kar je izrečeno, nato se prevede v tvoj jezik (beta)
 ★ Deljeni podnapisi: če je nekdo iste podnapise že izboljšal z UI, takoj dobiš njegovo različico, deljenje svojih pa je tvoja izbira
 ★ Z UI naj prevod zveni naravno, brezplačno na tvojem računalniku (Gemma) ali s tvojim ključem za Gemini, Claude ali OpenAI
 ★ Če ima spletno mesto podnapise že v tvojem jeziku, dobiš te, prevod pa nastopi samo, ko jih ni
-★ Dva jezika hkrati: eden zgoraj, drugi spodaj, za skupno gledanje ali učenje jezika
+★ Dva jezika hkrati: eden zgoraj in drugi spodaj za skupno gledanje, ali NOVO: tesno drug ob drugem za učenje jezika
 ★ Najde podnapise, ki jih stran naloži, tudi na YouTubu, zato datoteko le redko potrebuješ
 ★ Tvoj slog: več kot 1.800 pisav Google Fonts, obroba, senca, okvir za ozadje, velikost in položaj
 ★ Brezplačno in odprtokodno: brez oglasov, brez računa, brez sledenja, vsaka vrstica kode je javna
 
 ━━━━━━━━━━━━━━━━━━━━
 
-PREVOD V 42 JEZIKOV
+PREVOD V 43 JEZIKOV
 • En klik prevede naložene podnapise z Google Prevajalnikom, kar v razširitvi
 • Po želji: klikni Izboljšaj in UI (Gemma na tvojem računalniku ali Gemini, Claude ali OpenAI) prepiše Googlovo hitro različico, da zveni naravno (več spodaj). Z miško pojdi čez video in videl boš, koliko je že narejenega
 • Jezik izbereš enkrat; ostane tvoj priljubljeni za vse gumbe Prevedi
 • Samodejni način: vklopi podnapise v predvajalniku spletnega mesta in pojavijo se čez video že prevedeni, s kratkim obvestilom "Prevedeno v …" namesto pojavnega okna. Nove namestitve začnejo z vklopljenim načinom in prevajajo v jezik tvojega brskalnika
 • Če ima spletno mesto podnapise v tvojem jeziku (YouTube in pretočne storitve), imajo ti prednost; Google ali UI prevajata le, ko jih ni
+• Podnapisi, napisani z VELIKIMI ČRKAMI, se najprej spremenijo v običajne povedi, zato se prevod bere naravno
 • Podnapisi spletnega mesta so skriti, dokler so vklopljeni naši, in se vrnejo, takoj ko naše izklopiš
 • Kadar koli preklopi nazaj na izvirnik ali shrani prevod kot datoteko .srt
-• Jeziki: angleščina, arabščina, bengalščina, bolgarščina, češčina, danščina, estonščina, filipinščina, finščina, francoščina, grščina, hebrejščina, hindijščina, hrvaščina, indonezijščina, italijanščina, japonščina, katalonščina, kitajščina (poenostavljena in tradicionalna), korejščina, latvijščina, litovščina, madžarščina, malajščina, nemščina, nizozemščina, norveščina, perzijščina, poljščina, portugalščina, romunščina, ruščina, slovaščina, slovenščina, srbščina, španščina, švedščina, tajščina, turščina, ukrajinščina, vietnamščina
+• Jeziki: angleščina, arabščina, bengalščina, bolgarščina, češčina, danščina, estonščina, filipinščina, finščina, francoščina, grščina, hebrejščina, hindijščina, hrvaščina, indonezijščina, italijanščina, japonščina, katalonščina, kitajščina (poenostavljena in tradicionalna), korejščina, latvijščina, litovščina, madžarščina, malajščina, mongolščina, nemščina, nizozemščina, norveščina, perzijščina, poljščina, portugalščina, romunščina, ruščina, slovaščina, slovenščina, srbščina, španščina, švedščina, tajščina, turščina, ukrajinščina, vietnamščina
 
 NAJ ZVENI NARAVNO (NEOBVEZNO)
 Google Prevajalnik je hiter, a gre vrstico za vrstico, besedo za besedo. Klikni Izboljšaj in model UI prepiše podnapise z mislijo na celoten prizor, od mesta, kjer gledaš.
-• Brezplačno: Gemma, Googlov odprti model, teče na tvojem računalniku z Ollamo ali LM Studio, zato korak z UI ostane na tvojem računalniku. Potrebuješ dovolj zmogljiv računalnik in približno 8 GB prostora na disku.
-• Okno razširitve te vodi skozi vse: namesti Ollamo z ollama.com, nato z enim klikom prenesi Gemmo (potrebuje vsaj 16 GB RAM-a). Več o tem in o modelu, ki ga trenutno priporočamo: cleedek.com/subtitle-overlay/ai
+• Brezplačno: Gemma, Googlov odprti model, teče na tvojem računalniku z Ollamo ali LM Studio, zato korak z UI ostane na tvojem računalniku.
+• Okno razširitve te vodi skozi vse: namesti Ollamo z ollama.com, nato izberi velikost modela za svoj jezik in ga prenesi z enim klikom. Pri vsaki velikosti piše, kako velik je prenos (približno 3 do 8 GB) in koliko pomnilnika potrebuje (8 do 16 GB RAM-a). Več o modelih, ki jih trenutno priporočamo: cleedek.com/subtitle-overlay/ai
 • Ali uporabi svoj ključ API: Gemini (ima brezplačno raven), Claude ali OpenAI (plačljivo).
 • Preden začne, preleti celotno datoteko in si zapiše, kdo je kdo, da spol, načini ogovarjanja in imena ostanejo enaki od prve do zadnje vrstice.
 • Nikoli se ne zažene sam: brez tvojega klika nič ne teče in nič se ne porabi.
@@ -43,9 +44,8 @@ DELJENI PODNAPISI
 • Slaba kopija? "Prijavi težavo" > "Prevod je napačen" jo prijavi in po treh prijavah se skrije
 
 DVA JEZIKA HKRATI
-• Vklopi druge podnapise v katerem koli jeziku: angleščino zgoraj zase, vietnamščino spodaj za partnerja
-• Ali pa obdrži izvirnik ob prevodu, kar je odlično za učenje
-• Vsak komplet ima svojo razdaljo od roba
+• Skupaj: drugi podnapisi v katerem koli jeziku, angleščina zgoraj zate, vietnamščina spodaj za partnerja, vsak s svojo razdaljo od roba
+• NOVO, za učenje: izvirnik je tik nad ali pod prevodom, po želji manjši in v svoji pisavi, zato oči v hipu skačejo med njima
 • Majhna plošča čez video vklopi ali izklopi vsak jezik ob njegovi zastavi; drugi se premakne na običajno mesto
 
 NAJDE PODNAPISE, KI JIH SPLETNO MESTO NALOŽI
@@ -104,8 +104,8 @@ Alt + [ / ] sinhronizacija · Alt + Shift + [ / ] sinhronizacija za 1 s · Alt +
 V sistemih Windows in Linux: Alt + Enter celoten zaslon s podnapisi · Alt + , / Alt + . sinhronizacija za 1 s
 Vsako bližnjico lahko spremeniš ali izklopiš na zavihku Delovanje.
 
-VMESNIK V 42 JEZIKIH
-Angleščina, arabščina, bengalščina, bolgarščina, češčina, danščina, estonščina, filipinščina, finščina, francoščina, grščina, hebrejščina, hindijščina, hrvaščina, indonezijščina, italijanščina, japonščina, katalonščina, poenostavljena kitajščina, tradicionalna kitajščina, korejščina, latvijščina, litovščina, madžarščina, malajščina, nemščina, nizozemščina, norveščina, perzijščina, poljščina, portugalščina, romunščina, ruščina, slovaščina, slovenščina, srbščina, španščina, švedščina, tajščina, turščina, ukrajinščina in vietnamščina. Sledi tvojemu brskalniku, ali pa ga izberi na dnu okna razširitve.
+VMESNIK V 43 JEZIKIH
+Angleščina, arabščina, bengalščina, bolgarščina, češčina, danščina, estonščina, filipinščina, finščina, francoščina, grščina, hebrejščina, hindijščina, hrvaščina, indonezijščina, italijanščina, japonščina, katalonščina, poenostavljena kitajščina, tradicionalna kitajščina, korejščina, latvijščina, litovščina, madžarščina, malajščina, mongolščina, nemščina, nizozemščina, norveščina, perzijščina, poljščina, portugalščina, romunščina, ruščina, slovaščina, slovenščina, srbščina, španščina, švedščina, tajščina, turščina, ukrajinščina in vietnamščina. Sledi tvojemu brskalniku, ali pa ga izberi na dnu okna razširitve.
 
 ZA RADOVEDNE
 Zavihek "Subtitles" v orodjih DevTools navede vse datoteke s podnapisi, ki jih je stran naložila, in jih shrani kot .vtt ali .srt.

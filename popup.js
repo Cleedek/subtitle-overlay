@@ -12,7 +12,7 @@
 
   // ---------- tabs ----------
 
-  // Three tabs fixed at the top: Subtitles (load, translate, sync), Style, Behaviour.
+  // Three tabs fixed at the top: Subtitles (translate, sync, second subtitles, your own files and audio), Style, Controls.
   // The last one used is remembered, so the popup opens where you left it.
   const tabs = [...document.querySelectorAll('.tabbar [role=tab]')];
   let onStyleShown = () => {}; // set once the preview exists; it measures its width when shown
@@ -118,6 +118,8 @@
   }
   $('supportOpen').addEventListener('click', () => showSupport(true));
   $('supportBack').addEventListener('click', () => showSupport(false));
+  // The quiet line under the colors on "Theme & color": not an asking card, so no askLast.
+  $('prefsSupport').addEventListener('click', () => { document.body.classList.remove('prefs'); showSupport(true); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.body.classList.contains('support')) { e.preventDefault(); showSupport(false); }
   });
@@ -164,16 +166,25 @@
   const SNAP_TRANSLATE_ID = '';
 
   setupFeedback({ ext: 'subtitle-overlay', name: 'Subtitle Overlay', i18n: SubI18n });
-  setupPrefsView(['uiLang', 'uiTheme']);
+  setupPrefsView(['uiLang', 'uiTheme', 'uiAccent']);
   setupWhatsNew({ slug: 'subtitle-overlay', i18n: SubI18n }).catch(() => {});
 
   // A card in the footer, hidden for good once closed. Not shown when Snap Translate is
   // already installed: it answers a "hello" from another extension, and nothing else is asked.
+  // It counts as an asking card (at most one a month, SubSettings.askAllowed), comes only
+  // after 2 weeks of use, and has one day: after that it doesn't come back.
+  const SISTER_AFTER_DAYS = 14;
   (async () => {
-    const { sisterClosed } = await chrome.storage.local.get('sisterClosed');
-    if (sisterClosed) return;
+    const data = await chrome.storage.local.get(['sisterClosed', 'sisterShownAt', 'installedAt', 'askLast', 'supportAsk', 'supportAskAudio', 'rateAsk']);
+    if (data.sisterClosed) return;
+    const now = Date.now();
+    if (data.sisterShownAt && now - data.sisterShownAt >= SubSettings.ASK_GAP.sameMs) return; // its day is over
+    if (!data.sisterShownAt && (!data.installedAt || now - data.installedAt < SISTER_AFTER_DAYS * 864e5)) return;
+    if (!SubSettings.askAllowed(data, 'sister', now)) return;
     const installed = !!SNAP_TRANSLATE_ID && await chrome.runtime.sendMessage(SNAP_TRANSLATE_ID, { type: 'hello' }).then(Boolean, () => false);
-    if (!installed) $('sister').hidden = false;
+    if (installed) return;
+    $('sister').hidden = false;
+    chrome.storage.local.set({ sisterShownAt: data.sisterShownAt || now, askLast: SubSettings.askMark(data.askLast, 'sister', now) });
   })();
   $('sisterClose').addEventListener('click', () => {
     $('sister').hidden = true;
@@ -229,6 +240,7 @@
     if (frames === null) {
       $('status').textContent = t('This page can’t be used (browser pages, the Web Store and PDFs are off limits).');
       for (const id of ['pick', 'clear']) $(id).disabled = true;
+      $('loadSection').hidden = true;
       $('captured').replaceChildren();
       return;
     }
@@ -240,10 +252,12 @@
       : t('No video found yet. Start playing one, then reopen this.');
 
     $('loaded').hidden = !lf;
+    // The top section is about what's on this video: nothing loaded and one video, no section (and no empty line).
+    $('loadSection').hidden = !lf && vids.length < 2;
     $('clear').hidden = !lf;
     $('syncSection').hidden = !lf; // nothing on the video, nothing to sync
     renderRate(lf && lf.report.loaded);
-    $('pick').textContent = t(lf ? 'Load a different file' : 'Load subtitle file');
+    $('pickText').textContent = t(lf ? 'Load a different file' : 'Load subtitle file');
     if (lf) {
       const l = lf.report.loaded;
       $('loadedName').textContent = l.name;
@@ -1127,15 +1141,25 @@
     $('audioImproveOrig').checked = ai && orig;
     $('audioImproveMain').disabled = $('audioImproveOrig').disabled = !ai;
     $('audioSecond').checked = prefs.audioSecond !== false;
-    $('audioImproveHint').textContent = ai ? t('Fixes misheard words. The translation gets better too.')
-      : t('Turn on Improve with AI below to improve them with a model.');
+    // Off: one line above both switches says why they're grey and leads to the AI switch.
+    $('audioAiOff').hidden = ai;
+    $('audioImproveHint').hidden = !ai;
     const shown = prefs.audioSecond !== false ? t('{lang} + what was said', { lang }) : lang;
     const better = !ai ? t('Google only') : main && orig ? t('AI: both') : main ? t('AI: translation') : orig ? t('AI: what was said') : t('no AI');
     $('audioSummary').textContent = [shown, better, $('audioNotify').checked && t('notification')].filter(Boolean).join(' · ');
   }
+  // "Show where ›" under Subtitles from audio: up to "Improve with AI", which lights up for a moment.
+  $('audioAiGo').addEventListener('click', () => {
+    const row = $('translatorSetting');
+    row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    row.classList.remove('flash');
+    void row.offsetWidth; // restarts the animation on a second click
+    row.classList.add('flash');
+  });
   function renderTranslator() {
     showAudioImprove();
     $('aiOn').checked = translator !== 'google';
+    $('aiNoticesSetting').hidden = translator === 'google'; // Controls tab: nothing to say without an AI
     $('aiPicker').hidden = translator === 'google';
     for (const b of document.querySelectorAll('[data-translator]')) {
       // aria-checked for screen readers, aria-selected for the shared segmented style.
@@ -1376,15 +1400,18 @@
   // (content.js, the same rateAsk).
   const STORE_URL = 'https://chromewebstore.google.com/detail/subtitle-overlay/kfiihdconjdcclppmdhopeejkbmkkalo';
   const RATE_FIRST = 10, RATE_AGAIN = 25;
-  let { stats, rateAsk = {} } = await chrome.storage.local.get(['stats', 'rateAsk']);
+  let { stats, rateAsk = {}, askLast, supportAsk, supportAskAudio } = await chrome.storage.local.get(['stats', 'rateAsk', 'askLast', 'supportAsk', 'supportAskAudio']);
   let rateState = ''; // '' until it shows in this popup, then 'ask', 'thanks' or 'gone'
 
   function renderRate(l) {
     if (rateState === 'thanks' || rateState === 'gone') return;
-    const show = !!(l && l.translatedTo) && !rateAsk.done && !!stats && stats.videos >= (rateAsk.next || RATE_FIRST);
+    const show = !!(l && l.translatedTo) && !rateAsk.done && !!stats && stats.videos >= (rateAsk.next || RATE_FIRST)
+      && (rateState === 'ask' || SubSettings.askAllowed({ askLast, rateAsk, supportAsk, supportAskAudio }, 'rateAsk')); // one asking card a month
     $('rateCard').hidden = !show;
     if (!show || rateState) return;
     rateState = 'ask';
+    askLast = SubSettings.askMark(askLast, 'rateAsk');
+    chrome.storage.local.set({ askLast });
     $('rateCount').textContent = stats.videos;
     $('rateVideos').textContent = t('{n} videos translated', { n: stats.videos });
     $('rateLines').textContent = t('That’s {count} translated lines. Nice!', { n: stats.lines, count: stats.lines.toLocaleString(SubI18n.lang) });
@@ -1395,6 +1422,7 @@
     if (area !== 'local') return;
     // The card over the video (content.js) keeps its pages here and ends this one too.
     if (changes.rateAsk) rateAsk = changes.rateAsk.newValue || {};
+    if (changes.askLast) askLast = changes.askLast.newValue;
     if (!changes.stats && !changes.rateAsk) return;
     if (changes.stats) stats = changes.stats.newValue;
     const lf = loadedFrame();
@@ -1780,7 +1808,9 @@
       let value = c.type === 'checkbox' ? c.checked : c.value;
       if (c.type === 'range' || c.type === 'number' || key === 'weight') value = Number(value);
       if (c.type === 'number' && c.value === '') return;
-      queueSave({ [key]: c.type === 'number' || c.type === 'range' ? SubSettings.clamp(key, value) : value });
+      // Sound labels are what captions for the deaf are for: turning this on shows them.
+      if (key === 'forDeaf' && value) queueSave({ forDeaf: true, hideSounds: false });
+      else queueSave({ [key]: c.type === 'number' || c.type === 'range' ? SubSettings.clamp(key, value) : value });
     });
   }
 
@@ -1815,16 +1845,14 @@
   for (const b of $('dualMode').querySelectorAll('button')) {
     b.addEventListener('click', () => queueSave(b.dataset.mode === 'off' ? { dual: false } : { dual: true, dualLayout: b.dataset.mode }));
   }
-  // "Subtitles ›" in Style: back to the Subtitles tab, where "Their look" opens and lights up for a moment.
-  $('dualLookLink').addEventListener('click', () => {
-    showTab($('tabSubs'));
-    const fold = $('dualDetails');
-    fold.open = true;
-    fold.scrollIntoView({ block: 'start' }); // at once: switching tabs is a jump anyway
-    fold.classList.remove('flash');
-    void fold.offsetWidth; // restarts the animation on a second click
-    fold.classList.add('flash');
-  });
+  // "Their look" is in two places: under the switch (Subtitles) and with the rest of the look (Style).
+  // There is one set of controls; it moves into whichever fold is opened, and into the one on
+  // the tab you switch to if that one is open. Only one tab shows at a time.
+  const dualBody = $('dualDetails').querySelector('.dual-body');
+  const dualFolds = [$('dualDetails'), $('dualDetailsStyle')];
+  const holdDualBody = (fold) => { if (fold.open && dualBody.parentNode !== fold) fold.append(dualBody); };
+  for (const fold of dualFolds) fold.addEventListener('toggle', () => holdDualBody(fold));
+  for (const b of tabs) b.addEventListener('click', () => dualFolds.forEach((f) => f.closest('.panel').classList.contains('active') && holdDualBody(f)));
   for (const b of $('dualAbove').querySelectorAll('button')) {
     b.addEventListener('click', () => queueSave({ dualAbove: b.dataset.above === '1' }));
   }
@@ -2346,6 +2374,10 @@
 
   $('uiTheme').value = SubTheme.get();
   $('uiTheme').addEventListener('change', () => SubTheme.set($('uiTheme').value));
+  $('uiAccent').value = SubTheme.getAccent();
+  $('uiAccent').addEventListener('change', () => SubTheme.setAccent($('uiAccent').value));
+  // Redraws the footer summary, and copies the color to chrome.storage for the cards on the video.
+  $('uiAccent').dispatchEvent(new Event('change'));
 
   // ---------- interface language ----------
 

@@ -136,7 +136,7 @@ a.job-name:hover { text-decoration: underline; }
 .tab-foot { margin: 4px 2px 0; padding: 8px 6px 4px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--faint); }
 
 @media (prefers-reduced-motion: reduce) {
-  .job.running .job-bar::after { animation: none; display: none; }
+  .job.running .job-bar::after, .job.running .step-bar.now::after { animation: none; display: none; }
   .tab-menu:popover-open { animation: none; }
 }
 @media (max-width: 520px) {
@@ -171,7 +171,17 @@ a.job-name:hover { text-decoration: underline; }
 .speech.talk i b { background: var(--success); }
 .removed.flash { animation: flash 1.6s var(--ease); }
 @keyframes flash { 0%, 40% { background: var(--accent-tint); } 100% { background: transparent; } }
-/* Why a long file takes a while, under a running job. */
-.job-why { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.4; }
-/* How long a running job still takes. */
-.job-eta { margin: 4px 0 0; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+/* A model job's bar, split into its steps, each named under its part; the time left at the right end. */
+.job-steps { display: grid; column-gap: 4px; row-gap: 7px; margin: 10px 0 4px; }
+.step-bar { position: relative; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.step-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s var(--ease); }
+.job.running .step-bar.now::after {
+  content: ""; position: absolute; inset: 0; width: 30%;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  animation: sweep 1.6s var(--ease) infinite;
+}
+.step-label { min-width: 0; font-size: 12.5px; line-height: 1.35; color: var(--faint); font-variant-numeric: tabular-nums; cursor: default; }
+.step-label.now { color: var(--text); }
+.step-label[title] { cursor: help; }
+.step-label:last-child { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
+.step-eta { margin-left: auto; color: var(--muted); white-space: nowrap; }

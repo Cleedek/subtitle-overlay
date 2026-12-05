@@ -36,7 +36,7 @@ Když se změní soubory ve složce, otevři znovu `arc://extensions` (nebo `chr
 
 **YouTube:** zapni v přehrávači YouTube titulky (tlačítko CC). Rozšíření si je vezme ve chvíli, kdy je stáhne přehrávač, a nabídne je stejně jako jinde: karta s Download .srt / Show over video / Translate, v automatickém režimu rovnou přeložené. Funguje i s automaticky generovanými titulky (překlad je u nich slabší, protože YouTube je dělí na kousky vět). YouTube nechává starý řádek na obrazovce, i když už naskočil nový; rozšíření proto vždy ukáže jen ten aktuální, takže se nikdy nesejdou 4 řádky. Titulky YouTube se při zobrazení našich schovají.
 
-**Zvukové popisky:** v Style › Behaviour je přepínač **Hide sound labels** (zapnutý). Schová [Music] / [hudba], popisky velkými písmeny jako (LAUGHS), řádky jen s notami ♪ a značky >>, kterými YouTube označuje změnu mluvčího. Neslyšícím ty popisky pomáhají, proto jdou vypnout. Stahované .srt zůstávají celé.
+**Zvukové popisky:** na záložce Controls je přepínač **Hide sound labels** (zapnutý). Schová [Music] / [hudba], popisky velkými písmeny jako (LAUGHS), řádky jen s notami ♪ a značky >>, kterými YouTube označuje změnu mluvčího. Neslyšícím ty popisky pomáhají, proto jdou vypnout. Stahované .srt zůstávají celé.
 
 **Tlačítko CC na YouTube:** když běží titulky z YouTube a v přehrávači YouTube vypneš CC, naše titulky zmizí; zapnutím se vrátí. U vlastního souboru tlačítko nic nedělá.
 
@@ -89,7 +89,7 @@ Když se změní soubory ve složce, otevři znovu `arc://extensions` (nebo `chr
 
 **Rozmazané pozadí:** Style › Background box › **Blur** rozmaže video pod textem. Funguje i s průhledností krabičky 0 %, pak je to jen "matné sklo".
 
-**Kliknutím zkopírovat:** klikni na řádek titulků na videu a jeho text se zkopíruje (přepínač Style › Behaviour › Click to copy, zapnutý). Kliknutí na text pak video nepozastaví; kliknutí jinam na video funguje normálně.
+**Kliknutím zkopírovat:** klikni na řádek titulků na videu a jeho text se zkopíruje (přepínač Controls › Click to copy, zapnutý). Kliknutí na text pak video nepozastaví; kliknutí jinam na video funguje normálně.
 
 **Zopakovat větu:** Option + R vrátí video na začátek aktuálního řádku a pustí ho znovu. Když řádek právě začal (do 0,8 s) nebo je zrovna mezera mezi řádky, zopakuje ten předchozí, tedy ten, co jsi právě slyšel. Na webech, které nedovolí přetáčet, to nepůjde.
 
@@ -113,7 +113,7 @@ Když se změní soubory ve složce, otevři znovu `arc://extensions` (nebo `chr
 | Fullscreen s titulky | Option + F |
 | Zopakovat aktuální řádek | Option + R |
 
-Každou zkratku změníš v popupu na záložce **Behaviour** › **Keyboard shortcuts**: klikni na klávesy u řádku a stiskni nové (Esc zruší, Backspace zkratku vypne, ↺ vrátí původní, **Reset all shortcuts** vrátí všechny). Klávesy, které už používá jiná zkratka rozšíření, nepřijme. Jde i samotná klávesa bez Option, jen pak přebije zkratku webu na stejné klávese.
+Každou zkratku změníš v popupu na záložce **Controls** › **Keyboard shortcuts**: klikni na klávesy u řádku a stiskni nové (Esc zruší, Backspace zkratku vypne, ↺ vrátí původní, **Reset all shortcuts** vrátí všechny). Klávesy, které už používá jiná zkratka rozšíření, nepřijme. Jde i samotná klávesa bez Option, jen pak přebije zkratku webu na stejné klávese.
 
 Klávesy jsou podle fyzické polohy (na české klávesnici jsou [ a ] klávesy vpravo vedle P, tedy ú a ).
 

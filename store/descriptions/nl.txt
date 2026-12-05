@@ -4,32 +4,33 @@ Subtitle Overlay toont ondertitels over de videospeler van elke website, ook op 
 
 ★ DE HOOGTEPUNTEN
 ★ Elke site, elke video: ondertitels over de speler, in een venster of op volledig scherm, altijd synchroon
-★ Vertaal met één klik naar 42 talen, of helemaal automatisch zodra je de ondertitels aanzet in de speler van de site
-★ NIEUW: helemaal geen ondertitels? Een gratis spraakmodel op je computer schrijft op wat er gezegd wordt, en daarna wordt het naar jouw taal vertaald (bèta)
+★ Vertaal met één klik naar 43 talen, of helemaal automatisch zodra je de ondertitels aanzet in de speler van de site
+★ Helemaal geen ondertitels? Een gratis spraakmodel op je computer schrijft op wat er gezegd wordt, en daarna wordt het naar jouw taal vertaald (bèta)
 ★ Gedeelde ondertitels: heeft iemand dezelfde ondertitels al met AI verbeterd, dan krijg je meteen die versie, en of je de jouwe deelt, bepaal je zelf
 ★ Laat de vertaling natuurlijk klinken met AI, gratis op je eigen computer (Gemma) of met je eigen sleutel voor Gemini, Claude of OpenAI
 ★ Heeft de site al ondertitels in jouw taal, dan krijg je die, en er wordt alleen vertaald als die er niet zijn
-★ Twee talen tegelijk: één bovenaan, één onderaan, om samen te kijken of een taal te leren
+★ Twee talen tegelijk: één bovenaan en één onderaan om samen te kijken, of NIEUW: vlak onder elkaar om een taal te leren
 ★ Vindt de ondertitels die de pagina laadt, ook op YouTube, dus een bestand heb je zelden nodig
 ★ Jouw stijl: ruim 1.800 Google Fonts, omlijning, schaduw, achtergrondvak, grootte en positie
 ★ Gratis en open source: geen advertenties, geen account, geen tracking, en elke regel code is openbaar
 
 ━━━━━━━━━━━━━━━━━━━━
 
-VERTAAL NAAR 42 TALEN
+VERTAAL NAAR 43 TALEN
 • Eén klik vertaalt de geladen ondertitels met Google Translate, direct in de extensie
 • Optioneel: klik op Verbeteren en AI (Gemma op je computer, of Gemini, Claude of OpenAI) herschrijft de snelle versie van Google zodat die natuurlijk klinkt (meer hieronder). Beweeg de muis over de video om te zien hoe ver het al is
 • Kies je taal één keer; die blijft je favoriet voor elke knop Vertalen
 • Automatische modus: zet de ondertitels aan in de speler van de site en ze verschijnen al vertaald over de video, met een korte melding "Vertaald naar …" in plaats van een pop-upvenster. Bij nieuwe installaties staat deze modus aan en wordt er vertaald naar de taal van je browser
 • Heeft de site ondertitels in jouw taal (YouTube en streamingdiensten), dan komen die eerst; Google of AI vertaalt alleen als die er niet zijn
+• Ondertitels in HOOFDLETTERS worden eerst omgezet naar gewone zinnen, zodat de vertaling natuurlijk leest
 • De eigen ondertitels van de site worden verborgen zolang de onze aan staan, en komen terug zodra je de onze uitzet
 • Schakel op elk moment terug naar het origineel, of sla de vertaling op als .srt-bestand
-• Talen: Arabisch, Bengaals, Bulgaars, Catalaans, Chinees (vereenvoudigd en traditioneel), Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees, Zweeds
+• Talen: Arabisch, Bengaals, Bulgaars, Catalaans, Chinees (vereenvoudigd en traditioneel), Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Mongools, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees, Zweeds
 
 NATUURLIJKE VERTALING MET AI (OPTIONEEL)
 Google Translate is snel, maar werkt regel voor regel, woord voor woord. Klik op Verbeteren en een AI-model herschrijft de ondertitels met de hele scène in gedachten, vanaf het punt waar je kijkt.
-• Gratis: Gemma, het open model van Google, draait op je eigen computer met Ollama of LM Studio, dus de AI-stap blijft op je computer. Je hebt een vrij krachtige computer nodig en ongeveer 8 GB schijfruimte.
-• De pop-up helpt je stap voor stap: installeer Ollama via ollama.com en download Gemma met één klik (vraagt minstens 16 GB RAM). Meer daarover en het model dat we nu aanraden (in het Engels): cleedek.com/subtitle-overlay/ai
+• Gratis: Gemma, het open model van Google, draait op je eigen computer met Ollama of LM Studio, dus de AI-stap blijft op je computer.
+• De pop-up helpt je stap voor stap: installeer Ollama via ollama.com, kies dan een modelgrootte voor jouw taal en download die met één klik. Bij elke grootte zie je hoe groot de download is (ongeveer 3 tot 8 GB) en hoeveel geheugen nodig is (8 tot 16 GB RAM). Meer over de modellen die we nu aanraden (in het Engels): cleedek.com/subtitle-overlay/ai
 • Of gebruik je eigen API-sleutel: Gemini (heeft een gratis versie), Claude of OpenAI (betaald).
 • Voordat het begint, leest het het hele bestand door en noteert het wie wie is, zodat geslacht, aanspreekvormen en namen gelijk blijven van de eerste tot de laatste regel.
 • Het start nooit vanzelf: zonder jouw klik draait er niets en betaal je niets.
@@ -43,9 +44,8 @@ GEDEELDE ONDERTITELS
 • Een slechte kopie? "Probleem melden" > "Vertaling klopt niet" meldt die, en na drie meldingen wordt hij verborgen
 
 TWEE TALEN TEGELIJK
-• Zet tweede ondertitels aan in elke taal: Engels bovenaan voor jou, Vietnamees onderaan voor je partner
-• Of houd het origineel naast de vertaling, ideaal om een taal te leren
-• Elke set heeft zijn eigen afstand tot de rand
+• Samen: tweede ondertitels in elke taal, Engels bovenaan voor jou, Vietnamees onderaan voor je partner, elk met een eigen afstand tot de rand
+• NIEUW, om te leren: het origineel staat vlak boven of onder de vertaling, kleiner als je wilt en in een eigen lettertype, zodat je ogen in een oogwenk heen en weer springen
 • Een klein paneel over de video zet elke taal aan of uit, naast de bijbehorende vlag; de andere schuift naar de gewone plek
 
 VINDT DE ONDERTITELS DIE EEN SITE LAADT
@@ -104,8 +104,8 @@ Alt + [ / ] synchroniseren · Alt + Shift + [ / ] synchroniseren per 1 s · Alt 
 Op Windows en Linux: Alt + Enter volledig scherm met ondertitels · Alt + , / Alt + . synchroniseren per 1 s
 Elke sneltoets kun je wijzigen of uitzetten op het tabblad Gedrag.
 
-INTERFACE IN 42 TALEN
-Arabisch, Bengaals, Bulgaars, Catalaans, Vereenvoudigd Chinees, Traditioneel Chinees, Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees en Zweeds. De taal volgt je browser, of kies er zelf een onderaan de pop-up.
+INTERFACE IN 43 TALEN
+Arabisch, Bengaals, Bulgaars, Catalaans, Vereenvoudigd Chinees, Traditioneel Chinees, Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Mongools, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees en Zweeds. De taal volgt je browser, of kies er zelf een onderaan de pop-up.
 
 VOOR KNUTSELAARS
 Een tabblad "Subtitles" in DevTools toont elk ondertitelbestand dat de pagina heeft geladen en slaat het op als .vtt of .srt.

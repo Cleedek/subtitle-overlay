@@ -307,8 +307,13 @@
   const timed = (job, ms) => { job.msPer = job.msPer ? Math.round(job.msPer * 0.7 + ms * 0.3) : ms; };
   // What reading a whole file took each model last time: { model: ms }.
   const NOTES_MS = 'aiNotesMs';
-  // From this many lines on, a running job says why it takes a while.
-  const LONG_LINES = 300;
+  // A model job's steps on the queue page: how wide each part of the bar is
+  // (not their real length: reading would be a sliver), its name, and why it's there.
+  const STEPS = {
+    clean: { w: 2, name: 'Fixing the transcript', why: 'Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.' },
+    notes: { w: 2, name: 'Reading all the lines first', why: 'Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.' },
+    translate: { w: 3, name: 'Translating', why: '' },
+  };
 
   const outName = (job) => job.name.replace(SubLib.SUB_FILE, '') + '.' + job.lang + '.srt';
   // A line left empty (nothing heard, or the model gave nothing) would only flash an empty box.
@@ -963,6 +968,38 @@
     return c;
   }
 
+  // ▬▬ ▬▬▬▬ with "✓ Reading all the lines first" | "Translating · 128 / 460 lines   About 12 min left" under it.
+  function stepsBar(job, prog, lines) {
+    const box = el('div', 'job-steps');
+    box.style.gridTemplateColumns = job.plan.map((p) => STEPS[p].w + 'fr').join(' ');
+    const now = prog.step - 1;
+    const bars = [], labels = [];
+    job.plan.forEach((p, i) => {
+      const when = i < now ? 'done' : i === now ? 'now' : 'next';
+      const bar = el('div', 'step-bar ' + when);
+      const fill = el('span');
+      // Reading runs on how long it took this model last time; the others on lines done.
+      const part = when === 'done' ? 1 : when === 'next' ? 0
+        : p === 'notes' ? prog.reading || 0 : (p === 'clean' ? cleanDone(job) : linesDone(job)) / job.lines.length;
+      fill.style.width = Math.floor(part * 100) + '%';
+      bar.append(fill);
+      bars.push(bar);
+      const label = el('div', 'step-label ' + when, (when === 'done' ? '✓ ' : '') + t(STEPS[p].name) + (when === 'now' && p !== 'notes' ? ' · ' + lines.replace(/ /g, '\u00a0') : ''));
+      if (STEPS[p].why) label.title = t(STEPS[p].why);
+      labels.push(label);
+    });
+    // The time left sits at the right end, under the last part of the bar.
+    const eta = SubSettings.etaText(prog, t);
+    if (eta) {
+      const last = labels[labels.length - 1];
+      const name = el('span', '', last.textContent);
+      last.textContent = '';
+      last.append(name, el('span', 'step-eta', eta));
+    }
+    box.append(...bars, ...labels);
+    return box;
+  }
+
   function jobRow(job) {
     const li = el('li', 'job ' + job.status);
     li.dataset.id = job.id;
@@ -985,8 +1022,9 @@
     // Reading the whole file: the bar runs on how long it took this model last time.
     fill.style.width = Math.floor((prog && prog.reading != null ? prog.reading : n / total) * 100) + '%';
     bar.append(fill);
-
     const lines = n + ' / ' + t('{n} lines', { n: total });
+    const steps = prog && prog.steps > 1 ? stepsBar(job, prog, lines) : null;
+
     const note = job.status === 'done' ? t('Done') + ' · ' + t('{n} lines', { n: total }) + (job.model ? ' · ' + job.model : '')
       : job.status === 'error' ? t('Stopped') + ': ' + job.error
         : job.status === 'running' ? (job.retry ? t('Didn’t work, trying again soon: {error}', { error: job.retry })
@@ -1019,13 +1057,8 @@
         foot.append(order);
       }
     }
-    li.append(head, bar, foot);
-    const eta = SubSettings.etaText(prog, t);
-    if (eta) li.append(el('p', 'job-eta', eta));
-    // A long file with a model: why it takes a while.
-    if (job.status === 'running' && job.phase && total >= LONG_LINES) li.append(el('p', 'job-why', t(job.audio && job.phase === 'clean'
-      ? 'Long subtitles take a while: the model first fixes misheard words in every line, then reads them all and translates them 30 at a time.'
-      : 'Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.')));
+    // A model job runs in steps: the bar is split into them, each named under its part.
+    if (steps) li.append(head, steps); else li.append(head, bar, foot);
     if (job.status === 'done' && job.audio) {
       const removed = removedBlock(job.id, job.heard, jobOps(job));
       if (removed) li.append(removed);
@@ -1034,7 +1067,7 @@
     if (job.page) {
       const from = el('div', 'saved-meta', siteName(job.page));
       from.title = job.page;
-      li.insertBefore(from, bar);
+      li.insertBefore(from, steps || bar);
     }
     return li;
   }

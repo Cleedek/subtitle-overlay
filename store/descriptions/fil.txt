@@ -4,32 +4,33 @@ Ipinapakita ng Subtitle Overlay ang subtitles sa ibabaw ng video player ng kahit
 
 ★ ANG MGA TAMPOK
 ★ Kahit anong site, kahit anong video: subtitles sa ibabaw ng player, sa window man o fullscreen, laging naka-sync
-★ Isalin sa 42 wika sa isang click, o kusang-kusa agad pagka-on mo ng subtitles sa player ng site
-★ BAGO: walang subtitle kahit isa? Isinusulat ng libreng speech model sa computer mo ang sinasabi, saka ito isinasalin sa wika mo (beta)
+★ Isalin sa 43 wika sa isang click, o kusang-kusa agad pagka-on mo ng subtitles sa player ng site
+★ Walang subtitle kahit isa? Isinusulat ng libreng speech model sa computer mo ang sinasabi, saka ito isinasalin sa wika mo (beta)
 ★ Ibinahaging subtitles: kung may nakapagpahusay na ng parehong subtitles gamit ang AI, makukuha mo agad ang bersyon niya, at ikaw ang magpapasya kung ibabahagi mo ang sa iyo
 ★ Gawing natural ang salin gamit ang AI, libre sa sarili mong computer (Gemma) o gamit ang sarili mong Gemini, Claude o OpenAI key
 ★ Kung may subtitles na ang site sa wika mo, iyon ang makukuha mo, at magsasalin lang kapag wala
-★ Dalawang wika nang sabay: isa sa itaas, isa sa ibaba, para sa sabayang panonood o pag-aaral ng wika
+★ Dalawang wika nang sabay: isa sa itaas at isa sa ibaba para sa sabayang panonood, o BAGO: magkapatong nang magkadikit para sa pag-aaral ng wika
 ★ Hinahanap ang subtitles na nilo-load ng page, kasama ang YouTube, kaya bihira kang mangailangan ng file
 ★ Ang istilo mo: 1,800+ Google Fonts, outline, anino, background box, laki at posisyon
 ★ Libre at open source: walang ads, walang account, walang tracking, at pampubliko ang bawat linya ng code
 
 ━━━━━━━━━━━━━━━━━━━━
 
-ISALIN SA 42 WIKA
+ISALIN SA 43 WIKA
 • Isang click lang, isinasalin na ang na-load na subtitles gamit ang Google Translate, mismo sa extension
 • Opsyonal: i-click ang Pahusayin at isusulat muli ng AI (Gemma sa computer mo, o Gemini, Claude o OpenAI) ang mabilis na bersyon ng Google para maging natural ito (higit pa sa ibaba). Itapat ang mouse sa video para makita kung gaano na kalayo ang natapos
 • Piliin ang wika mo nang isang beses; mananatili itong paborito mo para sa bawat Isalin na button
 • Awtomatikong mode: i-on ang subtitles sa player ng site at lalabas ang mga ito sa ibabaw ng video na naisalin na, na may maikling paalalang "Naisalin sa …" sa halip na pop-up. Naka-on ito sa mga bagong install at isinasalin sa wika ng browser mo
 • Kung may subtitles ang site sa wika mo (YouTube at mga streaming service), iyon ang mauuna; magsasalin lang ang Google o AI kapag wala
+• Ang subtitles na nakasulat sa MALALAKING TITIK ay ginagawa munang normal na mga pangungusap, para natural basahin ang salin
 • Nakatago ang sariling subtitles ng site habang naka-on ang sa amin, at babalik agad kapag pinatay mo ang sa amin
 • Bumalik sa orihinal kahit kailan, o i-save ang salin bilang .srt file
-• Mga wika: Aleman, Arabe, Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Espanyol, Estonian, Filipino, Finnish, Griyego, Hapones, Hebrew, Hindi, Hungarian, Indonesian, Ingles, Italyano, Koreano, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuges, Pranses, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Thai, Tsino (Pinasimple at Tradisyonal), Turkish, Ukrainian, Vietnamese
+• Mga wika: Aleman, Arabe, Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Espanyol, Estonian, Filipino, Finnish, Griyego, Hapones, Hebrew, Hindi, Hungarian, Indonesian, Ingles, Italyano, Koreano, Latvian, Lithuanian, Malay, Mongolian, Norwegian, Persian, Polish, Portuges, Pranses, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Thai, Tsino (Pinasimple at Tradisyonal), Turkish, Ukrainian, Vietnamese
 
 GAWING NATURAL ANG SALIN (OPSYONAL)
 Mabilis ang Google Translate, pero linya kada linya at salita kada salita ito kung magsalin. I-click ang Pahusayin at isusulat muli ng isang AI model ang subtitles nang isinasaalang-alang ang buong eksena, simula sa bahaging pinapanood mo.
-• Libre: ang Gemma, ang open model ng Google, ay tumatakbo sa sarili mong computer gamit ang Ollama o LM Studio, kaya nananatili sa computer mo ang hakbang ng AI. Kailangan mo ng medyo malakas na computer at mga 8 GB na disk space.
-• Gagabayan ka ng popup: i-install ang Ollama mula sa ollama.com, saka i-download ang Gemma sa isang click (kailangan ng hindi bababa sa 16 GB na RAM). Higit pa tungkol dito at ang model na inirerekomenda namin ngayon (sa Ingles): cleedek.com/subtitle-overlay/ai
+• Libre: ang Gemma, ang open model ng Google, ay tumatakbo sa sarili mong computer gamit ang Ollama o LM Studio, kaya nananatili sa computer mo ang hakbang ng AI.
+• Gagabayan ka ng popup: i-install ang Ollama mula sa ollama.com, saka pumili ng laki ng model para sa wika mo at i-download ito sa isang click. Ipinapakita ng bawat laki kung gaano kalaki ang download (mga 3 hanggang 8 GB) at gaano karaming memory ang kailangan nito (8 hanggang 16 GB na RAM). Higit pa tungkol sa mga model na inirerekomenda namin ngayon (sa Ingles): cleedek.com/subtitle-overlay/ai
 • O gamitin ang sarili mong API key: Gemini (may libreng tier), Claude o OpenAI (may bayad).
 • Bago magsimula, mabilis nitong binabasa ang buong file at itinatala kung sino ang sino, kaya pareho ang kasarian, paraan ng pagtawag at mga pangalan mula unang linya hanggang huli.
 • Hindi ito kailanman kusang nagsisimula: walang tumatakbo at walang nagagastos hangga't hindi ka nagki-click.
@@ -43,9 +44,8 @@ IBINAHAGING SUBTITLES
 • Pangit ang kopya? Iuulat ito ng "Mag-ulat ng problema" > "Mali ang pagsasalin", at itinatago ito pagkatapos ng tatlong ulat
 
 DALAWANG WIKA NANG SABAY
-• I-on ang pangalawang subtitles sa kahit anong wika: Ingles sa itaas para sa iyo, Vietnamese sa ibaba para sa partner mo
-• O panatilihin ang orihinal katabi ng salin, na magandang paraan para matuto
-• May sariling layo mula sa gilid ang bawat set
+• Magkasama: pangalawang subtitles sa kahit anong wika, Ingles sa itaas para sa iyo, Vietnamese sa ibaba para sa partner mo, may sariling layo mula sa gilid ang bawat isa
+• BAGO, para sa pag-aaral: nasa mismong itaas o ibaba ng salin ang orihinal, mas maliit kung gusto mo at may sariling font, kaya mabilis lumipat ang mata mo sa pagitan nila
 • Isang maliit na panel sa ibabaw ng video ang nag-o-on o nag-o-off sa bawat wika, katabi ng watawat nito; lilipat ang isa pa sa karaniwang puwesto
 
 HINAHANAP ANG SUBTITLES NA NILO-LOAD NG SITE
@@ -104,8 +104,8 @@ Alt + [ / ] sync · Alt + Shift + [ / ] sync nang tig-1 s · Alt + 0 i-reset ang
 Sa Windows at Linux: Alt + Enter full screen na may subtitle · Alt + , / Alt + . sync nang 1 s
 Puwedeng baguhin o i-off ang bawat shortcut sa tab na Gawi.
 
-INTERFACE SA 42 WIKA
-Aleman, Arabe, Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Espanyol, Estonian, Filipino, Finnish, Griyego, Hapones, Hebrew, Hindi, Hungarian, Indonesian, Ingles, Italyano, Koreano, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuges, Pranses, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Thai, Pinasimpleng Tsino, Tradisyonal na Tsino, Turkish, Ukrainian at Vietnamese. Sinusunod nito ang browser mo, o pumili ng wika sa ibaba ng popup.
+INTERFACE SA 43 WIKA
+Aleman, Arabe, Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Espanyol, Estonian, Filipino, Finnish, Griyego, Hapones, Hebrew, Hindi, Hungarian, Indonesian, Ingles, Italyano, Koreano, Latvian, Lithuanian, Malay, Mongolian, Norwegian, Persian, Polish, Portuges, Pranses, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Thai, Pinasimpleng Tsino, Tradisyonal na Tsino, Turkish, Ukrainian at Vietnamese. Sinusunod nito ang browser mo, o pumili ng wika sa ibaba ng popup.
 
 PARA SA MGA MAHILIG MAGKALIKOT
 Isang tab na "Subtitles" sa DevTools ang naglilista ng bawat subtitle file na na-load ng page at sine-save ito bilang .vtt o .srt.

@@ -4,32 +4,33 @@ Subtitle Overlay wyświetla napisy nad odtwarzaczem wideo na dowolnej stronie, t
 
 ★ NAJWAŻNIEJSZE
 ★ Dowolna strona, dowolne wideo: napisy nad odtwarzaczem, w oknie i na pełnym ekranie, zawsze zsynchronizowane
-★ Tłumaczenie na 42 języki jednym kliknięciem albo w pełni automatycznie, gdy tylko włączysz napisy w odtwarzaczu strony
-★ NOWOŚĆ: film w ogóle bez napisów? Darmowy model mowy na twoim komputerze zapisuje, co pada, a potem jest to tłumaczone na twój język (beta)
+★ Tłumaczenie na 43 języki jednym kliknięciem albo w pełni automatycznie, gdy tylko włączysz napisy w odtwarzaczu strony
+★ Film w ogóle bez napisów? Darmowy model mowy na twoim komputerze zapisuje, co pada, a potem jest to tłumaczone na twój język (beta)
 ★ Udostępnione napisy: jeśli ktoś już ulepszył te same napisy za pomocą AI, od razu dostajesz jego wersję, a to, czy udostępnisz swoje, zależy od ciebie
 ★ AI sprawia, że tłumaczenie brzmi naturalnie, za darmo na twoim komputerze (Gemma) albo z własnym kluczem Gemini, Claude lub OpenAI
 ★ Jeśli strona ma już napisy w twoim języku, dostajesz właśnie je, a tłumaczenie wkracza tylko wtedy, gdy ich brak
-★ Dwa języki naraz: jeden u góry, drugi na dole, do wspólnego oglądania albo nauki języka
+★ Dwa języki naraz: jeden u góry, drugi na dole do wspólnego oglądania, albo NOWOŚĆ: tuż jeden pod drugim do nauki języka
 ★ Znajduje napisy, które wczytuje strona, także na YouTube, więc plik rzadko jest w ogóle potrzebny
 ★ Twój styl: ponad 1800 czcionek Google Fonts, obrys, cień, tło, rozmiar i położenie
 ★ Za darmo i open source: bez reklam, bez konta, bez śledzenia, a każda linijka kodu jest publiczna
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TŁUMACZENIE NA 42 JĘZYKI
+TŁUMACZENIE NA 43 JĘZYKI
 • Jedno kliknięcie tłumaczy wczytane napisy przez Google Translate, bezpośrednio w rozszerzeniu
 • Opcjonalnie: kliknij Ulepsz, a AI (Gemma na twoim komputerze albo Gemini, Claude lub OpenAI) przepisze szybką wersję od Google tak, by brzmiała naturalnie (więcej niżej). Najedź myszą na wideo, by zobaczyć, ile już gotowe
 • Wybierasz język raz i zostaje ulubionym dla każdego przycisku Przetłumacz
 • Tryb automatyczny: włącz napisy w odtwarzaczu strony, a pojawią się nad wideo od razu przetłumaczone, z krótką informacją "Przetłumaczono: …" zamiast wyskakującego okna. Po nowej instalacji jest włączony i tłumaczy na język twojej przeglądarki
 • Jeśli strona ma napisy w twoim języku (YouTube i serwisy streamingowe), mają pierwszeństwo; Google lub AI tłumaczą tylko wtedy, gdy ich brak
+• Napisy zapisane WIELKIMI LITERAMI są najpierw zamieniane na zwykłe zdania, więc tłumaczenie brzmi naturalnie
 • Oryginalne napisy strony są ukryte, dopóki działają nasze, i wracają, gdy tylko wyłączysz nasze
 • W każdej chwili wrócisz do oryginału albo zapiszesz tłumaczenie jako plik .srt
-• Języki: angielski, arabski, bengalski, bułgarski, chiński (uproszczony i tradycyjny), chorwacki, czeski, duński, estoński, filipiński, fiński, francuski, grecki, hebrajski, hindi, hiszpański, indonezyjski, japoński, kataloński, koreański, litewski, łotewski, malajski, niderlandzki, niemiecki, norweski, perski, polski, portugalski, rosyjski, rumuński, serbski, słowacki, słoweński, szwedzki, tajski, turecki, ukraiński, węgierski, wietnamski, włoski
+• Języki: angielski, arabski, bengalski, bułgarski, chiński (uproszczony i tradycyjny), chorwacki, czeski, duński, estoński, filipiński, fiński, francuski, grecki, hebrajski, hindi, hiszpański, indonezyjski, japoński, kataloński, koreański, litewski, łotewski, malajski, mongolski, niderlandzki, niemiecki, norweski, perski, polski, portugalski, rosyjski, rumuński, serbski, słowacki, słoweński, szwedzki, tajski, turecki, ukraiński, węgierski, wietnamski, włoski
 
 NATURALNE TŁUMACZENIE Z AI (OPCJONALNIE)
 Google Translate jest szybki, ale tłumaczy linijka po linijce, słowo w słowo. Kliknij Ulepsz, a model AI przepisze napisy z myślą o całej scenie, zaczynając od miejsca, które właśnie oglądasz.
-• Za darmo: Gemma, otwarty model Google, działa na twoim komputerze przez Ollamę lub LM Studio, więc etap AI nie opuszcza twojego komputera. Potrzebujesz dość mocnego komputera i około 8 GB miejsca na dysku.
-• Okno rozszerzenia przeprowadzi cię przez konfigurację: zainstaluj Ollamę z ollama.com i pobierz Gemmę jednym kliknięciem (potrzeba co najmniej 16 GB RAM). Więcej o tym i model, który teraz polecamy (po angielsku): cleedek.com/subtitle-overlay/ai
+• Za darmo: Gemma, otwarty model Google, działa na twoim komputerze przez Ollamę lub LM Studio, więc etap AI nie opuszcza twojego komputera.
+• Okno rozszerzenia przeprowadzi cię przez konfigurację: zainstaluj Ollamę z ollama.com, potem wybierz rozmiar modelu dla swojego języka i pobierz go jednym kliknięciem. Przy każdym rozmiarze widać, ile zajmuje pobieranie (od około 3 do 8 GB) i ile pamięci potrzeba (od 8 do 16 GB RAM). Więcej o modelach, które teraz polecamy (po angielsku): cleedek.com/subtitle-overlay/ai
 • Albo użyj własnego klucza API: Gemini (ma darmowy pakiet), Claude lub OpenAI (płatne).
 • Zanim zacznie, przegląda cały plik i notuje, kto jest kim, więc rodzaj gramatyczny, formy zwracania się i imiona zgadzają się od pierwszej do ostatniej linijki.
 • Nigdy nie startuje sam: bez twojego kliknięcia nic nie działa i nic nie wydajesz.
@@ -43,9 +44,8 @@ UDOSTĘPNIONE NAPISY
 • Zła kopia? "Zgłoś problem" > "Tłumaczenie jest złe" ją zgłosi, a po trzech zgłoszeniach znika
 
 DWA JĘZYKI NARAZ
-• Włącz drugie napisy w dowolnym języku: angielski u góry dla ciebie, wietnamski na dole dla partnera lub partnerki
-• Albo zostaw oryginał obok tłumaczenia, co świetnie sprawdza się w nauce
-• Każdy zestaw ma własny odstęp od krawędzi
+• Razem: drugie napisy w dowolnym języku, angielski u góry dla ciebie, wietnamski na dole dla partnera lub partnerki, każde z własnym odstępem od krawędzi
+• NOWOŚĆ, do nauki: oryginał jest tuż nad tłumaczeniem lub pod nim, jeśli chcesz, mniejszy i z własną czcionką, więc wzrok w mgnieniu oka przeskakuje między nimi
 • Mały panel nad wideo włącza i wyłącza każdy język obok jego flagi; drugi przesuwa się na zwykłe miejsce
 
 ZNAJDUJE NAPISY, KTÓRE WCZYTUJE STRONA
@@ -104,8 +104,8 @@ Alt + [ / ] synchronizacja · Alt + Shift + [ / ] synchronizacja o 1 s · Alt + 
 W Windows i Linuksie: Alt + Enter pełny ekran z napisami · Alt + , / Alt + . przesunięcie o 1 s
 Każdy skrót możesz zmienić lub wyłączyć na karcie Zachowanie.
 
-INTERFEJS W 42 JĘZYKACH
-Angielski, arabski, bengalski, bułgarski, chiński uproszczony, chiński tradycyjny, chorwacki, czeski, duński, estoński, filipiński, fiński, francuski, grecki, hebrajski, hindi, hiszpański, indonezyjski, japoński, kataloński, koreański, litewski, łotewski, malajski, niderlandzki, niemiecki, norweski, perski, polski, portugalski, rosyjski, rumuński, serbski, słowacki, słoweński, szwedzki, tajski, turecki, ukraiński, węgierski, wietnamski i włoski. Dostosowuje się do przeglądarki, albo wybierz język na dole okna rozszerzenia.
+INTERFEJS W 43 JĘZYKACH
+Angielski, arabski, bengalski, bułgarski, chiński uproszczony, chiński tradycyjny, chorwacki, czeski, duński, estoński, filipiński, fiński, francuski, grecki, hebrajski, hindi, hiszpański, indonezyjski, japoński, kataloński, koreański, litewski, łotewski, malajski, mongolski, niderlandzki, niemiecki, norweski, perski, polski, portugalski, rosyjski, rumuński, serbski, słowacki, słoweński, szwedzki, tajski, turecki, ukraiński, węgierski, wietnamski i włoski. Dostosowuje się do przeglądarki, albo wybierz język na dole okna rozszerzenia.
 
 DLA DOCIEKLIWYCH
 Karta "Subtitles" w DevTools pokazuje każdy plik napisów wczytany przez stronę i zapisuje go jako .vtt lub .srt.

@@ -4,32 +4,33 @@ Subtitle Overlay zobrazí titulky přes přehrávač na jakémkoli webu, i na ce
 
 ★ TO HLAVNÍ
 ★ Jakýkoli web, jakékoli video: titulky přes přehrávač, v okně i na celé obrazovce, vždy v synchronizaci
-★ Překlad do 42 jazyků jedním klikem, nebo úplně sám, jakmile zapneš titulky v přehrávači webu
-★ NOVĚ: video úplně bez titulků? Bezplatný model řeči ve tvém počítači zapíše, co zaznělo, a pak se to přeloží do tvého jazyka (beta)
+★ Překlad do 43 jazyků jedním klikem, nebo úplně sám, jakmile zapneš titulky v přehrávači webu
+★ Video úplně bez titulků? Bezplatný model řeči ve tvém počítači zapíše, co zaznělo, a pak se to přeloží do tvého jazyka (beta)
 ★ Sdílené titulky: když stejné titulky už někdo vylepšil pomocí AI, dostaneš jeho verzi hned, a jestli budeš sdílet ty svoje, rozhodneš sám
 ★ S AI zní překlad přirozeně, zdarma ve tvém počítači (Gemma) nebo s vlastním klíčem Gemini, Claude či OpenAI
 ★ Když má web titulky ve tvém jazyce, dostaneš rovnou ty a překládá se jen tam, kde chybí
-★ Dva jazyky naráz: jeden nahoře, druhý dole, pro společné sledování i učení jazyků
+★ Dva jazyky naráz: jeden nahoře a druhý dole pro společné sledování, nebo NOVĚ: těsně pod sebou pro učení jazyků
 ★ Najde titulky, které stránka načte, i na YouTube, takže soubor většinou vůbec nepotřebuješ
 ★ Tvůj styl: přes 1 800 písem Google Fonts, obrys, stín, podklad, velikost i pozice
 ★ Zdarma a open source: bez reklam, bez účtu, bez sledování, celý kód je veřejný
 
 ━━━━━━━━━━━━━━━━━━━━
 
-PŘEKLAD DO 42 JAZYKŮ
+PŘEKLAD DO 43 JAZYKŮ
 • Jedním klikem přeložíš načtené titulky přes Google Translate, přímo v rozšíření
 • Volitelně: klikneš na Vylepšit a AI (Gemma ve tvém počítači, nebo Gemini, Claude či OpenAI) rychlý překlad od Googlu přepíše, aby zněl přirozeně (víc níže). Když pohneš myší nad videem, uvidíš, kolik už je hotovo
 • Jazyk si vybereš jednou a platí pro všechna tlačítka Přeložit
 • Automatický režim: zapni titulky v přehrávači webu a objeví se přes video rovnou přeložené, jen s krátkou poznámkou "Přeloženo: …". Po nové instalaci je zapnutý a překládá do jazyka tvého prohlížeče
 • Má web titulky ve tvém jazyce (YouTube a streamovací služby)? Pak dostaneš ty; Google nebo AI překládá, jen když žádné nejsou
+• Titulky psané VELKÝMI PÍSMENY se nejdřív převedou na normální věty, aby překlad zněl přirozeně
 • Původní titulky webu se schovají, dokud běží naše, a vrátí se, jakmile naše vypneš
 • Kdykoli se vrátíš k originálu, nebo si překlad uložíš jako .srt
-• Jazyky: angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená i tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština, vietnamština
+• Jazyky: angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená i tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština, vietnamština
 
 PŘIROZENÝ PŘEKLAD S AI (VOLITELNĚ)
 Google Translate je rychlý, ale překládá řádek po řádku, slovo od slova. Klikni na Vylepšit a AI model titulky přepíše s ohledem na celou scénu, od místa, kde se díváš.
-• Zdarma: Gemma, otevřený model od Googlu, běží přímo ve tvém počítači přes Ollamu nebo LM Studio, takže krok s AI z počítače neodchází. Potřebuješ výkonnější počítač a asi 8 GB místa na disku.
-• Popup tě nastavením provede: nainstaluj Ollamu z ollama.com a jedním kliknutím stáhni Gemmu (potřebuje aspoň 16 GB RAM). Víc o tom a model, který teď doporučujeme (anglicky): cleedek.com/subtitle-overlay/ai
+• Zdarma: Gemma, otevřený model od Googlu, běží přímo ve tvém počítači přes Ollamu nebo LM Studio, takže krok s AI z počítače neodchází.
+• Popup tě nastavením provede: nainstaluj Ollamu z ollama.com, pak vyber velikost modelu pro svůj jazyk a jedním kliknutím ho stáhni. U každé velikosti uvidíš, jak velké je stahování (asi 3 až 8 GB) a kolik potřebuje paměti (8 až 16 GB RAM). Víc o modelech, které teď doporučujeme (anglicky): cleedek.com/subtitle-overlay/ai
 • Nebo vlastní API klíč: Gemini (má bezplatnou úroveň), Claude nebo OpenAI (placené).
 • Než začne, projde celý soubor a poznamená si, kdo je kdo, takže rod, oslovení i jména sedí od první věty po poslední.
 • Sám se nikdy nespustí: bez tvého kliknutí nic neběží a nic neutratíš.
@@ -43,9 +44,8 @@ SDÍLENÉ TITULKY
 • Špatná kopie? Nahlásíš ji přes "Nahlásit problém" > "Překlad je špatně" a po třech nahlášeních zmizí
 
 DVA JAZYKY NARÁZ
-• Zapni druhé titulky v jakémkoli jazyce: nahoře angličtina pro tebe, dole čeština pro partnera
-• Nebo nech originál vedle překladu, což se hodí na učení
-• Každé titulky mají vlastní odstup od okraje
+• Spolu: druhé titulky v jakémkoli jazyce, nahoře angličtina pro tebe, dole čeština pro partnera, každé s vlastním odstupem od okraje
+• NOVĚ, na učení: originál je hned nad překladem nebo pod ním, klidně menší a ve vlastním písmu, takže očima mezi nimi přeskočíš v mžiku
 • Malý panel nad videem zapne a vypne každý jazyk, přepínačem vedle jeho vlajky; ten druhý se přesune na obvyklé místo
 
 NAJDE TITULKY, KTERÉ WEB NAČTE
@@ -104,8 +104,8 @@ Alt + [ / ] načasování · Alt + Shift + [ / ] načasování po 1 s · Alt + 0
 Na Windows a Linuxu: Alt + Enter celá obrazovka s titulky · Alt + , / Alt + . načasování po 1 s
 Každou zkratku si na záložce Chování změníš nebo vypneš.
 
-ROZHRANÍ V 42 JAZYCÍCH
-Angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu.
+ROZHRANÍ V 43 JAZYCÍCH
+Angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu.
 
 PRO ŠŤOURALY
 Záložka "Subtitles" v DevTools ukáže všechny soubory titulků, které stránka načetla, a uloží je jako .vtt nebo .srt.

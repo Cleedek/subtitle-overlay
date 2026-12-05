@@ -77,7 +77,7 @@ For local video files (`file://`), open the extension's **Details** and turn on 
 | `background.js` | Service worker: notices subtitle downloads, translation requests, font loading |
 | `content.js` | Runs on each page: finds videos, draws subtitles, shortcuts, fullscreen, on-video cards |
 | `youtube-hook.js` | YouTube only: copies the captions the YouTube player downloads |
-| `popup.html` / `.css` / `.js` | The popup with the Subtitles, Style and Behaviour tabs |
+| `popup.html` / `.css` / `.js` | The popup with the Subtitles, Style and Controls tabs |
 | `panel.*`, `devtools.*` | Optional "Subtitles" panel in DevTools |
 | `netflix-hook.js` | Netflix only: copies the subtitles the Netflix player downloads, recognised by their content (not in the store version yet) |
 | `lib/subtitles.js` | Parsing SRT, VTT, ASS/SSA, TTML, HLS and YouTube formats, encodings, export |

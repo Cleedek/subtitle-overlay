@@ -37,7 +37,7 @@ h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
 .steps li { display: flex; gap: 12px; align-items: flex-start; }
 .steps .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12.5px; background: var(--panel); border: 1px solid var(--line-strong); color: var(--muted); transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
-.steps li.now .n { background: var(--accent); border-color: var(--accent); color: #fff; }
+.steps li.now .n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .steps li.ok .n { background: var(--success); border-color: var(--success); color: oklch(0.22 0.04 150); }
 .steps b { display: block; font-size: 15px; font-weight: 600; line-height: 26px; }
 .steps li.ok b { color: var(--muted); font-weight: 500; }

@@ -4,32 +4,33 @@ Subtitle Overlay draws subtitles over the video player of any website, also in f
 
 ★ THE HIGHLIGHTS
 ★ Any site, any video: subtitles over the player, in a window or fullscreen, always in sync
-★ Translate into 42 languages in one click, or fully automatically as soon as you turn on subtitles in the site's player
-★ NEW: no subtitles at all? A free speech model on your computer writes down what's said, then it's translated into your language (beta)
+★ Translate into 43 languages in one click, or fully automatically as soon as you turn on subtitles in the site's player
+★ No subtitles at all? A free speech model on your computer writes down what's said, then it's translated into your language (beta)
 ★ Shared subtitles: if someone already improved the same subtitles with AI, you get their version at once, and sharing yours is your choice
 ★ Make the translation sound natural with AI, free on your own computer (Gemma) or with your own Gemini, Claude or OpenAI key
 ★ If the site already has subtitles in your language, you get those, and translation steps in only when it doesn't
-★ Two languages at once: one at the top, one at the bottom, for watching together or learning a language
+★ Two languages at once: one at the top and one at the bottom for watching together, or NEW: stacked right next to each other for learning a language
 ★ Finds the subtitles the page loads, YouTube included, so you rarely need a file at all
 ★ Your style: 1,800+ Google Fonts, outline, shadow, background box, size and position
 ★ Free and open source: no ads, no account, no tracking, and every line of code is public
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRANSLATE INTO 42 LANGUAGES
+TRANSLATE INTO 43 LANGUAGES
 • One click translates the loaded subtitles with Google Translate, right in the extension
 • Optional: click Improve and AI (Gemma on your computer, or Gemini, Claude or OpenAI) rewrites Google's quick version so it sounds natural (more below). Move the mouse over the video to see how far it got
 • Pick your language once; it stays your favourite for every Translate button
 • Automatic mode: turn on subtitles in the site's player and they appear over the video already translated, with a short "Translated to …" note instead of a pop-up. New installs start with it on, translating into your browser's language
 • If the site has subtitles in your language (YouTube and streaming sites), those come first; Google or AI only translate when there are none
+• Captions written in CAPITALS are turned into normal sentences first, so the translation reads naturally
 • The site's own subtitles are hidden while ours are on and come back as soon as you turn ours off
 • Switch back to the original any time, or save the translation as an .srt file
-• Languages: Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese
+• Languages: Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Mongolian, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese
 
 MAKE IT SOUND NATURAL (OPTIONAL)
 Google Translate is quick, but it goes line by line, word for word. Click Improve and an AI model rewrites the subtitles with the whole scene in mind, starting where you are watching.
-• Free: Gemma, Google's open model, runs on your own computer with Ollama or LM Studio, so the AI step stays on your computer. You need a fairly powerful computer and about 8 GB of disk space.
-• The popup walks you through it: install Ollama from ollama.com, then download Gemma with one click (it needs at least 16 GB of RAM). More about it and the model we recommend right now: cleedek.com/subtitle-overlay/ai
+• Free: Gemma, Google's open model, runs on your own computer with Ollama or LM Studio, so the AI step stays on your computer.
+• The popup walks you through it: install Ollama from ollama.com, then pick a model size for your language and download it with one click. Each size shows how big the download is (about 3 to 8 GB) and how much memory it needs (8 to 16 GB of RAM). More about the models we recommend right now: cleedek.com/subtitle-overlay/ai
 • Or use your own API key: Gemini (has a free tier), Claude or OpenAI (paid).
 • Before it starts, it skims the whole file and notes who is who, so gender, forms of address and names stay the same from the first line to the last.
 • It never starts by itself: nothing runs and nothing is spent without your click.
@@ -43,9 +44,8 @@ SHARED SUBTITLES
 • A bad copy? "Report a problem" > "Translation is wrong" reports it, and three reports hide it
 
 TWO LANGUAGES AT ONCE
-• Turn on second subtitles in any language: English at the top for you, Vietnamese at the bottom for your partner
-• Or keep the original next to the translation, which is great for learning
-• Each set has its own distance from the edge
+• Together: second subtitles in any language, English at the top for you, Vietnamese at the bottom for your partner, each with its own distance from the edge
+• NEW, for learning: the original sits right above or below the translation, smaller if you like and in its own font, so your eyes jump between them in an instant
 • A small panel over the video turns each language on or off, next to its flag; the other one moves to the usual spot
 
 FINDS THE SUBTITLES A SITE LOADS
@@ -104,8 +104,8 @@ Alt + [ / ] sync · Alt + Shift + [ / ] sync by 1 s · Alt + 0 reset sync · Alt
 On Windows and Linux: Alt + Enter fullscreen with subtitles · Alt + , / Alt + . sync by 1 s
 Every shortcut can be changed or switched off in the Behaviour tab.
 
-INTERFACE IN 42 LANGUAGES
-Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, and Vietnamese. It follows your browser, or pick one at the bottom of the popup.
+INTERFACE IN 43 LANGUAGES
+Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Mongolian, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, and Vietnamese. It follows your browser, or pick one at the bottom of the popup.
 
 FOR TINKERERS
 A "Subtitles" tab in DevTools lists every subtitle file the page loaded and saves it as .vtt or .srt.

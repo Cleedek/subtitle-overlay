@@ -4,32 +4,33 @@ Subtitle Overlay viser undertekster oven på videoafspilleren på enhver hjemmes
 
 ★ HØJDEPUNKTERNE
 ★ Enhver side, enhver video: undertekster over afspilleren, i et vindue eller i fuld skærm, altid synkroniseret
-★ Oversæt til 42 sprog med ét klik, eller helt automatisk, så snart du slår undertekster til i sidens afspiller
-★ NYHED: ingen undertekster overhovedet? En gratis talemodel på din computer skriver ned, hvad der bliver sagt, og så oversættes det til dit sprog (beta)
+★ Oversæt til 43 sprog med ét klik, eller helt automatisk, så snart du slår undertekster til i sidens afspiller
+★ Ingen undertekster overhovedet? En gratis talemodel på din computer skriver ned, hvad der bliver sagt, og så oversættes det til dit sprog (beta)
 ★ Delte undertekster: hvis nogen allerede har forbedret de samme undertekster med AI, får du deres version med det samme, og om du deler dine, bestemmer du selv
 ★ Få oversættelsen til at lyde naturlig med AI, gratis på din egen computer (Gemma) eller med din egen Gemini-, Claude- eller OpenAI-nøgle
 ★ Har siden allerede undertekster på dit sprog, får du dem, og der oversættes kun, når der ingen er
-★ To sprog på én gang: ét øverst og ét nederst, når I ser sammen, eller når du lærer et sprog
+★ To sprog på én gang: ét øverst og ét nederst, når I ser sammen, eller NYHED: stablet lige over hinanden, når du lærer et sprog
 ★ Finder de undertekster, siden indlæser, også på YouTube, så du sjældent har brug for en fil
 ★ Din stil: over 1.800 Google Fonts, kontur, skygge, baggrundsboks, størrelse og placering
 ★ Gratis og open source: ingen reklamer, ingen konto, ingen sporing, og hver eneste kodelinje er offentlig
 
 ━━━━━━━━━━━━━━━━━━━━
 
-OVERSÆT TIL 42 SPROG
+OVERSÆT TIL 43 SPROG
 • Ét klik oversætter de indlæste undertekster med Google Oversæt, direkte i udvidelsen
 • Valgfrit: klik på Forbedr, så omskriver AI (Gemma på din computer, eller Gemini, Claude eller OpenAI) Googles hurtige version, så den lyder naturlig (mere nedenfor). Før musen hen over videoen for at se, hvor langt den er nået
 • Vælg dit sprog én gang; det forbliver din favorit på alle Oversæt-knapper
 • Automatisk tilstand: slå undertekster til i sidens afspiller, og de dukker op over videoen allerede oversat, med en kort "Oversat til …"-note i stedet for en pop op. Nye installationer starter med den slået til og oversætter til din browsers sprog
 • Har siden undertekster på dit sprog (YouTube og streamingtjenester), kommer de først; Google eller AI oversætter kun, når der ingen er
+• Undertekster skrevet med STORE BOGSTAVER bliver først lavet om til normale sætninger, så oversættelsen lyder naturlig
 • Sidens egne undertekster skjules, mens vores er tændt, og kommer tilbage, så snart du slukker vores
 • Skift tilbage til originalen når som helst, eller gem oversættelsen som en .srt-fil
-• Sprog: arabisk, bengali, bulgarsk, catalansk, dansk, engelsk, estisk, filippinsk, finsk, fransk, græsk, hebraisk, hindi, indonesisk, italiensk, japansk, kinesisk (forenklet og traditionelt), koreansk, kroatisk, lettisk, litauisk, malajisk, nederlandsk, norsk, persisk, polsk, portugisisk, rumænsk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, thai, tjekkisk, tyrkisk, tysk, ukrainsk, ungarsk, vietnamesisk
+• Sprog: arabisk, bengali, bulgarsk, catalansk, dansk, engelsk, estisk, filippinsk, finsk, fransk, græsk, hebraisk, hindi, indonesisk, italiensk, japansk, kinesisk (forenklet og traditionelt), koreansk, kroatisk, lettisk, litauisk, malajisk, mongolsk, nederlandsk, norsk, persisk, polsk, portugisisk, rumænsk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, thai, tjekkisk, tyrkisk, tysk, ukrainsk, ungarsk, vietnamesisk
 
 FÅ DET TIL AT LYDE NATURLIGT (VALGFRIT)
 Google Oversæt er hurtigt, men det går linje for linje, ord for ord. Klik på Forbedr, og en AI-model omskriver underteksterne med hele scenen for øje, startende fra der, hvor du ser.
-• Gratis: Gemma, Googles åbne model, kører på din egen computer med Ollama eller LM Studio, så AI-trinnet bliver på din computer. Du skal bruge en nogenlunde kraftig computer og cirka 8 GB diskplads.
-• Pop op-vinduet guider dig igennem: installer Ollama fra ollama.com, og hent Gemma med ét klik (kræver mindst 16 GB RAM). Mere om det og den model, vi anbefaler lige nu (på engelsk): cleedek.com/subtitle-overlay/ai
+• Gratis: Gemma, Googles åbne model, kører på din egen computer med Ollama eller LM Studio, så AI-trinnet bliver på din computer.
+• Pop op-vinduet guider dig igennem: installer Ollama fra ollama.com, vælg så en modelstørrelse til dit sprog, og hent den med ét klik. Hver størrelse viser, hvor stor downloaden er (cirka 3 til 8 GB), og hvor meget hukommelse den kræver (8 til 16 GB RAM). Mere om de modeller, vi anbefaler lige nu (på engelsk): cleedek.com/subtitle-overlay/ai
 • Eller brug din egen API-nøgle: Gemini (har et gratis niveau), Claude eller OpenAI (betalt).
 • Før den går i gang, skimmer den hele filen og noterer, hvem der er hvem, så køn, tiltaleformer og navne forbliver de samme fra første til sidste replik.
 • Den starter aldrig af sig selv: intet kører, og intet bliver brugt, uden at du klikker.
@@ -43,9 +44,8 @@ DELTE UNDERTEKSTER
 • En dårlig kopi? "Rapportér et problem" > "Oversættelsen er forkert" melder den, og efter tre meldinger skjules den
 
 TO SPROG PÅ ÉN GANG
-• Slå andre undertekster til på et hvilket som helst sprog: engelsk øverst til dig, vietnamesisk nederst til din partner
-• Eller behold originalen ved siden af oversættelsen, hvilket er perfekt, når du lærer sprog
-• Hvert sæt har sin egen afstand fra kanten
+• Sammen: andre undertekster på et hvilket som helst sprog, engelsk øverst til dig, vietnamesisk nederst til din partner, hver med sin egen afstand fra kanten
+• NYHED, til læring: originalen står lige over eller under oversættelsen, mindre hvis du vil og med sin egen skrifttype, så øjnene springer mellem dem på et øjeblik
 • Et lille panel over videoen slår hvert sprog til eller fra ved siden af dets flag; det andet rykker til den sædvanlige plads
 
 FINDER DE UNDERTEKSTER, SIDEN INDLÆSER
@@ -104,8 +104,8 @@ Alt + [ / ] synkronisering · Alt + Shift + [ / ] synkronisering i trin på 1 s 
 På Windows og Linux: Alt + Enter fuld skærm med undertekster · Alt + , / Alt + . synkronisering med 1 s
 Alle genveje kan ændres eller slås fra under fanen Adfærd.
 
-BRUGERFLADE PÅ 42 SPROG
-Arabisk, bengali, bulgarsk, catalansk, dansk, engelsk, estisk, filippinsk, finsk, fransk, græsk, hebraisk, hindi, indonesisk, italiensk, japansk, forenklet kinesisk, traditionelt kinesisk, koreansk, kroatisk, lettisk, litauisk, malajisk, nederlandsk, norsk, persisk, polsk, portugisisk, rumænsk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, thai, tjekkisk, tyrkisk, tysk, ukrainsk, ungarsk og vietnamesisk. Den følger din browser, eller du kan vælge et sprog nederst i pop op-vinduet.
+BRUGERFLADE PÅ 43 SPROG
+Arabisk, bengali, bulgarsk, catalansk, dansk, engelsk, estisk, filippinsk, finsk, fransk, græsk, hebraisk, hindi, indonesisk, italiensk, japansk, forenklet kinesisk, traditionelt kinesisk, koreansk, kroatisk, lettisk, litauisk, malajisk, mongolsk, nederlandsk, norsk, persisk, polsk, portugisisk, rumænsk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, thai, tjekkisk, tyrkisk, tysk, ukrainsk, ungarsk og vietnamesisk. Den følger din browser, eller du kan vælge et sprog nederst i pop op-vinduet.
 
 TIL DE NYSGERRIGE
 En "Subtitles"-fane i DevTools viser alle de undertekstfiler, siden har indlæst, og gemmer dem som .vtt eller .srt.

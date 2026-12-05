@@ -4,32 +4,33 @@ O Subtitle Overlay mostra legendas por cima do leitor de vídeo de qualquer site
 
 ★ O ESSENCIAL
 ★ Qualquer site, qualquer vídeo: legendas por cima do leitor, em janela ou em ecrã inteiro, sempre sincronizadas
-★ Tradução para 42 línguas com um clique, ou totalmente automática assim que ativas as legendas no leitor do site
-★ NOVIDADE: vídeo sem legenda nenhuma? Um modelo de fala gratuito no teu computador escreve o que é dito e depois isso é traduzido para a tua língua (beta)
+★ Tradução para 43 línguas com um clique, ou totalmente automática assim que ativas as legendas no leitor do site
+★ Vídeo sem legenda nenhuma? Um modelo de fala gratuito no teu computador escreve o que é dito e depois isso é traduzido para a tua língua (beta)
 ★ Legendas partilhadas: se alguém já melhorou as mesmas legendas com IA, recebes a versão dessa pessoa logo, e partilhar as tuas é decisão tua
 ★ Torna a tradução natural com IA, grátis no teu próprio computador (Gemma) ou com a tua própria chave do Gemini, Claude ou OpenAI
 ★ Se o site já tem legendas na tua língua, recebes essas, e só se traduz quando não há
-★ Duas línguas ao mesmo tempo: uma em cima, outra em baixo, para verem juntos ou para aprenderes uma língua
+★ Duas línguas ao mesmo tempo: uma em cima e outra em baixo para verem juntos, ou NOVIDADE: uma logo por baixo da outra para aprenderes uma língua
 ★ Encontra as legendas que a página carrega, incluindo no YouTube, por isso raramente precisas de um ficheiro
 ★ O teu estilo: mais de 1800 tipos de letra do Google Fonts, contorno, sombra, caixa de fundo, tamanho e posição
 ★ Gratuito e de código aberto: sem anúncios, sem conta, sem rastreio, e cada linha de código é pública
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRADUZ PARA 42 LÍNGUAS
+TRADUZ PARA 43 LÍNGUAS
 • Um clique traduz as legendas carregadas com o Google Tradutor, diretamente na extensão
 • Opcional: clica em Melhorar e a IA (Gemma no teu computador, ou Gemini, Claude ou OpenAI) reescreve a versão rápida do Google para soar natural (mais abaixo). Passa o rato por cima do vídeo para veres quanto já está feito
 • Escolhes a tua língua uma vez; fica como favorita em todos os botões Traduzir
 • Modo automático: ativa as legendas no leitor do site e elas aparecem por cima do vídeo já traduzidas, com uma nota curta "Traduzido para …" em vez de uma janela pop-up. Nas novas instalações vem ativado, a traduzir para a língua do teu navegador
 • Se o site tem legendas na tua língua (YouTube e serviços de streaming), essas vêm primeiro; o Google ou a IA só traduzem quando não há
+• As legendas escritas em MAIÚSCULAS passam primeiro a frases normais, para a tradução soar natural
 • As legendas do próprio site ficam ocultas enquanto as nossas estão ligadas e voltam assim que desligas as nossas
 • Volta ao original quando quiseres, ou guarda a tradução como ficheiro .srt
-• Línguas: alemão, árabe, bengali, búlgaro, catalão, checo, chinês (simplificado e tradicional), coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estónio, filipino, finlandês, francês, grego, hebraico, hindi, húngaro, indonésio, inglês, italiano, japonês, letão, lituano, malaio, neerlandês, norueguês, persa, polaco, português, romeno, russo, sérvio, sueco, tailandês, turco, ucraniano, vietnamita
+• Línguas: alemão, árabe, bengali, búlgaro, catalão, checo, chinês (simplificado e tradicional), coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estónio, filipino, finlandês, francês, grego, hebraico, hindi, húngaro, indonésio, inglês, italiano, japonês, letão, lituano, malaio, mongol, neerlandês, norueguês, persa, polaco, português, romeno, russo, sérvio, sueco, tailandês, turco, ucraniano, vietnamita
 
 TRADUÇÃO NATURAL COM IA (OPCIONAL)
 O Google Tradutor é rápido, mas traduz linha a linha, palavra a palavra. Clica em Melhorar e um modelo de IA reescreve as legendas tendo em conta a cena inteira, a começar onde estás a ver.
-• Grátis: o Gemma, o modelo aberto da Google, corre no teu próprio computador com o Ollama ou o LM Studio, por isso a etapa de IA não sai do teu computador. Precisas de um computador razoavelmente potente e de cerca de 8 GB de espaço em disco.
-• A janela da extensão guia-te: instala o Ollama a partir de ollama.com e transfere o Gemma com um clique (precisa de pelo menos 16 GB de RAM). Mais informações e o modelo que recomendamos neste momento (em inglês): cleedek.com/subtitle-overlay/ai
+• Grátis: o Gemma, o modelo aberto da Google, corre no teu próprio computador com o Ollama ou o LM Studio, por isso a etapa de IA não sai do teu computador.
+• A janela da extensão guia-te: instala o Ollama a partir de ollama.com, depois escolhe um tamanho de modelo para a tua língua e transfere-o com um clique. Cada tamanho mostra o tamanho da transferência (cerca de 3 a 8 GB) e quanta memória precisa (8 a 16 GB de RAM). Mais informações sobre os modelos que recomendamos neste momento (em inglês): cleedek.com/subtitle-overlay/ai
 • Ou usa a tua própria chave de API: Gemini (tem um nível gratuito), Claude ou OpenAI (pagos).
 • Antes de começar, percorre o ficheiro inteiro e toma nota de quem é quem, para que o género, as formas de tratamento e os nomes se mantenham iguais da primeira à última linha.
 • Nunca começa sozinho: nada corre e nada é gasto sem o teu clique.
@@ -43,9 +44,8 @@ LEGENDAS PARTILHADAS
 • Uma cópia má? "Relatar um problema" > "A tradução está errada" denuncia-a, e com três denúncias fica oculta
 
 DUAS LÍNGUAS AO MESMO TEMPO
-• Ativa umas segundas legendas em qualquer língua: inglês em cima para ti, vietnamita em baixo para o teu parceiro ou parceira
-• Ou mantém o original ao lado da tradução, ótimo para aprender
-• Cada conjunto tem a sua própria distância da margem
+• Juntos: umas segundas legendas em qualquer língua, inglês em cima para ti, vietnamita em baixo para o teu parceiro ou parceira, cada uma com a sua própria distância da margem
+• NOVIDADE, para aprender: o original fica logo acima ou abaixo da tradução, mais pequeno se quiseres e com o seu próprio tipo de letra, para os teus olhos saltarem de um para o outro num instante
 • Um pequeno painel por cima do vídeo liga ou desliga cada língua, ao lado da respetiva bandeira; a outra passa para o sítio habitual
 
 ENCONTRA AS LEGENDAS QUE O SITE CARREGA
@@ -104,8 +104,8 @@ Alt + [ / ] sincronizar · Alt + Shift + [ / ] sincronizar em 1 s · Alt + 0 rep
 No Windows e no Linux: Alt + Enter ecrã inteiro com legendas · Alt + , / Alt + . sincronizar de 1 em 1 s
 Todos os atalhos podem ser alterados ou desativados no separador Comportamento.
 
-INTERFACE EM 42 LÍNGUAS
-Alemão, árabe, bengali, búlgaro, catalão, checo, chinês simplificado, chinês tradicional, coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estónio, filipino, finlandês, francês, grego, hebraico, hindi, húngaro, indonésio, inglês, italiano, japonês, letão, lituano, malaio, neerlandês, norueguês, persa, polaco, português, romeno, russo, sérvio, sueco, tailandês, turco, ucraniano e vietnamita. Segue a língua do navegador, ou escolhe uma na parte de baixo da janela da extensão.
+INTERFACE EM 43 LÍNGUAS
+Alemão, árabe, bengali, búlgaro, catalão, checo, chinês simplificado, chinês tradicional, coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estónio, filipino, finlandês, francês, grego, hebraico, hindi, húngaro, indonésio, inglês, italiano, japonês, letão, lituano, malaio, mongol, neerlandês, norueguês, persa, polaco, português, romeno, russo, sérvio, sueco, tailandês, turco, ucraniano e vietnamita. Segue a língua do navegador, ou escolhe uma na parte de baixo da janela da extensão.
 
 PARA OS CURIOSOS
 Um separador "Subtitles" nas DevTools lista todos os ficheiros de legendas que a página carregou e guarda-os como .vtt ou .srt.

@@ -4,32 +4,33 @@ Subtitle Overlay menampilkan subtitle di atas pemutar video situs mana pun, juga
 
 ★ SOROTAN UTAMA
 ★ Situs apa pun, video apa pun: subtitle di atas pemutar, dalam jendela atau layar penuh, selalu sinkron
-★ Terjemahkan ke 42 bahasa dengan sekali klik, atau sepenuhnya otomatis begitu kamu menyalakan subtitle di pemutar situs
-★ BARU: tidak ada subtitle sama sekali? Model ucapan gratis di komputermu menuliskan apa yang diucapkan, lalu diterjemahkan ke bahasamu (beta)
+★ Terjemahkan ke 43 bahasa dengan sekali klik, atau sepenuhnya otomatis begitu kamu menyalakan subtitle di pemutar situs
+★ Tidak ada subtitle sama sekali? Model ucapan gratis di komputermu menuliskan apa yang diucapkan, lalu diterjemahkan ke bahasamu (beta)
 ★ Subtitle yang dibagikan: kalau ada yang sudah menyempurnakan subtitle yang sama dengan AI, kamu langsung dapat versinya, dan kamu sendiri yang memutuskan apakah mau membagikan punyamu
 ★ Terjemahan terdengar alami berkat AI, gratis di komputermu sendiri (Gemma) atau dengan kunci Gemini, Claude, atau OpenAI milikmu
 ★ Kalau situs sudah punya subtitle dalam bahasamu, kamu langsung dapat yang itu, dan terjemahan hanya dipakai kalau tidak ada
-★ Dua bahasa sekaligus: satu di atas, satu di bawah, untuk menonton bersama atau belajar bahasa
+★ Dua bahasa sekaligus: satu di atas dan satu di bawah untuk menonton bersama, atau BARU: bertumpuk berdekatan untuk belajar bahasa
 ★ Menemukan subtitle yang dimuat halaman, termasuk di YouTube, jadi kamu jarang butuh file
 ★ Gayamu sendiri: 1.800+ Google Fonts, garis tepi, bayangan, kotak latar, ukuran, dan posisi
 ★ Gratis dan open source: tanpa iklan, tanpa akun, tanpa pelacakan, dan setiap baris kodenya terbuka untuk umum
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TERJEMAHKAN KE 42 BAHASA
+TERJEMAHKAN KE 43 BAHASA
 • Sekali klik menerjemahkan subtitle yang dimuat dengan Google Terjemahan, langsung di ekstensi
 • Opsional: klik Sempurnakan dan AI (Gemma di komputermu, atau Gemini, Claude, atau OpenAI) menulis ulang versi cepat dari Google agar terdengar alami (selengkapnya di bawah). Arahkan mouse ke video untuk melihat sejauh mana prosesnya
 • Pilih bahasamu sekali saja; bahasa itu jadi favoritmu untuk setiap tombol Terjemahkan
 • Mode otomatis: nyalakan subtitle di pemutar situs dan subtitle langsung muncul di atas video dalam keadaan sudah diterjemahkan, dengan catatan singkat "Diterjemahkan ke …" alih-alih pop-up. Pada instalasi baru, mode ini langsung aktif dan menerjemahkan ke bahasa browser-mu
 • Kalau situs punya subtitle dalam bahasamu (YouTube dan layanan streaming), itu yang didahulukan; Google atau AI hanya menerjemahkan kalau tidak ada
+• Subtitle yang seluruhnya ditulis dengan HURUF KAPITAL diubah dulu menjadi kalimat biasa, supaya terjemahannya terdengar alami
 • Subtitle bawaan situs disembunyikan selama subtitle kami menyala, dan kembali begitu kamu mematikan subtitle kami
 • Kembali ke versi asli kapan saja, atau simpan terjemahannya sebagai file .srt
-• Bahasa: Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Katalan, Korea, Kroasia, Latvia, Lituania, Melayu, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swedia, Thai, Tionghoa (Sederhana dan Tradisional), Turki, Ukraina, Vietnam, Yunani
+• Bahasa: Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Katalan, Korea, Kroasia, Latvia, Lituania, Melayu, Mongolia, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swedia, Thai, Tionghoa (Sederhana dan Tradisional), Turki, Ukraina, Vietnam, Yunani
 
 BUAT TERDENGAR ALAMI (OPSIONAL)
 Google Terjemahan memang cepat, tetapi menerjemahkan baris demi baris, kata demi kata. Klik Sempurnakan dan model AI menulis ulang subtitle dengan memperhatikan seluruh adegan, mulai dari bagian yang sedang kamu tonton.
-• Gratis: Gemma, model terbuka dari Google, berjalan di komputermu sendiri lewat Ollama atau LM Studio, jadi langkah AI tetap berada di komputermu. Kamu butuh komputer yang cukup bertenaga dan sekitar 8 GB ruang disk.
-• Jendela ekstensi memandumu langkah demi langkah: instal Ollama dari ollama.com, lalu unduh Gemma dengan satu klik (butuh RAM minimal 16 GB). Info lebih lanjut dan model yang kami rekomendasikan saat ini (halaman berbahasa Inggris): cleedek.com/subtitle-overlay/ai
+• Gratis: Gemma, model terbuka dari Google, berjalan di komputermu sendiri lewat Ollama atau LM Studio, jadi langkah AI tetap berada di komputermu.
+• Jendela ekstensi memandumu langkah demi langkah: instal Ollama dari ollama.com, lalu pilih ukuran model untuk bahasamu dan unduh dengan satu klik. Setiap ukuran menunjukkan besar unduhannya (sekitar 3 sampai 8 GB) dan berapa memori yang dibutuhkan (RAM 8 sampai 16 GB). Info lebih lanjut tentang model yang kami rekomendasikan saat ini (halaman berbahasa Inggris): cleedek.com/subtitle-overlay/ai
 • Atau gunakan kunci API milikmu: Gemini (ada paket gratis), Claude, atau OpenAI (berbayar).
 • Sebelum mulai, AI membaca sekilas seluruh file dan mencatat siapa adalah siapa, jadi gender, sapaan, dan nama tetap konsisten dari baris pertama hingga terakhir.
 • Tidak pernah berjalan sendiri: tanpa klikmu, tidak ada yang berjalan dan tidak ada biaya yang keluar.
@@ -43,9 +44,8 @@ SUBTITLE YANG DIBAGIKAN
 • Salinan yang buruk? "Laporkan masalah" > "Terjemahannya salah" melaporkannya, dan tiga laporan menyembunyikannya
 
 DUA BAHASA SEKALIGUS
-• Nyalakan subtitle kedua dalam bahasa apa pun: bahasa Inggris di atas untukmu, bahasa Vietnam di bawah untuk pasanganmu
-• Atau tampilkan versi asli di samping terjemahan, sangat cocok untuk belajar
-• Masing-masing punya jarak sendiri dari tepi layar
+• Bersama: subtitle kedua dalam bahasa apa pun, bahasa Inggris di atas untukmu, bahasa Vietnam di bawah untuk pasanganmu, masing-masing dengan jaraknya sendiri dari tepi layar
+• BARU, untuk belajar: versi asli berada tepat di atas atau di bawah terjemahan, lebih kecil kalau kamu mau dan dengan fontnya sendiri, jadi matamu bisa berpindah di antara keduanya dalam sekejap
 • Panel kecil di atas video menyalakan atau mematikan tiap bahasa, di samping benderanya; bahasa yang satunya pindah ke posisi biasa
 
 MENEMUKAN SUBTITLE YANG DIMUAT SITUS
@@ -104,8 +104,8 @@ Alt + [ / ] sinkronkan · Alt + Shift + [ / ] sinkronkan per 1 detik · Alt + 0 
 Di Windows dan Linux: Alt + Enter layar penuh dengan subtitle · Alt + , / Alt + . sinkron per 1 dtk
 Setiap pintasan bisa diubah atau dimatikan di tab Perilaku.
 
-ANTARMUKA DALAM 42 BAHASA
-Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Katalan, Korea, Kroasia, Latvia, Lituania, Melayu, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swedia, Thai, Tionghoa Sederhana, Tionghoa Tradisional, Turki, Ukraina, Vietnam, dan Yunani. Mengikuti bahasa browser-mu, atau pilih sendiri di bagian bawah jendela ekstensi.
+ANTARMUKA DALAM 43 BAHASA
+Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Katalan, Korea, Kroasia, Latvia, Lituania, Melayu, Mongolia, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swedia, Thai, Tionghoa Sederhana, Tionghoa Tradisional, Turki, Ukraina, Vietnam, dan Yunani. Mengikuti bahasa browser-mu, atau pilih sendiri di bagian bawah jendela ekstensi.
 
 UNTUK YANG SUKA MENGULIK
 Tab "Subtitles" di DevTools menampilkan setiap file subtitle yang dimuat halaman dan menyimpannya sebagai .vtt atau .srt.

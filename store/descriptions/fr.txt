@@ -4,32 +4,33 @@ Subtitle Overlay affiche les sous-titres par-dessus le lecteur vidéo de n’imp
 
 ★ L’ESSENTIEL
 ★ N’importe quel site, n’importe quelle vidéo : des sous-titres sur le lecteur, en fenêtre ou en plein écran, toujours synchronisés
-★ Traduction en 42 langues en un clic, ou entièrement automatique dès que tu actives les sous-titres dans le lecteur du site
-★ NOUVEAU : aucun sous-titre ? Un modèle vocal gratuit sur ton ordinateur écrit ce qui est dit, puis c’est traduit dans ta langue (bêta)
+★ Traduction en 43 langues en un clic, ou entièrement automatique dès que tu actives les sous-titres dans le lecteur du site
+★ Aucun sous-titre ? Un modèle vocal gratuit sur ton ordinateur écrit ce qui est dit, puis c’est traduit dans ta langue (bêta)
 ★ Sous-titres partagés : si quelqu’un a déjà amélioré les mêmes sous-titres avec l’IA, tu obtiens sa version tout de suite, et partager les tiens, c’est toi qui décides
 ★ L’IA rend la traduction naturelle, gratuitement sur ton ordinateur (Gemma) ou avec ta propre clé Gemini, Claude ou OpenAI
 ★ Si le site a déjà des sous-titres dans ta langue, tu les obtiens, et la traduction n’intervient que s’il n’y en a pas
-★ Deux langues à la fois : une en haut, une en bas, pour regarder à deux ou apprendre une langue
+★ Deux langues à la fois : une en haut et une en bas pour regarder à deux, ou NOUVEAU : juste l’une au-dessus de l’autre pour apprendre une langue
 ★ Trouve les sous-titres que la page charge, YouTube compris, donc tu as rarement besoin d’un fichier
 ★ Ton style : plus de 1 800 polices Google Fonts, contour, ombre, fond, taille et position
 ★ Gratuit et open source : pas de pub, pas de compte, pas de pistage, et chaque ligne de code est publique
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRADUCTION EN 42 LANGUES
+TRADUCTION EN 43 LANGUES
 • Un clic traduit les sous-titres chargés avec Google Translate, directement dans l’extension
 • En option : clique sur Améliorer et l’IA (Gemma sur ton ordinateur, ou Gemini, Claude ou OpenAI) réécrit la version rapide de Google pour qu’elle sonne naturelle (plus de détails plus bas). Passe la souris sur la vidéo pour voir où elle en est
 • Choisis ta langue une seule fois ; elle reste ta préférée pour chaque bouton Traduire
 • Mode automatique : active les sous-titres dans le lecteur du site et ils apparaissent sur la vidéo déjà traduits, avec une courte note "Traduit en …" au lieu d’une fenêtre surgissante. Sur une nouvelle installation, il est activé et traduit dans la langue de ton navigateur
 • Si le site a des sous-titres dans ta langue (YouTube et plateformes de streaming), ils passent en premier ; Google ou l’IA ne traduisent que s’il n’y en a pas
+• Les sous-titres écrits en MAJUSCULES sont d’abord transformés en phrases normales, pour que la traduction sonne naturelle
 • Les sous-titres du site sont masqués tant que les nôtres sont affichés, et reviennent dès que tu coupes les nôtres
 • Reviens à l’original quand tu veux, ou enregistre la traduction en fichier .srt
-• Langues : allemand, anglais, arabe, bengali, bulgare, catalan, chinois (simplifié et traditionnel), coréen, croate, danois, espagnol, estonien, filipino, finnois, français, grec, hébreu, hindi, hongrois, indonésien, italien, japonais, letton, lituanien, malais, néerlandais, norvégien, persan, polonais, portugais, roumain, russe, serbe, slovaque, slovène, suédois, tchèque, thaï, turc, ukrainien, vietnamien
+• Langues : allemand, anglais, arabe, bengali, bulgare, catalan, chinois (simplifié et traditionnel), coréen, croate, danois, espagnol, estonien, filipino, finnois, français, grec, hébreu, hindi, hongrois, indonésien, italien, japonais, letton, lituanien, malais, mongol, néerlandais, norvégien, persan, polonais, portugais, roumain, russe, serbe, slovaque, slovène, suédois, tchèque, thaï, turc, ukrainien, vietnamien
 
 UNE TRADUCTION NATURELLE (EN OPTION)
 Google Translate est rapide, mais il traduit ligne par ligne, mot à mot. Clique sur Améliorer et un modèle d’IA réécrit les sous-titres en tenant compte de toute la scène, à partir de l’endroit où tu en es.
-• Gratuit : Gemma, le modèle ouvert de Google, tourne sur ton propre ordinateur avec Ollama ou LM Studio, donc l’étape IA reste sur ton ordinateur. Il te faut un ordinateur assez puissant et environ 8 Go d’espace disque.
-• La fenêtre de l’extension te guide : installe Ollama depuis ollama.com, puis télécharge Gemma en un clic (il faut au moins 16 Go de RAM). Plus d’infos et le modèle que nous recommandons en ce moment : cleedek.com/subtitle-overlay/ai
+• Gratuit : Gemma, le modèle ouvert de Google, tourne sur ton propre ordinateur avec Ollama ou LM Studio, donc l’étape IA reste sur ton ordinateur.
+• La fenêtre de l’extension te guide : installe Ollama depuis ollama.com, puis choisis une taille de modèle pour ta langue et télécharge-le en un clic. Chaque taille indique le poids du téléchargement (environ 3 à 8 Go) et la mémoire nécessaire (8 à 16 Go de RAM). Plus d’infos sur les modèles que nous recommandons en ce moment : cleedek.com/subtitle-overlay/ai
 • Ou utilise ta propre clé API : Gemini (avec une offre gratuite), Claude ou OpenAI (payants).
 • Avant de commencer, il parcourt tout le fichier et note qui est qui, pour que le genre, le tutoiement ou le vouvoiement et les noms restent les mêmes de la première à la dernière ligne.
 • Rien ne démarre tout seul : rien ne tourne et rien n’est dépensé sans ton clic.
@@ -43,9 +44,8 @@ SOUS-TITRES PARTAGÉS
 • Une mauvaise copie ? "Signaler un problème" > "La traduction est fausse" la signale, et après trois signalements elle est masquée
 
 DEUX LANGUES À LA FOIS
-• Active des seconds sous-titres dans n’importe quelle langue : l’anglais en haut pour toi, le vietnamien en bas pour ton ou ta partenaire
-• Ou garde l’original à côté de la traduction, idéal pour apprendre
-• Chaque série de sous-titres a sa propre distance par rapport au bord
+• Ensemble : des seconds sous-titres dans n’importe quelle langue, l’anglais en haut pour toi, le vietnamien en bas pour ton ou ta partenaire, chacun avec sa propre distance par rapport au bord
+• NOUVEAU, pour apprendre : l’original se place juste au-dessus ou en dessous de la traduction, en plus petit si tu veux et avec sa propre police, pour que tes yeux passent de l’un à l’autre en un instant
 • Un petit panneau sur la vidéo active ou désactive chaque langue, à côté de son drapeau ; l’autre reprend la place habituelle
 
 TROUVE LES SOUS-TITRES QU’UN SITE CHARGE
@@ -104,8 +104,8 @@ Alt + [ / ] synchro · Alt + Shift + [ / ] synchro par pas de 1 s · Alt + 0 ré
 Sous Windows et Linux : Alt + Entrée plein écran avec sous-titres · Alt + , / Alt + . décalage de 1 s
 Chaque raccourci peut être modifié ou désactivé dans l’onglet Comportement.
 
-INTERFACE EN 42 LANGUES
-Allemand, anglais, arabe, bengali, bulgare, catalan, chinois simplifié, chinois traditionnel, coréen, croate, danois, espagnol, estonien, filipino, finnois, français, grec, hébreu, hindi, hongrois, indonésien, italien, japonais, letton, lituanien, malais, néerlandais, norvégien, persan, polonais, portugais, roumain, russe, serbe, slovaque, slovène, suédois, tchèque, thaï, turc, ukrainien et vietnamien. Elle suit la langue de ton navigateur, ou choisis-en une en bas de la fenêtre de l’extension.
+INTERFACE EN 43 LANGUES
+Allemand, anglais, arabe, bengali, bulgare, catalan, chinois simplifié, chinois traditionnel, coréen, croate, danois, espagnol, estonien, filipino, finnois, français, grec, hébreu, hindi, hongrois, indonésien, italien, japonais, letton, lituanien, malais, mongol, néerlandais, norvégien, persan, polonais, portugais, roumain, russe, serbe, slovaque, slovène, suédois, tchèque, thaï, turc, ukrainien et vietnamien. Elle suit la langue de ton navigateur, ou choisis-en une en bas de la fenêtre de l’extension.
 
 POUR LES BIDOUILLEURS
 Un onglet "Subtitles" dans les DevTools liste chaque fichier de sous-titres chargé par la page et l’enregistre en .vtt ou .srt.

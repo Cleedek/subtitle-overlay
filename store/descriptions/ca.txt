@@ -4,32 +4,33 @@ Subtitle Overlay dibuixa subtítols sobre el reproductor de vídeo de qualsevol 
 
 ★ EL MÉS IMPORTANT
 ★ Qualsevol lloc, qualsevol vídeo: subtítols sobre el reproductor, en finestra o a pantalla completa, sempre sincronitzats
-★ Traducció a 42 idiomes amb un clic, o del tot automàtica tan bon punt actives els subtítols al reproductor del lloc
-★ NOU: no hi ha cap subtítol? Un model de veu gratuït al teu ordinador escriu el que es diu i després es tradueix al teu idioma (beta)
+★ Traducció a 43 idiomes amb un clic, o del tot automàtica tan bon punt actives els subtítols al reproductor del lloc
+★ No hi ha cap subtítol? Un model de veu gratuït al teu ordinador escriu el que es diu i després es tradueix al teu idioma (beta)
 ★ Subtítols compartits: si algú ja ha millorat els mateixos subtítols amb IA, reps la seva versió de seguida, i compartir els teus és decisió teva
 ★ Fes que la traducció soni natural amb IA, gratis al teu ordinador (Gemma) o amb la teva clau de Gemini, Claude o OpenAI
 ★ Si el lloc ja té subtítols en el teu idioma, reps aquests, i la traducció només entra en joc quan no n'hi ha
-★ Dos idiomes alhora: un a dalt i un a baix, per mirar en companyia o per aprendre un idioma
+★ Dos idiomes alhora: un a dalt i un a baix per mirar en companyia, o NOU: l'un just a sobre de l'altre per aprendre un idioma
 ★ Troba els subtítols que carrega la pàgina, YouTube inclòs, així que gairebé mai no et cal cap fitxer
 ★ El teu estil: més de 1.800 tipus de lletra de Google Fonts, contorn, ombra, caixa de fons, mida i posició
 ★ Gratuït i de codi obert: sense anuncis, sense compte, sense seguiment, i cada línia de codi és pública
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRADUCCIÓ A 42 IDIOMES
+TRADUCCIÓ A 43 IDIOMES
 • Un clic tradueix els subtítols carregats amb Google Translate, des de la mateixa extensió
 • Opcional: fes clic a Millora i la IA (Gemma al teu ordinador, o Gemini, Claude o OpenAI) reescriu la versió ràpida de Google perquè soni natural (més a sota). Passa el ratolí per sobre del vídeo per veure fins on ha arribat
 • Tria l'idioma una vegada; queda com a preferit per a tots els botons Tradueix
 • Mode automàtic: activa els subtítols al reproductor del lloc i apareixen sobre el vídeo ja traduïts, amb un breu avís "Traduït a …" en lloc d'una finestra emergent. Les instal·lacions noves el tenen activat i tradueixen a l'idioma del teu navegador
 • Si el lloc té subtítols en el teu idioma (YouTube i plataformes de streaming), aquests van primer; Google o la IA només tradueixen quan no n'hi ha
+• Els subtítols escrits en MAJÚSCULES es converteixen primer en frases normals, perquè la traducció soni natural
 • Els subtítols propis del lloc s'amaguen mentre els nostres estan activats i tornen tan bon punt desactives els nostres
 • Torna a l'original quan vulguis o desa la traducció com a fitxer .srt
-• Idiomes: alemany, anglès, àrab, bengalí, búlgar, català, coreà, croat, danès, eslovac, eslovè, espanyol, estonià, filipí, finès, francès, grec, hebreu, hindi, hongarès, indonesi, italià, japonès, letó, lituà, malai, neerlandès, noruec, persa, polonès, portuguès, romanès, rus, serbi, suec, tai, turc, txec, ucraïnès, vietnamita, xinès (simplificat i tradicional)
+• Idiomes: alemany, anglès, àrab, bengalí, búlgar, català, coreà, croat, danès, eslovac, eslovè, espanyol, estonià, filipí, finès, francès, grec, hebreu, hindi, hongarès, indonesi, italià, japonès, letó, lituà, malai, mongol, neerlandès, noruec, persa, polonès, portuguès, romanès, rus, serbi, suec, tai, turc, txec, ucraïnès, vietnamita, xinès (simplificat i tradicional)
 
 QUE SONI NATURAL (OPCIONAL)
 Google Translate és ràpid, però va línia a línia, paraula per paraula. Fes clic a Millora i un model d'IA reescriu els subtítols tenint en compte tota l'escena, a partir d'on estàs mirant.
-• Gratis: Gemma, el model obert de Google, funciona al teu propi ordinador amb Ollama o LM Studio, de manera que el pas d'IA es queda al teu ordinador. Necessites un ordinador força potent i uns 8 GB d'espai al disc.
-• La finestra de l'extensió et guia: instal·la Ollama des d'ollama.com i després baixa Gemma amb un clic (necessita almenys 16 GB de RAM). Més informació i el model que recomanem ara mateix: cleedek.com/subtitle-overlay/ai
+• Gratis: Gemma, el model obert de Google, funciona al teu propi ordinador amb Ollama o LM Studio, de manera que el pas d'IA es queda al teu ordinador.
+• La finestra de l'extensió et guia: instal·la Ollama des d'ollama.com i després tria una mida de model per al teu idioma i baixa'l amb un clic. Cada mida mostra quant ocupa la baixada (entre uns 3 i 8 GB) i quanta memòria necessita (entre 8 i 16 GB de RAM). Més informació sobre els models que recomanem ara mateix: cleedek.com/subtitle-overlay/ai
 • O fes servir la teva pròpia clau d'API: Gemini (té un nivell gratuït), Claude o OpenAI (de pagament).
 • Abans de començar, repassa tot el fitxer i anota qui és qui, perquè el gènere, les formes de tractament i els noms es mantinguin iguals de la primera a l'última línia.
 • No comença mai sol: sense el teu clic no funciona res i no es gasta res.
@@ -43,9 +44,8 @@ SUBTÍTOLS COMPARTITS
 • Una còpia dolenta? "Informa d'un problema" > "La traducció és incorrecta" la informa, i amb tres informes s'amaga
 
 DOS IDIOMES ALHORA
-• Activa uns segons subtítols en qualsevol idioma: anglès a dalt per a tu, vietnamita a baix per a la teva parella
-• O mantén l'original al costat de la traducció, ideal per aprendre
-• Cada joc té la seva pròpia distància de la vora
+• Junts: uns segons subtítols en qualsevol idioma, anglès a dalt per a tu, vietnamita a baix per a la teva parella, cadascun amb la seva pròpia distància de la vora
+• NOU, per aprendre: l'original se situa just a sobre o a sota de la traducció, més petit si vols i amb la seva pròpia font, perquè els ulls saltin d'un a l'altre en un instant
 • Un petit panell sobre el vídeo activa o desactiva cada idioma al costat de la seva bandera; l'altre es mou al lloc habitual
 
 TROBA ELS SUBTÍTOLS QUE CARREGA UN LLOC
@@ -104,8 +104,8 @@ Alt + [ / ] sincronització · Alt + Maj + [ / ] sincronització d'1 s · Alt + 
 A Windows i Linux: Alt + Retorn pantalla completa amb subtítols · Alt + , / Alt + . sincronització d'1 s
 Totes les dreceres es poden canviar o desactivar a la pestanya Comportament.
 
-INTERFÍCIE EN 42 IDIOMES
-Alemany, anglès, àrab, bengalí, búlgar, català, coreà, croat, danès, eslovac, eslovè, espanyol, estonià, filipí, finès, francès, grec, hebreu, hindi, hongarès, indonesi, italià, japonès, letó, lituà, malai, neerlandès, noruec, persa, polonès, portuguès, romanès, rus, serbi, suec, tai, turc, txec, ucraïnès, vietnamita, xinès simplificat i xinès tradicional. Segueix el teu navegador, o tria'n un a la part inferior de la finestra de l'extensió.
+INTERFÍCIE EN 43 IDIOMES
+Alemany, anglès, àrab, bengalí, búlgar, català, coreà, croat, danès, eslovac, eslovè, espanyol, estonià, filipí, finès, francès, grec, hebreu, hindi, hongarès, indonesi, italià, japonès, letó, lituà, malai, mongol, neerlandès, noruec, persa, polonès, portuguès, romanès, rus, serbi, suec, tai, turc, txec, ucraïnès, vietnamita, xinès simplificat i xinès tradicional. Segueix el teu navegador, o tria'n un a la part inferior de la finestra de l'extensió.
 
 PER ALS CURIOSOS
 Una pestanya "Subtitles" a les DevTools mostra tots els fitxers de subtítols que ha carregat la pàgina i els desa com a .vtt o .srt.

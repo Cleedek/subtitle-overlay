@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dlouhé titulky: méně textu na kartě</title>
+<link rel="stylesheet" href="../popup.css">
+<link rel="stylesheet" href="../batch.css">
+<style>
+  body { max-width: 760px; }
+  h2.t { font-size: 15px; margin: 36px 0 4px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  p.d { margin: 0 0 14px; font-size: 13px; color: var(--muted); max-width: 70ch; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--accent-tint); color: var(--accent-text); vertical-align: 2px; }
+  .state { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); margin: 14px 0 6px; }
+  .job { list-style: none; }
+
+  /* Shared: the time sits on the right, in the same row as the step. */
+  .job-foot .right { flex: none; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+  /* A: a quiet "Why so long?" link that folds the sentence out. */
+  .why { margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .why summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+  .why summary::-webkit-details-marker { display: none; }
+  .why summary:hover { color: var(--text); }
+  .why[open] summary { color: var(--text); }
+  .why p { margin: 6px 0 0; line-height: 1.4; max-width: 62ch; }
+
+  /* B: only an (i) after the step, the sentence in a small bubble. */
+  .info { all: unset; cursor: pointer; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; vertical-align: -3px; color: var(--faint); border-radius: 50%; }
+  .info:hover, .info:focus-visible { color: var(--text); }
+  .info:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bubble { position: fixed; inset: auto; margin: 0; max-width: 300px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 12px; line-height: 1.4; box-shadow: 0 8px 24px rgb(0 0 0 / .35); position-area: bottom span-right; position-try-fallbacks: flip-block; margin-top: 6px; }
+
+  /* C: the bar is split into the two steps, each named under it. */
+  .seg { display: flex; gap: 4px; margin: 10px 0 6px; }
+  .seg > div { position: relative; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .seg > div span { display: block; height: 100%; background: var(--accent); }
+  .seg .s1 { flex: 1; } .seg .s2 { flex: 4; }
+  .seg-labels { display: flex; gap: 4px; font-size: 12px; color: var(--faint); }
+  .seg-labels > span:first-child { flex: 1; } .seg-labels > span:last-child { flex: 4; display: flex; justify-content: space-between; }
+  .seg-labels .on { color: var(--text); }
+  .seg-labels .right { color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
+<script src="../lib/theme.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dlouhé titulky: méně textu na kartě</h1>
+    <p class="lede">Tři varianty, každá ve dvou stavech: krok 1 (model čte všechny řádky) a krok 2 (překládá). Ve všech třech je čas vpravo na stejném řádku jako krok, takže konec textu lícuje s koncem progress baru. Vysvětlení je schované, dá se rozkliknout.</p>
+  </header>
+
+  <h2 class="t">Teď</h2>
+  <li class="job running">
+    <div class="job-head"><span class="job-name">Parks.and.Recreation.S07E01.1080p.BluRay.x265-KONTRAST.srt</span><span class="job-lang">🇻🇳 Vietnamese</span><button class="ghost job-x">×</button></div>
+    <div class="job-bar"><span style="width:41%"></span></div>
+    <div class="job-foot"><span class="job-note">Step 1 of 2 · Reading all the lines first · 460 lines</span></div>
+    <p class="job-eta">Translation starts in a moment</p>
+    <p class="job-why">Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.</p>
+  </li>
+
+  <!-- A -->
+  <h2 class="t">A · Odkaz "Why does it take a while?" pod barem <span class="tag">doporučuji</span></h2>
+  <p class="d">Nejčitelnější: kdo se diví, proč to trvá, otázku hned vidí a jedním klikem si přečte odpověď. Ostatním zabere jen jeden krátký šedý řádek. Rozbalení si stránka může pamatovat, aby se nemuselo otvírat u každého souboru znovu.</p>
+  <div class="state">Krok 1 · zavřeno</div>
+  <li class="job running">
+    <div class="job-head"><span class="job-name">Parks.and.Recreation.S07E01.1080p.BluRay.x265-KONTRAST.srt</span><span class="job-lang">🇻🇳 Vietnamese</span><button class="ghost job-x">×</button></div>
+    <div class="job-bar"><span style="width:41%"></span></div>
+    <div class="job-foot"><span class="job-note">Step 1 of 2 · Reading all the lines first</span><span class="right">Translation starts in a moment</span></div>
+    <details class="why"><summary><svg width="13" height="13" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg>Why does it take a while?</summary>
+      <p>The model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.</p></details>
+  </li>
+  <div class="state">Krok 2 · otevřeno</div>
+  <li class="job running">
+    <div class="job-head"><span class="job-name">Parks.and.Recreation.S07E01.1080p.BluRay.x265-KONTRAST.srt</span><span class="job-lang">🇻🇳 Vietnamese</span><button class="ghost job-x">×</button></div>
+    <div class="job-bar"><span style="width:28%"></span></div>
+    <div class="job-foot"><span class="job-note">Step 2 of 2 · Translating · 128 / 460 lines</span><span class="right">About 12 min left</span></div>
+    <details class="why" open><summary><svg width="13" height="13" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg>Why does it take a while?</summary>
+      <p>The model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.</p></details>
+  </li>
+
+  <!-- B -->
+  <h2 class="t">B · Jen ikonka (i) za krokem, vysvětlení v bublině</h2>
+  <p class="d">Nejčistší: karta má jen dva řádky jako krátká úloha. Nevýhoda: ikonku spousta lidí přehlédne a na dotykových zařízeních hover nefunguje, proto se bublina otvírá kliknutím (zkuste).</p>
+  <div class="state">Krok 1</div>
+  <li class="job running">
+    <div class="job-head"><span class="job-name">Parks.and.Recreation.S07E01.1080p.BluRay.x265-KONTRAST.srt</span><span class="job-lang">🇻🇳 Vietnamese</span><button class="ghost job-x">×</button></div>
+    <div class="job-bar"><span style="width:41%"></span></div>
+    <div class="job-foot"><span class="job-note">Step 1 of 2 · Reading all the lines first<button class="info" popovertarget="b1" aria-label="Why does it take a while?" style="anchor-name:--b1"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg></button></span><span class="right">Translation starts in a moment</span></div>
+    <div class="bubble" id="b1" popover style="position-anchor:--b1">Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.</div>
+  </li>
+  <div class="state">Krok 2</div>
+  <li class="job running">
+    <div class="job-head"><span class="job-name">Parks.and.Recreation.S07E01.1080p.BluRay.x265-KONTRAST.srt</span><span class="job-lang">🇻🇳 Vietnamese</span><button class="ghost job-x">×</button></div>
+    <div class="job-bar"><span style="width:28%"></span></div>
+    <div class="job-foot"><span class="job-note">Step 2 of 2 · Translating · 128 / 460 lines<button class="info" popovertarget="b2" aria-label="Why does it take a while?" style="anchor-name:--b2"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r=".95" fill="currentColor"/></svg></button></span><span class="right">About 12 min left</span></div>
+    <div class="bubble" id="b2" popover style="position-anchor:--b2">Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.</div>
+  </li>
+
+  <!-- C -->
+  <h2 class="t">C · Bar rozdělený na dva kroky, každý s názvem</h2>
+  <p class="d">Nejvíc vizuální: postup sám ukazuje, že jsou dva kroky a ve kterém jste, takže věta "Step 1 of 2" i většina vysvětlení odpadne. Jméno kroku "Reading all lines" má po najetí myší titulek s celou větou. Nevýhoda: větší zásah do karty a pro soubory z audia jsou kroky tři, takže bar má tři díly.</p>
+  <div class="state">Krok 1</div>
+  <li class="job running">
+    <div class="job-head"><span class="job-name">Parks.and.Recreation.S07E01.1080p.BluRay.x265-KONTRAST.srt</span><span class="job-lang">🇻🇳 Vietnamese</span><button class="ghost job-x">×</button></div>
+    <div class="seg"><div class="s1"><span style="width:41%"></span></div><div class="s2"><span style="width:0"></span></div></div>
+    <div class="seg-labels"><span class="on" title="The model first reads all the lines, so names and forms of address stay the same.">Reading all lines</span><span><span>Translating · 460 lines</span><span class="right">Starts in a moment</span></span></div>
+  </li>
+  <div class="state">Krok 2</div>
+  <li class="job running">
+    <div class="job-head"><span class="job-name">Parks.and.Recreation.S07E01.1080p.BluRay.x265-KONTRAST.srt</span><span class="job-lang">🇻🇳 Vietnamese</span><button class="ghost job-x">×</button></div>
+    <div class="seg"><div class="s1"><span style="width:100%"></span></div><div class="s2"><span style="width:28%"></span></div></div>
+    <div class="seg-labels"><span title="The model first reads all the lines, so names and forms of address stay the same.">✓ Read</span><span><span class="on">Translating · 128 / 460 lines</span><span class="right">About 12 min left</span></span></div>
+  </li>
+</body>
+</html>

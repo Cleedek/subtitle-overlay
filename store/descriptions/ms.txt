@@ -4,32 +4,33 @@ Subtitle Overlay memaparkan sari kata di atas pemain video mana-mana laman web, 
 
 ★ SOROTAN UTAMA
 ★ Mana-mana laman, mana-mana video: sari kata di atas pemain, dalam tetingkap atau skrin penuh, sentiasa selari
-★ Terjemah ke 42 bahasa dengan satu klik, atau sepenuhnya automatik sebaik sahaja anda hidupkan sari kata dalam pemain laman itu
-★ BAHARU: tiada sari kata langsung? Model pertuturan percuma pada komputer anda menulis apa yang diucapkan, kemudian ia diterjemah ke bahasa anda (beta)
+★ Terjemah ke 43 bahasa dengan satu klik, atau sepenuhnya automatik sebaik sahaja anda hidupkan sari kata dalam pemain laman itu
+★ Tiada sari kata langsung? Model pertuturan percuma pada komputer anda menulis apa yang diucapkan, kemudian ia diterjemah ke bahasa anda (beta)
 ★ Sari kata yang dikongsi: jika seseorang sudah menambah baik sari kata yang sama dengan AI, anda terus dapat versinya, dan anda sendiri yang memutuskan sama ada mahu berkongsi sari kata anda
 ★ Jadikan terjemahan lebih semula jadi dengan AI, percuma di komputer anda sendiri (Gemma) atau dengan kunci Gemini, Claude atau OpenAI anda sendiri
 ★ Jika laman itu sudah ada sari kata dalam bahasa anda, anda terus dapat sari kata itu, dan terjemahan hanya digunakan jika tiada
-★ Dua bahasa serentak: satu di atas, satu di bawah, untuk menonton bersama atau belajar bahasa
+★ Dua bahasa serentak: satu di atas, satu di bawah untuk menonton bersama, atau BAHARU: disusun rapat bersebelahan untuk belajar bahasa
 ★ Mengesan sari kata yang dimuatkan oleh halaman, termasuk YouTube, jadi anda jarang perlukan fail langsung
 ★ Gaya anda sendiri: 1,800+ Google Fonts, garis luar, bayang, kotak latar, saiz dan kedudukan
 ★ Percuma dan sumber terbuka: tiada iklan, tiada akaun, tiada penjejakan, dan setiap baris kod terbuka kepada umum
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TERJEMAH KE 42 BAHASA
+TERJEMAH KE 43 BAHASA
 • Satu klik menterjemah sari kata yang dimuatkan dengan Google Terjemah, terus dalam sambungan
 • Pilihan: klik Tambah baik dan AI (Gemma di komputer anda, atau Gemini, Claude atau OpenAI) menulis semula versi pantas Google supaya kedengaran semula jadi (lebih lanjut di bawah). Gerakkan tetikus ke atas video untuk melihat kemajuannya
 • Pilih bahasa anda sekali sahaja; ia kekal sebagai pilihan utama untuk setiap butang Terjemah
 • Mod automatik: hidupkan sari kata dalam pemain laman itu dan ia muncul di atas video dalam keadaan sudah diterjemah, dengan nota ringkas "Diterjemah ke …" dan bukannya tetingkap timbul. Pemasangan baharu bermula dengan mod ini dihidupkan, menterjemah ke bahasa pelayar anda
 • Jika laman itu ada sari kata dalam bahasa anda (YouTube dan perkhidmatan penstriman), sari kata itu didahulukan; Google atau AI hanya menterjemah jika tiada
+• Sari kata yang ditulis dalam HURUF BESAR ditukar kepada ayat biasa dahulu, supaya terjemahannya kedengaran semula jadi
 • Sari kata asal laman itu disembunyikan selagi sari kata kami dihidupkan, dan kembali sebaik sahaja anda mematikan sari kata kami
 • Kembali kepada versi asal bila-bila masa, atau simpan terjemahan sebagai fail .srt
-• Bahasa: Arab, Belanda, Benggali, Bulgaria, Catalonia, Cina (Ringkas dan Tradisional), Croatia, Czech, Denmark, Estonia, Filipino, Finland, Greek, Hindi, Hungary, Ibrani, Indonesia, Inggeris, Itali, Jepun, Jerman, Korea, Latvia, Lithuania, Melayu, Norway, Parsi, Perancis, Poland, Portugis, Romania, Rusia, Sepanyol, Serbia, Slovak, Slovenia, Sweden, Thai, Turki, Ukraine, Vietnam
+• Bahasa: Arab, Belanda, Benggali, Bulgaria, Catalonia, Cina (Ringkas dan Tradisional), Croatia, Czech, Denmark, Estonia, Filipino, Finland, Greek, Hindi, Hungary, Ibrani, Indonesia, Inggeris, Itali, Jepun, Jerman, Korea, Latvia, Lithuania, Melayu, Mongolia, Norway, Parsi, Perancis, Poland, Portugis, Romania, Rusia, Sepanyol, Serbia, Slovak, Slovenia, Sweden, Thai, Turki, Ukraine, Vietnam
 
 JADIKAN IA SEMULA JADI (PILIHAN)
 Google Terjemah memang pantas, tetapi ia menterjemah baris demi baris, perkataan demi perkataan. Klik Tambah baik dan model AI menulis semula sari kata dengan mengambil kira keseluruhan babak, bermula dari tempat anda sedang menonton.
-• Percuma: Gemma, model terbuka Google, berjalan di komputer anda sendiri melalui Ollama atau LM Studio, jadi langkah AI kekal di komputer anda. Anda perlukan komputer yang agak berkuasa dan kira-kira 8 GB ruang cakera.
-• Tetingkap sambungan membimbing anda langkah demi langkah: pasang Ollama dari ollama.com, kemudian muat turun Gemma dengan satu klik (perlukan sekurang-kurangnya 16 GB RAM). Maklumat lanjut dan model yang kami syorkan sekarang (dalam bahasa Inggeris): cleedek.com/subtitle-overlay/ai
+• Percuma: Gemma, model terbuka Google, berjalan di komputer anda sendiri melalui Ollama atau LM Studio, jadi langkah AI kekal di komputer anda.
+• Tetingkap sambungan membimbing anda langkah demi langkah: pasang Ollama dari ollama.com, kemudian pilih saiz model untuk bahasa anda dan muat turunnya dengan satu klik. Setiap saiz menunjukkan besarnya muat turun (kira-kira 3 hingga 8 GB) dan memori yang diperlukan (8 hingga 16 GB RAM). Maklumat lanjut tentang model yang kami syorkan sekarang (dalam bahasa Inggeris): cleedek.com/subtitle-overlay/ai
 • Atau gunakan kunci API anda sendiri: Gemini (ada peringkat percuma), Claude atau OpenAI (berbayar).
 • Sebelum bermula, ia meneliti keseluruhan fail dan mencatat siapa ialah siapa, supaya jantina, cara panggilan dan nama kekal sama dari baris pertama hingga terakhir.
 • Ia tidak pernah bermula dengan sendirinya: tiada apa yang berjalan dan tiada belanja tanpa klik anda.
@@ -43,9 +44,8 @@ SARI KATA YANG DIKONGSI
 • Salinan yang buruk? "Laporkan masalah" > "Terjemahan salah" melaporkannya, dan tiga laporan menyembunyikannya
 
 DUA BAHASA SERENTAK
-• Hidupkan sari kata kedua dalam mana-mana bahasa: bahasa Inggeris di atas untuk anda, bahasa Vietnam di bawah untuk pasangan anda
-• Atau kekalkan versi asal di sebelah terjemahan, sangat sesuai untuk belajar
-• Setiap set mempunyai jarak tersendiri dari tepi
+• Bersama: sari kata kedua dalam mana-mana bahasa, bahasa Inggeris di atas untuk anda, bahasa Vietnam di bawah untuk pasangan anda, setiap satu dengan jarak tersendiri dari tepi
+• BAHARU, untuk belajar: versi asal terletak betul-betul di atas atau di bawah terjemahan, lebih kecil jika anda mahu dan dengan fonnya sendiri, jadi mata anda beralih antara keduanya dalam sekelip mata
 • Panel kecil di atas video menghidupkan atau mematikan setiap bahasa, di sebelah benderanya; bahasa yang satu lagi beralih ke tempat biasa
 
 MENGESAN SARI KATA YANG DIMUATKAN LAMAN
@@ -104,8 +104,8 @@ Alt + [ / ] selaraskan · Alt + Shift + [ / ] selaraskan 1 s · Alt + 0 set semu
 Pada Windows dan Linux: Alt + Enter skrin penuh dengan sari kata · Alt + , / Alt + . segerak 1 s
 Setiap pintasan boleh ditukar atau dimatikan dalam tab Tingkah laku.
 
-ANTARA MUKA DALAM 42 BAHASA
-Arab, Belanda, Benggali, Bulgaria, Catalonia, Cina Ringkas, Cina Tradisional, Croatia, Czech, Denmark, Estonia, Filipino, Finland, Greek, Hindi, Hungary, Ibrani, Indonesia, Inggeris, Itali, Jepun, Jerman, Korea, Latvia, Lithuania, Melayu, Norway, Parsi, Perancis, Poland, Portugis, Romania, Rusia, Sepanyol, Serbia, Slovak, Slovenia, Sweden, Thai, Turki, Ukraine dan Vietnam. Ia mengikut pelayar anda, atau pilih satu di bahagian bawah tetingkap sambungan.
+ANTARA MUKA DALAM 43 BAHASA
+Arab, Belanda, Benggali, Bulgaria, Catalonia, Cina Ringkas, Cina Tradisional, Croatia, Czech, Denmark, Estonia, Filipino, Finland, Greek, Hindi, Hungary, Ibrani, Indonesia, Inggeris, Itali, Jepun, Jerman, Korea, Latvia, Lithuania, Melayu, Mongolia, Norway, Parsi, Perancis, Poland, Portugis, Romania, Rusia, Sepanyol, Serbia, Slovak, Slovenia, Sweden, Thai, Turki, Ukraine dan Vietnam. Ia mengikut pelayar anda, atau pilih satu di bahagian bawah tetingkap sambungan.
 
 UNTUK YANG SUKA MENGODEK
 Tab "Subtitles" dalam DevTools menyenaraikan setiap fail sari kata yang dimuatkan halaman dan menyimpannya sebagai .vtt atau .srt.

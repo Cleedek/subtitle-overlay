@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karta nad videem: kroky překladu</title>
+<style>
+  /* ---------- the mockup page (not for the extension) ---------- */
+  :root { color-scheme: dark; --page: oklch(0.13 0.008 290); --text: oklch(0.94 0.006 290); --muted: oklch(0.70 0.014 290); --line: oklch(0.29 0.012 290); --panel: oklch(0.185 0.008 290); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 24px 64px; background: var(--page); color: var(--text); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .intro { margin: 0 0 8px; color: var(--muted); max-width: 780px; }
+  section { margin-top: 34px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h2 { font-size: 18px; margin: 14px 0 4px; }
+  .tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; background: oklch(0.32 0.09 295); color: oklch(0.88 0.08 295); vertical-align: 3px; }
+  .sum { color: var(--muted); max-width: 820px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+  .cap { margin: 7px 2px 0; color: var(--muted); font-size: 12px; }
+  .video { position: relative; min-height: 310px; border-radius: 10px; overflow: hidden; background: radial-gradient(120% 90% at 30% 70%, oklch(0.42 0.06 60), oklch(0.2 0.03 250) 70%); }
+  .subline { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 3px 10px; background: rgba(0,0,0,.72); color: #fff; font: 500 15px/1.3 system-ui, sans-serif; border-radius: 4px; white-space: nowrap; }
+
+  /* ---------- the card over the video, as in content.js ---------- */
+  .langs { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 12px; background: rgba(20,20,20,.92); color: #fff; font: 600 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .langs > button { display: flex; align-items: center; gap: 8px; font: inherit; color: inherit; background: transparent; border: 0; border-radius: 8px; padding: 6px 8px 6px 10px; text-align: start; }
+  .langs .name { flex: 1; white-space: nowrap; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  .sw { position: relative; flex: none; width: 28px; height: 16px; border-radius: 999px; background: rgba(255,255,255,.28); }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+  .sw.on { background: #7a41e4; } .sw.on::after { transform: translateX(12px); }
+  .ai { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px 7px; max-width: 240px; border-top: 1px solid rgba(255,255,255,.12); margin-top: 2px; }
+  .ai-head { display: flex; align-items: baseline; gap: 12px; }
+  .ai-head .end { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .ai-head .end.soft { font-weight: 500; font-size: 11.5px; color: rgba(255,255,255,.7); }
+  .ai-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .ai-bar span { display: block; height: 100%; border-radius: inherit; background: #7a41e4; }
+  .ai-note { font-weight: 500; font-size: 11.5px; color: rgba(255,255,255,.7); }
+  .ai-note b { color: #fff; font-weight: 600; }
+  .ai-eta { font-weight: 500; font-size: 11px; color: rgba(255,255,255,.7); font-variant-numeric: tabular-nums; }
+  .ai-why { margin-top: 2px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.12); font-weight: 500; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,.65); }
+  .ai-act { align-self: flex-start; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.14); font: 600 11.5px/1.3 system-ui, sans-serif; color: #fff; border: 0; margin-top: 2px; }
+
+  /* The split bar: one part per step. */
+  .ai-steps { display: flex; gap: 3px; }
+  .ai-steps > span { height: 4px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .ai-steps > span i { display: block; height: 100%; background: #7a41e4; }
+  .ai-steps .w2 { flex: 2; } .ai-steps .w3 { flex: 3; }
+  /* B: tiny names under each part. */
+  .ai-names { display: flex; gap: 3px; font-weight: 500; font-size: 10.5px; line-height: 1.3; color: rgba(255,255,255,.45); }
+  .ai-names .w2 { flex: 2; } .ai-names .w3 { flex: 3; }
+  .ai-names .on { color: #fff; }
+  /* C: the step's name with its counter. */
+  .ai-step { display: flex; justify-content: space-between; gap: 10px; font-weight: 500; font-size: 11.5px; color: rgba(255,255,255,.7); }
+  .ai-step b { color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Karta nad videem: kroky překladu</h1>
+  <p class="intro">Malá karta vpravo nahoře, když se nad videem překládá přes frontu. Karta je široká nejvýš 240 px, takže názvy pod každým dílem baru jako na stránce fronty se sem vejdou jen těsně. Proto tři různé míry. Ve všech zmizí dlouhá věta, vysvětlení je po najetí myší na název kroku. Ukázky jsou anglicky jako tvůj screenshot, česky jsou texty o kus delší.</p>
+
+  <section>
+    <h2>Teď</h2>
+    <div class="grid" style="max-width:400px">
+      <div><div class="video"><div class="subline">Leslie, you can't be serious.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end">0 %</span></div>
+            <div class="ai-bar"><span style="width:41%"></span></div>
+            <div class="ai-note">Step 1 of 2 · Reading all the lines first · 460 lines</div>
+            <button class="ai-act">Open the queue ↗</button>
+            <div class="ai-eta">Translation starts in a moment · About 3 min left</div>
+            <div class="ai-why">Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time.</div>
+          </div>
+        </div></div>
+        <p class="cap">Šest řádků textu a "0 %", i když bar už ukazuje kus práce.</p></div>
+    </div>
+  </section>
+
+  <!-- A -->
+  <section>
+    <h2>A · Rozdělený bar, pod ním jen aktuální krok <span class="tag">doporučuji</span></h2>
+    <p class="sum">Bar je rozdělený jako na stránce fronty, ale pod ním je jen název kroku, ve kterém jsi. Druhý řádek je čas. Ostatní kroky poznáš podle prázdných dílů baru. Procenta vpravo nahoře nechávám, jen se počítají z celé úlohy, takže při čtení už neukazují "0 %".</p>
+    <div class="grid">
+      <div><div class="video"><div class="subline">Leslie, you can't be serious.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end">8 %</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:41%"></i></span><span class="w3"><i style="width:0"></i></span></div>
+            <div class="ai-note" title="Long subtitles take a while: the model first reads all the lines, so names and forms of address stay the same, and then translates them 30 at a time."><b>Reading all the lines first</b></div>
+            <div class="ai-eta">Translation starts in a moment · About 3 min left</div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Krok 1 ze 2.</b></p></div>
+      <div><div class="video"><div class="subline">Leslie, you can't be serious.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end">57 %</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:100%"></i></span><span class="w3"><i style="width:28%"></i></span></div>
+            <div class="ai-note"><b>Translating</b> · 128 / 460 lines</div>
+            <div class="ai-eta">About 2 min left</div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Krok 2 ze 2.</b></p></div>
+      <div><div class="video"><div class="subline">I mean it, Ron.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end">12 %</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:23%"></i></span><span class="w2"><i style="width:0"></i></span><span class="w3"><i style="width:0"></i></span></div>
+            <div class="ai-note"><b>Fixing the transcript</b> · 150 / 640 lines</div>
+            <div class="ai-eta">Translation starts in about 4 min · About 7 min left</div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Z audia, krok 1 ze 3.</b></p></div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section>
+    <h2>B · Stejně jako ve frontě: název pod každým dílem</h2>
+    <p class="sum">Úplně stejné jako na stránce fronty, jen menší písmo. Je to nejvíc "samovysvětlující", ale v 240 px se názvy lámou na dva řádky a u audia se třemi kroky je to už stísněné (podívej se na třetí ukázku).</p>
+    <div class="grid">
+      <div><div class="video"><div class="subline">Leslie, you can't be serious.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end">8 %</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:41%"></i></span><span class="w3"><i style="width:0"></i></span></div>
+            <div class="ai-names"><span class="w2 on">Reading all the lines first</span><span class="w3">Translating</span></div>
+            <div class="ai-eta">Translation starts in a moment · About 3 min left</div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Krok 1 ze 2.</b></p></div>
+      <div><div class="video"><div class="subline">Leslie, you can't be serious.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end">57 %</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:100%"></i></span><span class="w3"><i style="width:28%"></i></span></div>
+            <div class="ai-names"><span class="w2">✓ Reading all the lines first</span><span class="w3 on">Translating · 128 / 460 lines</span></div>
+            <div class="ai-eta">About 2 min left</div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Krok 2 ze 2.</b></p></div>
+      <div><div class="video"><div class="subline">I mean it, Ron.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end">12 %</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:23%"></i></span><span class="w2"><i style="width:0"></i></span><span class="w3"><i style="width:0"></i></span></div>
+            <div class="ai-names"><span class="w2 on">Fixing the transcript · 150 / 640</span><span class="w2">Reading all the lines first</span><span class="w3">Translating</span></div>
+            <div class="ai-eta">Translation starts in about 4 min · About 7 min left</div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Z audia, krok 1 ze 3.</b> Tady je vidět, kde je to na hraně.</p></div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section>
+    <h2>C · Nejkratší: čas nahoře místo procent</h2>
+    <p class="sum">Rozdělený bar, pod ním jen název kroku a vpravo "1/2". Zbývající čas jde nahoru na místo procent, protože ty při kroku 1 stejně moc neříkají. Karta má jen tři řádky plus tlačítko. Nevýhoda: "Translation starts in a moment" se sem nevejde, zůstane jen celkový čas.</p>
+    <div class="grid">
+      <div><div class="video"><div class="subline">Leslie, you can't be serious.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end soft">About 3 min left</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:41%"></i></span><span class="w3"><i style="width:0"></i></span></div>
+            <div class="ai-step"><span><b>Reading all the lines first</b></span><span>1/2</span></div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Krok 1 ze 2.</b></p></div>
+      <div><div class="video"><div class="subline">Leslie, you can't be serious.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end soft">About 2 min left</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:100%"></i></span><span class="w3"><i style="width:28%"></i></span></div>
+            <div class="ai-step"><span><b>Translating</b> · 128 / 460</span><span>2/2</span></div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Krok 2 ze 2.</b></p></div>
+      <div><div class="video"><div class="subline">I mean it, Ron.</div>
+        <div class="langs">
+          <button><span class="name">🇺🇸 English</span><span class="sw on"></span></button>
+          <button><span class="name">🇻🇳 Vietnamese</span><span class="sw on"></span></button>
+          <div class="ai">
+            <div class="ai-head"><span>🇻🇳 gemma3:12b</span><span class="end soft">About 7 min left</span></div>
+            <div class="ai-steps"><span class="w2"><i style="width:23%"></i></span><span class="w2"><i style="width:0"></i></span><span class="w3"><i style="width:0"></i></span></div>
+            <div class="ai-step"><span><b>Fixing the transcript</b> · 150 / 640</span><span>1/3</span></div>
+            <button class="ai-act">Open the queue ↗</button>
+          </div>
+        </div></div>
+        <p class="cap"><b>Z audia, krok 1 ze 3.</b></p></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

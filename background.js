@@ -187,17 +187,23 @@ const FOUND_FRESH_MS = 60000;
 // Netflix's manifest, YouTube's caption list (only ones written by people),
 // HLS playlists (Disney+ and others), DASH manifests (HBO Max and others) and
 // Prime Video's list of subtitle files. Forced subtitles (only the foreign
-// bits) and captions for the deaf come last or not at all.
+// bits) and captions for the deaf come last or not at all, unless you said you
+// are deaf or hard of hearing: then captions for the deaf (SDH, with [music]
+// and who is speaking) come first.
 async function nativeTrack(tabId, pageUrl, lang) {
   if (!lang || lang === 'orig') return { ok: false };
   const t = await getTab(tabId);
+  const sdh = (await SubSettings.load()).forDeaf ? 1 : -1;
+  // How well a track fits: the language first, then captions for the deaf
+  // a step down (or up, with sdh 1). Another language never fits.
+  const fit = (l, cc) => { const m = SubLib.langMatch(l, lang); return m ? m * 2 + (cc ? sdh : 0) : 0; };
   const best = (list, score) => list.map((x) => [x, score(x)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
   const finish = (cues, name, site) => (cues && cues.length ? { ok: true, text: SubLib.toVTT(cues), name, site } : { ok: false });
 
   const nf = NETFLIX_PAGE.exec(pageUrl || '');
   if (nf && t.netflix && t.netflix.length) {
     const m = t.netflix.find((x) => x.movieId === nf[1]) || t.netflix[0];
-    const hit = best(m.tracks, (tr) => (tr.forced ? 0 : SubLib.langMatch(tr.lang, lang) * 2 - (tr.cc ? 1 : 0)));
+    const hit = best(m.tracks, (tr) => (tr.forced ? 0 : fit(tr.lang, tr.cc)));
     if (hit) {
       for (const url of hit[0].urls) {
         try {
@@ -211,7 +217,7 @@ async function nativeTrack(tabId, pageUrl, lang) {
 
   // Prime Video: TTML files from the list the player got (prime-hook.js).
   if (PRIME_PAGE.test(pageUrl || '') && t.site && t.site.tracks.length) {
-    const hit = best(t.site.tracks, (tr) => (tr.forced ? 0 : SubLib.langMatch(tr.lang, lang) * 2 - (tr.cc ? 1 : 0)));
+    const hit = best(t.site.tracks, (tr) => (tr.forced ? 0 : fit(tr.lang, tr.cc)));
     if (!hit) return { ok: false };
     for (const url of hit[0].urls) {
       try {
@@ -238,9 +244,9 @@ async function nativeTrack(tabId, pageUrl, lang) {
     return finish(SubLib.parseYouTube(text), name, 'YouTube');
   }
 
-  // HLS and DASH (HBO Max) tracks the network watcher found; captions for the deaf come second.
+  // HLS and DASH (HBO Max) tracks the network watcher found; captions for the deaf come second (or first, see sdh).
   const hls = best(visibleItems(t).filter((i) => (i.kind === 'hls' || i.kind === 'dash') && !i.forced && i.lang),
-    (i) => SubLib.langMatch(i.lang, lang) * 2 - (i.cc ? 1 : 0));
+    (i) => fit(i.lang, i.cc));
   if (hls) {
     const { cues } = await loadItem(tabId, hls[0]);
     const host = new URL(pageUrl || hls[0].url).hostname.replace(/^www\./, '');
@@ -1416,7 +1422,18 @@ function supportAsk(msg) {
     a.pages = a.pages || [];
     if (msg.done) Object.assign(a, { done: true, via: String(msg.via || 'close'), doneAt: Date.now() });
     else if (msg.page && !a.pages.includes(msg.page)) a.pages = a.pages.concat(msg.page);
-    await chrome.storage.local.set({ [key]: a });
+    const patch = { [key]: a };
+    // On a new video it came up again: the month until the next card counts from its day.
+    if (!msg.done) patch.askLast = SubSettings.askMark((await chrome.storage.local.get('askLast')).askLast, key);
+    await chrome.storage.local.set(patch);
+  }).catch(() => {});
+}
+
+// Any other card that asks (content.js: "Share it with others?") came up now.
+function askShown(key) {
+  statsWrite = statsWrite.then(async () => {
+    const { askLast } = await chrome.storage.local.get('askLast');
+    await chrome.storage.local.set({ askLast: SubSettings.askMark(askLast, String(key)) });
   }).catch(() => {});
 }
 
@@ -1902,6 +1919,10 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 
     case 'support-ask':
       supportAsk(msg);
+      return;
+
+    case 'ask-shown':
+      askShown(msg.key);
       return;
 
     case 'video-site':
