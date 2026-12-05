@@ -1720,9 +1720,10 @@
     $('offsetReset').disabled = !settings.offset;
     $('distanceSetting').hidden = settings.place === 'middle';
     $('distanceLabel').textContent = t(settings.place === 'top' ? 'Distance from top' : 'Distance from bottom');
-    $('secondLangSetting').hidden = $('dualGroup').hidden = !settings.dual;
+    $('secondLangSetting').hidden = $('dualLookSetting').hidden = $('dualGroup').hidden = !settings.dual;
     showDual();
-    $('dualLabel').textContent = t(settings.place === 'top' ? 'Second subtitles: distance from bottom' : 'Second subtitles: distance from top');
+    // Inside "Their look" the row needn't say whose distance it is.
+    $('dualLabel').textContent = t(settings.place === 'top' ? 'Distance from bottom' : 'Distance from top');
     showStyleSummary();
     renderPreview();
     renderPresets();
@@ -1802,7 +1803,6 @@
       b.setAttribute('aria-selected', String(on));
     }
     $('dualHint').textContent = t(DUAL_HINTS[mode]);
-    $('dualStyleHint').hidden = mode === 'off';
     for (const b of $('dualAbove').querySelectorAll('button')) {
       const on = (b.dataset.above === '1') === !!settings.dualAbove;
       b.setAttribute('aria-checked', String(on));
@@ -1815,14 +1815,15 @@
   for (const b of $('dualMode').querySelectorAll('button')) {
     b.addEventListener('click', () => queueSave(b.dataset.mode === 'off' ? { dual: false } : { dual: true, dualLayout: b.dataset.mode }));
   }
-  // "Style ›" under the switch: the Style tab, scrolled to the Second subtitles group, which lights up briefly.
-  $('dualStyleLink').addEventListener('click', () => {
-    showTab($('tabStyle'));
-    const group = $('dualGroup');
-    group.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    group.classList.remove('flash');
-    void group.offsetWidth; // restarts the animation on a second click
-    group.classList.add('flash');
+  // "Subtitles ›" in Style: back to the Subtitles tab, where "Their look" opens and lights up for a moment.
+  $('dualLookLink').addEventListener('click', () => {
+    showTab($('tabSubs'));
+    const fold = $('dualDetails');
+    fold.open = true;
+    fold.scrollIntoView({ block: 'start' }); // at once: switching tabs is a jump anyway
+    fold.classList.remove('flash');
+    void fold.offsetWidth; // restarts the animation on a second click
+    fold.classList.add('flash');
   });
   for (const b of $('dualAbove').querySelectorAll('button')) {
     b.addEventListener('click', () => queueSave({ dualAbove: b.dataset.above === '1' }));
