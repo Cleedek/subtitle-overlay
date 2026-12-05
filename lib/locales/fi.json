@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Tee tekstitys äänestä** (beta): videoihin, joissa ei ole tekstitystä lainkaan, omalla koneellasi",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Käännösjono** laittaa jaksot järjestykseen: ensin jakso 1, sitten 2, 3 ja niin edelleen",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Jos tekoäly poistaa rivejä äänestä tehdystä tekstityksestä, **Palauta** tuo minkä tahansa takaisin",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**Olen kuuro tai huonokuuloinen** Ohjauksessa: sivuston tekstitykset kuuroille (SDH) äänimerkintöineen",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**Oppimiseen**: toinen tekstitys aivan päätekstityksen ylä- tai alapuolelle, pienempänä, omalla fontillaan",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "Paikallinen tekoäly: valitse koneellesi sopiva **Mallin koko**, mallit on valittu kielesi mukaan",
   "Captions in CAPITALS are now translated into normal sentences": "ISOILLA KIRJAIMILLA kirjoitetut tekstitykset käännetään nyt tavallisiksi lauseiksi",

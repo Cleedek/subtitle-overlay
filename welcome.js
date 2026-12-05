@@ -135,7 +135,7 @@
       translate();
     }
     // A look changed in the popup shows here too, and so does its "Second subtitles" switch.
-    if (changes.settings) SubSettings.load().then((s) => { settings = s; restyle(); showSecond(); translate(); SubRender.ensureFont(document, s.font).catch(() => {}); });
+    if (changes.settings) SubSettings.load().then((s) => { settings = s; restyle(); showSecond(); translate(); $('forDeaf').checked = !!s.forDeaf; SubRender.ensureFont(document, s.font).catch(() => {}); });
   });
 
   // ---------- the optional second language ----------
@@ -163,6 +163,16 @@
   });
   showSecond();
   translate();
+
+  // ---------- deaf or hard of hearing ----------
+
+  // The Controls tab's switch: captions for the deaf first, and sound labels
+  // kept (turning it on shows them, as in the popup).
+  $('forDeaf').checked = !!settings.forDeaf;
+  $('forDeaf').addEventListener('change', async () => {
+    const on = $('forDeaf').checked;
+    settings = await SubSettings.save(on ? { forDeaf: true, hideSounds: false } : { forDeaf: false });
+  });
 
   // ---------- "Pin the icon" ----------
 

@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**ساخت زیرنویس از صدا** (آزمایشی): برای ویدیوهایی که اصلاً زیرنویس ندارند، روی رایانهٔ خودتان",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**صف ترجمه** قسمت‌ها را به ترتیب می‌چیند: اول قسمت ۱، بعد ۲، ۳ و همین‌طور تا آخر",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "اگر هوش مصنوعی خط‌هایی را از زیرنویس از صدا حذف کند، با **برگرداندن** هر کدام را برمی‌گردانید",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**ناشنوا یا کم‌شنوا هستم** در کنترل‌ها: زیرنویس ناشنوایان سایت (SDH)، همراه با توضیح صداها",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**برای یادگیری**: زیرنویس دوم درست بالا یا پایین زیرنویس اصلی، کوچک‌تر و با قلم خودش",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "هوش مصنوعی محلی: **اندازهٔ مدل** مناسب رایانهٔ خود را برگزینید، با مدل‌هایی ویژهٔ زبان شما",
   "Captions in CAPITALS are now translated into normal sentences": "زیرنویس‌هایی که همه با حروف بزرگ نوشته شده‌اند اکنون به جمله‌های عادی ترجمه می‌شوند",

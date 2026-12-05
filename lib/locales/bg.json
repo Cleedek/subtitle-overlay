@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Направи субтитри от звука** (бета): за видеа изобщо без субтитри, направени на компютъра ти",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Опашка за превод** подрежда епизодите: първо получаваш епизод 1, после 2, 3 и така нататък",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Ако ИИ премахне редове от субтитрите от звука, **Върни** връща всеки от тях",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**Аз съм глух или с увреден слух** в Управление: субтитрите на сайта за глухи (SDH), със звуковите означения",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**За учене**: втори субтитри точно над или под основните, по-малки и със собствен шрифт",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "Локален ИИ: избери **Размер на модела** според компютъра си, с модели, подбрани за твоя език",
   "Captions in CAPITALS are now translated into normal sentences": "Субтитрите с ГЛАВНИ БУКВИ вече се превеждат в нормални изречения",

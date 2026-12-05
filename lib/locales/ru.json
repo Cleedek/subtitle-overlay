@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Создать субтитры по звуку** (бета): для видео совсем без субтитров, прямо на твоём компьютере",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Очередь переводов** ставит серии по порядку: сначала серия 1, потом 2, 3 и так далее",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Если ИИ уберёт строки из субтитров по звуку, любую из них можно вернуть кнопкой **Вернуть**",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**Я глухой или слабослышащий** в Управлении: субтитры сайта для глухих (SDH) с описаниями звуков",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**Для учёбы**: вторые субтитры прямо над или под основными, мельче и своим шрифтом",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "Локальный ИИ: выбери **Размер модели** под свой компьютер, модели подобраны для твоего языка",
   "Captions in CAPITALS are now translated into normal sentences": "Субтитры ЗАГЛАВНЫМИ БУКВАМИ теперь переводятся обычными предложениями",

@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**오디오로 자막 만들기** (베타): 자막이 전혀 없는 동영상도 내 컴퓨터에서 자막을 만듭니다",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**번역 대기열** 이 에피소드를 순서대로 정렬합니다: 1화, 2화, 3화 순으로",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "오디오로 만든 자막에서 AI가 지운 줄은 **되돌리기** 로 어떤 줄이든 다시 넣을 수 있습니다",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**청각 장애가 있거나 잘 들리지 않아요**(조작 탭): 사이트의 청각 장애인용 자막(SDH)을 소리 설명과 함께",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**학습용**: 두 번째 자막을 기본 자막 바로 위나 아래에 더 작게, 별도 글꼴로 표시",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "로컬 AI: 컴퓨터에 맞는 **모델 크기**를 고를 수 있고, 모델은 언어별로 골랐습니다",
   "Captions in CAPITALS are now translated into normal sentences": "모두 대문자로 된 자막도 이제 자연스러운 문장으로 번역합니다",

@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Lag undertekster fra lyden** (beta): for videoer helt uten undertekster, laget på datamaskinen din",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Oversettelseskø** setter episoder i rekkefølge: først episode 1, så 2, 3 og så videre",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Hvis AI-en fjerner linjer fra undertekster fra lyden, henter **Sett tilbake** hvilken som helst tilbake",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**Jeg er døv eller tunghørt** under Styring: nettstedets undertekster for hørselshemmede (SDH), med lydmerker",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**For læring**: andre undertekster rett over eller under hovedundertekstene, mindre, i egen skrifttype",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "Lokal AI: velg **Modellstørrelse** som passer datamaskinen din, med modeller valgt for språket ditt",
   "Captions in CAPITALS are now translated into normal sentences": "Undertekster med STORE BOKSTAVER oversettes nå til vanlige setninger",

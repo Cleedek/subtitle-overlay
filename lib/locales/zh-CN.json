@@ -725,6 +725,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**从音频生成字幕**（测试版）：完全没有字幕的视频，也能在你的电脑上生成字幕",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**翻译队列** 会按顺序排列剧集：先第 1 集，再第 2、3 集，依次类推",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "如果 AI 从音频生成的字幕里删掉了某些行，点 **放回** 就能把任意一行找回来",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**我是聋人或听力不好**（在“控制”中）：网站的听障字幕（SDH），附带声音说明",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**学习用**：第二字幕紧贴主字幕上方或下方，更小，并使用单独字体",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "本地 AI：选择适合你电脑的**模型大小**，模型按你的语言挑选",
   "Captions in CAPITALS are now translated into normal sentences": "全大写的字幕现在也会翻译成正常的句子",

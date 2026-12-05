@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**สร้างคำบรรยายจากเสียง** (เบต้า): สำหรับวิดีโอที่ไม่มีคำบรรยายเลย ทำในคอมพิวเตอร์ของคุณเอง",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**คิวการแปล** เรียงตอนตามลำดับ: ได้ตอนที่ 1 ก่อน แล้วตอนที่ 2, 3 ต่อไปเรื่อย ๆ",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "ถ้า AI ลบบรรทัดออกจากคำบรรยายจากเสียง กด **ใส่คืน** เพื่อเอาบรรทัดไหนก็ได้กลับมา",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**ฉันหูหนวกหรือได้ยินไม่ชัด** ในการควบคุม: คำบรรยายสำหรับผู้บกพร่องทางการได้ยิน (SDH) ของเว็บไซต์ พร้อมคำบอกเสียง",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**เรียนภาษา**: คำบรรยายชุดที่สองอยู่เหนือหรือใต้คำบรรยายหลักพอดี ตัวเล็กกว่า ใช้แบบอักษรของตัวเอง",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "AI ในเครื่อง: เลือก **ขนาดโมเดล** ที่เหมาะกับคอมพิวเตอร์ของคุณ โดยคัดโมเดลมาเพื่อภาษาของคุณ",
   "Captions in CAPITALS are now translated into normal sentences": "คำบรรยายที่เขียนด้วยตัวพิมพ์ใหญ่ทั้งหมด ตอนนี้แปลออกมาเป็นประโยคปกติแล้ว",

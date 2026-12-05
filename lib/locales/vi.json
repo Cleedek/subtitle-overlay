@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Tạo phụ đề từ âm thanh** (beta): cho video hoàn toàn không có phụ đề, ngay trên máy tính của bạn",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Hàng đợi dịch** xếp các tập theo thứ tự: tập 1 trước, rồi tập 2, 3 và cứ thế",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Nếu AI bỏ dòng khỏi phụ đề từ âm thanh, **Trả lại** sẽ đưa bất kỳ dòng nào trở lại",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**Tôi bị khiếm thính hoặc nghe kém** trong Điều khiển: phụ đề cho người khiếm thính (SDH) của trang, kèm chú thích âm thanh",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**Để học**: phụ đề thứ hai ngay trên hoặc dưới phụ đề chính, nhỏ hơn và có phông chữ riêng",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "AI cục bộ: chọn **Kích thước mô hình** hợp với máy tính, mô hình được chọn theo ngôn ngữ của bạn",
   "Captions in CAPITALS are now translated into normal sentences": "Phụ đề viết TOÀN CHỮ HOA giờ được dịch thành câu bình thường",

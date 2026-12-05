@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Vytvoriť titulky zo zvuku** (beta): pre videá úplne bez titulkov, priamo v tvojom počítači",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Front prekladov** radí diely poporade: najprv dostaneš diel 1, potom 2, 3 a tak ďalej",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Riadky, ktoré AI vyhodila z titulkov zo zvuku, vrátiš tlačidlom **Vrátiť**",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**Som nepočujúci alebo nedoslýchavý** v Ovládaní: titulky pre nepočujúcich (SDH) zo stránky, aj so zvukovými popismi",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**Na učenie**: druhé titulky tesne nad alebo pod hlavnými, menšie a s vlastným písmom",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "Lokálna AI: vyber **Veľkosť modelu** podľa svojho počítača, model je vybraný pre tvoj jazyk",
   "Captions in CAPITALS are now translated into normal sentences": "Titulky písané VEĽKÝMI PÍSMENAMI sa teraz prekladajú do normálnych viet",

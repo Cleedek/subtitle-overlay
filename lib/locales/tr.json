@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Sesten altyazı oluştur** (beta): hiç altyazısı olmayan videolar için, kendi bilgisayarında",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Çeviri kuyruğu** bölümleri sıraya koyar: önce 1. bölüm, sonra 2., 3. ve böyle devam eder",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Yapay zekâ sesten oluşturulan altyazıdan satır silerse, istediğini **Geri koy** ile geri getirirsin",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**İşitme engelliyim veya az duyuyorum** Kontroller'de: sitenin işitme engelliler için altyazısı (SDH), ses notlarıyla",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**Öğrenmek için**: ikinci altyazı, ana altyazının tam üstünde veya altında, daha küçük, kendi yazı tipiyle",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "Yerel yapay zekâ: **Model boyutu** ile bilgisayarına uygun olanı seç, modeller dilin için seçildi",
   "Captions in CAPITALS are now translated into normal sentences": "TAMAMI BÜYÜK HARFLE yazılmış altyazılar artık normal cümlelere çevriliyor",

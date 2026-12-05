@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neslyšící: kde přepínač ukázat při instalaci</title>
+<link rel="stylesheet" href="../popup.css">
+<link rel="stylesheet" href="../welcome.css">
+<style>
+  body { display: block; min-height: 0; }
+  main { max-width: 1180px; padding-top: 32px; }
+  h1.page { font-size: 22px; max-width: none; margin-bottom: 4px; }
+  p.d { margin: 0 0 6px; font-size: 13px; color: var(--muted); max-width: 72ch; }
+  .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+  @media (max-width: 900px) { .opts { grid-template-columns: minmax(0, 1fr); } }
+  .opt { border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 18px; background: var(--bg); }
+  .opt h2 { font-size: 14px; margin: 0 0 2px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .opt .why { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
+  .tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--accent-tint); color: var(--accent-text); vertical-align: 2px; }
+  .opt .steps { gap: 14px; }
+  .opt .steps select.compact { max-width: none; }
+
+  /* A: a checkbox under the language, the same weight as "Add a second language". */
+  .deaf-check { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 13px; cursor: pointer; }
+  .deaf-check input { margin: 3px 0 0; accent-color: var(--accent); }
+  .deaf-check span small { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); }
+
+  /* B: its own step with Yes / No. */
+  .yn { display: flex; gap: 6px; margin-top: 8px; }
+  .yn button { padding: 4px 12px; font-size: 13px; }
+  .yn button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  /* C: one quiet line above Done. */
+  .foot-deaf { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .foot-deaf a { color: var(--link); cursor: pointer; }
+  .done-row { margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="page">Neslyšící: kde přepínač ukázat při instalaci</h1>
+  <p class="d">Uvítací stránka se otevře hned po instalaci. Každá varianta ukazuje jen pravý sloupec s kroky (video vlevo zůstává). Přepínač v záložce Ovládání zůstává ve všech variantách, tohle je jen to, aby na něj lidé narazili sami.</p>
+
+  <div class="opts">
+
+    <!-- A -->
+    <section class="opt">
+      <h2>A. Zaškrtávátko u jazyka <span class="tag">doporučuji</span></h2>
+      <p class="why">Vidí ho každý, protože jazyk je první věc, na kterou se dívá. Nic nepřidává do kroků, ani nic nevyžaduje.</p>
+      <ol class="steps">
+        <li class="ok">
+          <span class="n" aria-hidden="true">✓</span>
+          <div style="flex:1;min-width:0">
+            <b>Tvůj jazyk</b>
+            <select class="compact"><option>Čeština</option></select>
+            <button class="second-add" type="button"><span aria-hidden="true">+</span> <span>Přidat druhý jazyk</span></button>
+            <label class="deaf-check">
+              <input type="checkbox">
+              <span>Jsem neslyšící nebo nedoslýchavý
+                <small>Titulky pro neslyšící (SDH), když je stránka má, a popisky zvuků jako [hudba].</small></span>
+            </label>
+          </div>
+        </li>
+        <li class="now"><span class="n">2</span><div><b>Připni ikonu</b><small>Klikni na dílek skládačky v liště prohlížeče…</small></div></li>
+        <li><span class="n">3</span><div><b>Pusť video a zapni jeho titulky</b><small>Tlačítko CC nebo Titulky v přehrávači.</small></div></li>
+      </ol>
+    </section>
+
+    <!-- B -->
+    <section class="opt">
+      <h2>B. Samostatný krok s Ano / Ne</h2>
+      <p class="why">Nejvíc viditelné, ale ptá se úplně každého na sluch. Kroky jsou dnes úkoly, tohle by byla otázka navíc.</p>
+      <ol class="steps">
+        <li class="ok"><span class="n">✓</span><div style="flex:1;min-width:0"><b>Tvůj jazyk</b><select class="compact"><option>Čeština</option></select></div></li>
+        <li><span class="n">2</span>
+          <div>
+            <b>Potřebuješ titulky pro neslyšící?</b>
+            <small>Pak dostaneš verzi SDH, když ji stránka má, i s popisky zvuků jako [hudba].</small>
+            <div class="yn"><button type="button" aria-pressed="false">Ano</button><button type="button" aria-pressed="false">Ne</button></div>
+          </div>
+        </li>
+        <li class="now"><span class="n">3</span><div><b>Připni ikonu</b><small>Klikni na dílek skládačky…</small></div></li>
+        <li><span class="n">4</span><div><b>Pusť video a zapni jeho titulky</b></div></li>
+      </ol>
+    </section>
+
+    <!-- C -->
+    <section class="opt">
+      <h2>C. Tichý řádek dole</h2>
+      <p class="why">Nejméně rušivé, ale u tlačítka Hotovo ho většina lidí přehlédne. Kdo nehledá, nenajde.</p>
+      <ol class="steps">
+        <li class="ok"><span class="n">✓</span><div style="flex:1;min-width:0"><b>Tvůj jazyk</b><select class="compact"><option>Čeština</option></select></div></li>
+        <li class="now"><span class="n">2</span><div><b>Připni ikonu</b></div></li>
+        <li><span class="n">3</span><div><b>Pusť video a zapni jeho titulky</b></div></li>
+      </ol>
+      <p class="foot-deaf">Neslyšíš nebo špatně slyšíš? <a>Zapnout titulky pro neslyšící</a></p>
+      <div class="done-row"><button class="primary" type="button">Hotovo, zavřít stránku</button></div>
+    </section>
+
+  </div>
+</main>
+<script>
+  for (const g of document.querySelectorAll('.yn')) g.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of g.children) x.setAttribute('aria-pressed', String(x === b));
+  });
+</script>
+</body>
+</html>

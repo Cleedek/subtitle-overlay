@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**Utwórz napisy z dźwięku** (beta): do filmów w ogóle bez napisów, prosto na twoim komputerze",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**Kolejka tłumaczeń** ustawia odcinki po kolei: najpierw dostajesz odcinek 1, potem 2, 3 i tak dalej",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "Jeśli AI usunie linie z napisów z dźwięku, każdą przywrócisz przyciskiem **Przywróć**",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**Jestem niesłyszący lub niedosłyszący** w Sterowaniu: napisy dla niesłyszących (SDH) ze strony, z opisami dźwięków",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**Do nauki**: drugie napisy tuż nad lub pod głównymi, mniejsze i z własną czcionką",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "Lokalna AI: wybierz **Rozmiar modelu** pasujący do twojego komputera, z modelami dobranymi do twojego języka",
   "Captions in CAPITALS are now translated into normal sentences": "Napisy pisane WIELKIMI LITERAMI są teraz tłumaczone na zwykłe zdania",

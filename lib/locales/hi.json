@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**ऑडियो से सबटाइटल बनाएँ** (बीटा): बिना किसी सबटाइटल वाले वीडियो के लिए, आपके अपने कंप्यूटर पर",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**अनुवाद कतार** एपिसोड को क्रम से लगाती है: पहले एपिसोड 1, फिर 2, 3 और इसी तरह आगे",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "अगर AI ऑडियो से बने सबटाइटल से लाइनें हटा दे, तो **वापस रखें** से कोई भी लाइन लौटा सकते हैं",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**मैं बधिर हूँ या कम सुनता हूँ** नियंत्रण में: साइट के बधिरों के लिए सबटाइटल (SDH), ध्वनि-संकेतों के साथ",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**सीखने के लिए**: मुख्य सबटाइटल के ठीक ऊपर या नीचे दूसरे सबटाइटल, छोटे और अपने अलग फ़ॉन्ट में",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "लोकल AI: अपने कंप्यूटर के हिसाब से **मॉडल का आकार** चुनें, मॉडल आपकी भाषा के लिए छाँटे गए हैं",
   "Captions in CAPITALS are now translated into normal sentences": "पूरे बड़े अक्षरों (कैपिटल) में लिखे कैप्शन अब सामान्य वाक्यों में अनुवाद होते हैं",

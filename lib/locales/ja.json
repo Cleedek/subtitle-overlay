@@ -723,6 +723,7 @@
   "**Make subtitles from the audio** (beta): for videos with no subtitles at all, made on your computer": "**音声から字幕を作成**（ベータ）: 字幕がまったくない動画でも、パソコン上で字幕を作れます",
   "The **Translation queue** puts episodes in order: you get episode 1 first, then 2, 3 and so on": "**翻訳キュー** はエピソードを順番に並べます。第 1 話、第 2 話、第 3 話…の順です",
   "If the AI removes lines from subtitles made from the audio, **Put back** brings any of them back": "音声から作った字幕から AI が行を消しても、**戻す** でどれでも元に戻せます",
+  "**I'm deaf or hard of hearing** in Controls: the site's subtitles for the deaf (SDH), with sound labels": "**耳が聞こえない、または聞こえにくい**（操作タブ）: サイトの聴覚障害者向け字幕（SDH）を音の説明付きで",
   "**For learning**: second subtitles right above or below the main ones, smaller and in their own font": "**学習向け**: 第 2 字幕をメイン字幕のすぐ上か下に、小さく専用フォントで表示",
   "Local AI: pick the **Model size** that fits your computer, chosen for your language": "ローカル AI: パソコンに合った**モデルのサイズ**を選べます（モデルは言語ごとに厳選）",
   "Captions in CAPITALS are now translated into normal sentences": "すべて大文字の字幕も、普通の文に翻訳されるようになりました",
