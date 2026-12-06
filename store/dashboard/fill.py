@@ -16,8 +16,8 @@ def switch(code):
         if is_on(cur, code): return True
         js(f"{COMBO}.click(); 'ok'")
         time.sleep(0.8)
-        js(f"""(() => {{ const l = [...document.querySelectorAll('li[data-value="{code}"]')]; const li = l.find(x => x.offsetParent) || l[0]; li.click(); return 'ok'; }})()""")
-        time.sleep(1.5)
+        js(f"""(() => {{ const l = [...document.querySelectorAll('li[data-value="{code}"]')]; const li = l.find(x => x.offsetParent) || l[0]; for (const t of ['mousedown', 'mouseup', 'click']) li.dispatchEvent(new MouseEvent(t, {{bubbles: true, cancelable: true, view: window}})); return 'ok'; }})()""")
+        time.sleep(3)
     return is_on(js(f"{COMBO}.textContent"), code)
 def setdesc(text):
     t = json.dumps(text)
