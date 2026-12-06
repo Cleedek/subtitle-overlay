@@ -53,6 +53,20 @@
         "4330"
       ],
       "port": 4330
+    },
+    {
+      "name": "feedback-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/filip/extension-feedback",
+        "run",
+        "dev"
+      ],
+      "env": {
+        "SEED": "1"
+      },
+      "port": 8790
     }
   ]
 }
