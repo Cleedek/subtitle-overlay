@@ -385,10 +385,15 @@ label.inline select { flex: 1; }
 /* ---------- Style settings: one row per setting, divided ---------- */
 
 .settings { display: flex; flex-direction: column; }
+/* Every heading starts after a line, like a section: 26 px above the line, 14 px under it, then the first row close by. */
 .group {
-  margin: 18px 0 2px; font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
+  margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--faint);
 }
-.settings > .group:first-child { margin-top: 4px; }
+.group + .setting { padding-top: 8px; }
+.settings > .group:first-child { margin-top: 0; }
+/* A heading that opens its section already has the section's line above it. */
+section > .settings:first-child > .group:first-child { padding-top: 0; border-top: 0; }
 .setting { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; }
 .setting + .setting { border-top: 1px solid var(--line); }
 .setting.first { padding-top: 0; }
@@ -620,7 +625,7 @@ button.danger:hover { background: color-mix(in oklch, var(--danger) 88%, white);
 body.site-off section:not(#offSection), body.site-off .tabbar { display: none; }
 body.site-off .panel { display: block; }
 .off-list { list-style: none; margin: 0; padding: 0; }
-.off-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.off-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
 .off-list li + li { border-top: 1px solid var(--line); }
 .off-list span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .off-list button { padding: 4px 10px; font-size: 12px; }
@@ -1135,4 +1140,3 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 .own-list .chev { margin-top: 4px; }
 .own-tip { margin: 8px 0 0; }
 #ownSection .transcribe { margin-top: 14px; }
-#dualGroup .group { margin-top: 18px; }

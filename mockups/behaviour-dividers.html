@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Behaviour tab: dividers and spacing, 3 options</title>
+<link rel="stylesheet" href="../popup.css">
+<style>
+  /* Mockup page only: lay several 380 px popups side by side. */
+  body { width: auto; padding: 24px; display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .col { width: 380px; }
+  .col > .cap { margin: 0 0 4px; font-size: 14px; font-weight: 650; color: var(--text); }
+  .col > .rule { margin: 0 0 12px; font-size: 12px; color: var(--muted); min-height: 50px; }
+  .pop { padding: 0 16px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; }
+  .pop > section:first-child { border-top: 0; }
+  .toggle input { pointer-events: none; }
+
+  /* Option A: every heading has a line above it. Same pattern the audio settings already use. */
+  .optA .settings > .group { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+  .optA .settings > .group + .setting { padding-top: 8px; }
+
+  /* Option C: no line at a group, more air above it so it reads as a new block. */
+  .optC .settings > .group { margin: 26px 0 0; }
+  .optC .settings > .group + .setting { padding-top: 8px; }
+  .optC section { padding: 18px 0; }
+
+  /* Rows in "Turned off on" get the same height as setting rows (all options). */
+  .fix .off-list li { padding: 10px 0; }
+</style>
+</head>
+<body>
+
+<template id="rowsTop">
+  <div class="setting">
+    <div class="setting-head"><span class="setting-label">Status messages</span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+    <p class="hint">Short messages over the video while subtitles load and translate, like "Translating…" and "Translated to…". Errors still show.</p>
+  </div>
+  <div class="setting">
+    <div class="setting-head"><span class="setting-label">AI messages</span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+    <p class="hint">Says over the video when the AI starts and finishes improving. Problems always show.</p>
+  </div>
+</template>
+<template id="rowsImproved">
+  <div class="setting">
+    <div class="setting-head"><span class="setting-label">Save improved subtitles</span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+    <p class="hint">When the AI finishes, the improved .srt goes to your Downloads folder.</p>
+  </div>
+  <div class="setting">
+    <div class="setting-head"><span class="setting-label">Keep improved subtitles</span><select class="compact"><option>Forever</option></select></div>
+    <p class="hint">Stores them in the extension, under Saved subtitles. Nothing is downloaded.</p>
+  </div>
+</template>
+<template id="offSec">
+  <section>
+    <h2>Turned off on</h2>
+    <ul class="off-list">
+      <li><span>amazon.com</span><button>Turn on</button></li>
+      <li><span>facebook.com</span><button>Turn on</button></li>
+    </ul>
+    <p class="muted small">Nothing is detected or shown on these sites.</p>
+  </section>
+</template>
+
+<div class="col">
+  <p class="cap">Now</p>
+  <p class="rule">"Improved subtitles" is a small group label with no line. "Turned off on" is a section with a line. The gaps around them are almost the same, so the difference reads as a mistake.</p>
+  <div class="pop" data-build="group"></div>
+</div>
+
+<div class="col optA">
+  <p class="cap">A. A line above every heading</p>
+  <p class="rule">Rule: a heading always starts after a line, groups and sections alike. Already used in the audio settings. Would also apply to the Style tab (Size and position, Text, Effects).</p>
+  <div class="pop fix" data-build="group"></div>
+</div>
+
+<div class="col">
+  <p class="cap">B. "Improved subtitles" becomes a section</p>
+  <p class="rule">Rule: the Behaviour tab only has sections, no small groups. Same look as "Turned off on" and "Keyboard shortcuts". Smallest change, touches only this tab.</p>
+  <div class="pop fix" data-build="section"></div>
+</div>
+
+<div class="col optC">
+  <p class="cap">C. No lines at headings, more air</p>
+  <p class="rule">Rule: a group starts with space, not a line. More room above "Improved subtitles". "Turned off on" keeps its line (it is a section), so the two kinds still differ.</p>
+  <div class="pop fix" data-build="group"></div>
+</div>
+
+<script>
+  const t = id => document.getElementById(id).innerHTML;
+  for (const pop of document.querySelectorAll('[data-build]')) {
+    const asSection = pop.dataset.build === 'section';
+    pop.innerHTML = asSection
+      ? `<section><div class="settings">${t('rowsTop')}</div></section>
+         <section><h2>Improved subtitles</h2><div class="settings">${t('rowsImproved').replace('class="setting"', 'class="setting first"')}</div></section>
+         ${t('offSec')}`
+      : `<section><div class="settings">${t('rowsTop')}<p class="group">Improved subtitles</p>${t('rowsImproved')}</div></section>
+         ${t('offSec')}`;
+  }
+</script>
+</body>
+</html>
