@@ -3,7 +3,7 @@
 import os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _a, sys.argv = sys.argv, sys.argv[:1]
-import screens2 as T
+import screens3 as T
 sys.argv = _a
 SEL = '[data-image-upload-type="3"]'
 T.switch('en')

@@ -28,6 +28,9 @@ def setdesc(text):
       ta.dispatchEvent(new Event('input', {{bubbles: true}}));
       ta.dispatchEvent(new Event('change', {{bubbles: true}}));
       ta.blur();
+      ta.dispatchEvent(new FocusEvent('blur'));
+      ta.dispatchEvent(new FocusEvent('focusout', {{bubbles: true}}));
+      ta.dispatchEvent(new KeyboardEvent('keyup', {{bubbles: true, key: ' '}}));
       return ta.value.length;
     }})()""")
 def read():

@@ -25,7 +25,7 @@ DỊCH SANG 43 NGÔN NGỮ
 • Phụ đề viết toàn CHỮ IN HOA được chuyển thành câu bình thường trước, nên bản dịch đọc tự nhiên
 • Phụ đề gốc của trang được ẩn khi phụ đề của chúng tôi đang bật, và hiện lại ngay khi bạn tắt phụ đề của chúng tôi
 • Quay lại bản gốc bất cứ lúc nào, hoặc lưu bản dịch thành tệp .srt
-• Ngôn ngữ: tiếng Anh, tiếng Ả Rập, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovakia, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (giản thể và phồn thể), tiếng Ukraina, tiếng Việt, tiếng Ý
+• Ngôn ngữ: tiếng Ả Rập, tiếng Anh, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovakia, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (giản thể và phồn thể), tiếng Ukraina, tiếng Việt, tiếng Ý
 
 BẢN DỊCH TỰ NHIÊN HƠN VỚI AI (TÙY CHỌN)
 Google Translate dịch nhanh, nhưng dịch từng dòng, từng chữ. Bấm Cải thiện, một mô hình AI sẽ viết lại phụ đề dựa trên ngữ cảnh của cả cảnh phim, bắt đầu từ đoạn bạn đang xem.
@@ -105,7 +105,7 @@ Trên Windows và Linux: Alt + Enter toàn màn hình kèm phụ đề · Alt + 
 Mọi phím tắt đều có thể đổi hoặc tắt trong tab Hành vi.
 
 GIAO DIỆN 43 NGÔN NGỮ
-Tiếng Anh, tiếng Ả Rập, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Italy, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovak, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Ukraina và tiếng Việt. Tự theo ngôn ngữ của trình duyệt, hoặc bạn chọn ở cuối cửa sổ tiện ích.
+Tiếng Ả Rập, tiếng Anh, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Italy, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovak, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Ukraina và tiếng Việt. Tự theo ngôn ngữ của trình duyệt, hoặc bạn chọn ở cuối cửa sổ tiện ích.
 
 DÀNH CHO NGƯỜI THÍCH VỌC VẠCH
 Tab "Subtitles" trong DevTools liệt kê mọi tệp phụ đề mà trang đã tải và lưu thành .vtt hoặc .srt.
