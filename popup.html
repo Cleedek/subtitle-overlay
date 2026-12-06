@@ -523,9 +523,52 @@
             <div class="setting-head"><span class="setting-label">Gap between them</span><span class="value"><input type="number" data-key="dualGap" min="0" max="60" aria-label="Second subtitles: gap in px"><span>px</span></span></div>
             <input type="range" data-key="dualGap" min="0" max="60" aria-label="Second subtitles: gap">
           </div>
+          <div class="setting">
+            <div class="setting-head"><span class="setting-label">Color</span><span class="value"><span id="dualColorNow" class="fold-value"></span><button type="button" class="color-btn" data-color="dualColor" popovertarget="colorPop" aria-label="Second subtitles: color"></button></span></div>
+          </div>
+          <div class="setting">
+            <div class="setting-head"><span class="setting-label">Opacity</span><span class="value"><input type="number" data-key="dualOpacity" min="20" max="100" aria-label="Second subtitles: opacity in %"><span>%</span></span></div>
+            <input type="range" data-key="dualOpacity" min="20" max="100" aria-label="Second subtitles: opacity">
+          </div>
           <!-- The font picker of the main font moves in here while this one is open. -->
           <details class="setting fold font-fold" id="dualFontFold">
             <summary class="setting-head"><span class="setting-label">Font</span><span id="dualFontNow" class="fold-value"></span></summary>
+          </details>
+          <!-- For those who want more: weight and each effect, the same as the main ones unless changed here. -->
+          <details class="setting fold font-fold" id="dualMore">
+            <summary class="setting-head"><span class="setting-label">Weight and effects</span><span id="dualMoreNow" class="fold-value"></span></summary>
+            <div class="dual-more">
+              <div class="setting-head"><span class="setting-label">Weight</span>
+                <select data-key="dualWeight" class="compact" aria-label="Second subtitles: font weight">
+                  <option value="">Same as main</option>
+                  <option value="400">Regular</option>
+                  <option value="600">Semibold</option>
+                  <option value="700">Bold</option>
+                </select>
+              </div>
+              <div class="setting-head"><span class="setting-label">Outline</span>
+                <select data-key="dualOutline" class="compact" aria-label="Second subtitles: outline">
+                  <option value="">Same as main</option>
+                  <option value="on">Turned on</option>
+                  <option value="off">Turned off</option>
+                </select>
+              </div>
+              <div class="setting-head"><span class="setting-label">Drop shadow</span>
+                <select data-key="dualShadow" class="compact" aria-label="Second subtitles: drop shadow">
+                  <option value="">Same as main</option>
+                  <option value="on">Turned on</option>
+                  <option value="off">Turned off</option>
+                </select>
+              </div>
+              <div class="setting-head"><span class="setting-label">Background box</span>
+                <select data-key="dualBox" class="compact" aria-label="Second subtitles: background box">
+                  <option value="">Same as main</option>
+                  <option value="on">Turned on</option>
+                  <option value="off">Turned off</option>
+                </select>
+              </div>
+              <p class="hint">Turned on, they use the outline, shadow or box settings from the Style tab.</p>
+            </div>
           </details>
         </div>
         </details>
@@ -753,6 +796,10 @@
         <p class="hint">Picks the site's subtitles for the deaf (SDH) when it has them, and keeps sound labels like [Music] and who is speaking.</p>
       </div>
       <div class="setting">
+        <div class="setting-head"><span class="setting-label">Keep lines up longer</span><label class="toggle"><input id="holdLines" type="checkbox" role="switch" data-key="holdLines" aria-label="Keep lines up longer"><span></span></label></div>
+        <p class="hint">A short line stays on screen until there is time to read it, but never over the next one.</p>
+      </div>
+      <div class="setting">
         <div class="setting-head"><span class="setting-label">Hide sound labels</span><label class="toggle"><input type="checkbox" role="switch" data-key="hideSounds" aria-label="Hide sound labels"><span></span></label></div>
         <p class="hint">Removes [Music], (LAUGHS), ♪ and the &gt;&gt; YouTube puts where the speaker changes. Turn it off if you rely on them.</p>
       </div>
@@ -824,8 +871,9 @@
     </div>
   </footer>
 
-  <!-- One colour popover for the four colour buttons in the Style tab (popup.js). -->
+  <!-- One colour popover for the colour buttons in the Style tab and Their look (popup.js). -->
   <div id="colorPop" class="color-pop" popover>
+    <button type="button" id="colorSame" class="color-same" hidden><span class="color-same-dot"></span>Same as main</button>
     <div id="colorPresets" class="swatches"></div>
     <p id="colorRecentLabel" class="color-label" hidden>Recent</p>
     <div id="colorRecent" class="swatches" hidden></div>

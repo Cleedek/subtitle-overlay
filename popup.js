@@ -1767,6 +1767,10 @@
     const fontName = (v) => SubRender.isGoogle(v) ? SubRender.googleName(v) : t(builtIn[v] || 'System sans');
     $('fontNow').textContent = fontName(f);
     $('dualFontNow').textContent = settings.dualFont ? fontName(settings.dualFont) : t('Same as main');
+    // Their look: the colour row says when it follows the main one; the fold says whether anything in it differs.
+    $('dualColorNow').textContent = settings.dualColor ? '' : t('Same as main');
+    const own = ['dualWeight', 'dualOutline', 'dualShadow', 'dualBox'].filter((k) => settings[k]).length;
+    $('dualMoreNow').textContent = own ? t('Changed: {n}', { n: own }) : t('Same as main');
     const sums = {
       outline: `${settings.outlineOpacity}% · ${settings.outlineWidth} px`,
       shadow: `${settings.shadowOpacity}% · ${settings.shadowBlur} px`,
@@ -1808,8 +1812,9 @@
       let value = c.type === 'checkbox' ? c.checked : c.value;
       if (c.type === 'range' || c.type === 'number' || key === 'weight') value = Number(value);
       if (c.type === 'number' && c.value === '') return;
-      // Sound labels are what captions for the deaf are for: turning this on shows them.
-      if (key === 'forDeaf' && value) queueSave({ forDeaf: true, hideSounds: false });
+      // Sound labels are what captions for the deaf are for: turning this on shows them,
+      // and keeps short lines up longer (both can be turned off again on their own).
+      if (key === 'forDeaf' && value) queueSave({ forDeaf: true, hideSounds: false, holdLines: true });
       else queueSave({ [key]: c.type === 'number' || c.type === 'range' ? SubSettings.clamp(key, value) : value });
     });
   }
@@ -1870,7 +1875,7 @@
 
   // ---------- colours ----------
 
-  // The four colour buttons share one popover: fixed swatches, the colours
+  // The colour buttons share one popover: fixed swatches, the colours
   // picked last, and the system picker or a typed code for anything else.
   const colorButtons = [...document.querySelectorAll('[data-color]')];
   const colorPop = $('colorPop');
@@ -1903,19 +1908,26 @@
   }
 
   // The buttons show their colour; the open popover marks the current one.
+  // The second subtitles' colour may be '' (the same as the main one): it shows the main one then.
+  const shownColor = (key) => settings[key] || settings.color;
   function showColors() {
-    for (const b of colorButtons) b.style.setProperty('--c', settings[b.dataset.color]);
+    for (const b of colorButtons) b.style.setProperty('--c', shownColor(b.dataset.color));
+    $('colorSame').style.setProperty('--c', settings.color);
     if (!colorKey) return;
-    const now = String(settings[colorKey]).toLowerCase();
-    for (const s of colorPop.querySelectorAll('.swatch')) s.setAttribute('aria-pressed', String(s.dataset.value === now));
+    const same = colorKey === 'dualColor' && !settings.dualColor;
+    const now = String(shownColor(colorKey)).toLowerCase();
+    $('colorSame').setAttribute('aria-pressed', String(same));
+    for (const s of colorPop.querySelectorAll('.swatch')) s.setAttribute('aria-pressed', String(!same && s.dataset.value === now));
     $('colorAny').value = now;
     if (document.activeElement !== $('colorHex')) $('colorHex').value = now.toUpperCase();
   }
+  $('colorSame').addEventListener('click', () => queueSave({ dualColor: '' }));
 
   function aimColors(button) {
     colorKey = button.dataset.color;
     for (const b of colorButtons) b.classList.toggle('anchor', b === button);
     colorPop.setAttribute('aria-label', button.getAttribute('aria-label'));
+    $('colorSame').hidden = colorKey !== 'dualColor';
     renderRecent();
     showColors();
   }
@@ -1957,7 +1969,7 @@
   $('colorHex').addEventListener('change', () => {
     const hex = hexColor($('colorHex').value);
     if (hex) { setColor(hex); rememberColor(hex); }
-    if (colorKey) $('colorHex').value = String(settings[colorKey]).toUpperCase();
+    if (colorKey) $('colorHex').value = String(shownColor(colorKey)).toUpperCase();
   });
 
   // ---------- presets ----------

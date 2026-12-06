@@ -171,7 +171,7 @@
   $('forDeaf').checked = !!settings.forDeaf;
   $('forDeaf').addEventListener('change', async () => {
     const on = $('forDeaf').checked;
-    settings = await SubSettings.save(on ? { forDeaf: true, hideSounds: false } : { forDeaf: false });
+    settings = await SubSettings.save(on ? { forDeaf: true, hideSounds: false, holdLines: true } : { forDeaf: false, holdLines: false });
   });
 
   // ---------- "Pin the icon" ----------

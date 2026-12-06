@@ -376,7 +376,7 @@
       .drop small { font-size: 13px; font-weight: 500; opacity: .8; }
       .drop.on { display: flex; }
       .found {
-        position: absolute; top: 12px; right: 12px; display: none; flex-direction: column; gap: 6px;
+        position: absolute; top: var(--so-corner, 12px); right: 12px; display: none; flex-direction: column; gap: 6px;
         pointer-events: auto; max-width: min(420px, calc(100% - 24px));
         background: rgba(20,20,20,.92); padding-block: 10px; padding-inline: 12px 10px; border-radius: 12px;
         font: 600 13px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
@@ -398,7 +398,7 @@
       .found-msg > span { opacity: .85; }
       /* Dual subtitles: one switch per language, top right while the mouse moves over the video. */
       .langs {
-        position: absolute; top: 12px; right: 12px; display: none; flex-direction: column; gap: 2px;
+        position: absolute; top: var(--so-corner, 12px); right: 12px; display: none; flex-direction: column; gap: 2px;
         pointer-events: auto; background: rgba(20,20,20,.92); padding: 4px; border-radius: 12px;
         font: 600 13px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
       }
@@ -468,7 +468,7 @@
       .found-msg .saved::before { content: "\\2713"; color: #86efac; font-weight: 700; margin-inline-end: 6px; }
       /* The one-time "support the creator" card, under the language switches (same dark card). */
       .ask {
-        position: absolute; top: 12px; right: 12px; display: none; flex-direction: column; gap: 10px; width: 300px;
+        position: absolute; top: var(--so-corner, 12px); right: 12px; display: none; flex-direction: column; gap: 10px; width: 300px;
         pointer-events: auto; background: rgba(20,20,20,.92); padding: 14px 12px 10px; border-radius: 12px;
         font: 500 13px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; box-shadow: 0 12px 32px -8px rgba(0,0,0,.6);
       }
@@ -574,7 +574,7 @@
          a bit smaller; the AI rows and the report link unfold when you point at it. */
       :host([data-small]) .langs { zoom: .9; }
       :host([data-small]) .langs:not(:hover, :focus-within) > :is(.ai, .report) { display: none; }
-      :host([data-narrow]) .langs, :host([data-narrow]) .found { top: 56px; max-height: max(calc(100% - 68px), 180px); overflow: auto; }
+      :host([data-narrow]) .langs, :host([data-narrow]) .found { top: max(56px, var(--so-corner, 12px)); max-height: max(calc(100% - max(56px, var(--so-corner, 12px)) - 12px), 180px); overflow: auto; }
     `;
     picEl = el('div', 'pic');
     subsEl = el('div', 'subs');
@@ -738,11 +738,17 @@
   // The stage cut to the window's width. Some players (Netflix in its own
   // fullscreen or a full window) make the video element wider than the screen,
   // which pushed the language switches in the right corner off the edge.
+  // Also top and bottom: Netflix's video element can be taller than the
+  // window (68 px above it in a 1084 px tall Arc window), and the cards in its
+  // top corner then sat off screen. The subtitles keep to the picture (picEl).
   function visibleBox(b) {
     const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = document.documentElement.clientHeight || window.innerHeight;
     const left = Math.max(b.left, 0), right = Math.min(b.right, vw);
     if (right - left < 200) return b; // mostly off screen: leave it as it is
-    return { left, top: b.top, width: right - left, height: b.height, right, bottom: b.bottom };
+    let top = Math.max(b.top, 0), bottom = Math.min(b.bottom, vh);
+    if (bottom - top < 200) { top = b.top; bottom = b.bottom; } // scrolled mostly out of view: as it is
+    return { left, top, width: right - left, height: bottom - top, right, bottom };
   }
 
   // YouTube's small players: the miniplayer in the corner (and the hover
@@ -776,6 +782,7 @@
     hs.setProperty('height', Math.round(s.height) + 'px', 'important');
     // The cards reach 420 px from the right; below this they'd cover the centred fullscreen button.
     host.toggleAttribute('data-narrow', s.width < 1130);
+    host.style.setProperty('--so-corner', cornerTop() + 'px');
     // A small video (a page's 640 × 360 player): the language card keeps to its switches.
     host.toggleAttribute('data-small', s.width < 800 || s.height < 450);
     const ps = picEl.style;
@@ -902,8 +909,19 @@
     if (!list) list = cues;
     const last = lastStart(t, list);
     const out = [];
-    for (let i = last; i >= 0 && last - i < 30; i--) if (list[i].end > t) out.push(i);
+    for (let i = last; i >= 0 && last - i < 30; i--) if (heldEnd(list, i) > t) out.push(i);
     return out.reverse();
+  }
+  // "Keep lines up longer" (for slower readers): a short line stays on screen
+  // 2 s, or 1 s per 13 characters (at most 7 s), but never into the next line.
+  // Only what shows changes: the lines keep their own times for saving and translating.
+  function heldEnd(list, i) {
+    const c = list[i];
+    if (!settings.holdLines) return c.end;
+    const next = list[i + 1];
+    const chars = String(c.text || '').replace(/<[^>]*>/g, '').length;
+    const want = c.start + Math.min(7000, Math.max(2000, (chars / 13) * 1000));
+    return Math.max(c.end, Math.min(want, next ? next.start - 80 : want));
   }
 
   // YouTube marks its player with .ad-showing while an ad plays in the same video.
@@ -929,11 +947,17 @@
   // stacked (for learning), right above or below the translation.
   const dualOn = () => !!secondCues();
   const stacked = () => settings.dualLayout === 'stacked';
-  // The second ones keep their own font (and, stacked, their own size). With the
+  // The second ones keep their own font, colour, opacity and effects (and, stacked, their own size). With the
   // main ones switched off in the language panel, they take their place (usually
   // the bottom): no reason to keep them at the other edge.
   const dualSettings = () => {
-    const own = { font: settings.dualFont || settings.font };
+    const own = { font: settings.dualFont || settings.font, color: settings.dualColor || settings.color, layerOpacity: settings.dualOpacity };
+    if (settings.dualWeight) own.weight = Number(settings.dualWeight);
+    // Outline, shadow and box: the same as the main ones, or on or off just for these.
+    for (const fx of ['outline', 'shadow', 'box']) {
+      const v = settings['dual' + fx[0].toUpperCase() + fx.slice(1)];
+      if (v) own[fx] = v === 'on';
+    }
     if (stacked()) own.size = settings.size * settings.dualScale / 100;
     else if (visible || !dualVisible) Object.assign(own, { place: settings.place === 'top' ? 'bottom' : 'top', bottom: settings.dualDistance });
     return Object.assign({}, settings, own);
@@ -2099,6 +2123,9 @@
     .replace(/(<\/(?:i|b|u)>)\s+([.,!?;:\u2026])/g, '$1$2') // Google adds a space before punctuation after a tag
     .trim();
 
+  // The name of the captions for the deaf automatic mode loaded (autoShow), or ''.
+  let sdhFile = '';
+
   // The untranslated file and its lines: what every translation starts from.
   const baseOf = () => original || { file, cues };
 
@@ -2111,7 +2138,9 @@
     if (cached) return { ok: true, list: cached };
     // The site has subtitles in that language itself (Netflix, YouTube, Disney+…):
     // those are used as they are. Nothing to translate, and people wrote them.
-    const own = await siteTrack(to);
+    // Not for captions for the deaf from another language: the site's own in
+    // this one have no sound labels (those for the deaf would have been picked).
+    const own = sdhFile && base.file && base.file.name === sdhFile ? null : await siteTrack(to);
     if (baseOf().file !== base.file) return { ok: false, error: t('Other subtitles were loaded meanwhile.') };
     if (translations.has(to)) return { ok: true, list: translations.get(to) };
     if (own) {
@@ -3098,10 +3127,14 @@
     return stageOf(video).getBoundingClientRect().height >= 300;
   }
 
+  // Where the cards in the top right corner start: on Netflix below its
+  // "Report a problem" flag (30 to 74 px from the top), elsewhere 12 px.
+  function cornerTop() { return onNetflix ? 84 : 12; } // a declaration: position() may call it before this line
+
   function placeRate() {
     if (!rateEl || !rateEl.classList.contains('on')) return;
     const under = [langsEl, askEl, shareEl].filter((e) => e && e.classList.contains('on') && getComputedStyle(e).display !== 'none');
-    const low = under.reduce((y, e) => Math.max(y, e.offsetTop + e.offsetHeight + 8), 12);
+    const low = under.reduce((y, e) => Math.max(y, e.offsetTop + e.offsetHeight + 8), cornerTop());
     rateEl.style.top = low + 'px';
   }
 
@@ -3312,7 +3345,7 @@
       return;
     }
     if (!isPlaying(v)) { if (helpMode !== 'wizard') stopHelpWatch(); return; } // the next "playing" starts it again
-    const watching = !v.muted && v.volume > 0 && area(v) > 0 && !smallPlayer(v)
+    const watching = audible(v) && area(v) > 0 && !smallPlayer(v)
       && !(v.closest && v.closest('.ad-showing')) && document.visibilityState === 'visible';
     if (!watching) return;
     helpPlayed += 1000;
@@ -4335,7 +4368,10 @@
   const WAIT_MS = 60000;
   const SETTLE_MS = 5000; // a small preview may start a moment before the main video
 
-  const watched = () => findVideos().find((v) => isPlaying(v) && !v.muted && v.volume > 0 && area(v) > 0);
+  // With sound, or muted when you said you're deaf or hard of hearing: many
+  // watch with the sound off, and their subtitles must not wait for it.
+  const audible = (v) => (!v.muted && v.volume > 0) || !!settings.forDeaf;
+  const watched = () => findVideos().find((v) => isPlaying(v) && audible(v) && area(v) > 0);
 
   const shownIds = new Set(); // found files already offered or used here, so retries don't repeat them
   let offered = null; // the newest of them: its button stays over the video (fillLangs)
@@ -4454,8 +4490,24 @@
       // loading them again would only translate the second language twice.
       if (cues.length && !autoLoaded) return;
       if (!res || !res.ok) throw new Error(res ? res.error : t('Failed.'));
+      let name = res.name, b64 = res.b64;
+      // Deaf or hard of hearing: the site's captions for the deaf (SDH: sound
+      // labels, who is speaking) instead of the ones the player shows. In your
+      // language as they are, else in another one (English first), translated.
+      let sdhSite = '';
+      if (settings.forDeaf && !item.yt) {
+        const sdh = await chrome.runtime.sendMessage({ type: 'sdh-track', lang: prefs.translateTo }).catch(() => null);
+        if (cues.length && !autoLoaded) return;
+        if (sdh && sdh.ok) {
+          name = sdh.name;
+          b64 = SubLib.bytesToBase64(new TextEncoder().encode(sdh.text));
+          sdhSite = sdh.site;
+          sameLang = !!SubLib.langMatch(sdh.lang, prefs.translateTo);
+          if (!sameLang) notice(t('Translating subtitles for the deaf (SDH) to {lang}…', { lang }), 15000);
+        }
+      }
       // Another site's file must be the one those subtitles started from.
-      if (saved && saved.translatedTo === prefs.translateTo && (item.yt || (saved.original || saved).name === res.name)) {
+      if (saved && saved.translatedTo === prefs.translateTo && (item.yt || (saved.original || saved).name === name)) {
         const back = restoreRecord(saved, liveVideo());
         if (back && back.ok) {
           autoLoaded = true;
@@ -4466,7 +4518,6 @@
           return;
         }
       }
-      let name = res.name, b64 = res.b64;
       let autoCaps = false; // only YouTube's automatic captions: say they may be wrong
       // YouTube's automatic captions (speech recognition) are often wrong, and
       // a translation of them worse. Captions written by people go first: in
@@ -4485,9 +4536,15 @@
         } else autoCaps = true;
         if (!sameLang) notice(t('Translating to {lang}…', { lang }), 15000);
       }
+      sdhFile = sdhSite ? name : '';
       const r = loadBytes(name, b64, 'auto', liveVideo(), autoCaps);
       if (!r.ok) throw new Error(r.error);
       autoLoaded = siteFile = true;
+      if (sdhSite && sameLang) {
+        countOwn();
+        notice(t('Subtitles for the deaf (SDH) from {site}: {lang}', { site: sdhSite, lang }), 4000);
+        return;
+      }
       const autoNote = () => notice(t('YouTube auto-captions: may have mistakes'), 2500);
       if (item.asr && sameLang) {
         if (autoCaps) autoNote();

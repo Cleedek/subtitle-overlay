@@ -190,21 +190,28 @@ const FOUND_FRESH_MS = 60000;
 // bits) and captions for the deaf come last or not at all, unless you said you
 // are deaf or hard of hearing: then captions for the deaf (SDH, with [music]
 // and who is speaking) come first.
-async function nativeTrack(tabId, pageUrl, lang) {
+// anySdh: only captions for the deaf, in any language: yours first, then
+// English (the one they most often come in), then any other, for translating
+// them when there are none in yours. The reply says their language and cc.
+async function nativeTrack(tabId, pageUrl, lang, anySdh) {
   if (!lang || lang === 'orig') return { ok: false };
   const t = await getTab(tabId);
   const sdh = (await SubSettings.load()).forDeaf ? 1 : -1;
   // How well a track fits: the language first, then captions for the deaf
   // a step down (or up, with sdh 1). Another language never fits.
-  const fit = (l, cc) => { const m = SubLib.langMatch(l, lang); return m ? m * 2 + (cc ? sdh : 0) : 0; };
+  const fit = anySdh
+    ? (l, cc) => (!cc ? 0 : SubLib.langMatch(l, lang) ? 6 : SubLib.langMatch(l, 'en') ? 4 : 2)
+    : (l, cc) => { const m = SubLib.langMatch(l, lang); return m ? m * 2 + (cc ? sdh : 0) : 0; };
   const best = (list, score) => list.map((x) => [x, score(x)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
-  const finish = (cues, name, site) => (cues && cues.length ? { ok: true, text: SubLib.toVTT(cues), name, site } : { ok: false });
+  let hitLang = '', hitCc = false; // of the track chosen, for the reply
+  const pick = (hit, l, cc) => { if (hit) { hitLang = l; hitCc = !!cc; } return hit; };
+  const finish = (cues, name, site) => (cues && cues.length ? { ok: true, text: SubLib.toVTT(cues), name, site, lang: hitLang, cc: hitCc } : { ok: false });
 
   const nf = NETFLIX_PAGE.exec(pageUrl || '');
   if (nf && t.netflix && t.netflix.length) {
     const m = t.netflix.find((x) => x.movieId === nf[1]) || t.netflix[0];
     const hit = best(m.tracks, (tr) => (tr.forced ? 0 : fit(tr.lang, tr.cc)));
-    if (hit) {
+    if (pick(hit, hit && hit[0].lang, hit && hit[0].cc)) {
       for (const url of hit[0].urls) {
         try {
           const text = SubLib.decode(await fetchBytes(url, tabId, 0), 'utf-8').text;
@@ -218,7 +225,7 @@ async function nativeTrack(tabId, pageUrl, lang) {
   // Prime Video: TTML files from the list the player got (prime-hook.js).
   if (PRIME_PAGE.test(pageUrl || '') && t.site && t.site.tracks.length) {
     const hit = best(t.site.tracks, (tr) => (tr.forced ? 0 : fit(tr.lang, tr.cc)));
-    if (!hit) return { ok: false };
+    if (!pick(hit, hit && hit[0].lang, hit && hit[0].cc)) return { ok: false };
     for (const url of hit[0].urls) {
       try {
         const text = SubLib.decode(await fetchBytes(url, tabId, 0), 'utf-8').text;
@@ -231,7 +238,8 @@ async function nativeTrack(tabId, pageUrl, lang) {
 
   // YouTube: the player's own caption address with another language in it
   // (only the player can get a working address, see youtube-hook.js).
-  const yt = t.items.find((i) => i.yt && i.tracks && !/[?&]tlang=/.test(i.url));
+  // (YouTube doesn't say which captions are for the deaf.)
+  const yt = !anySdh && t.items.find((i) => i.yt && i.tracks && !/[?&]tlang=/.test(i.url));
   if (yt) {
     // '*': any written by people, the language of the ones loaded first.
     const hit = best(yt.tracks, (tr) => (tr.asr ? 0 : lang === '*' ? (SubLib.langMatch(tr.lang, yt.lang) ? 2 : 1) : SubLib.langMatch(tr.lang, lang)));
@@ -247,7 +255,7 @@ async function nativeTrack(tabId, pageUrl, lang) {
   // HLS and DASH (HBO Max) tracks the network watcher found; captions for the deaf come second (or first, see sdh).
   const hls = best(visibleItems(t).filter((i) => (i.kind === 'hls' || i.kind === 'dash') && !i.forced && i.lang),
     (i) => fit(i.lang, i.cc));
-  if (hls) {
+  if (pick(hls, hls && hls[0].lang, hls && hls[0].cc)) {
     const { cues } = await loadItem(tabId, hls[0]);
     const host = new URL(pageUrl || hls[0].url).hostname.replace(/^www\./, '');
     return finish(cues, fileName(hls[0]) + '.vtt', SITE_NAMES[host] || host);
@@ -922,6 +930,7 @@ const AI_PROMPT = (lang, sheet) => [
   'Write names in their basic form: a name changed by the grammar of the source (Czech "Tomáši" or "Davide" when someone is spoken to) is "Tomáš", "David".',
   'Never add what the line does not say, such as a currency or unit. Slang for amounts is translated by its meaning (Czech "čtyři kila" about money is 400 000).',
   'A line or label in capitals such as "ZVON" or "ŠEPOT:" is a note about a sound or how someone speaks: translate it as such a note, in capitals.',
+  'Text in brackets such as "[alarm blaring]", "(sighs)" or "♪", and a speaker\'s name before a colon such as "JOHN:" or "- Mia:", is for viewers who cannot hear: keep it, translated, in the same brackets and place. Never drop it or make it part of what is said.',
 ].join('\n');
 
 // Automatic captions (YouTube's speech recognition) in the language you read:
@@ -1792,6 +1801,12 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       // Subtitles the site itself has in this language: used as they are instead
       // of a translation. Replies { ok, text (WebVTT), name, site } or { ok: false }.
       nativeTrack(tabId, sender.tab && sender.tab.url, msg.lang).then(reply, () => reply({ ok: false }));
+      return true;
+
+    case 'sdh-track':
+      // Captions for the deaf in any language (yours, English, any other), to
+      // translate when yours has none. Replies like native-track, with lang.
+      nativeTrack(tabId, sender.tab && sender.tab.url, msg.lang, true).then(reply, () => reply({ ok: false }));
       return true;
 
     case 'site-off':
