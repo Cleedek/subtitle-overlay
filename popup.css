@@ -682,6 +682,8 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 .credit p { margin: 12px 0 0; text-align: center; font-size: 11.5px; color: var(--faint); }
 .credit a { color: var(--muted); font-weight: 600; text-decoration: none; }
 .credit a:hover { color: var(--text); text-decoration: underline; }
+.credit-heart { display: inline-block; color: var(--accent); vertical-align: -1px; }
+.credit-heart svg { display: block; }
 .star-link { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: none; }
 .star-link:hover { color: var(--text); }
 

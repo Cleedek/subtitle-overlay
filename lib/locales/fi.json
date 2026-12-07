@@ -859,5 +859,6 @@
   "Second subtitles: font weight": "Toinen tekstitys: paino",
   "Second subtitles: outline": "Toinen tekstitys: ääriviiva",
   "Second subtitles: drop shadow": "Toinen tekstitys: varjo",
-  "Second subtitles: background box": "Toinen tekstitys: taustalaatikko"
+  "Second subtitles: background box": "Toinen tekstitys: taustalaatikko",
+  "Its window opens in this color. Pick another if you like.": "Sen ikkuna avautuu tässä värissä. Valitse halutessasi toinen."
 }

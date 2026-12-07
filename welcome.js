@@ -174,6 +174,30 @@
     settings = await SubSettings.save(on ? { forDeaf: true, hideSounds: false, holdLines: true } : { forDeaf: false, holdLines: false });
   });
 
+  // ---------- the color, once the icon is pinned ----------
+
+  // Optional: violet stays unless a swatch is clicked. SubTheme (lib/theme.js)
+  // recolors this page at once and keeps it for the popup and the cards on videos.
+  // Swatch colors as in popup.html's #uiAccent.
+  const SWATCHES = { violet: ['#7a41e4', 'Purple'], blue: ['#0162d4', 'Blue'], teal: ['#007374', 'Teal'], pink: ['#bf1c80', 'Pink'], orange: ['#9d5403', 'Orange'], yellow: ['#ffc927', 'Yellow'] };
+  const dots = SubTheme.ACCENTS.map((key) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.accent = key;
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', t(SWATCHES[key][1]));
+    b.title = t(SWATCHES[key][1]);
+    b.style.setProperty('--c', SWATCHES[key][0]);
+    b.addEventListener('click', () => { SubTheme.setAccent(key); markAccent(); });
+    return b;
+  });
+  function markAccent() {
+    for (const b of dots) b.setAttribute('aria-checked', String(b.dataset.accent === SubTheme.getAccent()));
+  }
+  $('accentDots').append(...dots);
+  markAccent();
+  addEventListener('storage', (e) => { if (e.key === 'accent') markAccent(); }); // changed in the popup meanwhile
+
   // ---------- "Pin the icon" ----------
 
   // Chrome says whether the icon sits in the toolbar. Asked again while the
@@ -190,6 +214,7 @@
     $('pinStep').querySelector('.n').textContent = '✓';
     $('pinTitle').textContent = t($('pinTitle').dataset.done);
     $('playStep').className = 'now';
+    $('pinColor').hidden = false;
   }
   function watchPin() {
     clearInterval(pinTimer);
@@ -200,6 +225,8 @@
   if (canAsk) {
     document.addEventListener('visibilitychange', watchPin);
     watchPin();
+  } else {
+    $('pinColor').hidden = false; // the step never ticks here, so the color is offered at once
   }
 
   // ---------- leaving ----------

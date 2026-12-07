@@ -861,5 +861,6 @@
   "Second subtitles: font weight": "第二字幕：字重",
   "Second subtitles: outline": "第二字幕：描边",
   "Second subtitles: drop shadow": "第二字幕：投影",
-  "Second subtitles: background box": "第二字幕：背景框"
+  "Second subtitles: background box": "第二字幕：背景框",
+  "Its window opens in this color. Pick another if you like.": "它的窗口会以这个颜色打开。想换的话，可以另选一个。"
 }

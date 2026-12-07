@@ -107,9 +107,20 @@
   // ---------- support the creator ----------
 
   // The name is a link, so the sentence is split around {name} instead of translated as page text.
+  // The 💜 in the sentence becomes the heart icon of "Support the creator", in the accent
+  // color (popup.css .credit-heart): it follows the chosen color and light or dark.
   const [before, after] = t('Created with 💜 by {name} in Vietnam').split('{name}');
   const author = Object.assign(document.createElement('a'), { href: 'https://cleedek.com', target: '_blank', rel: 'noopener', textContent: 'Cleedek' });
-  $('credit').append(before, author, after || '');
+  const withHeart = (text) => text.split(/💜\uFE0F?/u).flatMap((part, i) => {
+    if (!i) return [part];
+    const heart = document.createElement('span');
+    heart.className = 'credit-heart';
+    heart.innerHTML = '<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    heart.setAttribute('role', 'img');
+    heart.setAttribute('aria-label', '♥');
+    return [heart, part];
+  });
+  $('credit').append(...withHeart(before), author, ...withHeart(after || ''));
 
   function showSupport(on) {
     document.body.classList.toggle('support', on);

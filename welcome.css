@@ -62,6 +62,14 @@ h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px
 .pin-hint img { border-radius: 4px; margin-inline-start: 2px; }
 .pin-hint .arrow { color: var(--faint); }
 [dir=rtl] .pin-hint .arrow { transform: scaleX(-1); }
+/* The color, offered once the icon is pinned: the six accents of lib/theme.js as round swatches. */
+.pin-color { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); max-width: 320px; }
+.steps #pinStep .pin-color small { display: block; margin: 0 0 8px; }
+.accent-dots { display: flex; flex-wrap: wrap; gap: 8px; }
+.accent-dots button, .accent-dots button:hover, .accent-dots button:active { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--c); }
+.accent-dots button { transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.accent-dots button:hover { transform: scale(1.12); }
+.accent-dots button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--focus); }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
 .privacy { flex: 1 1 320px; margin: 0; font-size: 12.5px; color: var(--muted); max-width: 62ch; }
@@ -70,5 +78,5 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; ma
 .film-credit { margin: 22px 0 0; font-size: 11px; color: var(--faint); }
 
 @media (prefers-reduced-motion: reduce) {
-  .steps .n, .play-pause { transition: none; }
+  .steps .n, .play-pause, .accent-dots button { transition: none; }
 }
