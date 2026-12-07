@@ -76,7 +76,7 @@ STYL PODLE TEBE
 • Dole, uprostřed nebo nahoře
 • Předvolby (Čisté, V rámečku, Vysoký kontrast) a tvoje vlastní
 • Text se přizpůsobí velikosti přehrávače, s živým náhledem v popupu
-• Přehledný popup se třemi záložkami: Titulky, Vzhled a Chování, v tmavém nebo světlém provedení (nebo podle systému)
+• Přehledný popup se třemi záložkami: Titulky, Vzhled a Ovládání, v tmavém nebo světlém provedení (nebo podle systému)
 • Schová popisky zvuků jako [Hudba] a značky mluvčích >> (jedním přepínačem je vrátíš)
 
 NAČASOVÁNÍ
@@ -102,7 +102,7 @@ WEB PO WEBU
 KLÁVESOVÉ ZKRATKY
 Alt + [ / ] načasování · Alt + Shift + [ / ] načasování po 1 s · Alt + 0 vynulovat · Alt + R zopakovat větu · Alt + S zobrazit/skrýt · Alt + 1 / Alt + 2 zobrazit/skrýt jen jeden jazyk · Alt + ↑ / ↓ posun · Alt + = / Alt + − větší nebo menší · Alt + F celá obrazovka s titulky
 Na Windows a Linuxu: Alt + Enter celá obrazovka s titulky · Alt + , / Alt + . načasování po 1 s
-Každou zkratku si na záložce Chování změníš nebo vypneš.
+Každou zkratku si na záložce Ovládání změníš nebo vypneš.
 
 ROZHRANÍ V 43 JAZYCÍCH
 Angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu.

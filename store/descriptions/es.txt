@@ -76,7 +76,7 @@ A TU ESTILO
 • Abajo, en el centro o arriba del vídeo
 • Estilos predefinidos (Limpio, Con fondo, Alto contraste) y tus propios estilos guardados
 • El texto se adapta al tamaño del reproductor, con vista previa en directo en la ventana de la extensión
-• Una ventana ordenada con tres pestañas: Subtítulos, Estilo y Comportamiento, en aspecto oscuro o claro (o el de tu sistema)
+• Una ventana ordenada con tres pestañas: Subtítulos, Estilo y Controles, en aspecto oscuro o claro (o el de tu sistema)
 • Oculta etiquetas de sonido como [Música] y las marcas de hablante >> (un interruptor las recupera)
 
 AJUSTA LA SINCRONÍA
@@ -102,7 +102,7 @@ WEB POR WEB
 ATAJOS DE TECLADO
 Alt + [ / ] sincronía · Alt + Shift + [ / ] sincronía de 1 s · Alt + 0 restablecer sincronía · Alt + R repetir la línea · Alt + S mostrar u ocultar · Alt + 1 / Alt + 2 mostrar u ocultar solo un idioma · Alt + ↑ / ↓ mover · Alt + = / Alt + − más grande o más pequeño · Alt + F pantalla completa con subtítulos
 En Windows y Linux: Alt + Enter pantalla completa con subtítulos · Alt + , / Alt + . sincronizar de 1 s en 1 s
-Todos los atajos se pueden cambiar o desactivar en la pestaña Comportamiento.
+Todos los atajos se pueden cambiar o desactivar en la pestaña Controles.
 
 INTERFAZ EN 43 IDIOMAS
 Alemán, árabe, bengalí, búlgaro, catalán, checo, chino simplificado, chino tradicional, coreano, croata, danés, eslovaco, esloveno, español, estonio, filipino, finés, francés, griego, hebreo, hindi, húngaro, indonesio, inglés, italiano, japonés, letón, lituano, malayo, mongol, neerlandés, noruego, persa, polaco, portugués, rumano, ruso, serbio, sueco, tailandés, turco, ucraniano y vietnamita. Sigue el idioma de tu navegador, o elige uno en la parte inferior de la ventana de la extensión.

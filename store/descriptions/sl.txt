@@ -76,7 +76,7 @@ OBLIKUJ JIH PO SVOJE
 • Spodaj, na sredini ali zgoraj na videu
 • Nastavitve (Čisto, V okvirju, Visok kontrast) in tvoji shranjeni videzi
 • Besedilo se prilagaja predvajalniku, s predogledom v živo v oknu razširitve
-• Pregledno okno s tremi zavihki: Podnapisi, Slog in Delovanje, v temnem ali svetlem videzu (ali po sistemu)
+• Pregledno okno s tremi zavihki: Podnapisi, Slog in Upravljanje, v temnem ali svetlem videzu (ali po sistemu)
 • Skrije oznake zvokov, kot je [Glasba], in oznake govorca >> (eno stikalo jih vrne)
 
 POPRAVI ČASOVNO USKLADITEV
@@ -102,7 +102,7 @@ SPLETNO MESTO ZA SPLETNIM MESTOM
 BLIŽNJICE NA TIPKOVNICI
 Alt + [ / ] sinhronizacija · Alt + Shift + [ / ] sinhronizacija za 1 s · Alt + 0 ponastavi sinhronizacijo · Alt + R ponovi vrstico · Alt + S prikaži ali skrij · Alt + 1 / Alt + 2 prikaži ali skrij samo en jezik · Alt + ↑ / ↓ premakni · Alt + = / Alt + − večje ali manjše · Alt + F celoten zaslon s podnapisi
 V sistemih Windows in Linux: Alt + Enter celoten zaslon s podnapisi · Alt + , / Alt + . sinhronizacija za 1 s
-Vsako bližnjico lahko spremeniš ali izklopiš na zavihku Delovanje.
+Vsako bližnjico lahko spremeniš ali izklopiš na zavihku Upravljanje.
 
 VMESNIK V 43 JEZIKIH
 Angleščina, arabščina, bengalščina, bolgarščina, češčina, danščina, estonščina, filipinščina, finščina, francoščina, grščina, hebrejščina, hindijščina, hrvaščina, indonezijščina, italijanščina, japonščina, katalonščina, poenostavljena kitajščina, tradicionalna kitajščina, korejščina, latvijščina, litovščina, madžarščina, malajščina, mongolščina, nemščina, nizozemščina, norveščina, perzijščina, poljščina, portugalščina, romunščina, ruščina, slovaščina, slovenščina, srbščina, španščina, švedščina, tajščina, turščina, ukrajinščina in vietnamščina. Sledi tvojemu brskalniku, ali pa ga izberi na dnu okna razširitve.

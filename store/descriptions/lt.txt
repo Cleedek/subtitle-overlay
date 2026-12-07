@@ -76,7 +76,7 @@ STILIUS PAGAL TAVE
 • Vaizdo įrašo apačioje, viduryje arba viršuje
 • Rinkiniai (Švarus, Rėmelyje, Didelis kontrastas) ir tavo išsaugoti stiliai
 • Tekstas keičiasi kartu su grotuvu, su tiesiogine peržiūra plėtinio lange
-• Tvarkingas langas su trimis skirtukais: Subtitrai, Stilius ir Elgsena, tamsios ar šviesios išvaizdos (arba pagal sistemą)
+• Tvarkingas langas su trimis skirtukais: Subtitrai, Stilius ir Valdymas, tamsios ar šviesios išvaizdos (arba pagal sistemą)
 • Paslepia garsų žymes, pvz., [Muzika], ir kalbėtojų žymes >> (vienas jungiklis jas grąžina)
 
 LAIKO PATAISYMAS
@@ -102,7 +102,7 @@ SVETAINĖ PO SVETAINĖS
 SPARTIEJI KLAVIŠAI
 Alt + [ / ] sinchronizavimas · Alt + Shift + [ / ] sinchronizavimas 1 s · Alt + 0 atstatyti sinchronizavimą · Alt + R pakartoti eilutę · Alt + S rodyti ar slėpti · Alt + 1 / Alt + 2 rodyti ar slėpti tik vieną kalbą · Alt + ↑ / ↓ perkelti · Alt + = / Alt + − didesni ar mažesni · Alt + F visas ekranas su subtitrais
 Windows ir Linux sistemose: Alt + Enter visas ekranas su subtitrais · Alt + , / Alt + . sinchronizavimas 1 s
-Kiekvieną spartųjį klavišą gali pakeisti ar išjungti skirtuke Elgsena.
+Kiekvieną spartųjį klavišą gali pakeisti ar išjungti skirtuke Valdymas.
 
 SĄSAJA 43 KALBOMIS
 Anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, katalonų, supaprastintoji kinų, tradicinė kinų, korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, mongolų, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių ir vokiečių. Ji seka tavo naršyklę, arba pasirink kalbą plėtinio lango apačioje.

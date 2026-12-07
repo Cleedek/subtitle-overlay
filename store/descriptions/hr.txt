@@ -76,7 +76,7 @@ STIL PO TVOJEM
 • Na dnu, u sredini ili na vrhu videa
 • Predlošci (Čisto, U okviru, Visoki kontrast) i tvoji vlastiti spremljeni izgledi
 • Tekst se prilagođava veličini playera, uz pregled uživo u prozoru proširenja
-• Pregledan prozor proširenja s tri kartice: Titlovi, Stil i Ponašanje, u tamnom ili svijetlom izgledu (ili prema sustavu)
+• Pregledan prozor proširenja s tri kartice: Titlovi, Stil i Upravljanje, u tamnom ili svijetlom izgledu (ili prema sustavu)
 • Skriva oznake zvukova poput [Glazba] i oznake govornika >> (jedan prekidač ih vraća)
 
 NAMJESTI VRIJEME
@@ -102,7 +102,7 @@ STRANICU PO STRANICU
 PREČACI NA TIPKOVNICI
 Alt + [ / ] usklađivanje · Alt + Shift + [ / ] usklađivanje za 1 s · Alt + 0 poništi usklađivanje · Alt + R ponovi redak · Alt + S prikaži ili sakrij · Alt + 1 / Alt + 2 prikaži ili sakrij samo jedan jezik · Alt + ↑ / ↓ pomakni · Alt + = / Alt + − veće ili manje · Alt + F cijeli zaslon s titlovima
 Na Windowsu i Linuxu: Alt + Enter cijeli zaslon s titlovima · Alt + , / Alt + . pomak za 1 s
-Svaki prečac možeš promijeniti ili isključiti na kartici Ponašanje.
+Svaki prečac možeš promijeniti ili isključiti na kartici Upravljanje.
 
 SUČELJE NA 43 JEZIKA
 Arapski, bengalski, bugarski, češki, danski, engleski, estonski, filipinski, finski, francuski, grčki, hebrejski, hindski, hrvatski, indonezijski, japanski, katalonski, pojednostavljeni kineski, tradicionalni kineski, korejski, latvijski, litavski, mađarski, malajski, mongolski, nizozemski, norveški, njemački, perzijski, poljski, portugalski, rumunjski, ruski, slovački, slovenski, srpski, španjolski, švedski, tajlandski, talijanski, turski, ukrajinski i vijetnamski. Prati jezik tvog preglednika, a možeš ga odabrati i na dnu prozora proširenja.

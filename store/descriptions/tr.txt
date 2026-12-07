@@ -76,7 +76,7 @@ ALTYAZILARI KENDİ TARZINDA BİÇİMLENDİR
 • Videonun altında, ortasında veya üstünde
 • Hazır ayarlar (Sade, Kutulu, Yüksek kontrast) ve kendi kaydettiğin görünümler
 • Metin oynatıcıyla birlikte ölçeklenir, uzantı penceresinde canlı önizlemeyle
-• Üç sekmeli derli toplu bir pencere: Altyazılar, Stil ve Davranış; koyu veya açık görünümde (ya da sistemine uyar)
+• Üç sekmeli derli toplu bir pencere: Altyazılar, Stil ve Kontroller; koyu veya açık görünümde (ya da sistemine uyar)
 • [Müzik] gibi ses etiketlerini ve >> konuşmacı işaretlerini gizler (tek bir anahtar onları geri getirir)
 
 ZAMANLAMAYI DÜZELT
@@ -102,7 +102,7 @@ SİTE SİTE
 KLAVYE KISAYOLLARI
 Alt + [ / ] senkron · Alt + Shift + [ / ] 1 sn senkron · Alt + 0 senkronu sıfırla · Alt + R satırı tekrarla · Alt + S göster veya gizle · Alt + 1 / Alt + 2 yalnızca bir dili göster veya gizle · Alt + ↑ / ↓ taşı · Alt + = / Alt + − büyüt veya küçült · Alt + F altyazılı tam ekran
 Windows ve Linux’ta: Alt + Enter altyazılı tam ekran · Alt + , / Alt + . 1 sn senkron
-Her kısayol Davranış sekmesinde değiştirilebilir veya kapatılabilir.
+Her kısayol Kontroller sekmesinde değiştirilebilir veya kapatılabilir.
 
 43 DİLDE ARAYÜZ
 Almanca, Arapça, Bengalce, Bulgarca, Çekçe, Basitleştirilmiş Çince, Geleneksel Çince, Danca, Endonezce, Estonca, Farsça, Felemenkçe, Filipince, Fince, Fransızca, Hırvatça, Hintçe, İbranice, İngilizce, İspanyolca, İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Macarca, Malayca, Moğolca, Norveççe, Portekizce, Rumence, Rusça, Sırpça, Slovakça, Slovence, Tayca, Türkçe, Ukraynaca, Vietnamca ve Yunanca. Tarayıcının dilini izler ya da uzantı penceresinin altından bir dil seçebilirsin.

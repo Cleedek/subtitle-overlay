@@ -76,7 +76,7 @@ STIJL ZE NAAR JOUW SMAAK
 • Onderaan, in het midden of bovenaan de video
 • Voorinstellingen (Strak, In een kader, Hoog contrast) plus je eigen bewaarde looks
 • Tekst schaalt mee met de speler, met een live voorbeeld in de pop-up
-• Een overzichtelijke pop-up met drie tabbladen: Ondertitels, Stijl en Gedrag, in een donker of licht thema (of volgens je systeem)
+• Een overzichtelijke pop-up met drie tabbladen: Ondertitels, Stijl en Bediening, in een donker of licht thema (of volgens je systeem)
 • Verbergt geluidslabels zoals [Muziek] en de sprekertekens >> (één schakelaar haalt ze terug)
 
 CORRIGEER DE TIMING
@@ -102,7 +102,7 @@ SITE PER SITE
 SNELTOETSEN
 Alt + [ / ] synchroniseren · Alt + Shift + [ / ] synchroniseren per 1 s · Alt + 0 synchronisatie herstellen · Alt + R zin herhalen · Alt + S tonen of verbergen · Alt + 1 / Alt + 2 één taal tonen of verbergen · Alt + ↑ / ↓ verplaatsen · Alt + = / Alt + − groter of kleiner · Alt + F volledig scherm met ondertitels
 Op Windows en Linux: Alt + Enter volledig scherm met ondertitels · Alt + , / Alt + . synchroniseren per 1 s
-Elke sneltoets kun je wijzigen of uitzetten op het tabblad Gedrag.
+Elke sneltoets kun je wijzigen of uitzetten op het tabblad Bediening.
 
 INTERFACE IN 43 TALEN
 Arabisch, Bengaals, Bulgaars, Catalaans, Vereenvoudigd Chinees, Traditioneel Chinees, Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Mongools, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees en Zweeds. De taal volgt je browser, of kies er zelf een onderaan de pop-up.

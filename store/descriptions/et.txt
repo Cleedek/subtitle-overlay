@@ -76,7 +76,7 @@ KUJUNDA NEED OMA MAITSE JÄRGI
 • Video all, keskel või üleval
 • Eelseadistused (Puhas, Kastis, Kõrge kontrast) ja sinu enda salvestatud välimused
 • Tekst skaleerub koos pleieriga, otse eelvaatega laienduse aknas
-• Korralik aken kolme vahekaardiga: Subtiitrid, Stiil ja Käitumine, tumeda või heleda välimusega (või süsteemi järgi)
+• Korralik aken kolme vahekaardiga: Subtiitrid, Stiil ja Juhtimine, tumeda või heleda välimusega (või süsteemi järgi)
 • Peidab helimärgendid nagu [Muusika] ja kõneleja märgid >> (üks lüliti toob need tagasi)
 
 PARANDA AJASTUST
@@ -102,7 +102,7 @@ SAIT SAIDI HAAVAL
 KIIRKLAHVID
 Alt + [ / ] sünkroonimine · Alt + Shift + [ / ] sünkroonimine 1 s võrra · Alt + 0 lähtesta sünkroonimine · Alt + R korda rida · Alt + S näita või peida · Alt + 1 / Alt + 2 näita või peida ainult üht keelt · Alt + ↑ / ↓ liiguta · Alt + = / Alt + − suuremaks või väiksemaks · Alt + F täisekraan subtiitritega
 Windowsis ja Linuxis: Alt + Enter täisekraan subtiitritega · Alt + , / Alt + . sünkroonimine 1 s võrra
-Iga kiirklahvi saab vahekaardil Käitumine muuta või välja lülitada.
+Iga kiirklahvi saab vahekaardil Juhtimine muuta või välja lülitada.
 
 LIIDES 43 KEELES
 Araabia, bengali, bulgaaria, eesti, filipiini, heebrea, lihtsustatud hiina, traditsiooniline hiina, hindi, hispaania, hollandi, horvaadi, indoneesia, inglise, itaalia, jaapani, katalaani, korea, kreeka, leedu, läti, malai, mongoli, norra, poola, portugali, prantsuse, pärsia, rootsi, rumeenia, saksa, serbia, slovaki, sloveeni, soome, taani, tai, tšehhi, türgi, ukraina, ungari, vene ja vietnami. See järgib sinu brauserit, või vali keel laienduse akna allosas.

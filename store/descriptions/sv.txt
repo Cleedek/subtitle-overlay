@@ -76,7 +76,7 @@ STYLA DEM PÅ DITT SÄTT
 • Längst ner, i mitten eller högst upp i videon
 • Förinställningar (Ren, Med ruta, Hög kontrast) plus dina egna sparade utseenden
 • Texten skalas med spelaren, med förhandsvisning direkt i tilläggets fönster
-• Ett överskådligt fönster med tre flikar: Undertexter, Stil och Beteende, i mörkt eller ljust utseende (eller enligt systemet)
+• Ett överskådligt fönster med tre flikar: Undertexter, Stil och Styrning, i mörkt eller ljust utseende (eller enligt systemet)
 • Döljer ljudetiketter som [Musik] och talarmarkeringarna >> (ett reglage tar tillbaka dem)
 
 JUSTERA TIMINGEN
@@ -102,7 +102,7 @@ WEBBPLATS FÖR WEBBPLATS
 KORTKOMMANDON
 Alt + [ / ] synk · Alt + Shift + [ / ] synk i steg om 1 s · Alt + 0 återställ synk · Alt + R upprepa repliken · Alt + S visa eller dölj · Alt + 1 / Alt + 2 visa eller dölj bara ett språk · Alt + ↑ / ↓ flytta · Alt + = / Alt + − större eller mindre · Alt + F helskärm med undertexter
 På Windows och Linux: Alt + Enter helskärm med undertexter · Alt + , / Alt + . synkronisering med 1 s
-Alla kortkommandon kan ändras eller stängas av på fliken Beteende.
+Alla kortkommandon kan ändras eller stängas av på fliken Styrning.
 
 GRÄNSSNITT PÅ 43 SPRÅK
 Arabiska, bengali, bulgariska, danska, engelska, estniska, filippinska, finska, franska, grekiska, hebreiska, hindi, indonesiska, italienska, japanska, katalanska, förenklad kinesiska, traditionell kinesiska, koreanska, kroatiska, lettiska, litauiska, malajiska, mongoliska, nederländska, norska, persiska, polska, portugisiska, rumänska, ryska, serbiska, slovakiska, slovenska, spanska, svenska, thailändska, tjeckiska, turkiska, tyska, ukrainska, ungerska och vietnamesiska. Det följer din webbläsare, eller så väljer du ett språk längst ner i tilläggets fönster.

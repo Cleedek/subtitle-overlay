@@ -76,7 +76,7 @@ ATUR GAYA SESUKAMU
 • Di bawah, di tengah, atau di atas video
 • Preset (Bersih, Berkotak, Kontras tinggi) plus tampilan simpananmu sendiri
 • Teks menyesuaikan ukuran pemutar, dengan pratinjau langsung di jendela ekstensi
-• Jendela ekstensi yang rapi dengan tiga tab: Subtitle, Gaya, dan Perilaku, dalam tampilan gelap atau terang (atau mengikuti sistem)
+• Jendela ekstensi yang rapi dengan tiga tab: Subtitle, Gaya, dan Kontrol, dalam tampilan gelap atau terang (atau mengikuti sistem)
 • Menyembunyikan label suara seperti [Musik] dan penanda pembicara >> (satu tombol untuk memunculkannya lagi)
 
 ATUR WAKTUNYA
@@ -102,7 +102,7 @@ SITUS DEMI SITUS
 PINTASAN KEYBOARD
 Alt + [ / ] sinkronkan · Alt + Shift + [ / ] sinkronkan per 1 detik · Alt + 0 reset sinkronisasi · Alt + R ulangi baris · Alt + S tampilkan atau sembunyikan · Alt + 1 / Alt + 2 tampilkan atau sembunyikan satu bahasa saja · Alt + ↑ / ↓ pindahkan · Alt + = / Alt + − perbesar atau perkecil · Alt + F layar penuh dengan subtitle
 Di Windows dan Linux: Alt + Enter layar penuh dengan subtitle · Alt + , / Alt + . sinkron per 1 dtk
-Setiap pintasan bisa diubah atau dimatikan di tab Perilaku.
+Setiap pintasan bisa diubah atau dimatikan di tab Kontrol.
 
 ANTARMUKA DALAM 43 BAHASA
 Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Katalan, Korea, Kroasia, Latvia, Lituania, Melayu, Mongolia, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swedia, Thai, Tionghoa Sederhana, Tionghoa Tradisional, Turki, Ukraina, Vietnam, dan Yunani. Mengikuti bahasa browser-mu, atau pilih sendiri di bagian bawah jendela ekstensi.

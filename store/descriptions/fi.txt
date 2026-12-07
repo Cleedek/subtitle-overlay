@@ -76,7 +76,7 @@ TYYLITTELE OMAN MAKUSI MUKAAN
 • Videon alalaidassa, keskellä tai ylälaidassa
 • Valmiit tyylit (Pelkistetty, Laatikossa, Suuri kontrasti) sekä omat tallennetut tyylisi
 • Teksti skaalautuu soittimen mukana, ja ponnahdusikkunassa näet esikatselun reaaliajassa
-• Selkeä ponnahdusikkuna kolmella välilehdellä: Tekstitys, Tyyli ja Toiminta, tummana tai vaaleana (tai järjestelmän mukaan)
+• Selkeä ponnahdusikkuna kolmella välilehdellä: Tekstitys, Tyyli ja Ohjaus, tummana tai vaaleana (tai järjestelmän mukaan)
 • Piilottaa äänimerkinnät kuten [Musiikkia] ja puhujamerkit >> (yksi kytkin tuo ne takaisin)
 
 KORJAA AJOITUS
@@ -102,7 +102,7 @@ SIVUSTO KERRALLAAN
 PIKANÄPPÄIMET
 Alt + [ / ] ajoitus · Alt + Shift + [ / ] ajoitus 1 s:n askelin · Alt + 0 nollaa ajoitus · Alt + R toista repliikki · Alt + S näytä tai piilota · Alt + 1 / Alt + 2 näytä tai piilota vain yksi kieli · Alt + ↑ / ↓ siirrä · Alt + = / Alt + − suurempi tai pienempi · Alt + F koko näyttö tekstityksellä
 Windowsissa ja Linuxissa: Alt + Enter koko näyttö tekstityksellä · Alt + , / Alt + . ajoitus 1 s kerrallaan
-Jokaisen pikanäppäimen voi vaihtaa tai poistaa käytöstä Toiminta-välilehdellä.
+Jokaisen pikanäppäimen voi vaihtaa tai poistaa käytöstä Ohjaus-välilehdellä.
 
 KÄYTTÖLIITTYMÄ 43 KIELELLÄ
 Arabia, bengali, bulgaria, englanti, espanja, filipino, heprea, hindi, hollanti, indonesia, italia, japani, katalaani, yksinkertaistettu kiina, perinteinen kiina, korea, kreikka, kroatia, latvia, liettua, malaiji, mongoli, norja, persia, portugali, puola, ranska, romania, ruotsi, saksa, serbia, slovakki, sloveeni, suomi, tanska, thai, tšekki, turkki, ukraina, unkari, venäjä, vietnam ja viro. Kieli seuraa selaintasi, tai voit valita sen ponnahdusikkunan alaosasta.

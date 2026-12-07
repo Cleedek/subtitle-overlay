@@ -76,7 +76,7 @@ STIL DEM SOM DU VIL
 • Nederst, i midten eller øverst i videoen
 • Forhåndsinnstillinger (Ren, Med boks, Høy kontrast) pluss dine egne lagrede utseender
 • Teksten skaleres med spilleren, med direkte forhåndsvisning i utvidelsens vindu
-• Et ryddig vindu med tre faner: Undertekster, Stil og Atferd, i mørkt eller lyst utseende (eller følg systemet)
+• Et ryddig vindu med tre faner: Undertekster, Stil og Styring, i mørkt eller lyst utseende (eller følg systemet)
 • Skjuler lydmerknader som [Musikk] og >>-talermarkeringer (én bryter henter dem tilbake)
 
 JUSTER TIMINGEN
@@ -102,7 +102,7 @@ NETTSTED FOR NETTSTED
 HURTIGTASTER
 Alt + [ / ] synkroniser · Alt + Shift + [ / ] synkroniser med 1 s · Alt + 0 tilbakestill synkronisering · Alt + R gjenta replikken · Alt + S vis eller skjul · Alt + 1 / Alt + 2 vis eller skjul bare ett språk · Alt + ↑ / ↓ flytt · Alt + = / Alt + − større eller mindre · Alt + F fullskjerm med undertekster
 På Windows og Linux: Alt + Enter fullskjerm med undertekster · Alt + , / Alt + . synkronisering med 1 s
-Alle hurtigtaster kan endres eller slås av i Atferd-fanen.
+Alle hurtigtaster kan endres eller slås av i Styring-fanen.
 
 GRENSESNITT PÅ 43 SPRÅK
 Arabisk, bengali, bulgarsk, dansk, engelsk, estisk, filipino, finsk, fransk, gresk, hebraisk, hindi, indonesisk, italiensk, japansk, katalansk, forenklet kinesisk, tradisjonell kinesisk, koreansk, kroatisk, latvisk, litauisk, malayisk, mongolsk, nederlandsk, norsk, persisk, polsk, portugisisk, rumensk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, thai, tsjekkisk, tyrkisk, tysk, ukrainsk, ungarsk og vietnamesisk. Det følger nettleseren din, eller du kan velge nederst i utvidelsens vindu.

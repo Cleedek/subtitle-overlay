@@ -76,7 +76,7 @@ STYLE THEM YOUR WAY
 • At the bottom, in the middle or at the top of the video
 • Presets (Clean, Boxed, High contrast) plus your own saved looks
 • Text scales with the player, with a live preview in the popup
-• A tidy popup with three tabs: Subtitles, Style and Behaviour, in a dark or light look (or follow your system)
+• A tidy popup with three tabs: Subtitles, Style and Controls, in a dark or light look (or follow your system)
 • Hides sound labels like [Music] and the >> speaker marks (one switch brings them back)
 
 FIX THE TIMING
@@ -102,7 +102,7 @@ SITE BY SITE
 KEYBOARD SHORTCUTS
 Alt + [ / ] sync · Alt + Shift + [ / ] sync by 1 s · Alt + 0 reset sync · Alt + R repeat the line · Alt + S show or hide · Alt + 1 / Alt + 2 show or hide just one language · Alt + ↑ / ↓ move · Alt + = / Alt + − bigger or smaller · Alt + F fullscreen with subtitles
 On Windows and Linux: Alt + Enter fullscreen with subtitles · Alt + , / Alt + . sync by 1 s
-Every shortcut can be changed or switched off in the Behaviour tab.
+Every shortcut can be changed or switched off in the Controls tab.
 
 INTERFACE IN 43 LANGUAGES
 Arabic, Bengali, Bulgarian, Catalan, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Malay, Mongolian, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, and Vietnamese. It follows your browser, or pick one at the bottom of the popup.

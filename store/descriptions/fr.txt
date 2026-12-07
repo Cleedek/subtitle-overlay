@@ -76,7 +76,7 @@ DES SOUS-TITRES À TON STYLE
 • En bas, au milieu ou en haut de la vidéo
 • Préréglages (Épuré, Encadré, Contraste élevé) plus tes propres styles enregistrés
 • Le texte s’adapte à la taille du lecteur, avec un aperçu en direct dans la fenêtre de l’extension
-• Une fenêtre d’extension bien rangée en trois onglets : Sous-titres, Style et Comportement, en apparence sombre ou claire (ou celle de ton système)
+• Une fenêtre d’extension bien rangée en trois onglets : Sous-titres, Style et Commandes, en apparence sombre ou claire (ou celle de ton système)
 • Masque les indications sonores comme [Musique] et les marques de locuteur >> (un seul interrupteur les fait revenir)
 
 CORRIGE LE DÉCALAGE
@@ -102,7 +102,7 @@ SITE PAR SITE
 RACCOURCIS CLAVIER
 Alt + [ / ] synchro · Alt + Shift + [ / ] synchro par pas de 1 s · Alt + 0 réinitialiser la synchro · Alt + R rejouer la ligne · Alt + S afficher ou masquer · Alt + 1 / Alt + 2 afficher ou masquer une seule langue · Alt + ↑ / ↓ déplacer · Alt + = / Alt + − plus grand ou plus petit · Alt + F plein écran avec sous-titres
 Sous Windows et Linux : Alt + Entrée plein écran avec sous-titres · Alt + , / Alt + . décalage de 1 s
-Chaque raccourci peut être modifié ou désactivé dans l’onglet Comportement.
+Chaque raccourci peut être modifié ou désactivé dans l’onglet Commandes.
 
 INTERFACE EN 43 LANGUES
 Allemand, anglais, arabe, bengali, bulgare, catalan, chinois simplifié, chinois traditionnel, coréen, croate, danois, espagnol, estonien, filipino, finnois, français, grec, hébreu, hindi, hongrois, indonésien, italien, japonais, letton, lituanien, malais, mongol, néerlandais, norvégien, persan, polonais, portugais, roumain, russe, serbe, slovaque, slovène, suédois, tchèque, thaï, turc, ukrainien et vietnamien. Elle suit la langue de ton navigateur, ou choisis-en une en bas de la fenêtre de l’extension.

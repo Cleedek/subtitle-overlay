@@ -76,7 +76,7 @@ FRONT PREKLADOV A ULOŽENÉ TITULKY
 • Dole, v strede alebo hore na videu
 • Predvoľby (Čisté, V rámčeku, Vysoký kontrast) plus tvoje vlastné uložené vzhľady
 • Text sa prispôsobí veľkosti prehrávača, so živým náhľadom v okne rozšírenia
-• Prehľadné okno rozšírenia s tromi kartami: Titulky, Vzhľad a Správanie, v tmavom alebo svetlom prevedení (alebo podľa systému)
+• Prehľadné okno rozšírenia s tromi kartami: Titulky, Vzhľad a Ovládanie, v tmavom alebo svetlom prevedení (alebo podľa systému)
 • Skryje popisy zvukov ako [Hudba] a značky hovoriacich >> (jedným prepínačom ich vrátiš)
 
 NAČASOVANIE
@@ -102,7 +102,7 @@ WEB PO WEBE
 KLÁVESOVÉ SKRATKY
 Alt + [ / ] načasovanie · Alt + Shift + [ / ] načasovanie po 1 s · Alt + 0 vynulovať načasovanie · Alt + R zopakovať vetu · Alt + S zobraziť/skryť · Alt + 1 / Alt + 2 zobraziť/skryť len jeden jazyk · Alt + ↑ / ↓ posun · Alt + = / Alt + − väčšie alebo menšie · Alt + F celá obrazovka s titulkami
 Na Windows a Linuxe: Alt + Enter celá obrazovka s titulkami · Alt + , / Alt + . načasovanie po 1 s
-Každú skratku si na karte Správanie zmeníš alebo vypneš.
+Každú skratku si na karte Ovládanie zmeníš alebo vypneš.
 
 ROZHRANIE V 43 JAZYKOCH
 Angličtina, arabčina, bengálčina, bulharčina, čeština, čínština (zjednodušená), čínština (tradičná), dánčina, estónčina, filipínčina, fínčina, francúzština, gréčtina, hebrejčina, hindčina, holandčina, chorvátčina, indonézština, japončina, katalánčina, kórejčina, litovčina, lotyština, maďarčina, malajčina, mongolčina, nemčina, nórčina, perzština, poľština, portugalčina, rumunčina, ruština, slovenčina, slovinčina, srbčina, španielčina, švédčina, taliančina, thajčina, turečtina, ukrajinčina a vietnamčina. Riadi sa prehliadačom, alebo si jazyk vyberieš dole v okne rozšírenia.

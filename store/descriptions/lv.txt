@@ -76,7 +76,7 @@ STILS PĒC TAVAS GAUMES
 • Video apakšā, vidū vai augšā
 • Iestatījumi (Tīrs, Rāmītī, Augsts kontrasts) un tavi saglabātie izskati
 • Teksts mērogojas ar atskaņotāju, ar tiešo priekšskatījumu paplašinājuma logā
-• Pārskatāms logs ar trim cilnēm: Subtitri, Stils un Darbība, tumšā vai gaišā izskatā (vai pēc sistēmas)
+• Pārskatāms logs ar trim cilnēm: Subtitri, Stils un Vadība, tumšā vai gaišā izskatā (vai pēc sistēmas)
 • Paslēpj skaņu apzīmējumus, piemēram, [Mūzika], un runātāju atzīmes >> (viens slēdzis tos atgriež)
 
 LAIKA LABOŠANA
@@ -102,7 +102,7 @@ VIETNE PĒC VIETNES
 ĪSINĀJUMTAUSTIŅI
 Alt + [ / ] sinhronizācija · Alt + Shift + [ / ] sinhronizācija par 1 s · Alt + 0 atiestatīt sinhronizāciju · Alt + R atkārtot rindu · Alt + S rādīt vai paslēpt · Alt + 1 / Alt + 2 rādīt vai paslēpt tikai vienu valodu · Alt + ↑ / ↓ pārvietot · Alt + = / Alt + − lielāki vai mazāki · Alt + F pilnekrāns ar subtitriem
 Windows un Linux: Alt + Enter pilnekrāns ar subtitriem · Alt + , / Alt + . sinhronizācija par 1 s
-Katru īsinājumtaustiņu var mainīt vai izslēgt cilnē Darbība.
+Katru īsinājumtaustiņu var mainīt vai izslēgt cilnē Vadība.
 
 SASKARNE 43 VALODĀS
 Angļu, arābu, bengāļu, bulgāru, čehu, dāņu, filipīniešu, franču, grieķu, hindi, holandiešu, horvātu, igauņu, indonēziešu, itāļu, ivrita, japāņu, katalāņu, korejiešu, krievu, ķīniešu vienkāršotā, ķīniešu tradicionālā, latviešu, lietuviešu, malajiešu, mongoļu, norvēģu, persiešu, poļu, portugāļu, rumāņu, serbu, slovāku, slovēņu, somu, spāņu, taju, turku, ukraiņu, ungāru, vācu, vjetnamiešu un zviedru. Tā seko tavam pārlūkam, vai izvēlies valodu paplašinājuma loga apakšā.

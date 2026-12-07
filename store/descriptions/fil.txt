@@ -76,7 +76,7 @@ IAYOS ANG ISTILO AYON SA GUSTO MO
 • Sa ibaba, sa gitna o sa itaas ng video
 • Presets (Malinis, May kahon, Mataas na contrast) at ang sarili mong naka-save na itsura
 • Lumalaki at lumiliit ang teksto kasabay ng player, may live preview sa popup
-• Maayos na popup na may tatlong tab: Subtitles, Estilo at Gawi, sa madilim o maliwanag na itsura (o sumusunod sa system mo)
+• Maayos na popup na may tatlong tab: Subtitles, Estilo at Mga kontrol, sa madilim o maliwanag na itsura (o sumusunod sa system mo)
 • Itinatago ang mga label ng tunog gaya ng [Musika] at ang mga marka ng nagsasalita na >> (isang switch lang para ibalik ang mga ito)
 
 AYUSIN ANG TIMING
@@ -102,7 +102,7 @@ BAWAT SITE
 KEYBOARD SHORTCUTS
 Alt + [ / ] sync · Alt + Shift + [ / ] sync nang tig-1 s · Alt + 0 i-reset ang sync · Alt + R ulitin ang linya · Alt + S ipakita o itago · Alt + 1 / Alt + 2 ipakita o itago ang isang wika lang · Alt + ↑ / ↓ ilipat · Alt + = / Alt + − palakihin o paliitin · Alt + F fullscreen na may subtitles
 Sa Windows at Linux: Alt + Enter full screen na may subtitle · Alt + , / Alt + . sync nang 1 s
-Puwedeng baguhin o i-off ang bawat shortcut sa tab na Gawi.
+Puwedeng baguhin o i-off ang bawat shortcut sa tab na Mga kontrol.
 
 INTERFACE SA 43 WIKA
 Aleman, Arabe, Bengali, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, Espanyol, Estonian, Filipino, Finnish, Griyego, Hapones, Hebrew, Hindi, Hungarian, Indonesian, Ingles, Italyano, Koreano, Latvian, Lithuanian, Malay, Mongolian, Norwegian, Persian, Polish, Portuges, Pranses, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Thai, Pinasimpleng Tsino, Tradisyonal na Tsino, Turkish, Ukrainian at Vietnamese. Sinusunod nito ang browser mo, o pumili ng wika sa ibaba ng popup.

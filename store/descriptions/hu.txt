@@ -76,7 +76,7 @@ STÍLUS ÍZLÉSED SZERINT
 • A videó alján, közepén vagy tetején
 • Előbeállítások (Tiszta, Dobozos, Nagy kontraszt), plusz a saját mentett megjelenéseid
 • A szöveg a lejátszóval együtt méreteződik, élő előnézettel a felugró ablakban
-• Áttekinthető felugró ablak három lappal: Feliratok, Stílus és Viselkedés, sötét vagy világos megjelenéssel (vagy a rendszert követve)
+• Áttekinthető felugró ablak három lappal: Feliratok, Stílus és Vezérlés, sötét vagy világos megjelenéssel (vagy a rendszert követve)
 • Elrejti a hangeffektusok jelzéseit, például a [Zene] feliratot, és a >> beszélőjeleket (egy kapcsolóval visszahozhatod őket)
 
 IDŐZÍTÉS JAVÍTÁSA
@@ -102,7 +102,7 @@ OLDALANKÉNT
 BILLENTYŰPARANCSOK
 Alt + [ / ] szinkron · Alt + Shift + [ / ] szinkron 1 mp-cel · Alt + 0 szinkron visszaállítása · Alt + R a sor ismétlése · Alt + S megjelenítés vagy elrejtés · Alt + 1 / Alt + 2 csak az egyik nyelv megjelenítése vagy elrejtése · Alt + ↑ / ↓ mozgatás · Alt + = / Alt + − nagyobb vagy kisebb · Alt + F teljes képernyő feliratokkal
 Windowson és Linuxon: Alt + Enter teljes képernyő felirattal · Alt + , / Alt + . időzítés 1 másodperccel
-Minden billentyűparancs módosítható vagy kikapcsolható a Viselkedés lapon.
+Minden billentyűparancs módosítható vagy kikapcsolható a Vezérlés lapon.
 
 FELÜLET 43 NYELVEN
 Angol, arab, bengáli, bolgár, cseh, dán, észt, filippínó, finn, francia, görög, héber, hindi, holland, horvát, indonéz, japán, katalán, egyszerűsített kínai, hagyományos kínai, koreai, lengyel, lett, litván, magyar, maláj, mongol, német, norvég, olasz, orosz, perzsa, portugál, román, spanyol, svéd, szerb, szlovák, szlovén, thai, török, ukrán és vietnámi. A böngésződ nyelvét követi, vagy választhatsz egyet a felugró ablak alján.

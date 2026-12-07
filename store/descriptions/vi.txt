@@ -76,7 +76,7 @@ TÙY CHỈNH KIỂU CHỮ THEO Ý BẠN
 • Ở dưới, ở giữa hoặc ở trên video
 • Các mẫu có sẵn (Gọn, Có nền, Tương phản cao) cùng những kiểu bạn tự lưu
 • Chữ co giãn theo trình phát, có xem trước trực tiếp trong cửa sổ tiện ích
-• Cửa sổ tiện ích gọn gàng với ba tab: Phụ đề, Kiểu và Hành vi, giao diện tối hoặc sáng (hoặc theo hệ thống)
+• Cửa sổ tiện ích gọn gàng với ba tab: Phụ đề, Kiểu và Điều khiển, giao diện tối hoặc sáng (hoặc theo hệ thống)
 • Ẩn các chú thích âm thanh như [Music] và dấu >> báo đổi người nói (một công tắc là hiện lại)
 
 CHỈNH THỜI GIAN
@@ -102,7 +102,7 @@ THEO TỪNG TRANG WEB
 PHÍM TẮT
 Alt + [ / ] chỉnh đồng bộ · Alt + Shift + [ / ] chỉnh đồng bộ 1 giây · Alt + 0 đặt lại đồng bộ · Alt + R phát lại câu · Alt + S hiện hoặc ẩn · Alt + 1 / Alt + 2 hiện hoặc ẩn riêng một ngôn ngữ · Alt + ↑ / ↓ di chuyển · Alt + = / Alt + − phóng to hoặc thu nhỏ · Alt + F toàn màn hình kèm phụ đề
 Trên Windows và Linux: Alt + Enter toàn màn hình kèm phụ đề · Alt + , / Alt + . chỉnh 1 giây
-Mọi phím tắt đều có thể đổi hoặc tắt trong tab Hành vi.
+Mọi phím tắt đều có thể đổi hoặc tắt trong tab Điều khiển.
 
 GIAO DIỆN 43 NGÔN NGỮ
 Tiếng Ả Rập, tiếng Anh, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Italy, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovak, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Ukraina và tiếng Việt. Tự theo ngôn ngữ của trình duyệt, hoặc bạn chọn ở cuối cửa sổ tiện ích.

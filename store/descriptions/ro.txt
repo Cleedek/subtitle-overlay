@@ -76,7 +76,7 @@ STILUL TĂU
 • Jos, la mijloc sau sus pe videoclip
 • Presetări (Curat, În casetă, Contrast ridicat) plus propriile aspecte salvate
 • Textul se scalează odată cu playerul, cu previzualizare live în fereastra extensiei
-• O fereastră ordonată cu trei file: Subtitrări, Stil și Comportament, în aspect întunecat sau luminos (sau după sistem)
+• O fereastră ordonată cu trei file: Subtitrări, Stil și Comenzi, în aspect întunecat sau luminos (sau după sistem)
 • Ascunde etichetele de sunet precum [Muzică] și marcajele de vorbitor >> (un singur comutator le aduce înapoi)
 
 AJUSTEAZĂ SINCRONIZAREA
@@ -102,7 +102,7 @@ SITE CU SITE
 COMENZI RAPIDE DE LA TASTATURĂ
 Alt + [ / ] sincronizare · Alt + Shift + [ / ] sincronizare cu 1 s · Alt + 0 resetează sincronizarea · Alt + R repetă replica · Alt + S afișează sau ascunde · Alt + 1 / Alt + 2 afișează sau ascunde doar o limbă · Alt + ↑ / ↓ mută · Alt + = / Alt + − mai mare sau mai mic · Alt + F ecran complet cu subtitrări
 Pe Windows și Linux: Alt + Enter ecran complet cu subtitrări · Alt + , / Alt + . sincronizare cu 1 s
-Fiecare comandă rapidă poate fi schimbată sau dezactivată în fila Comportament.
+Fiecare comandă rapidă poate fi schimbată sau dezactivată în fila Comenzi.
 
 INTERFAȚĂ ÎN 43 DE LIMBI
 Arabă, bengaleză, bulgară, catalană, cehă, chineză simplificată, chineză tradițională, coreeană, croată, daneză, ebraică, engleză, estonă, filipineză, finlandeză, franceză, germană, greacă, hindi, indoneziană, italiană, japoneză, letonă, lituaniană, maghiară, malaieză, mongolă, neerlandeză, norvegiană, persană, poloneză, portugheză, română, rusă, sârbă, slovacă, slovenă, spaniolă, suedeză, thailandeză, turcă, ucraineană și vietnameză. Urmează limba browserului, sau alege una în partea de jos a ferestrei extensiei.

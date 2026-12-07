@@ -76,7 +76,7 @@ STYL PO TWOJEMU
 • Na dole, na środku albo u góry wideo
 • Gotowe style (Czysty, W ramce, Wysoki kontrast) oraz twoje własne zapisane wyglądy
 • Tekst skaluje się razem z odtwarzaczem, z podglądem na żywo w oknie rozszerzenia
-• Przejrzyste okno z trzema kartami: Napisy, Styl i Zachowanie, w ciemnym lub jasnym wyglądzie (albo zgodnie z systemem)
+• Przejrzyste okno z trzema kartami: Napisy, Styl i Sterowanie, w ciemnym lub jasnym wyglądzie (albo zgodnie z systemem)
 • Ukrywa opisy dźwięków, takie jak [Muzyka], i znaczniki mówiącego >> (jeden przełącznik je przywraca)
 
 POPRAW SYNCHRONIZACJĘ
@@ -102,7 +102,7 @@ STRONA PO STRONIE
 SKRÓTY KLAWISZOWE
 Alt + [ / ] synchronizacja · Alt + Shift + [ / ] synchronizacja o 1 s · Alt + 0 reset synchronizacji · Alt + R powtórz kwestię · Alt + S pokaż lub ukryj · Alt + 1 / Alt + 2 pokaż lub ukryj tylko jeden język · Alt + ↑ / ↓ przesuń · Alt + = / Alt + − większe lub mniejsze · Alt + F pełny ekran z napisami
 W Windows i Linuksie: Alt + Enter pełny ekran z napisami · Alt + , / Alt + . przesunięcie o 1 s
-Każdy skrót możesz zmienić lub wyłączyć na karcie Zachowanie.
+Każdy skrót możesz zmienić lub wyłączyć na karcie Sterowanie.
 
 INTERFEJS W 43 JĘZYKACH
 Angielski, arabski, bengalski, bułgarski, chiński uproszczony, chiński tradycyjny, chorwacki, czeski, duński, estoński, filipiński, fiński, francuski, grecki, hebrajski, hindi, hiszpański, indonezyjski, japoński, kataloński, koreański, litewski, łotewski, malajski, mongolski, niderlandzki, niemiecki, norweski, perski, polski, portugalski, rosyjski, rumuński, serbski, słowacki, słoweński, szwedzki, tajski, turecki, ukraiński, węgierski, wietnamski i włoski. Dostosowuje się do przeglądarki, albo wybierz język na dole okna rozszerzenia.

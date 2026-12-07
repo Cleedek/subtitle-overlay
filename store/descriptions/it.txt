@@ -76,7 +76,7 @@ LO STILE CHE VUOI TU
 • In basso, al centro o in alto nel video
 • Preimpostazioni (Pulito, Con riquadro, Contrasto elevato) più i tuoi stili salvati
 • Il testo si adatta al player, con anteprima dal vivo nel popup
-• Un popup ordinato con tre schede: Sottotitoli, Stile e Comportamento, con aspetto scuro o chiaro (o in base al sistema)
+• Un popup ordinato con tre schede: Sottotitoli, Stile e Controlli, con aspetto scuro o chiaro (o in base al sistema)
 • Nasconde le indicazioni dei suoni come [Musica] e i segni >> di cambio interlocutore (un interruttore li fa ricomparire)
 
 SISTEMA LA SINCRONIZZAZIONE
@@ -102,7 +102,7 @@ SITO PER SITO
 SCORCIATOIE DA TASTIERA
 Alt + [ / ] sincronizza · Alt + Shift + [ / ] sincronizza di 1 s · Alt + 0 azzera la sincronizzazione · Alt + R ripeti la battuta · Alt + S mostra o nascondi · Alt + 1 / Alt + 2 mostra o nascondi una sola lingua · Alt + ↑ / ↓ sposta · Alt + = / Alt + − più grande o più piccolo · Alt + F schermo intero con sottotitoli
 Su Windows e Linux: Alt + Invio schermo intero con sottotitoli · Alt + , / Alt + . sincronizzazione di 1 s
-Ogni scorciatoia si può cambiare o disattivare nella scheda Comportamento.
+Ogni scorciatoia si può cambiare o disattivare nella scheda Controlli.
 
 INTERFACCIA IN 43 LINGUE
 Arabo, bengalese, bulgaro, catalano, ceco, cinese semplificato, cinese tradizionale, coreano, croato, danese, ebraico, estone, filippino, finlandese, francese, giapponese, greco, hindi, indonesiano, inglese, italiano, lettone, lituano, malese, mongolo, norvegese, olandese, persiano, polacco, portoghese, rumeno, russo, serbo, slovacco, sloveno, spagnolo, svedese, tedesco, thailandese, turco, ucraino, ungherese e vietnamita. Segue la lingua del browser, oppure scegline una in fondo al popup.

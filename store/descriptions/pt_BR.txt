@@ -76,7 +76,7 @@ ESTILO DO SEU JEITO
 • Embaixo, no meio ou em cima do vídeo
 • Predefinições (Limpo, Com caixa, Alto contraste) e os seus próprios visuais salvos
 • O texto acompanha o tamanho do player, com prévia ao vivo na janela da extensão
-• Uma janela organizada com três abas: Legendas, Estilo e Comportamento, em tema escuro ou claro (ou seguindo o sistema)
+• Uma janela organizada com três abas: Legendas, Estilo e Controles, em tema escuro ou claro (ou seguindo o sistema)
 • Oculta indicações de som como [Música] e as marcas de falante >> (um botão as traz de volta)
 
 AJUSTE O TEMPO
@@ -102,7 +102,7 @@ SITE POR SITE
 ATALHOS DE TECLADO
 Alt + [ / ] sincronizar · Alt + Shift + [ / ] sincronizar em 1 s · Alt + 0 zerar sincronia · Alt + R repetir a fala · Alt + S mostrar ou ocultar · Alt + 1 / Alt + 2 mostrar ou ocultar só um idioma · Alt + ↑ / ↓ mover · Alt + = / Alt + − maior ou menor · Alt + F tela cheia com legendas
 No Windows e no Linux: Alt + Enter tela cheia com legendas · Alt + , / Alt + . sincronizar de 1 em 1 s
-Todos os atalhos podem ser alterados ou desativados na aba Comportamento.
+Todos os atalhos podem ser alterados ou desativados na aba Controles.
 
 INTERFACE EM 43 IDIOMAS
 Alemão, árabe, bengali, búlgaro, catalão, chinês simplificado, chinês tradicional, coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estoniano, filipino, finlandês, francês, grego, hebraico, hindi, holandês, húngaro, indonésio, inglês, italiano, japonês, letão, lituano, malaio, mongol, norueguês, persa, polonês, português, romeno, russo, sérvio, sueco, tailandês, tcheco, turco, ucraniano e vietnamita. Segue o idioma do navegador, ou escolha um na parte de baixo da janela da extensão.

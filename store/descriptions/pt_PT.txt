@@ -76,7 +76,7 @@ ESTILO À TUA MEDIDA
 • Em baixo, ao meio ou em cima do vídeo
 • Predefinições (Limpo, Com caixa, Alto contraste) e os teus próprios estilos guardados
 • O texto acompanha o tamanho do leitor, com pré-visualização em direto na janela da extensão
-• Uma janela arrumada com três separadores: Legendas, Estilo e Comportamento, em aspeto escuro ou claro (ou a seguir o sistema)
+• Uma janela arrumada com três separadores: Legendas, Estilo e Controles, em aspeto escuro ou claro (ou a seguir o sistema)
 • Oculta indicações de som como [Música] e as marcas de orador >> (um interruptor volta a mostrá-las)
 
 ACERTA A SINCRONIZAÇÃO
@@ -102,7 +102,7 @@ SITE A SITE
 ATALHOS DE TECLADO
 Alt + [ / ] sincronizar · Alt + Shift + [ / ] sincronizar em 1 s · Alt + 0 repor sincronização · Alt + R repetir a fala · Alt + S mostrar ou ocultar · Alt + 1 / Alt + 2 mostrar ou ocultar só uma língua · Alt + ↑ / ↓ mover · Alt + = / Alt + − maior ou menor · Alt + F ecrã inteiro com legendas
 No Windows e no Linux: Alt + Enter ecrã inteiro com legendas · Alt + , / Alt + . sincronizar de 1 em 1 s
-Todos os atalhos podem ser alterados ou desativados no separador Comportamento.
+Todos os atalhos podem ser alterados ou desativados no separador Controles.
 
 INTERFACE EM 43 LÍNGUAS
 Alemão, árabe, bengali, búlgaro, catalão, checo, chinês simplificado, chinês tradicional, coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estónio, filipino, finlandês, francês, grego, hebraico, hindi, húngaro, indonésio, inglês, italiano, japonês, letão, lituano, malaio, mongol, neerlandês, norueguês, persa, polaco, português, romeno, russo, sérvio, sueco, tailandês, turco, ucraniano e vietnamita. Segue a língua do navegador, ou escolhe uma na parte de baixo da janela da extensão.

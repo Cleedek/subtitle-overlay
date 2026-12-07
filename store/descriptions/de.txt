@@ -76,7 +76,7 @@ GESTALTE SIE, WIE DU WILLST
 • Unten, in der Mitte oder oben im Video
 • Vorlagen (Schlicht, Mit Box, Hoher Kontrast) plus deine eigenen gespeicherten Looks
 • Der Text skaliert mit dem Player, mit Live-Vorschau im Popup
-• Ein aufgeräumtes Popup mit drei Tabs: Untertitel, Stil und Verhalten, in dunklem oder hellem Look (oder passend zu deinem System)
+• Ein aufgeräumtes Popup mit drei Tabs: Untertitel, Stil und Steuerung, in dunklem oder hellem Look (oder passend zu deinem System)
 • Blendet Geräuschhinweise wie [Musik] und die Sprechermarken >> aus (ein Schalter holt sie zurück)
 
 TIMING KORRIGIEREN
@@ -102,7 +102,7 @@ SEITE FÜR SEITE
 TASTENKÜRZEL
 Alt + [ / ] synchronisieren · Alt + Shift + [ / ] um 1 s synchronisieren · Alt + 0 Sync zurücksetzen · Alt + R Zeile wiederholen · Alt + S ein- oder ausblenden · Alt + 1 / Alt + 2 nur eine Sprache ein- oder ausblenden · Alt + ↑ / ↓ verschieben · Alt + = / Alt + − größer oder kleiner · Alt + F Vollbild mit Untertiteln
 Unter Windows und Linux: Alt + Enter Vollbild mit Untertiteln · Alt + , / Alt + . Synchronisieren um 1 s
-Jedes Tastenkürzel lässt sich im Tab Verhalten ändern oder abschalten.
+Jedes Tastenkürzel lässt sich im Tab Steuerung ändern oder abschalten.
 
 OBERFLÄCHE IN 43 SPRACHEN
 Arabisch, Bengalisch, Bulgarisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Dänisch, Deutsch, Englisch, Estnisch, Filipino, Finnisch, Französisch, Griechisch, Hebräisch, Hindi, Indonesisch, Italienisch, Japanisch, Katalanisch, Koreanisch, Kroatisch, Lettisch, Litauisch, Malaiisch, Mongolisch, Niederländisch, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Thailändisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch und Vietnamesisch. Sie folgt deinem Browser, oder du wählst unten im Popup eine aus.

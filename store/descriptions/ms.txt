@@ -76,7 +76,7 @@ GAYAKAN IKUT CITA RASA ANDA
 • Di bawah, di tengah atau di atas video
 • Pratetap (Bersih, Berkotak, Kontras tinggi) serta gaya simpanan anda sendiri
 • Teks menyesuaikan saiz dengan pemain, dengan pratonton langsung dalam tetingkap sambungan
-• Tetingkap kemas dengan tiga tab: Sari kata, Gaya dan Tingkah laku, dalam rupa gelap atau cerah (atau ikut sistem anda)
+• Tetingkap kemas dengan tiga tab: Sari kata, Gaya dan Kawalan, dalam rupa gelap atau cerah (atau ikut sistem anda)
 • Menyembunyikan label bunyi seperti [Muzik] dan tanda penutur >> (satu suis untuk memaparkannya semula)
 
 BETULKAN MASA
@@ -102,7 +102,7 @@ LAMAN DEMI LAMAN
 PINTASAN PAPAN KEKUNCI
 Alt + [ / ] selaraskan · Alt + Shift + [ / ] selaraskan 1 s · Alt + 0 set semula penyelarasan · Alt + R ulang baris · Alt + S papar atau sembunyi · Alt + 1 / Alt + 2 papar atau sembunyi satu bahasa sahaja · Alt + ↑ / ↓ alih · Alt + = / Alt + − lebih besar atau lebih kecil · Alt + F skrin penuh dengan sari kata
 Pada Windows dan Linux: Alt + Enter skrin penuh dengan sari kata · Alt + , / Alt + . segerak 1 s
-Setiap pintasan boleh ditukar atau dimatikan dalam tab Tingkah laku.
+Setiap pintasan boleh ditukar atau dimatikan dalam tab Kawalan.
 
 ANTARA MUKA DALAM 43 BAHASA
 Arab, Belanda, Benggali, Bulgaria, Catalonia, Cina Ringkas, Cina Tradisional, Croatia, Czech, Denmark, Estonia, Filipino, Finland, Greek, Hindi, Hungary, Ibrani, Indonesia, Inggeris, Itali, Jepun, Jerman, Korea, Latvia, Lithuania, Melayu, Mongolia, Norway, Parsi, Perancis, Poland, Portugis, Romania, Rusia, Sepanyol, Serbia, Slovak, Slovenia, Sweden, Thai, Turki, Ukraine dan Vietnam. Ia mengikut pelayar anda, atau pilih satu di bahagian bawah tetingkap sambungan.

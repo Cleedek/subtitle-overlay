@@ -76,7 +76,7 @@ ELS TEUS SUBTÍTOLS, AL TEU ESTIL
 • A baix, al mig o a dalt del vídeo
 • Estils predefinits (Net, En caixa, Alt contrast) i els teus propis estils desats
 • El text s'escala amb el reproductor, amb una previsualització en directe a la finestra de l'extensió
-• Una finestra endreçada amb tres pestanyes: Subtítols, Estil i Comportament, amb aspecte fosc o clar (o el del sistema)
+• Una finestra endreçada amb tres pestanyes: Subtítols, Estil i Controls, amb aspecte fosc o clar (o el del sistema)
 • Amaga etiquetes de so com [Música] i les marques de qui parla >> (un interruptor les torna a mostrar)
 
 AJUSTA LA SINCRONIA
@@ -102,7 +102,7 @@ LLOC PER LLOC
 DRECERES DE TECLAT
 Alt + [ / ] sincronització · Alt + Maj + [ / ] sincronització d'1 s · Alt + 0 restableix la sincronització · Alt + R repeteix la línia · Alt + S mostra o amaga · Alt + 1 / Alt + 2 mostra o amaga només un idioma · Alt + ↑ / ↓ mou · Alt + = / Alt + − més gran o més petit · Alt + F pantalla completa amb subtítols
 A Windows i Linux: Alt + Retorn pantalla completa amb subtítols · Alt + , / Alt + . sincronització d'1 s
-Totes les dreceres es poden canviar o desactivar a la pestanya Comportament.
+Totes les dreceres es poden canviar o desactivar a la pestanya Controls.
 
 INTERFÍCIE EN 43 IDIOMES
 Alemany, anglès, àrab, bengalí, búlgar, català, coreà, croat, danès, eslovac, eslovè, espanyol, estonià, filipí, finès, francès, grec, hebreu, hindi, hongarès, indonesi, italià, japonès, letó, lituà, malai, mongol, neerlandès, noruec, persa, polonès, portuguès, romanès, rus, serbi, suec, tai, turc, txec, ucraïnès, vietnamita, xinès simplificat i xinès tradicional. Segueix el teu navegador, o tria'n un a la part inferior de la finestra de l'extensió.
