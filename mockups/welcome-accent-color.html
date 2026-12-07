@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome page: pick a color</title>
+<!-- The real welcome styles: clicking a color sets data-accent on the page, exactly as lib/theme.js does. -->
+<link rel="stylesheet" href="../popup.css">
+<link rel="stylesheet" href="../welcome.css">
+<style>
+  /* ---------- the mockup page only (not for the extension) ---------- */
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px 16px; background: color-mix(in oklch, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar .note { flex-basis: 100%; text-align: center; margin: 2px 0 0; font-size: 12.5px; color: var(--muted); max-width: 92ch; margin-inline: auto; }
+  .vbtn { padding: 6px 12px; }
+  .vbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  [data-only][hidden] { display: none !important; }
+  .mock-sub { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; padding: 0 8%; }
+  .mock-sub span { display: inline; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,.72); color: #fff; font-size: clamp(13px, 4.2cqh, 20px); line-height: 1.5; }
+
+  /* ---------- the color row, one piece for all five ---------- */
+  .dots { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .dots button, .dots button:hover, .dots button:active { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--c); }
+  .dots button { transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+  .dots button:hover { transform: scale(1.12); }
+  .dots button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus); }
+  .opt-chip { display: inline-block; margin-inline-start: 6px; padding: 0 7px; border-radius: 99px; font-size: 11px; font-weight: 600; line-height: 18px; vertical-align: 2px; color: var(--muted); border: 1px solid var(--line-strong); }
+
+  /* 1: a quiet row under the lede */
+  .head-color { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+  /* 2: a fourth, optional step */
+  .steps .n.paint { background: var(--panel); color: var(--accent-text); border-color: var(--accent-line); }
+  .steps li.optional b { color: var(--text); }
+  .steps li.optional .dots { margin-top: 8px; }
+
+  /* 3: next to Done */
+  .foot-color { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+
+  /* 4: inside the pinned step */
+  .pinned-color { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+  .pinned-color small { margin: 0 0 8px !important; }
+  .steps #pinStep4.ok small.keep { display: block; }
+
+  /* 5: a small popup, to show where the color goes */
+  .mini { margin-top: 22px; padding: 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); max-width: 340px; }
+  .mini-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .mini-title b { font-size: 13.5px; }
+  .mini-title small { font-size: 12px; color: var(--muted); }
+  .mini-pop { border-radius: 10px; background: var(--bg); border: 1px solid var(--line); padding: 10px; display: grid; gap: 9px; font-size: 12.5px; }
+  .mini-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); }
+  .mini-tabs span { text-align: center; padding: 3px 0; border-radius: 99px; color: var(--muted); font-size: 11.5px; }
+  .mini-tabs span:first-child { background: var(--accent-tint); color: var(--accent-text); font-weight: 600; }
+  .mini-row { display: flex; justify-content: space-between; align-items: center; }
+  .mini-btn { text-align: center; padding: 6px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .mini-credit { text-align: center; color: var(--faint); font-size: 11px; }
+  .mini .dots { margin-top: 12px; }
+</style>
+</head>
+<body style="display:block">
+  <div class="bar">
+    <button class="vbtn" type="button" data-v="1" aria-pressed="true">1 · Pod nadpisem</button>
+    <button class="vbtn" type="button" data-v="2" aria-pressed="false">2 · Nepovinný 4. krok</button>
+    <button class="vbtn" type="button" data-v="3" aria-pressed="false">3 · Vedle „Hotovo“</button>
+    <button class="vbtn" type="button" data-v="4" aria-pressed="false">4 · Po připnutí ikony</button>
+    <button class="vbtn" type="button" data-v="5" aria-pressed="false">5 · Náhled popupu</button>
+    <button class="vbtn" type="button" onclick="const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light'">Světlé / tmavé</button>
+    <p class="note" id="note"></p>
+  </div>
+
+  <main style="margin:0 auto">
+    <header>
+      <img class="logo" src="../icons/icon128.png" width="44" height="44" alt="">
+      <h1>Subtitles in your language, on any video</h1>
+      <p class="lede">It’s installed and switched on. This is what it looks like:</p>
+      <div class="head-color" data-only="1"><span>Your color</span> <span class="dots"></span></div>
+    </header>
+
+    <div class="grid">
+      <div class="demo">
+        <div class="player"><video src="../welcome/demo.mp4" poster="../welcome/demo.jpg" muted loop autoplay playsinline></video>
+          <p class="orig"><span>Original</span> <b>Subtitles show up right here.</b></p>
+          <div class="mock-sub"><span>Titulky se objeví přímo tady.</span></div></div>
+      </div>
+
+      <div>
+        <ol class="steps">
+          <li id="langStep" class="ok"><span class="n">✓</span><div><b>Your language</b><select class="compact"><option>🇨🇿 Čeština</option></select>
+            <button class="second-add" type="button"><span>+</span> <span>Add a second language</span></button>
+            <small>This sample is translated for real. The language you pick here is used for all your videos.</small>
+            <label class="deaf-check"><input type="checkbox"><span><span>I'm deaf or hard of hearing</span><small>Picks the site's subtitles for the deaf (SDH) when it has them, and keeps sound labels like [Music] and who is speaking.</small></span></label>
+          </div></li>
+
+          <!-- Pin step: as today in 1, 2, 3, 5; already pinned in 4 -->
+          <li class="now" data-only="1 2 3 5"><span class="n">2</span><div><b>Pin the icon</b><small>Click the puzzle piece in the browser’s toolbar, then the pin next to Subtitle Overlay. This step ticks itself.</small></div></li>
+          <li id="pinStep4" class="ok" data-only="4"><span class="n">✓</span><div style="flex:1"><b>The icon is pinned</b>
+            <div class="pinned-color"><small class="keep">Its window opens in this color. Pick another if you like.</small><span class="dots"></span></div>
+          </div></li>
+
+          <li data-only="1 2 3 5"><span class="n">3</span><div><b>Play a video and turn on its subtitles</b><small>The CC or Subtitles button in the site’s player. Some sites send subtitles only then. Any language works.</small></div></li>
+          <li class="now" data-only="4"><span class="n">3</span><div><b>Play a video and turn on its subtitles</b><small>The CC or Subtitles button in the site’s player. Some sites send subtitles only then. Any language works.</small></div></li>
+
+          <li class="optional" data-only="2"><span class="n paint"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="currentColor"/></svg></span><div><b>Your color <span class="opt-chip">Optional</span></b>
+            <span class="dots"></span>
+            <small>For the extension’s window, its buttons and the cards on videos. Change it anytime under Theme &amp; color.</small></div></li>
+        </ol>
+
+        <div class="mini" data-only="5">
+          <div class="mini-title"><b>Your color</b><small>Optional</small></div>
+          <div class="mini-pop" aria-hidden="true">
+            <div class="mini-tabs"><span>Subtitles</span><span>Style</span><span>Controls</span></div>
+            <div class="mini-row"><span>Translate subtitles</span><span class="toggle small"><input type="checkbox" checked tabindex="-1"><span></span></span></div>
+            <div class="mini-btn">Make subtitles from the audio</div>
+            <div class="mini-credit">Created with <span class="credit-heart"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span> by Cleedek</div>
+          </div>
+          <span class="dots"></span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p class="privacy">Google Translate does the translating, so the subtitle text goes to Google. No account, no tracking. <a href="#">What leaves your browser</a></p>
+      <div class="foot-color" data-only="3"><span>Color</span> <span class="dots"></span></div>
+      <button class="primary" id="done" type="button">Done, close this page</button>
+    </footer>
+    <p class="film-credit">Video: Tears of Steel © Blender Foundation, mango.blender.org, CC BY 3.0</p>
+  </main>
+
+<script>
+  // The six accents of lib/theme.js, with the swatch colors of popup.html.
+  const ACCENTS = [
+    ['violet', '#7a41e4', 'Purple'], ['blue', '#0162d4', 'Blue'], ['teal', '#007374', 'Teal'],
+    ['pink', '#bf1c80', 'Pink'], ['orange', '#9d5403', 'Orange'], ['yellow', '#ffc927', 'Yellow'],
+  ];
+  const NOTES = {
+    1: 'Nejmenší zásah: tichý řádek s barvami hned pod nadpisem. Klik přebarví celou stránku, takže člověk hned vidí, co to dělá. Je to první věc, kterou uvidí, ale nepůsobí jako úkol. Riziko: odvede pozornost od ukázky a kroků.',
+    2: 'Barva jako 4. krok s nálepkou „Optional“, s tečkou místo čísla, aby nevypadal jako povinný. Sedí do existující struktury a vysvětlí, kde se barva projeví. Riziko: o krok delší seznam, i když nepovinný.',
+    3: 'Barva až u tlačítka „Hotovo“: poslední drobnost před odchodem, nic nepředbíhá. Nejméně ruší. Riziko: v patičce ji část lidí přehlédne.',
+    4: 'Barva se ukáže až po připnutí ikony, uvnitř hotového kroku: „okno ikony se otevře v této barvě“. Barva tak má jasný důvod a nezahltí začátek. Riziko: kdo ikonu nepřipne (nebo v prohlížeči bez té funkce), barvu neuvidí.',
+    5: 'Malý náhled popupu pod kroky: lišta, přepínač, tlačítko a řádek se srdíčkem se přebarví živě. Nejlíp ukáže, kde se barva projeví, včetně srdíčka. Riziko: nejvíc místa a náhled se musí udržovat, když se popup změní.',
+  };
+  const root = document.documentElement;
+  function setAccent(key) {
+    if (key === 'violet') delete root.dataset.accent; else root.dataset.accent = key;
+    document.querySelectorAll('.dots button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.a === key)));
+  }
+  document.querySelectorAll('.dots').forEach((row) => {
+    row.setAttribute('role', 'radiogroup');
+    row.setAttribute('aria-label', 'Color');
+    for (const [key, hex, name] of ACCENTS) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.a = key; b.title = name; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', name);
+      b.style.setProperty('--c', hex);
+      b.addEventListener('click', () => setAccent(key));
+      row.append(b);
+    }
+  });
+  function show(v) {
+    document.querySelectorAll('[data-only]').forEach((el) => { el.hidden = !el.dataset.only.split(' ').includes(v); });
+    document.querySelectorAll('.vbtn[data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    document.getElementById('note').textContent = NOTES[v];
+    setAccent('violet'); // every variant starts at the default, as a new install does
+  }
+  document.querySelectorAll('.vbtn[data-v]').forEach((b) => b.addEventListener('click', () => show(b.dataset.v)));
+  show(new URLSearchParams(location.search).get('v') || '1');
+</script>
+</body>
+</html>
