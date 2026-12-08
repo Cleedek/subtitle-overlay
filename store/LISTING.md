@@ -2,6 +2,23 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro 1.3.1 (příprava 8. 12. 2026)
+
+**Proč:** v obchodě je 1.3.0 (nahraná 7. 12., ověřeno stažením balíčku z obchodu: shoduje se s `dist/subtitle-overlay-1.3.0.zip`). Anglické promo video ukazuje pro angličtinu velikost modelu "Balanced", která v 1.3.0 není. Tahle verze to srovná.
+
+**Co je nového proti 1.3.0 (jen to, co člověk uvidí):**
+- Lokální AI s angličtinou jako cílovým jazykem nabízí i velikost "Balanced" (Gemma 4 E4B, 6,6 GB, 12 GB RAM). "Smallest" pro angličtinu není: gemma3:4b obracela význam vět (dcfe0f4).
+- Uvítací stránka: po připnutí ikony nabídne šest barev rozhraní (nepovinné, fialová zůstává výchozí). Nová věta ve všech jazycích (1c671f0).
+- Popup: srdíčko u "Support the creator" je v barvě rozhraní místo emoji 💜.
+
+**Co se nemění:** oprávnění, zásady ochrany soukromí (už popisují Gemma 3 i Gemma 4), popisy, screenshoty. Karta Co je nového nemá vlastní bod pro 1.3.1 (kdo 1.3.0 přeskočil, dál uvidí kartu 1.3.0; ostatní nic).
+
+**Nahrání:** Dashboard, **Package > Upload new package**, soubor `dist/subtitle-overlay-1.3.1.zip`, pak **Submit for review** (ty). Pokud je zrovna něco v kontrole, nejdřív **Cancel review**.
+
+**Před nahráním:** rozbalit zip a načíst v Chromu nebo Arcu (Load unpacked), pak projít: popup se otevře, srdíčko má barvu rozhraní; Translate to English + Local ukáže Most accurate a Balanced; uvítací stránka po připnutí ukáže barvy.
+
+**Po schválení:** changelog na cleedek.com (skill project-changelog), pak teprve nahrát anglické video.
+
 ## Postup pro 1.3.0 (stav 6. 12. 2026)
 
 **Stav:** v obchodě je 1.2.1. V gitu je verze 1.3.0 (a3fcc50, 462e37f) a v pracovní složce jsou ještě necommitnuté změny jiné session (popup, content.js, background.js). Rozhodnuto s Filipem 4. 12.: mongolština celá (rozhraní i překlad), Bilibili jen do changelogu, kotoplay nikde nejmenovat, screenshot 3 ukáže oba režimy druhých titulků.
