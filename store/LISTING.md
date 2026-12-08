@@ -17,7 +17,9 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 
 **Před nahráním:** rozbalit zip a načíst v Chromu nebo Arcu (Load unpacked), pak projít: popup se otevře, srdíčko má barvu rozhraní; Translate to English + Local ukáže Most accurate a Balanced; uvítací stránka po připnutí ukáže barvy.
 
-**Po schválení:** changelog na cleedek.com (skill project-changelog), pak teprve nahrát anglické video.
+**Stav 8. 12.:** v konceptu je balíček 1.3.1 a nová videa (Neveřejné): globální EN https://www.youtube.com/watch?v=KG9ld7jOMMc, české https://www.youtube.com/watch?v=hiBeixvZOs0 (dřív IRPy8FXXZvA a YPVksrMpqFo, ta zůstávají na kanálu veřejná). Koncept uložený, Submit for review je na Filipovi.
+
+**Po schválení:** changelog na cleedek.com (skill project-changelog).
 
 ## Postup pro 1.3.0 (stav 6. 12. 2026)
 
