@@ -310,7 +310,7 @@
     shadow = host.attachShadow({ mode: 'closed' });
     SubFlags.addFlagFont(); // Windows: flags instead of the letters "CZ"
     const style = document.createElement('style');
-    style.textContent = SubRender.CSS + `
+    style.textContent = hoverCss(SubRender.CSS + `
       :host { all: initial; }
       .found button.main, .found-lang, .langs .ai-act.main, .langs .ai.error .ai-acts .ai-act:first-child, .ask .main, .ask.share .pair button.main { color: var(--so-ink); }
       :host([data-rtl]) :is(.toast, .hint, .fs, .drop, .found, .langs, .ask) { direction: rtl; }
@@ -575,7 +575,7 @@
       :host([data-small]) .langs { zoom: .9; }
       :host([data-small]) .langs:not(:hover, :focus-within) > :is(.ai, .report) { display: none; }
       :host([data-narrow]) .langs, :host([data-narrow]) .found { top: max(56px, var(--so-corner, 12px)); max-height: max(calc(100% - max(56px, var(--so-corner, 12px)) - 12px), 180px); overflow: auto; }
-    `;
+    `);
     picEl = el('div', 'pic');
     subsEl = el('div', 'subs');
     dualEl = el('div', 'subs');
@@ -2795,6 +2795,55 @@
     render(true);
   });
 
+  // Over a bare fullscreen video the overlay is a popover (placeHost), but
+  // Chrome makes all outside the fullscreen element inert: the language
+  // switches showed and clicks on them went to the video beneath
+  // (handy.computer's plain <video controls> in Arc, 9 Dec 2026). Those clicks
+  // still reach the page as clicks on the video, so the ones that land on one
+  // of our buttons click that button instead, and the video doesn't pause.
+  // Inert elements never get :hover either, so the elements under the mouse
+  // get the class "so-hover", which every :hover rule also accepts (hoverCss).
+  const inertOverlay = () => !!(popoverOver && document.fullscreenElement === popoverOver && shadow);
+  // Our visible elements under the point, outermost first.
+  function oursAt(x, y) {
+    const hits = [];
+    for (const n of shadow.querySelectorAll('*')) {
+      const r = n.getBoundingClientRect();
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+      if (n.checkVisibility({ opacityProperty: true, visibilityProperty: true })) hits.push(n);
+    }
+    return hits;
+  }
+  function ourButtonAt(x, y) {
+    if (!inertOverlay()) return null;
+    return oursAt(x, y).filter((n) => n.matches('button, a[href]')).pop() || null; // the innermost
+  }
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick']) {
+    document.addEventListener(type, (e) => {
+      const b = e.isTrusted && ourButtonAt(e.clientX, e.clientY);
+      if (!b) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (type === 'click') b.click();
+    }, true);
+  }
+  let hoverOn = [], hoverAt = 0, hoverTimer = 0;
+  function setHover(nodes) {
+    for (const n of hoverOn) if (!nodes.includes(n)) n.classList.remove('so-hover');
+    for (const n of nodes) n.classList.add('so-hover');
+    hoverOn = nodes;
+  }
+  // At most every 30 ms, and once more where the mouse stops.
+  document.addEventListener('mousemove', (e) => {
+    if (!hoverOn.length && !inertOverlay()) return;
+    const run = () => { hoverAt = performance.now(); setHover(inertOverlay() ? oursAt(e.clientX, e.clientY) : []); };
+    clearTimeout(hoverTimer);
+    if (performance.now() - hoverAt > 30) run(); else hoverTimer = setTimeout(run, 40);
+  }, { passive: true, capture: true });
+  document.addEventListener('fullscreenchange', () => setHover([]));
+  function hoverCss(css) { return css.replaceAll(':hover', ':is(:hover, .so-hover)'); }
+  function hovered(n) { return n.matches(':hover') || n.classList.contains('so-hover'); }
+
   // Our own fullscreen: the video's parent element plus the overlay inside it.
   async function toggleFullscreen() {
     if (!video || smallPlayer(video)) return;
@@ -3302,7 +3351,7 @@
     ensureHost();
     if (helpEl) return;
     const style = document.createElement('style');
-    style.textContent = HELP_CSS;
+    style.textContent = hoverCss(HELP_CSS);
     helpEl = el('div', 'help');
     helpEl.setAttribute('role', 'dialog');
     // Clicks and keys stay ours: no pause, no fullscreen, no player shortcuts while typing.
@@ -3447,7 +3496,7 @@
     clearTimeout(pillTimer);
     pillTimer = setTimeout(() => {
       if (helpMode !== 'pill') return;
-      if (helpEl.matches(':hover')) return hidePillSoon(800);
+      if (hovered(helpEl)) return hidePillSoon(800);
       pillRestUntil = Date.now() + PILL_REST_MS;
       hideHelp();
     }, ms);
@@ -4135,7 +4184,7 @@
   function keepLangs(ms) {
     clearTimeout(langsTimer);
     const hideLater = (wait) => {
-      langsTimer = setTimeout(() => (langsEl.matches(':hover') || askEl.matches(':hover') || shareEl.matches(':hover') || rateEl.matches(':hover') || (askHold && askEl.classList.contains('on')) ? hideLater(askHold ? 500 : 2500) : langsEl.classList.remove('on')), wait);
+      langsTimer = setTimeout(() => (hovered(langsEl) || hovered(askEl) || hovered(shareEl) || hovered(rateEl) || (askHold && askEl.classList.contains('on')) ? hideLater(askHold ? 500 : 2500) : langsEl.classList.remove('on')), wait);
     };
     hideLater(ms || 2500);
   }
