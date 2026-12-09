@@ -122,7 +122,10 @@
   });
   $('credit').append(...withHeart(before), author, ...withHeart(after || ''));
 
+  // Opening it counts as a tip (whether they paid, nobody can know): the support
+  // cards over the video never come again (SubSettings.supportAskPick).
   function showSupport(on) {
+    if (on) chrome.storage.local.set({ tipped: Date.now() });
     document.body.classList.toggle('support', on);
     window.scrollTo(0, 0);
     (on ? $('supportBack') : $('supportOpen')).focus();

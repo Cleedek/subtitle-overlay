@@ -2919,13 +2919,12 @@
   };
   // The cards are two, each shown once (SubSettings.supportAskPick picks): after
   // translations (supportAsk) and after subtitles from the audio (supportAskAudio).
-  // Each comes as 'full' (the other one never ended), 'short' (it ended without
-  // a tip: only the tip part) or 'thanks' (it ended in a tip: a thank-you that
-  // goes away by itself, with a quiet link to tip again).
-  const ASK_KEYS = ['stats', 'installedAt', 'supportAsk', 'supportAskAudio', 'rateAsk', 'askLast'];
+  // Each comes as 'full' (the other one never ended) or 'short' (it ended without
+  // a tip: only the tip part). After a tip neither comes (tipped, see supportAskPick).
+  const ASK_KEYS = ['stats', 'installedAt', 'supportAsk', 'supportAskAudio', 'rateAsk', 'askLast', 'tipped'];
   let askData = null; // those keys from storage
   let askNow = null;  // { key, look } the card is filled for
-  let askHold = false; // a thank-you on screen: the language switches stay until its bar runs out
+  let askHold = false; // "Copied" on screen: the language switches stay until the card ends
   chrome.storage.local.get(ASK_KEYS).then((v) => { askData = v; }).catch(() => {});
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !askData) return;
@@ -2978,8 +2977,7 @@
     if (!pick) return;
     // The switches step down below the fullscreen button at times: right under wherever they are.
     askEl.style.top = (langsEl.offsetTop + langsEl.offsetHeight + 8) + 'px';
-    askEl.classList.toggle('compact', pick.look !== 'thanks' && stageOf(video).getBoundingClientRect().height < 500);
-    if (pick.look === 'thanks') askHold = true;
+    askEl.classList.toggle('compact', stageOf(video).getBoundingClientRect().height < 500);
   }
 
   // "14 hours", "45 minutes" in the interface language.
@@ -2992,7 +2990,7 @@
   function fillAsk(pick) {
     askNow = pick;
     askEl.replaceChildren();
-    askEl.className = 'ask' + (pick.look === 'thanks' ? ' thanks' : '');
+    askEl.className = 'ask';
     const audio = pick.key === 'supportAskAudio';
     const stats = (askData && askData.stats) || {};
     const n = (audio ? stats.audioVideos : stats.videos) || 0;
@@ -3041,18 +3039,6 @@
     close.title = close.ariaLabel = t('Close (it won’t come back)');
     close.addEventListener('click', () => endAsk('close'));
     askEl.setAttribute('aria-label', t('Support the creator'));
-
-    // C: thanks, and a quiet link to tip again. Its bar runs out in 12 s (it waits under the mouse).
-    if (pick.look === 'thanks') {
-      const text = el('div');
-      const again = link('again', tipUrl(), 'support');
-      again.textContent = audio ? t('Support the new feature too') : t('Support again');
-      text.append(el('strong', '', title), el('span', '', t('Thanks for your support, it helped make this happen. ♥').replace(/\s+♥$/, '\u00a0♥')) /* the heart never on a line of its own */, again);
-      const bar = el('span', 'timer');
-      bar.addEventListener('animationend', () => endAsk('auto'));
-      askEl.append(close, photo(34), text, bar);
-      return;
-    }
 
     const hello = el('div', 'hello');
     hello.append(el('strong', '', title));
