@@ -71,7 +71,7 @@
         if (changes[k]) prefs[k] = changes[k].newValue != null ? changes[k].newValue : SubSettings.TRANSLATION[k];
       }
       if ((changes.secondLang || changes.audioSecond) && cues.length) { wantSecond(); ensureSecond(); lastKey = ''; position(true); render(true); refreshLangs(); }
-      if (['translator', 'geminiKey', 'geminiModel', 'claudeKey', 'claudeModel', 'openaiKey', 'openaiModel', 'localUrl', 'localModel'].some((k) => changes[k])) aiChanged();
+      if (['translator', 'geminiKey', 'geminiModel', 'claudeKey', 'claudeModel', 'openaiKey', 'openaiModel', 'localUrl', 'localKey', 'localModel'].some((k) => changes[k])) aiChanged();
     }
     if (area !== 'local' || !changes.settings) return;
     const offsetBefore = settings.offset, dualBefore = settings.dual;

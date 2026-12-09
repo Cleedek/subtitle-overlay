@@ -675,7 +675,8 @@ async function aiConfig() {
     return { kind: 'openai', base: OPENAI_BASE, key: p.openaiKey, model: p.openaiModel };
   }
   if (p.translator === 'local') {
-    const cfg = { kind: 'local', base: String(p.localUrl || '').replace(/\/+$/, '').replace(/\/v1$/, '') + '/v1', model: p.localModel };
+    // localKey: only for servers that ask for one (vLLM, LiteLLM, a shared server); Ollama and LM Studio ignore it.
+    const cfg = { kind: 'local', base: String(p.localUrl || '').replace(/\/+$/, '').replace(/\/v1$/, '') + '/v1', key: p.localKey || '', model: p.localModel };
     await allowLocal(cfg.base);
     cfg.ollama = await isOllama(cfg.base);
     return cfg;
@@ -783,7 +784,8 @@ async function aiModels(cfg) {
   try {
     r = await fetch(cfg.base + '/models' + (cfg.kind === 'claude' ? '?limit=100' : ''), { headers: aiHeaders(cfg), signal: AbortSignal.timeout(15000) });
   } catch (e) { throw aiError(cfg, e); }
-  if (r.status === 403 && cfg.kind === 'local') throw new Error(tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
+  if (r.status === 403 && cfg.kind === 'local' && cfg.ollama) throw new Error(tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
+  if ((r.status === 401 || r.status === 403) && cfg.kind === 'local' && !cfg.key) throw new Error(tr('This server asks for an API key. Add it in the extension popup.'));
   if (r.status === 400 || r.status === 401 || r.status === 403) throw new Error(tr('The API key was not accepted.'));
   if (!r.ok) throw new Error(tr('The model server answered HTTP {status}.', { status: r.status }));
   const data = await r.json();
@@ -1099,7 +1101,8 @@ async function aiChat(cfg, body, signal, info = {}) {
       delete body.response_format;
       continue;
     }
-    if (r.status === 403 && cfg.kind === 'local') throw new Error(tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
+    if (r.status === 403 && ollama) throw new Error(tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
+    if ((r.status === 401 || r.status === 403) && cfg.kind === 'local' && !cfg.key) throw new Error(tr('This server asks for an API key. Add it in the extension popup.'));
     if (r.status === 401 || r.status === 403 || /api key/i.test(said)) throw new Error(tr('The API key was not accepted.') + (said ? ' ' + said : ''));
     if (r.status === 429 && cfg.kind === 'gemini') throw new Error(tr('The free Gemini limit is used up for now. Try again later.') + (said ? ' ' + said : ''));
     if (r.status === 429 || r.status === 529) throw new Error(tr('The AI is busy or the limit is used up for now. Try again later.') + (said ? ' ' + said : ''));

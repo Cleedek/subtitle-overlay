@@ -438,6 +438,10 @@
               <p id="urlMsg" class="hint error" hidden></p>
               <div id="urlFound" class="url-found" hidden><span id="urlFoundText"></span><button id="urlUse" type="button" class="primary"></button></div>
               <p class="hint">Ollama uses port 11434, LM Studio uses port 1234 (turn its server on first).</p>
+              <p class="hint">Other servers with an OpenAI-style API work too, such as llama.cpp, vLLM or Jan.</p>
+              <label for="localKey" class="label">API key (optional)</label>
+              <input id="localKey" type="password" autocomplete="off" spellcheck="false">
+              <p class="hint">Only if your server asks for one.</p>
             </div>
             <div class="ai-fields" id="modelField" hidden>
               <!-- Ollama with one of our models: the size picked for this language (SubSettings.localPicks). -->

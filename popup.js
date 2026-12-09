@@ -435,6 +435,7 @@
   $('geminiKey').value = prefs.geminiKey;
   $('claudeKey').value = prefs.claudeKey;
   $('openaiKey').value = prefs.openaiKey;
+  $('localKey').value = prefs.localKey || '';
   $('localUrl').value = prefs.localUrl;
   const modelKey = () => SubSettings.AI[translator].model;
 
@@ -1227,6 +1228,10 @@
   });
   $('openaiKey').addEventListener('change', async () => {
     await SubSettings.saveTranslation({ openaiKey: $('openaiKey').value.trim() });
+    renderTranslator();
+  });
+  $('localKey').addEventListener('change', async () => {
+    await SubSettings.saveTranslation({ localKey: $('localKey').value.trim() });
     renderTranslator();
   });
   $('localUrl').addEventListener('change', async () => {
