@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Довгі переклади показують **кожен крок** і час, що лишився, у черзі й над відео",
   "**Improve** keeps going in the background while you watch the other language": "**Покращити** працює далі у фоні, поки ти дивишся іншою мовою",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Охайніше вікно: нова вкладка **Керування** і власний акцентний колір у **Тема й колір**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Локальний ШІ: працюють і інші сервери, наприклад llama.cpp, vLLM або Jan, з необов'язковим **ключем API**",
   "Downloaded · {size} in this browser": "Завантажено · {size} у цьому браузері",
   "Delete the speech model and free {size}?": "Видалити модель мовлення й звільнити {size}?",
   "It downloads again the next time you make subtitles from audio.": "Вона завантажиться знову, коли ти наступного разу створюватимеш субтитри зі звуку.",

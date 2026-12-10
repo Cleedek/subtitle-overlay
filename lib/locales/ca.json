@@ -754,6 +754,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Les traduccions llargues mostren **cada pas** i el temps que queda, a la cua i sobre el vídeo",
   "**Improve** keeps going in the background while you watch the other language": "**Millora** continua en segon pla mentre mires l'altre idioma",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Una finestra més endreçada: una pestanya nova de **Controls** i el teu propi color d'accent a **Tema i color**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "IA local: també funcionen altres servidors, com ara llama.cpp, vLLM o Jan, amb una **Clau d'API** opcional",
   "The model is downloaded": "El model s’ha baixat",
   "Model size": "Mida del model",
   "We test new free models every month and keep the best one for each size.": "Cada mes provem models gratuïts nous i ens quedem el millor de cada mida.",

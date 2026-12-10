@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Bản dịch dài hiện **từng bước** và thời gian còn lại, trong hàng đợi và trên video",
   "**Improve** keeps going in the background while you watch the other language": "**Cải thiện** vẫn chạy nền trong lúc bạn xem ngôn ngữ còn lại",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Cửa sổ gọn gàng hơn: thẻ **Điều khiển** mới, và màu nhấn của riêng bạn trong **Chủ đề và màu**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "AI cục bộ: các máy chủ khác cũng dùng được, như llama.cpp, vLLM hoặc Jan, với **Khóa API** không bắt buộc",
   "Downloaded · {size} in this browser": "Đã tải · {size} trong trình duyệt này",
   "Delete the speech model and free {size}?": "Xóa mô hình giọng nói để giải phóng {size}?",
   "It downloads again the next time you make subtitles from audio.": "Lần tới bạn tạo phụ đề từ âm thanh, nó sẽ được tải lại.",

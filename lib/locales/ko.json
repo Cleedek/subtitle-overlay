@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "긴 번역은 **단계별 진행**과 남은 시간을 대기열과 동영상 위에 보여 줍니다",
   "**Improve** keeps going in the background while you watch the other language": "다른 언어로 보는 동안에도 **개선**이 백그라운드에서 계속됩니다",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "더 깔끔해진 창: 새 **조작** 탭과 **테마 및 색상**에서 고르는 나만의 강조 색",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "로컬 AI: llama.cpp, vLLM, Jan 같은 다른 서버도 작동하며, **API 키**는 선택 사항이에요",
   "Downloaded · {size} in this browser": "다운로드됨 · 이 브라우저에 {size}",
   "Delete the speech model and free {size}?": "음성 모델을 삭제하고 {size}를 확보할까요?",
   "It downloads again the next time you make subtitles from audio.": "다음에 오디오로 자막을 만들 때 다시 다운로드됩니다.",

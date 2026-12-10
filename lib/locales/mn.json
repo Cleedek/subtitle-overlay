@@ -820,6 +820,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Урт орчуулга **алхам бүрийг** болон үлдсэн хугацааг дараалалд болон видеон дээр харуулна",
   "**Improve** keeps going in the background while you watch the other language": "Та нөгөө хэлээр үзэж байхад ч **Сайжруулах** ард нь үргэлжилнэ",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Илүү цэгцтэй цонх: шинэ **Удирдлага** таб, **Загвар ба өнгө** хэсэгт өөрийн онцлох өнгө",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Локал AI: бусад сервер ч ажиллана, жишээ нь llama.cpp, vLLM эсвэл Jan, **API түлхүүр** заавал биш",
   "The interface and translation now come in **Mongolian**": "Интерфейс болон орчуулга одоо **монгол** хэлээр гарлаа",
   "Fixing the transcript": "Бичилтийг засаж байна",
   "Reading all the lines first": "Эхлээд бүх мөрийг уншиж байна",

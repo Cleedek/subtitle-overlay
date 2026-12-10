@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "A hosszú fordítások mutatják az **egyes lépéseket** és a hátralévő időt, a várólistán és a videó fölött",
   "**Improve** keeps going in the background while you watch the other language": "A **Javítás** a háttérben is folytatódik, amíg a másik nyelven nézed",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Rendezettebb ablak: új **Vezérlés** lap, és saját kiemelőszín a **Téma és szín** alatt",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Helyi MI: más szerverek is működnek, például a llama.cpp, a vLLM vagy a Jan, nem kötelező **API-kulccsal**",
   "Downloaded · {size} in this browser": "Letöltve · {size} ebben a böngészőben",
   "Delete the speech model and free {size}?": "Törlöd a beszédmodellt, és felszabadítasz {size} helyet?",
   "It downloads again the next time you make subtitles from audio.": "A következő alkalommal, amikor feliratot készítesz a hangból, újra letöltődik.",

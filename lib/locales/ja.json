@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "長い翻訳では**各ステップ**と残り時間を、キューと動画の上に表示します",
   "**Improve** keeps going in the background while you watch the other language": "もう一方の言語で観ている間も、**改善**はバックグラウンドで続きます",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "すっきりしたウィンドウ：新しい**操作**タブと、**テーマと色**で選べるアクセントカラー",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "ローカル AI: llama.cpp、vLLM、Jan などほかのサーバーも使えます（**API キー**は任意）",
   "Downloaded · {size} in this browser": "ダウンロード済み · このブラウザで {size}",
   "Delete the speech model and free {size}?": "音声モデルを削除して {size} を空けますか？",
   "It downloads again the next time you make subtitles from audio.": "次に音声から字幕を作成するときに、もう一度ダウンロードされます。",

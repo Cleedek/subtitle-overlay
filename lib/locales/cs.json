@@ -760,6 +760,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Dlouhé překlady ukazují **každý krok** a kolik zbývá, ve frontě i nad videem",
   "**Improve** keeps going in the background while you watch the other language": "**Vylepšit** běží dál na pozadí, i když se zrovna díváš na druhý jazyk",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Přehlednější popup: nová karta **Ovládání** a vlastní barva v **Motiv a barva**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Lokální AI: fungují i další servery, třeba llama.cpp, vLLM nebo Jan, s nepovinným **API klíčem**",
   "The interface and translation now come in **Mongolian**": "Rozhraní i překlad nově i v **mongolštině**",
   "The model is downloaded": "Model je stažený",
   "Model size": "Velikost modelu",

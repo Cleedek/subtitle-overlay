@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Dugi prijevodi prikazuju **svaki korak** i preostalo vrijeme, u redu i iznad videa",
   "**Improve** keeps going in the background while you watch the other language": "**Poboljšaj** radi dalje u pozadini dok gledaš na drugom jeziku",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Pregledniji prozor: nova kartica **Upravljanje** i tvoja vlastita boja naglaska u **Tema i boja**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Lokalni AI: rade i drugi poslužitelji, npr. llama.cpp, vLLM ili Jan, uz neobavezni **API ključ**",
   "Downloaded · {size} in this browser": "Preuzeto · {size} u ovom pregledniku",
   "Delete the speech model and free {size}?": "Izbrisati model govora i osloboditi {size}?",
   "It downloads again the next time you make subtitles from audio.": "Ponovno će se preuzeti kad sljedeći put napraviš titlove iz zvuka.",

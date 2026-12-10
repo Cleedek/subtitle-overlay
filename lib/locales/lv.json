@@ -754,6 +754,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Garie tulkojumi rāda **katru soli** un atlikušo laiku, rindā un virs video",
   "**Improve** keeps going in the background while you watch the other language": "**Uzlabot** turpina darbu fonā, kamēr skaties otrā valodā",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Pārskatāmāks logs: jauna cilne **Vadība** un tava akcenta krāsa sadaļā **Motīvs un krāsa**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Lokālais MI: darbojas arī citi serveri, piemēram, llama.cpp, vLLM vai Jan, ar neobligātu **API atslēgu**",
   "The model is downloaded": "Modelis ir lejupielādēts",
   "Model size": "Modeļa izmērs",
   "We test new free models every month and keep the best one for each size.": "Katru mēnesi mēs izmēģinām jaunus bezmaksas modeļus un katram izmēram paturam labāko.",

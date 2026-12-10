@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "লম্বা অনুবাদে **প্রতিটি ধাপ** আর বাকি সময় দেখা যায়, সারিতে এবং ভিডিওর ওপরে",
   "**Improve** keeps going in the background while you watch the other language": "আপনি অন্য ভাষায় দেখার সময়ও **উন্নত করুন** পেছনে চলতে থাকে",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "আরও গোছানো পপআপ: নতুন **নিয়ন্ত্রণ** ট্যাব, আর **থিম ও রং**-এ নিজের পছন্দের অ্যাকসেন্ট রং",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "লোকাল AI: অন্যান্য সার্ভারও কাজ করে, যেমন llama.cpp, vLLM বা Jan, ঐচ্ছিক **API কী** সহ",
   "Downloaded · {size} in this browser": "ডাউনলোড হয়েছে · এই ব্রাউজারে {size}",
   "Delete the speech model and free {size}?": "স্পিচ মডেল মুছে {size} খালি করবেন?",
   "It downloads again the next time you make subtitles from audio.": "পরের বার অডিও থেকে সাবটাইটেল তৈরি করলে এটি আবার ডাউনলোড হবে।",

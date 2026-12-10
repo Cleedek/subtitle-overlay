@@ -2,6 +2,26 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro 1.3.2 (příprava 10. 12. 2026)
+
+**Proč:** 1.3.1 je v obchodě od 9. 12. (balíček `dist/subtitle-overlay-1.3.1.zip`). 10. 12. přišlo varování **Blue Argon** (lhůta 30 dní): "remotely hosted code" v `lib/vendor/transformers/transformers.min.js`, záložní adresa na cdn.jsdelivr.net pro ONNX Runtime, kterou rozšíření nikdy nepoužilo (offscreen.js nastavuje vlastní cestu). Opraveno: záložní adresa míří do složky knihovny v balíčku (`new URL("./", import.meta.url)`).
+
+**Co je nového proti 1.3.1:**
+- Lokální AI funguje i s dalšími servery ve stylu OpenAI (llama.cpp, vLLM, Jan) a má nepovinné pole **API klíč** (5aa7db3).
+- Klikání a najetí myší na jazykovou kartu, když se video přehrává přes celou obrazovku samo (2b2659c).
+- Kdo klikl na podporu, už kartu s prosbou o podporu nedostane, jen tu s hodnocením (f8b70b7).
+- Karta Co je nového 1.3.2: bod o Lokální AI a dalších serverech + "drobná vylepšení", ve všech 42 jazycích.
+
+**Co se nemění:** oprávnění, popisy, screenshoty, videa.
+
+**Zásady ochrany soukromí:** přibyl API klíč lokálního serveru (uložená data + věta, že jde jen na zadanou adresu), datum 10. 12. Na cleedek.com nasazeno 10. 12. (cleedek-portfolio 31927b5), v store/privacy-policy.html taky. Nepovinné: Dashboard > Privacy practices > zdůvodnění "storage" doplnit "local model address and API key".
+
+**Nahrání:** Dashboard, **Package > Upload new package**, soubor `dist/subtitle-overlay-1.3.2.zip`, pak **Submit for review** (Filip).
+
+**Ověřeno (headless Chrome, obsah zipu):** engine běží z balíčku, nula požadavků mimo rozšíření, popup bez chyb, pole API klíč v popupu, karta Co je nového 1.3.2 po aktualizaci z 1.3.1 (EN i CS).
+
+**Changelog:** na cleedek.com už 10. 12. s datem 11. 12. (Filip chtěl). Pokud schválení potrvá déle, datum opravit.
+
 ## Postup pro 1.3.1 (příprava 8. 12. 2026)
 
 **Proč:** v obchodě je 1.3.0 (nahraná 7. 12., ověřeno stažením balíčku z obchodu: shoduje se s `dist/subtitle-overlay-1.3.0.zip`). Anglické promo video ukazuje pro angličtinu velikost modelu "Balanced", která v 1.3.0 není. Tahle verze to srovná.
@@ -11,7 +31,7 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 - Uvítací stránka: po připnutí ikony nabídne šest barev rozhraní (nepovinné, fialová zůstává výchozí). Nová věta ve všech jazycích (1c671f0).
 - Popup: srdíčko u "Support the creator" je v barvě rozhraní místo emoji 💜.
 
-**Co se nemění:** oprávnění, zásady ochrany soukromí (už popisují Gemma 3 i Gemma 4), popisy, screenshoty. Karta Co je nového nemá vlastní bod pro 1.3.1 (kdo 1.3.0 přeskočil, dál uvidí kartu 1.3.0; ostatní nic).
+**Co se nemění:** oprávnění, zásady ochrany soukromí (už popisují Gemma 3 i Gemma 4), popisy, screenshoty. Karta Co je nového nemá vlastní bod pro 1.3.1.
 
 **Nahrání:** Dashboard, **Package > Upload new package**, soubor `dist/subtitle-overlay-1.3.1.zip`, pak **Submit for review** (ty). Pokud je zrovna něco v kontrole, nejdřív **Cancel review**.
 

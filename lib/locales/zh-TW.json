@@ -738,6 +738,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "較長的翻譯會顯示**每一步**和剩餘時間，在佇列中和影片上方都看得到",
   "**Improve** keeps going in the background while you watch the other language": "在你觀看另一種語言時，**改善**也會在背景繼續進行",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "更整潔的彈出視窗：新的**控制**分頁，以及在**主題與顏色**中自選強調色",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "本機 AI：llama.cpp、vLLM、Jan 等其他伺服器也能用，可填 **API 金鑰**（選填）",
   "Downloaded · {size} in this browser": "已下載 · 在此瀏覽器中佔用 {size}",
   "Delete the speech model and free {size}?": "刪除語音模型並釋放 {size}？",
   "It downloads again the next time you make subtitles from audio.": "下次從音訊產生字幕時會重新下載。",

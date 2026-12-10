@@ -754,6 +754,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "תרגומים ארוכים מציגים **כל שלב** ואת הזמן שנותר, בתור ומעל הסרטון",
   "**Improve** keeps going in the background while you watch the other language": "**שיפור** ממשיך ברקע בזמן שאתם צופים בשפה האחרת",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "חלון מסודר יותר: לשונית **פקדים** חדשה, וצבע הדגשה משלכם ב**ערכת נושא וצבע**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "AI מקומי: גם שרתים אחרים עובדים, כמו llama.cpp,‏ vLLM או Jan, עם **מפתח API** לא חובה",
   "The model is downloaded": "המודל הורד",
   "Model size": "גודל המודל",
   "We test new free models every month and keep the best one for each size.": "בכל חודש אנחנו בודקים מודלים חינמיים חדשים ושומרים את הטוב ביותר לכל גודל.",

@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "การแปลยาว ๆ จะแสดง**ทุกขั้นตอน**และเวลาที่เหลือ ทั้งในคิวและบนวิดีโอ",
   "**Improve** keeps going in the background while you watch the other language": "**ปรับปรุง** ยังทำงานต่อเบื้องหลังขณะที่คุณดูอีกภาษาหนึ่ง",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "หน้าต่างที่เป็นระเบียบขึ้น: แท็บ**การควบคุม**ใหม่ และสีเน้นของคุณเองใน**ธีมและสี**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "AI ในเครื่อง: เซิร์ฟเวอร์อื่นก็ใช้ได้ เช่น llama.cpp, vLLM หรือ Jan โดยใส่ **คีย์ API** ได้ถ้าต้องการ",
   "Downloaded · {size} in this browser": "ดาวน์โหลดแล้ว · {size} ในเบราว์เซอร์นี้",
   "Delete the speech model and free {size}?": "ลบโมเดลเสียงพูดเพื่อคืนพื้นที่ {size} ไหม",
   "It downloads again the next time you make subtitles from audio.": "จะดาวน์โหลดใหม่เมื่อคุณสร้างคำบรรยายจากเสียงครั้งถัดไป",

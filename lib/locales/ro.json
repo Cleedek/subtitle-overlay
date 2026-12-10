@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Traducerile lungi arată **fiecare pas** și timpul rămas, în coadă și peste videoclip",
   "**Improve** keeps going in the background while you watch the other language": "**Îmbunătățește** continuă în fundal cât timp te uiți în cealaltă limbă",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "O fereastră mai ordonată: o filă nouă **Comenzi** și propria ta culoare de accent în **Temă și culoare**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "AI local: funcționează și alte servere, cum ar fi llama.cpp, vLLM sau Jan, cu o **Cheie API** opțională",
   "Downloaded · {size} in this browser": "Descărcat · {size} în acest browser",
   "Delete the speech model and free {size}?": "Ștergi modelul de vorbire și eliberezi {size}?",
   "It downloads again the next time you make subtitles from audio.": "Se descarcă din nou data viitoare când creezi subtitrări din sunet.",

@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Dlhé preklady ukazujú **každý krok** a koľko zostáva, vo fronte aj nad videom",
   "**Improve** keeps going in the background while you watch the other language": "**Vylepšiť** beží ďalej na pozadí, aj keď sa práve pozeráš na druhý jazyk",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Prehľadnejší popup: nová karta **Ovládanie** a vlastná farba v **Motív a farba**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Lokálna AI: fungujú aj ďalšie servery, napríklad llama.cpp, vLLM alebo Jan, s nepovinným **API kľúčom**",
   "Downloaded · {size} in this browser": "Stiahnuté · {size} v tomto prehliadači",
   "Delete the speech model and free {size}?": "Vymazať model reči a uvoľniť {size}?",
   "It downloads again the next time you make subtitles from audio.": "Pri ďalšom vytváraní titulkov zo zvuku sa stiahne znova.",

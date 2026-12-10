@@ -754,6 +754,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Pikad tõlked näitavad **iga sammu** ja järelejäänud aega, järjekorras ja video kohal",
   "**Improve** keeps going in the background while you watch the other language": "**Täiusta** töötab taustal edasi, kui vaatad teises keeles",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Korrastatum aken: uus vahekaart **Juhtimine** ja sinu enda rõhuvärv jaotises **Teema ja värv**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Kohalik TI: töötavad ka teised serverid, näiteks llama.cpp, vLLM või Jan, valikulise **API-võtmega**",
   "The model is downloaded": "Mudel on alla laaditud",
   "Model size": "Mudeli suurus",
   "We test new free models every month and keep the best one for each size.": "Iga kuu katsetame uusi tasuta mudeleid ja jätame igast suurusest alles parima.",

@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Traduções longas mostram **cada etapa** e o tempo restante, na fila e sobre o vídeo",
   "**Improve** keeps going in the background while you watch the other language": "**Melhorar** continua em segundo plano enquanto você assiste no outro idioma",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Uma janela mais organizada: nova aba **Controles** e sua própria cor de destaque em **Tema e cor**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "IA local: outros servidores também funcionam, como llama.cpp, vLLM ou Jan, com **Chave de API** opcional",
   "Downloaded · {size} in this browser": "Baixado · {size} neste navegador",
   "Delete the speech model and free {size}?": "Excluir o modelo de fala e liberar {size}?",
   "It downloads again the next time you make subtitles from audio.": "Ele será baixado de novo na próxima vez que você criar legendas a partir do áudio.",

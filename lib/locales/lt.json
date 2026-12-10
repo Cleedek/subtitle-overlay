@@ -754,6 +754,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Ilgi vertimai rodo **kiekvieną žingsnį** ir likusį laiką, eilėje ir virš vaizdo įrašo",
   "**Improve** keeps going in the background while you watch the other language": "**Patobulinti** veikia fone, kol žiūri kita kalba",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Tvarkingesnis langas: naujas skirtukas **Valdymas** ir tavo paties akcento spalva skiltyje **Tema ir spalva**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Vietinis DI: veikia ir kiti serveriai, pvz., llama.cpp, vLLM ar Jan, su neprivalomu **API raktu**",
   "The model is downloaded": "Modelis atsisiųstas",
   "Model size": "Modelio dydis",
   "We test new free models every month and keep the best one for each size.": "Kas mėnesį išbandome naujus nemokamus modelius ir kiekvienam dydžiui paliekame geriausią.",

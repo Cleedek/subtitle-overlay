@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Uzun çeviriler **her adımı** ve kalan süreyi gösterir, kuyrukta ve videonun üzerinde",
   "**Improve** keeps going in the background while you watch the other language": "Diğer dilde izlerken **İyileştir** arka planda devam eder",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Daha düzenli bir pencere: yeni **Kontroller** sekmesi ve **Tema ve renk** içinde kendi vurgu rengin",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Yerel yapay zekâ: başka sunucular da çalışır; örneğin llama.cpp, vLLM veya Jan, isteğe bağlı **API anahtarı** ile",
   "Downloaded · {size} in this browser": "İndirildi · bu tarayıcıda {size}",
   "Delete the speech model and free {size}?": "Konuşma modeli silinip {size} boşaltılsın mı?",
   "It downloads again the next time you make subtitles from audio.": "Sesten bir dahaki altyazı oluşturduğunda yeniden indirilir.",

@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Långa översättningar visar **varje steg** och tiden som är kvar, i kön och över videon",
   "**Improve** keeps going in the background while you watch the other language": "**Förbättra** fortsätter i bakgrunden medan du tittar på det andra språket",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Ett prydligare fönster: en ny flik **Styrning** och din egen accentfärg under **Tema och färg**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Lokal AI: andra servrar fungerar också, till exempel llama.cpp, vLLM eller Jan, med valfri **API-nyckel**",
   "Downloaded · {size} in this browser": "Nedladdad · {size} i den här webbläsaren",
   "Delete the speech model and free {size}?": "Radera talmodellen och frigör {size}?",
   "It downloads again the next time you make subtitles from audio.": "Den laddas ner igen nästa gång du gör undertexter från ljudet.",

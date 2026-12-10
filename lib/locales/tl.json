@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Ipinapakita ng mahahabang pagsasalin ang **bawat hakbang** at natitirang oras, sa pila at sa ibabaw ng video",
   "**Improve** keeps going in the background while you watch the other language": "Tuloy ang **Pahusayin** sa background habang nanonood ka sa kabilang wika",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Mas maayos na popup: bagong tab na **Mga kontrol**, at sarili mong accent sa **Tema at kulay**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Lokal na AI: gumagana rin ang ibang server, gaya ng llama.cpp, vLLM o Jan, na may opsyonal na **API key**",
   "Downloaded · {size} in this browser": "Na-download · {size} sa browser na ito",
   "Delete the speech model and free {size}?": "Burahin ang speech model at magbakante ng {size}?",
   "It downloads again the next time you make subtitles from audio.": "Mada-download ito ulit sa susunod na gagawa ka ng subtitle mula sa audio.",

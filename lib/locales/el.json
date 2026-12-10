@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Οι μεγάλες μεταφράσεις δείχνουν **κάθε βήμα** και τον χρόνο που απομένει, στην ουρά και πάνω στο βίντεο",
   "**Improve** keeps going in the background while you watch the other language": "Η **Βελτίωση** συνεχίζει στο παρασκήνιο ενώ βλέπεις στην άλλη γλώσσα",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Πιο τακτοποιημένο παράθυρο: νέα καρτέλα **Χειρισμός** και δικό σου χρώμα έμφασης στο **Θέμα και χρώμα**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Τοπικό AI: λειτουργούν και άλλοι διακομιστές, όπως llama.cpp, vLLM ή Jan, με προαιρετικό **Κλειδί API**",
   "Downloaded · {size} in this browser": "Έγινε λήψη · {size} σε αυτό το πρόγραμμα περιήγησης",
   "Delete the speech model and free {size}?": "Διαγραφή του μοντέλου ομιλίας και αποδέσμευση {size};",
   "It downloads again the next time you make subtitles from audio.": "Θα κατέβει ξανά την επόμενη φορά που θα δημιουργήσετε υπότιτλους από τον ήχο.",

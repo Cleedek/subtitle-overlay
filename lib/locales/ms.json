@@ -736,6 +736,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Terjemahan panjang menunjukkan **setiap langkah** dan baki masa, dalam baris gilir dan di atas video",
   "**Improve** keeps going in the background while you watch the other language": "**Tambah baik** terus berjalan di latar belakang semasa anda menonton bahasa yang satu lagi",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Tetingkap yang lebih kemas: tab **Kawalan** baharu, dan warna aksen anda sendiri dalam **Tema & warna**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "AI tempatan: pelayan lain juga berfungsi, seperti llama.cpp, vLLM atau Jan, dengan **Kunci API** pilihan",
   "Downloaded · {size} in this browser": "Dimuat turun · {size} dalam pelayar ini",
   "Delete the speech model and free {size}?": "Padam model pertuturan dan kosongkan {size}?",
   "It downloads again the next time you make subtitles from audio.": "Ia akan dimuat turun semula apabila anda membuat sari kata daripada audio lain kali.",

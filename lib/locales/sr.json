@@ -754,6 +754,7 @@
   "Long translations show **each step** and the time left, in the queue and over the video": "Дуги преводи приказују **сваки корак** и преостало време, у реду и изнад видеа",
   "**Improve** keeps going in the background while you watch the other language": "**Побољшај** ради даље у позадини док гледаш на другом језику",
   "A tidier popup: a new **Controls** tab, and your own accent in **Theme & color**": "Прегледнији прозор: нова картица **Управљање** и твоја боја нагласка у **Тема и боја**",
+  "Local AI: other servers work too, such as llama.cpp, vLLM or Jan, with an optional **API key**": "Локална ВИ: раде и други сервери, нпр. llama.cpp, vLLM или Jan, уз опциони **API кључ**",
   "The model is downloaded": "Модел је преузет",
   "Model size": "Величина модела",
   "We test new free models every month and keep the best one for each size.": "Сваког месеца испробавамо нове бесплатне моделе и за сваку величину задржавамо најбољи.",
