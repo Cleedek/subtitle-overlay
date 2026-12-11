@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lepší otázky ve feedbacku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Mockup: two clickable forms (the help card over a video and the goodbye page), each with a live
+   "what arrives in the dashboard" box next to it. Plain HTML, nothing is sent anywhere. */
+:root {
+  --bg: oklch(0.985 0.004 290); --surface: oklch(0.965 0.007 290); --line: oklch(0.90 0.01 290);
+  --fg: oklch(0.22 0.014 290); --muted: oklch(0.46 0.016 290);
+  --accent: oklch(0.52 0.22 293); --accent-soft: oklch(0.93 0.045 293); --accent-ink: oklch(0.40 0.17 293);
+  --good: oklch(0.52 0.14 150); --bad: oklch(0.55 0.19 25);
+  --p-bg: oklch(0.185 0.008 290); --p-panel: oklch(0.225 0.010 290); --p-line: oklch(0.29 0.012 290);
+  --p-text: oklch(0.94 0.006 290); --p-muted: oklch(0.70 0.014 290); --p-accent: oklch(0.54 0.23 293);
+  --p-tint: oklch(0.30 0.08 293);
+  --font: "Albert Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: oklch(0.16 0.008 290); --surface: oklch(0.20 0.01 290); --line: oklch(0.30 0.012 290);
+  --fg: oklch(0.94 0.006 290); --muted: oklch(0.72 0.014 290);
+  --accent: oklch(0.70 0.16 293); --accent-soft: oklch(0.28 0.07 293); --accent-ink: oklch(0.86 0.08 293);
+  --good: oklch(0.80 0.13 150); --bad: oklch(0.74 0.15 22); color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--font); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 48px 20px 80px; }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+.lede { max-width: 70ch; font-size: 1.1rem; color: var(--muted); }
+header { display: grid; gap: 14px; margin-bottom: 32px; }
+section { display: grid; gap: 18px; padding-block: 36px; border-top: 1px solid var(--line); }
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.why div { padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.why b { display: block; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.why span { font-size: 14px; color: var(--muted); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+.out { position: sticky; top: 16px; display: grid; gap: 10px; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.out h3 { font-size: 1rem; }
+.out dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+.out dt { color: var(--muted); }
+.out dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.out dd.new { color: var(--accent-ink); }
+.out .was { font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; }
+.notes { display: grid; gap: 8px; max-width: 70ch; padding-left: 20px; margin: 0; color: var(--muted); font-size: 15px; }
+.notes b { color: var(--fg); }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 6px; font: 600 11px/1.6 var(--mono); background: var(--accent-soft); color: var(--accent-ink); vertical-align: 1px; }
+
+/* ---------- the video with the help card (same look as content.js) ---------- */
+.video { position: relative; width: 100%; height: 500px; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(120% 90% at 30% 30%, oklch(0.42 0.06 230), oklch(0.16 0.02 260) 70%); }
+.video::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46px; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.bar { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; display: flex; gap: 10px; align-items: center; color: #fff; font: 600 12px var(--font); }
+.bar .track { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); }
+.bar .track i { display: block; width: 34%; height: 100%; border-radius: 2px; background: #fff; }
+.bar .cc { padding: 1px 5px; border: 1.5px solid #fff; border-radius: 3px; font-size: 10px; }
+.help { position: absolute; right: 12px; bottom: 64px; z-index: 2; width: 312px; max-width: calc(100% - 24px); color: #fff;
+  font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.help button, .help textarea, .help input { font: inherit; color: #fff; }
+.help button { cursor: pointer; border: 0; }
+.card { position: relative; display: flex; flex-direction: column; gap: 10px; max-height: 410px; overflow: auto; padding: 14px 12px 12px;
+  border-radius: 12px; background: rgba(20,20,20,.94); box-shadow: 0 12px 32px -8px rgba(0,0,0,.6); }
+.head { display: flex; align-items: center; gap: 6px; padding-right: 26px; min-height: 24px; }
+.head strong { font-size: 14.5px; font-weight: 700; }
+.x, .back { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 7px; background: transparent; color: rgba(255,255,255,.65); }
+.x { position: absolute; top: 10px; right: 8px; }
+.x:hover, .back:hover { background: rgba(255,255,255,.14); color: #fff; }
+.soft { font-size: 12px; color: rgba(255,255,255,.7); line-height: 1.45; }
+.q { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+.q small { font-weight: 500; color: rgba(255,255,255,.55); }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { padding: 7px 12px; border-radius: 8px; background: rgba(255,255,255,.14); font-weight: 600; font-size: 12.5px; }
+.btn:hover { background: rgba(255,255,255,.24); }
+.btn.main { background: var(--p-accent); }
+.btn.main:hover { filter: brightness(1.1); }
+.btn:disabled { opacity: .5; cursor: default; }
+.chips { display: flex; flex-direction: column; gap: 6px; }
+.chip { text-align: left; padding: 9px 11px; border-radius: 9px; background: rgba(255,255,255,.08); font-weight: 600; }
+.chip:hover { background: rgba(255,255,255,.16); }
+.opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.opt { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font-size: 12px; font-weight: 600; }
+.opt:hover { background: rgba(255,255,255,.15); }
+.opt[aria-pressed="true"] { background: var(--p-accent); box-shadow: none; }
+.steps { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; }
+.dot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; margin-top: 1px; }
+.dot.ok { background: rgba(134,239,172,.18); color: #86efac; }
+.dot.now { background: rgba(252,211,77,.2); color: #fcd34d; }
+.dot.todo { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28); color: rgba(255,255,255,.6); }
+.dot.newd { background: var(--p-accent); color: #fff; }
+.steps b { display: block; font-weight: 600; }
+.steps small { display: block; margin-top: 2px; font-size: 11.5px; color: rgba(255,255,255,.66); line-height: 1.45; }
+.steps .btn { margin-top: 6px; padding: 4px 10px; font-size: 11.5px; }
+.isnew { outline: 1.5px dashed oklch(0.75 0.15 293); outline-offset: 3px; border-radius: 9px; }
+.tip { padding: 9px 10px; border-radius: 9px; background: rgba(140,110,255,.16); font-size: 12px; line-height: 1.45; }
+.tip .btn { margin-top: 7px; }
+.help dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; padding: 9px 10px; border-radius: 9px; background: rgba(255,255,255,.07); font-size: 12px; }
+.help dt { color: rgba(255,255,255,.6); }
+.help dd { margin: 0; font-weight: 600; }
+.help textarea, .help input[type=email] { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font-size: 12.5px; }
+.help textarea { resize: vertical; min-height: 48px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.check input { margin: 2px 0 0; accent-color: var(--p-accent); }
+.good { padding: 9px 10px; border-radius: 9px; background: rgba(134,239,172,.12); color: #bbf7d0; font-weight: 600; }
+
+/* ---------- goodbye page (same look as extension-feedback/src/bye.js) ---------- */
+.bye { display: grid; place-items: start center; padding: 28px 16px; border-radius: 14px; background: oklch(0.15 0.008 290); }
+.page { width: 100%; max-width: 460px; padding: 22px 20px 20px; border-radius: 16px; background: oklch(0.18 0.009 290); border: 1px solid oklch(0.25 0.01 290); color: var(--p-text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.page .brand { font-size: 12px; font-weight: 700; color: oklch(0.78 0.1 293); }
+.page h3 { font-size: 19px; margin: 6px 0 4px; }
+.page .sub { color: var(--p-muted); font-size: 13px; margin-bottom: 14px; }
+.reasons { border: 1px solid var(--p-line); border-radius: 12px; overflow: hidden; background: var(--p-panel); }
+.reason { border-top: 1px solid var(--p-line); }
+.reason:first-child { border-top: 0; }
+.reason > label { display: flex; gap: 10px; align-items: center; padding: 10px 12px; cursor: pointer; }
+.reason > label input { accent-color: var(--p-accent); margin: 0; }
+.reason.on { background: var(--p-tint); }
+.more { display: grid; gap: 8px; padding: 2px 12px 12px 34px; }
+.more .lbl { font-size: 12.5px; font-weight: 700; }
+.more .lbl small { font-weight: 500; color: var(--p-muted); }
+.more .hint { font-size: 11.5px; color: var(--p-muted); }
+.page .opts { gap: 6px; }
+.page .opt { color: var(--p-text); border: 0; cursor: pointer; font: 600 12px system-ui, sans-serif; background: oklch(0.24 0.012 290); box-shadow: inset 0 0 0 1px oklch(0.34 0.014 290); }
+.page .opt[aria-pressed="true"] { background: var(--p-accent); box-shadow: none; color: #fff; }
+.page input[type=text], .page input[type=email], .page textarea { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid oklch(0.36 0.014 290); background: oklch(0.15 0.008 290); color: var(--p-text); font: inherit; font-size: 13px; }
+.page .foot { margin-top: 14px; display: grid; gap: 8px; }
+.page .fine { font-size: 11.5px; color: var(--p-muted); }
+.page .send { width: 100%; padding: 10px; border: 0; border-radius: 9px; background: var(--p-accent); color: #fff; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+.page .send:disabled { opacity: .45; cursor: default; }
+.newmark { font: 600 10px/1.6 var(--mono); padding: 0 5px; border-radius: 4px; background: var(--p-accent); color: #fff; margin-left: 6px; vertical-align: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Subtitle Overlay · návrh</p>
+  <h1>Lepší otázky ve feedbacku</h1>
+  <p class="lede">Lidi skoro nikdy nic nenapíšou, ale klikat na nabídnuté volby jim nevadí. Oba formuláře proto dostávají krátké klikací podotázky, které se rozbalí podle první odpovědi. Psaní zůstává, jen je nepovinné. Všechno je klikací. Vpravo vidíš, co by pak přišlo do dashboardu. Nové věci mají fialový rámeček nebo štítek <span class="tag">NOVÉ</span>.</p>
+  <div class="why">
+    <div><b>156 ze 165</b><span>odpovědí po odinstalaci je bez textu</span></div>
+    <div><b>10 z 11</b><span>vyplnilo web, když měli tlačítka s posledními weby</span></div>
+    <div><b>11 z 64</b><span>vyplnilo web, když měli jen pole na psaní</span></div>
+    <div><b>86 ze 124</b><span>hlášení: video je, ale web neposlal žádné titulky</span></div>
+  </div>
+</header>
+
+<section>
+  <p class="eyebrow">1 · Pomocník u videa</p>
+  <h2>"Titulky se neukazují" a ostatní problémy</h2>
+  <div class="stage">
+    <div class="video" aria-label="Ukázkové video s pomocníkem">
+      <div class="help"><div class="card" id="wiz"></div></div>
+      <div class="bar"><span>▶</span><span>12:41</span><span class="track"><i></i></span><span class="cc">CC</span><span>⛶</span></div>
+    </div>
+    <aside class="out" aria-live="polite">
+      <h3>Co přijde do dashboardu</h3>
+      <dl id="wizOut"></dl>
+      <p class="was" id="wizWas"></p>
+    </aside>
+  </div>
+  <ul class="notes">
+    <li><b>Titulky ze zvuku jsou přímo v kontrole.</b> Dnešní 4. krok říká, že když video titulky nemá, není co překládat. Od verze 1.2.0 to neplatí.</li>
+    <li><b>Jedna otázka o tlačítku CC</b> oddělí naši chybu ("Ano, jsou zapnuté") od videa bez titulků a od titulků přímo v obraze. Hlavně u YouTube (21 hlášení) to dnes z dat nepoznáme.</li>
+    <li><b>"Napiš mi, až to opravím"</b> dává důvod nechat e-mail. Dnes hlášení z videa e-mail vůbec nemá. Před vydáním je potřeba doplnit zásady ochrany soukromí.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">2 · Stránka po odinstalaci</p>
+  <h2>"Mrzí mě, že odcházíš"</h2>
+  <div class="stage">
+    <div class="bye"><div class="page" id="bye"></div></div>
+    <aside class="out" aria-live="polite">
+      <h3>Co přijde do dashboardu</h3>
+      <dl id="byeOut"></dl>
+      <p class="was" id="byeWas"></p>
+    </aside>
+  </div>
+  <ul class="notes">
+    <li><b>"Nefunguje to na webu" (64×)</b> dostane tlačítka s posledními weby, stejně jako je mají titulky, a k tomu "Co se stalo?".</li>
+    <li><b>"Jiný důvod" (49×, 45 prázdných)</b> se rozpadne na pár konkrétních voleb. Pole na psaní se ukáže jen u "Něco jiného".</li>
+    <li><b>Chyba (10×) a jiný nástroj (13×)</b> dostanou po jedné podotázce. U nástroje stejně jako to už má Snap Translate.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'on') e.addEventListener('click', v);
+    else if (k === 'html') e.innerHTML = v;
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  e.append(...kids.flat().filter((k) => k != null && k !== false));
+  return e;
+};
+// A row of pill choices; multi = several may be on.
+function opts(list, picked, multi, onPick) {
+  return h('div', { class: 'opts' }, list.map((label) => h('button', {
+    type: 'button', class: 'opt', 'aria-pressed': String(multi ? picked.includes(label) : picked === label),
+    on: () => onPick(multi ? (picked.includes(label) ? picked.filter((x) => x !== label) : [...picked, label]) : (picked === label ? '' : label)),
+  }, label)));
+}
+function fillOut(dl, rows) {
+  dl.replaceChildren(...rows.flatMap(([k, v, isNew]) => [h('dt', {}, k), h('dd', { class: isNew ? 'new' : '' }, v || '–')]));
+}
+
+// ================= 1. help card over the video =================
+const SITE = 'youtube.com';
+const PROBLEMS = { no_subs: 'Titulky se neukazují', bad_translation: 'Překlad je špatně', timing: 'Titulky nesedí s videem', other: 'Něco jiného' };
+const CC = ['Ano, jsou zapnuté', 'Ano, ale nejdou zapnout', 'Ne, video titulky nemá', 'Titulky jsou přímo v obraze', 'Nevím'];
+const DETAILS = {
+  bad_translation: { q: 'Co je na překladu špatně?', multi: true, list: ['Úplně jiný jazyk', 'Nedává to smysl', 'Divná velká písmena', 'Odborné výrazy', 'Jména a názvy', 'Chybí kus textu'] },
+  timing: { q: 'Jak nesedí?', multi: false, list: ['Jdou pozdě', 'Jdou dřív', 'Rozjíždějí se postupně', 'Zmizí a zase se vrátí'] },
+  other: { q: 'Co se děje?', multi: true, list: ['Titulky mizí', 'Překážejí v obraze', 'Zpomaluje to video', 'Přepne se jazyk', 'Něco jiného'] },
+};
+let w;
+function wizReset() { w = { step: 'pick', problem: '', cc: '', details: [], note: '', notify: false, email: '', audio: false }; }
+
+function renderWiz() {
+  const card = $('wiz');
+  const titles = { pick: 'Co je špatně?', check: 'Zkusíme to opravit', send: 'Poslat hlášení', sent: 'Díky', audio: 'Titulky ze zvuku' };
+  const head = h('div', { class: 'head' });
+  if (w.step === 'check' || w.step === 'send') head.append(h('button', { class: 'back', type: 'button', 'aria-label': 'Zpět', on: () => {
+    w.step = w.step === 'send' && w.problem === 'no_subs' ? 'check' : 'pick'; renderWiz(); } }, '‹'));
+  head.append(h('strong', {}, titles[w.step]));
+  const kids = [h('button', { class: 'x', type: 'button', 'aria-label': 'Zavřít', on: () => { wizReset(); renderWiz(); } }, '×'), head];
+
+  if (w.step === 'pick') {
+    kids.push(h('div', { class: 'chips' }, Object.entries(PROBLEMS).map(([k, label]) =>
+      h('button', { type: 'button', class: 'chip', on: () => { w.problem = k; w.step = k === 'no_subs' ? 'check' : 'send'; renderWiz(); } }, label))));
+  } else if (w.step === 'check') {
+    kids.push(h('ol', { class: 'steps' },
+      h('li', {}, h('span', { class: 'dot ok' }, '✓'), h('div', {}, h('b', {}, 'Video nalezeno'))),
+      h('li', {}, h('span', { class: 'dot now' }, '2'), h('div', {}, h('b', {}, 'Zapni titulky v přehrávači'), h('small', {}, 'Tlačítkem CC nebo Titulky v přehrávači webu. Tahle kontrola se sama obnoví.'))),
+      h('li', {}, h('span', { class: 'dot todo' }, '3'), h('div', {}, h('b', {}, 'Pořád nic? Načti stránku znovu'), h('small', {}, 'Potřeba po aktualizaci rozšíření.'), h('button', { type: 'button', class: 'btn' }, 'Načíst znovu'))),
+      h('li', { class: 'isnew' }, h('span', { class: 'dot newd' }, '4'), h('div', {}, h('b', {}, 'Video titulky nemá?'),
+        h('small', {}, 'Udělám je ze zvuku a pak přeložím. Trvá to zhruba tak dlouho jako video.'),
+        h('button', { type: 'button', class: 'btn main', on: () => { w.step = 'audio'; w.audio = true; renderWiz(); } }, 'Udělat titulky ze zvuku'))),
+    ));
+    kids.push(h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn', on: () => { w.step = 'send'; renderWiz(); } }, 'Pořád nic, nahlásit')));
+  } else if (w.step === 'audio') {
+    kids.push(h('div', { class: 'good' }, '✓ Poslouchám video a píšu titulky.'),
+      h('p', { class: 'soft' }, 'Ukázka: tady by se spustily titulky ze zvuku, stejně jako z okna rozšíření.'),
+      h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn main', on: () => { wizReset(); renderWiz(); } }, 'Zavřít')));
+  } else if (w.step === 'send') {
+    kids.push(h('dl', {}, h('dt', {}, 'Web'), h('dd', {}, SITE), h('dt', {}, 'Problém'), h('dd', {}, PROBLEMS[w.problem])));
+    if (w.problem === 'no_subs') {
+      kids.push(h('div', { class: 'isnew', style: 'display:grid;gap:7px' }, h('p', { class: 'q' }, 'Má přehrávač tlačítko CC nebo Titulky?'),
+        opts(CC, w.cc, false, (v) => { w.cc = v; renderWiz(); })));
+      if (w.cc === 'Ne, video titulky nemá') kids.push(h('div', { class: 'tip' }, 'Pak je můžu udělat ze zvuku. Na tohle hlášení nepotřebuješ.',
+        h('br'), h('button', { type: 'button', class: 'btn main', on: () => { w.step = 'audio'; w.audio = true; renderWiz(); } }, 'Udělat titulky ze zvuku')));
+      if (w.cc === 'Titulky jsou přímo v obraze') kids.push(h('div', { class: 'tip' }, 'Titulky vypálené přímo do obrazu číst neumím. Pomůžou titulky ze zvuku.'));
+    } else {
+      const d = DETAILS[w.problem];
+      kids.push(h('div', { class: 'isnew', style: 'display:grid;gap:7px' }, h('p', { class: 'q' }, d.q, ' ', h('small', {}, d.multi ? '(může být víc)' : '')),
+        opts(d.list, d.multi ? w.details : w.details[0] || '', d.multi, (v) => { w.details = d.multi ? v : (v ? [v] : []); renderWiz(); })));
+    }
+    const note = h('textarea', { rows: 2, placeholder: 'Chceš něco dodat? (nepovinné)', 'aria-label': 'Chceš něco dodat? (nepovinné)' });
+    note.value = w.note;
+    note.addEventListener('input', () => { w.note = note.value; renderOut(); });
+    kids.push(note);
+    const box = h('input', { type: 'checkbox' }); box.checked = w.notify;
+    box.addEventListener('change', () => { w.notify = box.checked; renderWiz(); });
+    kids.push(h('div', { class: 'isnew', style: 'display:grid;gap:7px' }, h('label', { class: 'check' }, box, `Napiš mi, až to na ${SITE} opravím`)));
+    if (w.notify) {
+      const mail = h('input', { type: 'email', placeholder: 'tvuj@email.cz', 'aria-label': 'E-mail' });
+      mail.value = w.email;
+      mail.addEventListener('input', () => { w.email = mail.value; renderOut(); });
+      kids.push(mail, h('p', { class: 'soft' }, 'E-mail použiju jen na tuhle jednu zprávu a pak ho smažu. Případně se doptám.'));
+    }
+    const ready = w.problem !== 'no_subs' || w.cc;
+    kids.push(h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn main', disabled: !ready || null, on: () => { w.step = 'sent'; renderWiz(); } }, 'Odeslat')));
+    if (!ready) kids.push(h('p', { class: 'soft' }, 'Vyber jednu odpověď, stačí "Nevím".'));
+  } else if (w.step === 'sent') {
+    kids.push(h('p', { class: 'soft' }, 'Odešel jen název webu a tvoje odpovědi.' + (w.notify && w.email ? ' Až to opravím, napíšu ti.' : '')),
+      h('div', { class: 'acts' }, h('button', { type: 'button', class: 'btn main', on: () => { wizReset(); renderWiz(); } }, 'Zavřít a zkusit znovu')));
+  }
+  card.replaceChildren(...kids);
+  renderOut();
+}
+function renderOut() {
+  if (w.audio) {
+    fillOut($('wizOut'), [['Hlášení', 'žádné: problém se vyřešil titulky ze zvuku']]);
+    $('wizWas').textContent = 'Dnes: člověk odešel s pocitem, že video přeložit nejde, nebo poslal hlášení, ze kterého nic nevyplývá.';
+    return;
+  }
+  const rows = [['Web', SITE], ['Problém', PROBLEMS[w.problem]], ['Video nalezeno', 'ano'], ['Titulky z webu', 'ne']];
+  if (w.problem === 'no_subs') rows.push(['Tlačítko CC', w.cc, true]);
+  else if (w.problem) rows.push(['Upřesnění', w.details.join(', '), true]);
+  rows.push(['Poznámka', w.note.trim()], ['Ozvat se', w.notify ? (w.email || '(zatím bez e-mailu)') : 'ne', true]);
+  fillOut($('wizOut'), rows);
+  $('wizWas').textContent = 'Dnes by přišly jen první čtyři řádky a poznámka. Poznámku napsalo 23 ze 124 lidí.';
+}
+wizReset();
+renderWiz();
+
+// ================= 2. goodbye page =================
+const RECENT = ['youtube.com', 'bilibili.com', 'kotoplay.to'];
+const SYMPTOMS = ['Vůbec se neukázaly', 'Ukázaly se, ale nesedí čas', 'Ukázaly se a zmizely', 'Jiný jazyk'];
+const REASONS = [
+  { k: 'site', label: 'Nefunguje to na webu, kde to potřebuju', isNew: true,
+    site: true, q: 'Co se stalo?', multi: false, list: ['Titulky se vůbec neukázaly', 'Video titulky nemá', 'Rozšíření se tam neobjevilo', 'Zpomalilo to web'] },
+  { k: 'subtitlesSync', label: 'Titulky se nezobrazovaly nebo nesedí s videem', site: true, q: 'Co se stalo?', multi: false, list: SYMPTOMS },
+  { k: 'subtitleTranslation', label: 'Překlad titulků nebyl dost dobrý', isNew: true, q: 'Co bylo špatně?', multi: true, list: DETAILS.bad_translation.list },
+  { k: 'language', label: 'Chyběl mi můj jazyk', keep: 'Tady zůstává to, co je dnes: výběr jazyka a nabídka e-mailu, až jazyk přidám.' },
+  { k: 'covers', label: 'Titulky zakrývaly video nebo překážely' },
+  { k: 'slowVideo', label: 'Zpomaluje to prohlížeč nebo video' },
+  { k: 'bug', label: 'Objevila se chyba nebo to přestalo fungovat', isNew: true, q: 'Co přesně?', multi: true, list: ['Po aktualizaci to přestalo jít', 'Okno rozšíření se neotevře', 'Titulky zamrzly', 'Ukázala se chybová hláška', 'Něco jiného'] },
+  { k: 'alternative', label: 'Používám jiný nástroj', isNew: true, q: 'Jaký?', multi: false, list: ['Automatický překlad na YouTube', 'Language Reactor', 'Trancy', 'Jiné rozšíření', 'Něco jiného'] },
+  { k: 'other', label: 'Jiný důvod', isNew: true, q: 'Co nejvíc sedí?', multi: false, list: ['Jen jsem zkoušel(a), co umí', 'Nebylo jasné, jak to použít', 'Nainstalováno omylem', 'Potřebuju to jen občas', 'Něco jiného'], typeOn: 'Něco jiného' },
+];
+let b;
+function byeReset() { b = { reason: '', site: '', typedSite: '', pick: [], note: '', email: '' }; }
+function renderBye() {
+  const page = $('bye');
+  const list = h('div', { class: 'reasons', role: 'radiogroup' });
+  for (const r of REASONS) {
+    const on = b.reason === r.k;
+    const radio = h('input', { type: 'radio', name: 'reason' }); radio.checked = on;
+    radio.addEventListener('change', () => { b = { ...b, reason: r.k, site: '', typedSite: '', pick: [], note: '' }; renderBye(); });
+    const row = h('div', { class: 'reason' + (on ? ' on' : '') }, h('label', {}, radio, h('span', {}, r.label, r.isNew ? h('span', { class: 'newmark' }, 'NOVÉ') : null)));
+    if (on && (r.site || r.list || r.keep)) {
+      const more = h('div', { class: 'more' });
+      if (r.keep) more.append(h('p', { class: 'hint' }, r.keep));
+      if (r.site) {
+        more.append(h('p', { class: 'lbl' }, 'Na kterém webu?'), opts([...RECENT, 'Jiný web'], b.site, false, (v) => { b.site = v; renderBye(); }),
+          h('p', { class: 'hint' }, 'Weby s videem z posledního týdne. Odejdou jen když stiskneš Odeslat.'));
+        if (b.site === 'Jiný web') {
+          const typed = h('input', { type: 'text', placeholder: 'např. crunchyroll.com', 'aria-label': 'Jiný web' });
+          typed.value = b.typedSite;
+          typed.addEventListener('input', () => { b.typedSite = typed.value; renderByeOut(); });
+          more.append(typed);
+        }
+      }
+      if (r.list) {
+        more.append(h('p', { class: 'lbl' }, r.q, ' ', h('small', {}, r.multi ? '(může být víc)' : '')),
+          opts(r.list, r.multi ? b.pick : b.pick[0] || '', r.multi, (v) => { b.pick = r.multi ? v : (v ? [v] : []); renderBye(); }));
+        if (r.typeOn && b.pick.includes(r.typeOn)) {
+          const ta = h('textarea', { rows: 2, placeholder: 'Napiš pár slov', 'aria-label': 'Jiný důvod' });
+          ta.value = b.note;
+          ta.addEventListener('input', () => { b.note = ta.value; renderByeOut(); });
+          more.append(ta);
+        }
+      }
+      row.append(more);
+    }
+    list.append(row);
+  }
+  const note = h('textarea', { rows: 2, placeholder: 'Chceš něco doplnit? (nepovinné)', 'aria-label': 'Chceš něco doplnit?' });
+  const r = REASONS.find((x) => x.k === b.reason);
+  if (!(r && r.typeOn)) { note.value = b.note; note.addEventListener('input', () => { b.note = note.value; renderByeOut(); }); }
+  const mail = h('input', { type: 'email', placeholder: 'E-mail, když se můžu doptat (nepovinné)', 'aria-label': 'E-mail' });
+  mail.value = b.email;
+  mail.addEventListener('input', () => { b.email = mail.value; renderByeOut(); });
+  const sent = b.sent;
+  page.replaceChildren(
+    h('p', { class: 'brand' }, 'Subtitle Overlay'),
+    h('h3', {}, sent ? 'Díky, že sis našel(a) chvilku' : 'Mrzí mě, že odcházíš'),
+    h('p', { class: 'sub' }, sent ? 'Odpověď mi přišla.' : 'Řekneš mi proč? Zabere to pět vteřin.'),
+    sent ? h('button', { class: 'send', type: 'button', on: () => { byeReset(); renderBye(); } }, 'Zkusit znovu') : list,
+    sent ? '' : h('div', { class: 'foot' }, r && r.typeOn ? '' : note, mail,
+      h('p', { class: 'fine' }, 'Odpověď mi přijde e-mailem a použiju ji jen ke zlepšení rozšíření. Dokud nestiskneš Odeslat, nic se neposílá.'),
+      h('button', { class: 'send', type: 'button', disabled: !b.reason || null, on: () => { b.sent = true; renderBye(); } }, 'Odeslat')),
+  );
+  renderByeOut();
+}
+function renderByeOut() {
+  const r = REASONS.find((x) => x.k === b.reason);
+  const site = b.site === 'Jiný web' ? b.typedSite.trim() : b.site;
+  const rows = [['Důvod', r ? r.label : '']];
+  if (r && r.site) rows.push(['Web', site, r.isNew]);
+  if (r && r.list) rows.push([r.q.replace('?', ''), b.pick.join(', '), r.isNew]);
+  rows.push(['Text', b.note.trim()], ['E-mail', b.email.trim()]);
+  fillOut($('byeOut'), rows);
+  const was = {
+    site: 'Dnes: web vyplnilo jen 11 z 64 lidí, co se stalo nevíme nikdy.',
+    other: 'Dnes: "Jiný důvod" přišel 49×, 45× úplně bez textu.',
+    bug: 'Dnes: 10× chyba, ani jednou s popisem.',
+    alternative: 'Dnes: 13× jiný nástroj, nikdy nevíme který.',
+    subtitleTranslation: 'Dnes: 5×, jen jednou s popisem.',
+    subtitlesSync: 'Tohle už dnes funguje: 10 z 11 lidí vybralo web.',
+  };
+  $('byeWas').textContent = was[b.reason] || 'Beze změny proti dnešku.';
+}
+byeReset();
+renderBye();
+</script>
+</body>
+</html>

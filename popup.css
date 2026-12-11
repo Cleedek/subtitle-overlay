@@ -1034,6 +1034,10 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 /* Transcribe (beta), under the file buttons: listening icon, label, a small Beta chip. */
 .transcribe { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .transcribe-btn { display: flex; align-items: center; justify-content: center; gap: 8px; }
+/* Lit up when the help over the video sent you here (popup.js audioNudge). */
+.transcribe-btn.nudge { animation: nudge 1.2s var(--ease) 3; }
+@keyframes nudge { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 4px var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .transcribe-btn.nudge { animation: none; outline: 2px solid var(--accent); outline-offset: 2px; } }
 .transcribe-icon { flex: none; }
 .transcribe-btn.primary .transcribe-icon path { animation: listen 1.1s var(--ease) infinite alternate; transform-origin: center; transform-box: fill-box; }
 @keyframes listen { from { transform: scaleY(.55); } to { transform: scaleY(1); } }

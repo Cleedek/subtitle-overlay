@@ -2100,6 +2100,10 @@ async function sendProblemReport(r) {
     version: chrome.runtime.getManifest().version,
     browser: brand ? brand.brand + ' ' + brand.version : '', os: (ua && ua.platform) || '',
     lang: r.lang || '', translateTo: r.translateTo || '', note: String(r.note || '').slice(0, 1000),
+    // The answers asked before sending (content.js): the player's CC button, a few chips, and an
+    // email only when the person ticked "Let me know when it's fixed" and wrote one.
+    cc: String(r.cc || '').slice(0, 20), details: Array.isArray(r.details) ? r.details.slice(0, 10).map(String) : [],
+    email: String(r.email || '').slice(0, 254),
   };
   try {
     const res = await fetch(REPORT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

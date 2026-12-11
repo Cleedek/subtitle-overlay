@@ -1383,6 +1383,20 @@
     } finally { b.disabled = false; }
   });
 
+  // "Subtitles from the audio" over the video (content.js) can't start the listening itself:
+  // Chrome lets only this window do it. So it says to come here, and for a few minutes the
+  // button is shown and lit up when this window opens.
+  chrome.storage.local.get('audioNudge').then(({ audioNudge }) => {
+    if (!audioNudge || Date.now() - audioNudge > 5 * 60000 || transcribing) return;
+    chrome.storage.local.remove('audioNudge').catch(() => {});
+    const subsTab = $('tabSubs');
+    if (subsTab && subsTab.getAttribute('aria-selected') !== 'true') showTab(subsTab);
+    const b = $('transcribeBtn');
+    requestAnimationFrame(() => b.scrollIntoView({ block: 'center' }));
+    b.classList.add('nudge');
+    setTimeout(() => b.classList.remove('nudge'), 3600); // also ends the still outline with reduced motion
+  }, () => {});
+
   $('translateBtn').addEventListener('click', async () => {
     const lf = loadedFrame();
     if (!lf) return;

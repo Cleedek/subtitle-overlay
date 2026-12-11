@@ -3506,6 +3506,20 @@
     timing: 'Subtitles are out of sync',
     other: 'Something else',
   };
+  // Asked before sending "Subtitles don't show": it tells our bug (on) apart from a video
+  // with no subtitles (none) or with them painted into the picture (burned). Keys as in the
+  // feedback service (extension-feedback, report.js CC).
+  const CC_ANSWERS = [['on', 'Yes, and they’re on'], ['wontTurnOn', 'Yes, but they won’t turn on'], ['none', 'No, the video has none'],
+    ['burned', 'They’re part of the picture'], ['unknown', 'I don’t know']];
+  // What exactly, for the other problems: a few chips, as in report.js DETAILS.
+  const DETAILS = {
+    bad_translation: { q: 'What’s wrong with the translation?', multi: true, list: [['wrongLanguage', 'A different language'], ['nonsense', 'Doesn’t make sense'],
+      ['caps', 'Strange capital letters'], ['terms', 'Technical terms'], ['names', 'Names and titles'], ['missing', 'Parts missing']] },
+    timing: { q: 'How are they off?', list: [['late', 'They come late'], ['early', 'They come early'], ['drift', 'They drift apart over time'], ['gone', 'They vanish and come back']] },
+    other: { q: 'What’s going on?', multi: true, list: [['vanish', 'Subtitles disappear'], ['inTheWay', 'They get in the way'], ['slow', 'It slows the video down'],
+      ['switches', 'The language switches'], ['elsewhere', 'Something else']] },
+  };
+  const EMAIL_OK = /^[^\s@<>,;:"]{1,64}@[^\s@<>,;:"]{1,189}\.[^\s@<>,;:".]{2,}$/;
   let helpEl = null;
   let helpVideo = null;   // the video being watched for it
   let helpPlayed = 0;     // ms it played with sound, no subtitles
@@ -3578,7 +3592,19 @@
       resize: vertical; min-height: 56px; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16);
       background: rgba(255,255,255,.06); font-size: 12.5px;
     }
-    .help textarea:focus { outline: 2px solid var(--so-acc); outline-offset: 0; border-color: transparent; }
+    .help textarea:focus, .help input[type=email]:focus { outline: 2px solid var(--so-acc); outline-offset: 0; border-color: transparent; }
+    .help .q { font-size: 12.5px; font-weight: 700; }
+    .help .q small { font-weight: 500; color: rgba(255,255,255,.55); }
+    .help .opts { display: flex; flex-wrap: wrap; gap: 5px; }
+    .help .opt { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font-size: 12px; font-weight: 600; text-align: start; }
+    .help .opt:hover { background: rgba(255,255,255,.16); }
+    .help .opt[aria-pressed="true"] { background: var(--so-acc); box-shadow: none; color: var(--so-ink); }
+    .help .tip { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 9px 10px; border-radius: 9px; background: rgba(255,255,255,.08); font-size: 12px; line-height: 1.45; }
+    .help .check { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .help .check input { margin: 2px 0 0; accent-color: var(--so-acc); }
+    .help input[type=email] { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font-size: 12.5px; color: #fff; }
+    .help input[type=email][aria-invalid=true] { border-color: #fca5a5; }
+    .help .bad { color: #fca5a5; }
     .help button:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
   `;
   const BACK_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3744,7 +3770,8 @@
     rateTrouble = rateWatch.page; // a problem on this video: no review card on it
     ensureHelp();
     helpEl.dataset.key = helpEl.dataset.step = '';
-    wiz = { step: problem ? (problem === 'other' ? 'send' : 'check') : 'pick', problem: problem || '', note: '', from: problem ? 'video' : 'langs' };
+    wiz = { step: problem ? (problem === 'other' ? 'send' : 'check') : 'pick', problem: problem || '', note: '', from: problem ? 'video' : 'langs',
+      cc: '', details: [], notify: false, email: '', emailBad: false, audioBack: 'check' };
     if (!helpTimer) helpTimer = setInterval(helpWatch, 1000);
     renderWizard();
     const first = helpEl.querySelector('.chip, .btn.main, textarea');
@@ -3764,7 +3791,7 @@
   function renderWizard() {
     if (!wiz) return;
     // Re-drawing every second would throw away what you type and where the focus is.
-    if (wiz.step === 'send' || wiz.step === 'sent' || wiz.step === 'failed') {
+    if (wiz.step === 'send' || wiz.step === 'sent' || wiz.step === 'failed' || wiz.step === 'audio') {
       if (helpMode === 'wizard' && helpEl.dataset.step === wiz.step) return;
     }
     const key = wiz.step + ':' + hasSubs() + ':' + !!(video || helpVideo);
@@ -3774,9 +3801,9 @@
 
     const card = el('div', 'card');
     const head = el('div', 'head');
-    if (wiz.step === 'check' || wiz.step === 'send' || wiz.step === 'failed') {
+    if (wiz.step === 'check' || wiz.step === 'send' || wiz.step === 'failed' || wiz.step === 'audio') {
       const back = button('back', '', () => {
-        wiz.step = wiz.step === 'check' || !wiz.problem || wiz.problem === 'other' ? 'pick' : 'check';
+        wiz.step = wiz.step === 'audio' ? wiz.audioBack : wiz.step === 'check' || !wiz.problem || wiz.problem === 'other' ? 'pick' : 'check';
         if (wiz.step === 'pick') wiz.problem = '';
         renderWizard();
       });
@@ -3785,7 +3812,7 @@
       back.setAttribute('aria-label', t('Back'));
       head.append(back);
     }
-    const titles = { pick: 'What’s wrong?', check: 'Let’s try to fix it', send: 'Send a report', sent: 'Thank you', failed: 'Couldn’t send it' };
+    const titles = { pick: 'What’s wrong?', check: 'Let’s try to fix it', send: 'Send a report', sent: 'Thank you', failed: 'Couldn’t send it', audio: 'Subtitles from the audio' };
     head.append(el('strong', '', t(titles[wiz.step])));
     card.setAttribute('aria-label', t(titles[wiz.step]));
     card.append(closeButton(hideHelp), head);
@@ -3804,8 +3831,11 @@
       card.append(...checkFor(wiz.problem));
     } else if (wiz.step === 'send') {
       card.append(...sendForm());
+    } else if (wiz.step === 'audio') {
+      card.append(...audioInfo());
     } else if (wiz.step === 'sent') {
-      card.append(el('p', 'soft', t('Only the site’s name and the checks went out. I look at every site that comes up, and the most reported ones first.')));
+      card.append(el('p', 'soft', t('Only the site’s name and your answers went out. I look at every site that comes up, and the most reported ones first.')));
+      if (wiz.notify && wiz.email) card.append(el('p', 'soft', t('I’ll write to you once it’s fixed.')));
       const acts = el('div', 'acts');
       acts.append(button('btn main', t('Close'), hideHelp));
       card.append(acts);
@@ -3838,7 +3868,8 @@
         step('now', '2', t('Turn on subtitles in the player'), t('Use the CC or Subtitles button in the site’s player and let the video play a few seconds. This check updates by itself.')),
         step('todo', '3', t('Still nothing? Reload the page'), t('Needed after the extension updates. Then start the video again.'),
           button('btn', t('Reload page'), () => location.reload())),
-        step('todo', '4', t('Not every video has subtitles'), t('If the player offers none, there is nothing to translate.')),
+        step('todo', '4', t('Video has no subtitles?'), t('I can write them from the audio, then translate them.'),
+          button('btn', t('Subtitles from the audio'), () => openAudio('check'))),
       );
       out.push(list);
       acts.append(report());
@@ -3880,7 +3911,45 @@
       translateTo: prefs.translateTo || '',
       lang: SubI18n.lang,
       note: wiz.note.trim(),
+      cc: wiz.problem === 'no_subs' ? wiz.cc : '',
+      details: DETAILS[wiz.problem] ? wiz.details : [],
+      email: wiz.notify ? wiz.email.trim() : '',
     };
+  }
+
+  // Redraws the send step (it is kept as it is while typing, see renderWizard).
+  function redrawSend() { helpEl.dataset.step = helpEl.dataset.key = ''; renderWizard(); }
+
+  function opts(list, isOn, onPick) {
+    const row = el('div', 'opts');
+    for (const [key, label] of list) {
+      const b = button('opt', t(label), () => onPick(key));
+      b.setAttribute('aria-pressed', String(isOn(key)));
+      row.append(b);
+    }
+    return row;
+  }
+
+  // "Video has no subtitles?": what making them from the audio takes. It starts in the
+  // extension's window (Chrome lets only that listen to a tab), so this says where, and
+  // the popup lights up its button when opened in the next few minutes (popup.js audioNudge).
+  function openAudio(from) {
+    wiz.audioBack = from;
+    wiz.step = 'audio';
+    chrome.storage.local.set({ audioNudge: Date.now() }).catch(() => {});
+    renderWizard();
+  }
+  function audioInfo() {
+    const model = SubSettings.AUDIO_MODELS[prefs.audioModel] || SubSettings.AUDIO_MODELS.balanced;
+    const list = el('ol', 'steps');
+    list.append(
+      step('todo', '1', t('It takes about as long as the video'), t('The video plays muted in this tab from start to end. You can use other tabs meanwhile.')),
+      step('todo', '2', t('The first time, a speech model downloads'), t('{size}, only once. The speech is written down on this computer.', { size: model.size })),
+      step('now', '3', t('Start it in the extension'), t('Click the Subtitle Overlay icon in the browser toolbar and choose Make subtitles from the audio. It’s highlighted there for a few minutes.')),
+    );
+    const acts = el('div', 'acts');
+    acts.append(button('btn main', t('Got it'), hideHelp));
+    return [el('p', 'lead', t('I’ll listen to the video, write down what’s said and translate it into {lang}.', { lang: langLabel(prefs.translateTo) })), list, acts];
   }
 
   function sendForm() {
@@ -3891,22 +3960,65 @@
       ['Subtitles from the site', d.checks.siteSubs ? yes : no], ['Version', chrome.runtime.getManifest().version]]) {
       dl.append(el('dt', '', t(k)), el('dd', '', v));
     }
+    const out = [dl];
+    if (d.problem === 'no_subs') {
+      out.push(el('p', 'q', t('Does the player have a CC or Subtitles button?')),
+        opts(CC_ANSWERS, (k) => wiz.cc === k, (k) => { wiz.cc = wiz.cc === k ? '' : k; redrawSend(); }));
+      if (wiz.cc === 'none' || wiz.cc === 'burned') {
+        const tip = el('div', 'tip');
+        tip.append(el('span', '', t(wiz.cc === 'none' ? 'Then I can make them from the audio. No report needed.' : 'I can’t read subtitles that are part of the picture. Subtitles from the audio can help.')),
+          button('btn main', t('Subtitles from the audio'), () => openAudio('send')));
+        out.push(tip);
+      }
+    } else if (DETAILS[d.problem]) {
+      const a = DETAILS[d.problem];
+      const q = el('p', 'q', t(a.q));
+      if (a.multi) q.append(' ', el('small', '', t('(pick any)')));
+      out.push(q, opts(a.list, (k) => wiz.details.includes(k), (k) => {
+        wiz.details = wiz.details.includes(k) ? wiz.details.filter((x) => x !== k) : a.multi ? [...wiz.details, k] : [k];
+        redrawSend();
+      }));
+    }
     const note = el('textarea');
-    note.rows = 3;
+    note.rows = 2;
     note.maxLength = 1000;
     note.placeholder = t('Anything to add? (optional)');
     note.setAttribute('aria-label', t('Anything to add? (optional)'));
     note.value = wiz.note;
     note.addEventListener('input', () => { wiz.note = note.value; });
+    // "Let me know when it's fixed": the only way to hear back, so it says what the address is for.
+    const notify = el('input');
+    notify.type = 'checkbox';
+    notify.checked = wiz.notify;
+    notify.addEventListener('change', () => { wiz.notify = notify.checked; redrawSend(); if (wiz.notify) helpEl.querySelector('input[type=email]')?.focus({ preventScroll: true }); });
+    const notifyRow = el('label', 'check');
+    notifyRow.append(notify, el('span', '', t('Let me know when it’s fixed on {site}', { site: d.site })));
+    out.push(note, notifyRow);
+    if (wiz.notify) {
+      const mail = el('input');
+      mail.type = 'email';
+      mail.autocomplete = 'email';
+      mail.placeholder = t('Your email');
+      mail.setAttribute('aria-label', t('Your email'));
+      mail.value = wiz.email;
+      if (wiz.emailBad) mail.setAttribute('aria-invalid', 'true');
+      mail.addEventListener('input', () => { wiz.email = mail.value; if (wiz.emailBad) { wiz.emailBad = false; mail.removeAttribute('aria-invalid'); helpEl.querySelector('.mailhint').className = 'soft mailhint'; helpEl.querySelector('.mailhint').textContent = t('Only to write to you about this.'); } });
+      out.push(mail, el('p', 'soft mailhint' + (wiz.emailBad ? ' bad' : ''), t(wiz.emailBad ? 'This email doesn’t look right.' : 'Only to write to you about this.')));
+    }
     const acts = el('div', 'acts');
     const go = button('btn main', t('Send'), sendReport);
-    go.disabled = !!wiz.sending || !site;
+    const answered = d.problem !== 'no_subs' || !!wiz.cc;
+    go.disabled = !!wiz.sending || !site || !answered;
     acts.append(go);
-    return [dl, note, acts, el('p', 'soft', t('Only the site’s name and the details above are sent, never the page address or what you watch.'))];
+    out.push(acts);
+    if (!answered) out.push(el('p', 'soft', t('Pick one answer. I don’t know is fine too.')));
+    out.push(el('p', 'soft', t('Only the site’s name and the details above are sent, never the page address or what you watch.')));
+    return out;
   }
 
   async function sendReport() {
     if (!wiz || wiz.sending) return;
+    if (wiz.notify && wiz.email.trim() && !EMAIL_OK.test(wiz.email.trim())) { wiz.emailBad = true; redrawSend(); helpEl.querySelector('input[type=email]')?.focus(); return; }
     wiz.sending = true;
     const go = helpEl.querySelector('.btn.main');
     if (go) { go.disabled = true; go.textContent = t('Sending…'); }
