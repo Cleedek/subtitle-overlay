@@ -599,7 +599,8 @@ async function shareSend(job) {
   const { shareMine } = await chrome.storage.local.get('shareMine');
   if (!SubSettings.SHARING || !shareMine || !job) return { ok: false, error: 'off' };
   const r = await shareCall('/share', { src: job.src, lang: job.lang, model: job.model, lines: job.lines, ms: job.ms, srt: job.srt });
-  if (r && r.ok) {
+  // A copy sent again with a line fixed by hand (content.js shareFix) replaces it: not one more.
+  if (r && r.ok && !job.again) {
     const { shareCount } = await chrome.storage.local.get('shareCount');
     await chrome.storage.local.set({ shareCount: (shareCount || 0) + 1 });
   }

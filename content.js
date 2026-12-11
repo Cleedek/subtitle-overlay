@@ -21,6 +21,8 @@
   let stashed = null;     // previous subtitles after a video swap, for "Restore"
   let original = null;    // { file, cues } of the untranslated subtitles while a translation shows
   const translations = new Map(); // language -> translated cues, so switching back is instant
+  let fixing = null; // a line being fixed by hand: { list, i, box } (startFix)
+  const fixesChecked = new WeakSet(); // lists the saved fixes were already laid over (applyFixes)
   // YouTube's automatic captions fixed by the AI in their own language (no translation):
   // shown and saved like a translation into that language, with another prompt.
   const cleaned = new WeakSet();
@@ -344,6 +346,37 @@
       /* A clean circle in the accent purple with a white outline copy icon (no ring around it). */
       .subs.copy .front .line { pointer-events: auto; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='13' fill='%237a41e4'/%3E%3Cg transform='translate(8 8) scale(.5)' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='14' height='14' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/g%3E%3C/svg%3E") 14 14, copy; }
       .site-note b { font-weight: 700; }
+      /* Fixing a line by hand (startFix): paused, a small "Fix" button after each translated line. */
+      .subs .block { position: relative; }
+      .fix-btn, .fix-dot { position: absolute; top: 50%; inset-inline-start: 100%; margin-inline-start: 8px; transform: translateY(-50%); }
+      .fix-btn {
+        pointer-events: auto; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 7px; border: 0; border-radius: 7px; cursor: pointer;
+        background: var(--so-acc); color: var(--so-ink); font: 600 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; white-space: nowrap;
+        opacity: .8; box-shadow: 0 4px 14px -4px rgba(0,0,0,.6);
+      }
+      .fix-btn:hover, .fix-btn:focus-visible { opacity: 1; background: var(--so-hover); }
+      .fix-btn:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
+      .fix-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--so-soft); pointer-events: none; box-shadow: 0 0 0 1.5px rgba(0,0,0,.55); }
+      .fix-edit { position: absolute; pointer-events: auto; transform: translateX(-50%); }
+      .fix-field {
+        display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 2px 10px; resize: none; overflow: hidden;
+        background: rgba(0,0,0,.82); color: #fff; border: 0; border-radius: 4px; text-align: center; line-height: 1.3;
+        outline: 2px solid var(--so-acc); outline-offset: 2px; caret-color: var(--so-soft);
+      }
+      .fix-above, .fix-below { position: absolute; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 92vw; }
+      .fix-above { bottom: calc(100% + 8px); }
+      .fix-below { top: calc(100% + 8px); }
+      .fix-ref { max-width: 100%; padding: 2px 8px; border-radius: 5px; background: rgba(0,0,0,.6); color: rgba(255,255,255,.8); font: 500 12px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; white-space: pre-line; text-align: center; }
+      .fix-ref b { font-weight: 700; color: var(--so-soft); margin-inline-end: 6px; }
+      .fix-bar {
+        display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 12px; border-radius: 12px; white-space: nowrap;
+        background: rgba(20,20,20,.92); color: #fff; font: 500 12px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 12px 32px -8px rgba(0,0,0,.6);
+      }
+      .fix-bar .keys { color: rgba(255,255,255,.6); }
+      .fix-bar button { font: inherit; color: #fff; border: 0; border-radius: 7px; padding: 5px 11px; cursor: pointer; background: rgba(255,255,255,.16); }
+      .fix-bar button:hover { background: rgba(255,255,255,.28); }
+      .fix-bar button.main { background: var(--so-acc); color: var(--so-ink); }
+      .fix-bar button.main:hover { background: var(--so-hover); }
       .site-note button { font: inherit; color: #fff; background: transparent; border: 0; border-radius: 7px; padding: 2px 8px; cursor: pointer; }
       .site-note button:hover { background: rgba(255,255,255,.18); }
       .hint button {
@@ -585,6 +618,7 @@
       for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'dblclick']) layer.addEventListener(type, (e) => e.stopPropagation());
       layer.addEventListener('click', async (e) => {
         e.stopPropagation();
+        if (e.target.closest && e.target.closest('.fix-btn')) return;
         const block = e.target.closest && e.target.closest('.block');
         const c = block && lines()[[...layer.children].indexOf(block)];
         if (!c) return;
@@ -995,6 +1029,7 @@
 
   function render(force) {
     if (!subsEl || !video) return;
+    closeFixIfStale();
     syncSiteSubs();
     let idx = [], idxDual = [];
     const hide = !cues.length || inAd() || (video.paused && settings.onPause === 'hide');
@@ -1002,19 +1037,25 @@
     if (!hide && visible) idx = activeAt(now);
     const second = secondCues();
     if (!hide && dualVisible && second) idxDual = activeAt(now, second);
-    const key = idx.join(',') + '|' + idxDual.join(',');
+    // Paused or not: the Fix buttons show only while paused.
+    const key = idx.join(',') + '|' + idxDual.join(',') + (video.paused ? '|p' : '') + (fixing ? '|f' + fixing.i : '');
+    for (const list of [cues, second]) {
+      if (list && list.length && !fixesChecked.has(list) && langOfList(list)) { fixesChecked.add(list); applyFixes(list); }
+    }
     if (!force && key === lastKey) return;
     lastKey = key;
     // Also lines translated earlier with a second version in brackets (see SubLib.dropAlternative).
     const clean = (list) => list.map((c) => {
       const text = SubLib.dropAlternative(settings.hideSounds ? SubLib.cleanCaption(c.text) : c.text);
-      return text === c.text ? c : Object.assign({}, c, { text });
+      return text === c.text ? c : Object.assign({}, c, { text, ref: c });
     }).filter((c) => c.text);
     shownCues = clean(idx.map((i) => cues[i]));
     shownDual = clean(idxDual.map((i) => second[i]));
     for (const layer of [subsEl, dualEl]) layer.classList.toggle('copy', !!settings.clickCopy);
     SubRender.renderCues(subsEl, shownCues);
     SubRender.renderCues(dualEl, shownDual);
+    decorateFixes(subsEl, shownCues, cues);
+    decorateFixes(dualEl, shownDual, second);
     // Stacked, each one's place depends on how tall the other one is now.
     if (stacked()) { stackLayers(); liftForControls(); }
     if (!siteStyle) return; // none of ours on: the site's own subtitles show
@@ -2572,7 +2613,13 @@
         state.ms += Date.now() - t0;
         // Time per chunk, smoothed, for "About 12 min left" in the card.
         state.msPer = state.msPer ? Math.round(state.msPer * 0.7 + (Date.now() - t0) * 0.3) : Date.now() - t0;
-        res.texts.forEach((text, k) => { const c = list[i + k]; if (c) c.text = fromHtml(text) || c.text; });
+        // A line you fixed by hand stays yours; the model's version is what "Back to the machine translation" brings back.
+        res.texts.forEach((text, k) => {
+          const c = list[i + k];
+          if (!c) return;
+          const v = fromHtml(text) || (c.fixed ? c.machine : c.text);
+          if (c.fixed) c.machine = v; else c.text = v;
+        });
         state.chunks.add(i);
         state.done += res.texts.length;
         // Said once the first chunk is back: said earlier, "Translated to …" would cover it.
@@ -2754,6 +2801,209 @@
     refreshLangs();
     rememberFile();
     toast(t('Original subtitles'));
+  }
+
+  // ---------- fixing a line by hand ----------
+  // Paused, each translated line gets a small Fix button; the line turns into a
+  // text field in its place. Fixes are kept per original subtitles (their
+  // fingerprint) and language, by line number, under 'fix:<src>|<lang>', and
+  // laid over any version of that translation (Google, the AI, a shared copy).
+  // A fixed line keeps the machine's text in c.machine for "Back to the machine translation".
+  const fixShareTimers = new WeakMap();
+  const PENCIL = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  const fixKey = (src, lang) => 'fix:' + src + '|' + lang;
+  // The language of a translation on screen, or '' (the original isn't fixed here).
+  function langOfList(list) {
+    if (!list || !list.length) return '';
+    for (const [lang, l] of translations) if (l === list) return lang;
+    return '';
+  }
+  // The text as it is typed, without tags.
+  const plainOf = (text) => SubLib.toRuns(text).map((r) => r.text).join('');
+  async function loadFixes(lang) {
+    const src = await srcKeyOf(baseOf());
+    if (!src) return null;
+    const key = fixKey(src, lang);
+    const rec = (await chrome.storage.local.get(key).catch(() => ({})))[key];
+    return { key, rec: rec && rec.lines ? rec : { lines: {} } };
+  }
+  async function applyFixes(list) {
+    const lang = langOfList(list);
+    const got = lang && await loadFixes(lang);
+    if (!got || langOfList(list) !== lang) return;
+    let changed = false;
+    for (const [i, f] of Object.entries(got.rec.lines)) {
+      const c = list[i];
+      if (!c || !f || !f.text) continue;
+      // Already fixed in a saved file (a reload): the machine's text is the one kept with the fix.
+      if (!c.fixed) { c.machine = c.text === f.text ? (f.was || c.text) : c.text; c.fixed = true; changed = true; }
+      if (c.text !== f.text) { c.text = f.text; changed = true; }
+    }
+    if (changed && (list === cues || list === secondCues())) { lastKey = ''; render(true); }
+  }
+  // All fixes deleted in the popup: the lines on screen go back to the machine's.
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !Object.keys(changes).some((k) => k.startsWith('fix:') && !changes[k].newValue)) return;
+    srcKeyOf(baseOf()).then((src) => {
+      let changed = false;
+      for (const [lang, list] of translations) {
+        const ch = changes[fixKey(src, lang)];
+        if (!ch || ch.newValue) continue;
+        for (const c of list) if (c.fixed) { c.text = c.machine; c.fixed = false; delete c.machine; changed = true; }
+      }
+      if (changed) { closeFix(); lastKey = ''; render(true); }
+    }).catch(() => {});
+  });
+  // After render: a dot after fixed lines; paused, a Fix button instead (and
+  // the line being fixed hidden under its field).
+  function decorateFixes(layer, shown, list) {
+    const can = video && video.paused && !!langOfList(list);
+    [...layer.children].forEach((block, k) => {
+      const c = shown[k] && (shown[k].ref || shown[k]);
+      if (!c) return;
+      const i = list ? list.indexOf(c) : -1;
+      if (fixing && fixing.list === list && fixing.i === i) { block.style.visibility = 'hidden'; return; }
+      if (can && !fixing && i >= 0) {
+        const b = el('button', 'fix-btn');
+        b.type = 'button';
+        b.innerHTML = PENCIL;
+        b.append(el('span', '', t('Fix')));
+        b.title = t('Fix this line');
+        b.setAttribute('aria-label', t('Fix this line'));
+        b.addEventListener('click', (e) => { e.stopPropagation(); startFix(list, i, block); });
+        block.append(b);
+      } else if (c.fixed) block.append(el('span', 'fix-dot'));
+    });
+  }
+  function startFix(list, i, block) {
+    closeFix();
+    const c = list[i];
+    if (!c || !picEl) return;
+    const pr = picEl.getBoundingClientRect(), br = block.getBoundingClientRect();
+    const line = block.querySelector('.front .line');
+    const box = el('div', 'fix-edit');
+    // Clicks and keys stay ours: no pause, no fullscreen, no player shortcuts while typing.
+    for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick', 'keydown', 'keyup', 'keypress', 'wheel']) {
+      box.addEventListener(type, (e) => e.stopPropagation());
+    }
+    const field = el('textarea', 'fix-field');
+    field.value = plainOf(c.text);
+    field.rows = 1;
+    field.spellcheck = true;
+    field.lang = langOfList(list);
+    field.setAttribute('aria-label', t('Fix this line'));
+    if (line) {
+      const cs = getComputedStyle(line);
+      field.style.font = cs.font;
+      field.style.letterSpacing = cs.letterSpacing;
+    }
+    const fit = () => { field.style.height = 'auto'; field.style.height = field.scrollHeight + 'px'; };
+    field.addEventListener('input', fit);
+    field.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); saveFix(field.value); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeFix(); }
+    });
+    // The original line above, when this translation was made from it line by line.
+    const base = baseOf();
+    const orig = base.cues.length === list.length && base.cues[i];
+    const ref = orig ? el('div', 'fix-ref') : null;
+    if (ref) ref.append(el('b', '', (origLang || '').toUpperCase()), plainOf(orig.text));
+    const bar = el('div', 'fix-bar');
+    bar.append(el('span', 'keys', t('Enter saves · Esc cancels')));
+    if (c.fixed) {
+      const back = el('button', '', t('Back to the machine translation'));
+      back.type = 'button';
+      back.addEventListener('click', () => saveFix(null));
+      bar.append(back);
+    }
+    const save = el('button', 'main', t('Save'));
+    save.type = 'button';
+    save.addEventListener('click', () => saveFix(field.value));
+    bar.append(save);
+    // Low on the picture, the buttons go above the field with the original line.
+    const up = pr.bottom - br.bottom < 56;
+    const above = el('div', 'fix-above');
+    if (up) above.append(bar);
+    if (ref) above.append(ref);
+    box.append(field);
+    if (above.childNodes.length) box.append(above);
+    if (!up) { const below = el('div', 'fix-below'); below.append(bar); box.append(below); }
+    box.style.left = (br.left + br.width / 2 - pr.left) + 'px';
+    box.style.top = (br.top - pr.top) + 'px';
+    box.style.width = Math.min(pr.width - 24, Math.max(br.width + 48, 360)) + 'px';
+    picEl.append(box);
+    fixing = { list, i, box };
+    fit();
+    field.focus({ preventScroll: true });
+    field.setSelectionRange(field.value.length, field.value.length);
+    lastKey = '';
+    render(true);
+  }
+  function closeFix() {
+    if (!fixing) return;
+    fixing.box.remove();
+    fixing = null;
+    lastKey = '';
+    render(true);
+  }
+  // Played on or other subtitles came: the field goes, nothing is saved.
+  function closeFixIfStale() {
+    if (fixing && (!video || !video.paused || (fixing.list !== cues && fixing.list !== secondCues()))) closeFix();
+  }
+  // text: what was typed; null: back to the machine's line.
+  async function saveFix(text) {
+    const f = fixing;
+    if (!f) return;
+    const { list, i } = f;
+    const c = list[i];
+    const machine = c.fixed ? c.machine : c.text;
+    let value = text == null ? machine : text.replace(/\r/g, '').split('\n').map((s) => s.trim()).filter(Boolean).join('\n');
+    closeFix();
+    if (!value) return;
+    // A tag around the whole machine line stays (italics for a voice off screen).
+    const wrap = /^<([ibu])>([\s\S]*)<\/\1>$/.exec(machine.trim());
+    if (text != null && wrap && value !== plainOf(machine) && !/<[ibu]>/i.test(value)) value = '<' + wrap[1] + '>' + value + '</' + wrap[1] + '>';
+    if (text != null && value === plainOf(machine)) value = machine;
+    if (value === c.text) return; // nothing changed
+    const lang = langOfList(list);
+    const got = lang && await loadFixes(lang).catch(() => null);
+    if (!got) { toast(t('Couldn’t save the fix')); return; }
+    const back = value === machine;
+    if (back) { delete got.rec.lines[i]; c.text = machine; c.fixed = false; delete c.machine; }
+    else { got.rec.lines[i] = { text: value, was: machine }; c.text = value; c.fixed = true; c.machine = machine; }
+    got.rec.t = Date.now();
+    try {
+      if (Object.keys(got.rec.lines).length) await chrome.storage.local.set({ [got.key]: got.rec });
+      else await chrome.storage.local.remove(got.key);
+    } catch (e) { toast(t('Couldn’t save the fix')); return; }
+    lastKey = '';
+    // The remembered file gets the fixed line too, so a reload shows it.
+    if (list === cues && original) showTranslation(lang, list, true); else { render(true); rememberFile(); }
+    const shared = shareFix(list, lang);
+    toast(back ? t('Machine translation is back') : shared ? t('Saved. Others watching this will get it too.') : t('Saved on this computer.'), 3000);
+  }
+  // A finished AI version you share (or a shared one in use) goes out again with
+  // the fix, so the next person gets it. A few seconds later, so several fixes
+  // in a row go as one.
+  function fixShareable(list) {
+    const state = aiState.get(list);
+    if (!SubSettings.SHARING || !prefs.shareMine || !state || !state.model || state.model === 'Google') return false;
+    if (state.running || state.done < list.length || cleaned.has(list) || fromAudio(baseOf())) return false;
+    return !!state.shared || SubSettings.shareable(prefs.translator, state.model);
+  }
+  function shareFix(list, lang) {
+    if (!fixShareable(list)) return false;
+    const base = baseOf();
+    clearTimeout(fixShareTimers.get(list));
+    fixShareTimers.set(list, setTimeout(async () => {
+      fixShareTimers.delete(list);
+      const state = aiState.get(list);
+      const src = state && await srcKeyOf(base);
+      if (!src) return;
+      const srt = SubLib.toSRT(list).replace(/<\/?(?!(?:i|b|u)\b)[a-z][^>]*>/gi, '');
+      send({ type: 'share-send', job: { src, lang, model: state.model, lines: list.length, ms: Math.round(state.ms || 0), srt, again: true } });
+    }, 5000));
+    return true;
   }
 
   // ---------- fullscreen ----------

@@ -870,5 +870,18 @@
   "Second subtitles: outline": "Druhé titulky: obrys",
   "Second subtitles: drop shadow": "Druhé titulky: stín",
   "Second subtitles: background box": "Druhé titulky: podklad",
-  "Its window opens in this color. Pick another if you like.": "Její okno se otevře v této barvě. Jestli chceš, vyber si jinou."
+  "Its window opens in this color. Pick another if you like.": "Její okno se otevře v této barvě. Jestli chceš, vyber si jinou.",
+  "Fix": "Opravit",
+  "Fix this line": "Opravit tento řádek",
+  "Enter saves · Esc cancels": "Enter uloží · Esc zruší",
+  "Back to the machine translation": "Vrátit strojový",
+  "Couldn’t save the fix": "Opravu se nepodařilo uložit",
+  "Machine translation is back": "Strojový překlad je zpátky",
+  "Saved. Others watching this will get it too.": "Uloženo. Uvidí to i další diváci.",
+  "Saved on this computer.": "Uloženo u tebe.",
+  "Lines you fixed": "Tvoje opravy titulků",
+  "Fixed lines: {n}": "Opravené řádky: {n}",
+  "Delete all fixed lines ({n})?": "Smazat všechny opravené řádky ({n})?",
+  "They go from this browser. This can’t be undone.": "Zmizí z tohoto prohlížeče. Nejde to vrátit.",
+  "Fixes deleted.": "Opravy smazány."
 }

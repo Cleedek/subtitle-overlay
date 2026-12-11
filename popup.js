@@ -405,6 +405,22 @@
     $('shareDelete').disabled = false;
     if (r && r.ok) showShare(); else $('shareCountText').textContent = t('Didn’t work: {error}', { error: (r && r.error) || t('Failed.') });
   });
+  // Lines fixed by hand over the video ('fix:<src>|<lang>', content.js saveFix).
+  async function showFixes() {
+    const all = await chrome.storage.local.get(null);
+    const keys = Object.keys(all).filter((k) => k.startsWith('fix:'));
+    const n = keys.reduce((sum, k) => sum + Object.keys((all[k] && all[k].lines) || {}).length, 0);
+    $('fixSetting').hidden = !n;
+    if (!n) return;
+    modelDisk($('fixDisk'), {
+      text: t('Fixed lines: {n}', { n }),
+      ask: t('Delete all fixed lines ({n})?', { n }),
+      after: t('They go from this browser. This can’t be undone.'),
+      del: () => chrome.storage.local.remove(keys).then(() => ({ ok: true })),
+      done: () => diskDone($('fixDisk'), t('Fixes deleted.')),
+    });
+  }
+  showFixes();
   const cap = (s) => s.charAt(0).toLocaleUpperCase(SubI18n.lang) + s.slice(1);
   const langOption = ([code]) => {
     const o = document.createElement('option');
