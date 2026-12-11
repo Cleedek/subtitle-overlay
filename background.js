@@ -936,6 +936,31 @@ const AI_PROMPT = (lang, sheet) => [
   'Text in brackets such as "[alarm blaring]", "(sighs)" or "♪", and a speaker\'s name before a colon such as "JOHN:" or "- Mia:", is for viewers who cannot hear: keep it, translated, in the same brackets and place. Never drop it or make it part of what is said.',
 ].join('\n');
 
+// Fix mode, for local models: the model gets Google's translation of each line
+// and sends back only the lines it changes. Measured on 2026-12-11 (bench/RESULTS.md,
+// gemma3:12b into Czech, scored against official Czech subtitles): as good as or
+// better than translating every line itself, never below Google alone (translating
+// freely, the 12b model broke grammar and meaning often enough to score under
+// Google on one episode), and no words moved to another line. Telling the model
+// that most lines need fixing matters: without it, it changed only 7 of 30.
+const FIX_PROMPT = (lang, sheet) => [
+  'You check and fix machine translations of film and TV subtitles into ' + lang + '.',
+  ...(sheet ? [
+    'Notes on who is who, made earlier from the whole subtitle file (they can be incomplete, and the lines themselves win if they disagree):',
+    '"""\n' + sheet + '\n"""',
+    'Use the notes to work out who is probably speaking to whom, then check that gender, forms of address and name spellings fit, the same way throughout.',
+  ] : []),
+  'You get JSON: "lines", numbered subtitle lines, each with "src", the original, and "mt", a machine translation; sometimes "before", the original lines just before them, for context only.',
+  'Machine translation of film dialogue is usually wrong or unnatural in many lines, often in half of them or more: read each "mt" against its "src" and fix every line a native speaker would not say like that.',
+  'Typical faults: wrong meaning; a word for word idiom or slang; a word left in English; an infinitive or a noun where the original is a command or a verb (Czech "Relaxovat." for "Relax."); grammar broken because a sentence goes on across two lines; plural or formal "you" where one friend talks to another; wrong gender; stiff written language where people talk.',
+  'Answer with JSON only: "fixes", a list with one entry for each line you change: "id", its number, "src", that line\'s original copied exactly, and "tr", the whole corrected line. Leave out every line that is fine: an empty list is a good answer when all are fine.',
+  'Change only what is wrong; keep the rest of the line as it was. Never move words to another number.',
+  'Keep <i>, <b>, <u> tags and <br> line breaks where they belong.',
+  'Give exactly one version for each line: no "(or: ...)", no notes or explanations.',
+  'Write natural, spoken ' + lang + ' that fits a subtitle: keep names, keep the tone (slang, swearing, formal or informal address) consistent with the context.',
+  'Text in brackets such as "[alarm blaring]", "(sighs)" or "♪", and a speaker\'s name before a colon, is for viewers who cannot hear: keep it, translated, in the same brackets and place.',
+].join('\n');
+
 // Automatic captions (YouTube's speech recognition) in the language you read:
 // nothing to translate, but they have no punctuation, cut sentences anywhere
 // and mishear words. The model fixes that in the same language.
@@ -1137,7 +1162,7 @@ function salvage(text) {
 // 8 with « » in its place; 0 of 8 with the mark at the ends left out). So a
 // line goes out without the marks at its ends and with « » inside, which need
 // nothing, and its answer gets the straight ones back in the same places.
-const QUOTES = /[«»“”"]/g;
+const QUOTES = /[«»“”„"]/g;
 const curlQuotes = (html) => { let open = false; return String(html).replace(/^"+|"+$/g, '').replace(/<[^>]*>|"/g, (m) => (m === '"' ? ((open = !open) ? '«' : '»') : m)); };
 function straightQuotes(answer, line) {
   if (!line.includes('"')) return answer;
@@ -1158,6 +1183,13 @@ async function aiTranslate(lines, before, to, signal, sheet, clean, doubt) {
   // ALL-CAPS captions confuse models the same way they confuse Google.
   lines = lines.map(SubLib.unshout);
   before = before.map(SubLib.unshout);
+  // A local model translating: fix mode (see FIX_PROMPT). Without Google
+  // (offline, too many requests) the model translates every line as before.
+  if (!clean && cfg.kind === 'local') {
+    const google = await translateTexts(lines, to).catch(() => null);
+    if (signal.aborted) throw STOPPED;
+    if (google && google.texts.length === lines.length && google.texts.every(Boolean)) return aiFix(cfg, lang, lines, google.texts, before, signal, sheet);
+  }
   // One request -> { texts, cut }: the lines it got back, '' where the model
   // left one out (texts null: no JSON at all); cut: the answer ran out of room.
   async function ask(lines, before, flags) {
@@ -1248,6 +1280,49 @@ async function aiTranslate(lines, before, to, signal, sheet, clean, doubt) {
   if (!best.some(Boolean) && looped) return { texts: lines.map(() => ''), model: cfg.model };
   if (!best.some(Boolean)) throw new Error(tr('The model did not send back the translated lines.'));
   return { texts: best, model: cfg.model };
+}
+
+// Fix mode: lines + Google's translation of them -> every line, Google's where
+// the model left it as it was. A fix whose copied original doesn't match its
+// number has lost its place and is dropped (that line keeps Google's).
+async function aiFix(cfg, lang, lines, mt, before, signal, sheet) {
+  const keys = lines.map((l, i) => keyOf(i));
+  const body = {
+    model: cfg.model,
+    temperature: noTemperature.has(cfg.model) ? undefined : 0.2,
+    messages: [
+      { role: 'system', content: FIX_PROMPT(lang, sheet) },
+      { role: 'user', content: JSON.stringify(Object.assign(before.length ? { before: before.map(curlQuotes) } : {},
+        { lines: Object.fromEntries(keys.map((k, i) => [k, { src: curlQuotes(lines[i]), mt: mt[i] }])) })) },
+    ],
+  };
+  if (!noSchema.has(cfg.model)) {
+    body.response_format = { type: 'json_schema', json_schema: { name: 'fixes', strict: true, schema: {
+      type: 'object', required: ['fixes'], additionalProperties: false, properties: { fixes: { type: 'array', items: {
+        type: 'object', required: ['id', 'src', 'tr'], additionalProperties: false,
+        properties: { id: { type: 'string', enum: keys }, src: { type: 'string' }, tr: { type: 'string' } } } } },
+    } } };
+  }
+  // At most every line copied and rewritten, as in aiTranslate.
+  const info = { max: 4 * lines.join('').length + 120 * lines.length + 1000 };
+  let out = null;
+  for (let attempt = 0; attempt < 2 && !out; attempt++) {
+    const text = (await aiChat(cfg, body, signal, info)).replace(/<think>[\s\S]*?<\/think>/g, '');
+    try { out = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); } catch (e) { out = null; }
+    if (out && !Array.isArray(out.fixes)) out = null;
+  }
+  // No answer that can be read: Google's lines stay, as when a model leaves lines out.
+  if (!out) return { texts: mt.slice(), model: cfg.model };
+  const texts = mt.slice();
+  for (const f of out.fixes) {
+    const i = f && keys.indexOf(f.id);
+    if (!(i >= 0) || typeof f.tr !== 'string' || bare(f.src) !== bare(lines[i])) continue;
+    let s = f.tr.replace(/^\s*(tr|src)\s*:\s*/i, '').replace(/\s*\}\s*,?\s*$/, '').trim();
+    if (!s || /<(start|end)_of_/.test(s)) continue;
+    s = straightQuotes(s, lines[i]);
+    texts[i] = SubLib.dropTransliteration(SubLib.dropAlternative(s), lines[i]);
+  }
+  return { texts, model: cfg.model };
 }
 
 // A chunk of 30 lines can't tell who is who, and many languages need to know:
