@@ -922,6 +922,7 @@ const AI_PROMPT = (lang, sheet) => [
     'Notes on who is who, made earlier from the whole subtitle file (they can be incomplete, and the lines themselves win if they disagree):',
     '"""\n' + sheet + '\n"""',
     'Use the notes to work out who is probably speaking to whom, then pick gender, forms of address and name spellings that fit, the same way throughout.',
+    'The notes are only for choosing words: never write into a line who is speaking or to whom.',
   ] : []),
   'You get JSON: "lines", numbered subtitle lines to translate, and sometimes "before", the lines just before them, for context only.',
   'Answer with JSON only: the same numbers, each with "src", that line copied exactly, and "tr", the translation of that one line.',
@@ -949,6 +950,7 @@ const FIX_PROMPT = (lang, sheet) => [
     'Notes on who is who, made earlier from the whole subtitle file (they can be incomplete, and the lines themselves win if they disagree):',
     '"""\n' + sheet + '\n"""',
     'Use the notes to work out who is probably speaking to whom, then check that gender, forms of address and name spellings fit, the same way throughout.',
+    'The notes are only for choosing words: never write into a line who is speaking or to whom.',
   ] : []),
   'You get JSON: "lines", numbered subtitle lines, each with "src", the original, and "mt", a machine translation; sometimes "before", the original lines just before them, for context only.',
   'Machine translation of film dialogue is usually wrong or unnatural in many lines, often in half of them or more: read each "mt" against its "src" and fix every line a native speaker would not say like that.',
@@ -1236,7 +1238,7 @@ async function aiTranslate(lines, before, to, signal, sheet, clean, doubt) {
       // in 2 of 3 test runs (2026-11-27): the line itself is fine, only the tail goes.
       if (typeof s === 'string') s = s.replace(/\s*"?L\d{2,3}"?\s*:\s*\{?\s*$/, '');
       if (typeof s === 'string' && s.trim()) s = straightQuotes(s.trim(), lines[i]);
-      return typeof s === 'string' ? SubLib.dropTransliteration(SubLib.dropAlternative(s.trim()), lines[i]) : '';
+      return typeof s === 'string' ? SubLib.dropSpeakerNote(SubLib.dropTransliteration(SubLib.dropAlternative(s.trim()), lines[i]), lines[i], sheet) : '';
     }) };
   }
   // A second try of the whole chunk only when many lines are missing: the
@@ -1320,7 +1322,7 @@ async function aiFix(cfg, lang, lines, mt, before, signal, sheet) {
     let s = f.tr.replace(/^\s*(tr|src)\s*:\s*/i, '').replace(/\s*\}\s*,?\s*$/, '').trim();
     if (!s || /<(start|end)_of_/.test(s)) continue;
     s = straightQuotes(s, lines[i]);
-    texts[i] = SubLib.dropTransliteration(SubLib.dropAlternative(s), lines[i]);
+    texts[i] = SubLib.dropSpeakerNote(SubLib.dropTransliteration(SubLib.dropAlternative(s), lines[i]), lines[i], sheet);
   }
   return { texts, model: cfg.model };
 }
@@ -1332,7 +1334,7 @@ async function aiFix(cfg, lang, lines, mt, before, signal, sheet) {
 const SHEET_PROMPT = (lang) => [
   'Below are all the subtitle lines of a film or TV episode, in order. They will be translated into ' + lang + ' in small chunks, by someone who sees only these notes and the chunk.',
   'Write the notes, in English, plain text, at most 300 words:',
-  'PEOPLE: each named character: gender, rough age, role, relationship to the others.',
+  'PEOPLE: each named character: gender, rough age, role, relationship to the others. Someone the lines never name is called by their role (the seller, the buyer), never by a made-up name.',
   'ADDRESS: for each pair who talk to each other, the exact ' + lang + ' words: what A calls B, and what A calls themself when talking to B, then the same for B. The lines are in another language and won\'t show these words: choose them yourself from the two people\'s ages and relationship, as ' + lang + ' speakers normally would. Not just "formal" or "informal". Add what changes if their relationship changes during the story. Skip this only if ' + lang + ' has no such distinctions.',
   'NAMES: names of people, places and things that must stay spelled the same.',
   'Under PEOPLE, write only what the lines support, and "unknown" where they don\'t say. Start directly with PEOPLE, no introduction.',
