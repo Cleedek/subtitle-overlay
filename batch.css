@@ -135,6 +135,8 @@ a.job-name:hover { text-decoration: underline; }
 .tab-empty strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
 .tab-foot { margin: 4px 2px 0; padding: 8px 6px 4px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--faint); }
 
+/* The queue paused: nothing moves on the job that was running. */
+.jobs.paused .job.running .job-bar::after, .jobs.paused .job.running .step-bar.now::after { animation: none; display: none; }
 @media (prefers-reduced-motion: reduce) {
   .job.running .job-bar::after, .job.running .step-bar.now::after { animation: none; display: none; }
   .tab-menu:popover-open { animation: none; }
@@ -184,4 +186,5 @@ a.job-name:hover { text-decoration: underline; }
 .step-label.now { color: var(--text); }
 .step-label[title] { cursor: help; }
 .step-label:last-child { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
-.step-eta { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.step-eta { margin-left: auto; min-width: 0; color: var(--muted); text-align: right; }
+.step-eta > span { white-space: nowrap; }

@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Du får en notifikation.",
   "Could not listen to this tab.": "Kunne ikke lytte til denne fane.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Start videoen: underteksterne laves, mens den spiller til ende.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Sat på pause. Tryk Afspil, når du vil: transskriberingen fortsætter herfra, og underteksterne indtil nu bevares. Lad bare denne fane være åben.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Siden gik videre til en anden video, så det blev stoppet. Underteksterne indtil nu går til oversættelseskøen.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Transskriberer i baggrunden: {time} · {n} linje","other":"Transskriberer i baggrunden: {time} · {n} linjer"},
   "Translating the lines so far: {lang}": "Oversætter linjerne indtil nu: {lang}",

@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Ще получиш известие.",
   "Could not listen to this tab.": "Не успях да слушам този раздел.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Пусни видеото: субтитрите се правят, докато то върви до края.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "На пауза. Натисни Пусни, когато искаш: транскрибирането продължава оттук, а направените досега субтитри се пазят. Само остави този раздел отворен.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Сайтът мина към друго видео, затова записът спря. Готовите досега субтитри отиват в опашката за превод.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Транскрибиране във фонов режим: {time} · {n} ред","other":"Транскрибиране във фонов режим: {time} · {n} реда"},
   "Translating the lines so far: {lang}": "Превеждам готовите редове: {lang}",

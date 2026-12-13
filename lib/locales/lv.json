@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Saņemsi paziņojumu.",
   "Could not listen to this tab.": "Šo cilni neizdevās noklausīties.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Nospied Atskaņot video: subtitri tiek veidoti, kamēr tas tiek atskaņots līdz beigām.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Pauzēts. Nospied Atskaņot, kad vēlies: transkribēšana turpinās no šejienes, un līdz šim izveidotie subtitri saglabājas. Tikai atstāj šo cilni atvērtu.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Vietne pārgāja uz citu video, tāpēc darbs tika apturēts. Līdz šim izveidotie subtitri nonāk tulkošanas rindā.",
   "Transcribing in the background: {time} · {n} lines": {"zero":"Pierakstu fonā: {time} · {n} rindas","one":"Pierakstu fonā: {time} · {n} rinda","other":"Pierakstu fonā: {time} · {n} rindas"},
   "Translating the lines so far: {lang}": "Tulkoju līdzšinējās rindas: {lang}",

@@ -663,6 +663,7 @@
   "You’ll get a notification.": "通知が届きます。",
   "Could not listen to this tab.": "このタブを聞き取れませんでした。",
   "Press Play on the video: the subtitles are made while it plays to the end.": "動画を再生してください: 最後まで再生される間に字幕が作られます。",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "一時停止中。いつでも再生してください: 文字起こしはここから続き、これまでに作られた字幕はそのまま残ります。このタブを開いたままにしておいてください。",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "サイトが別の動画に移ったため停止しました。ここまでの字幕は翻訳キューに入ります。",
   "Transcribing in the background: {time} · {n} lines": "バックグラウンドで文字起こし中: {time} · {n} 行",
   "Translating the lines so far: {lang}": "ここまでの行を翻訳中: {lang}",

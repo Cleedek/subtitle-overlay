@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Bạn sẽ nhận được thông báo.",
   "Could not listen to this tab.": "Không thể nghe tab này.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Hãy phát video: phụ đề được tạo trong khi video phát đến hết.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Đã tạm dừng. Bấm phát lúc nào cũng được: việc chép lời sẽ tiếp tục từ đây, và phụ đề đã làm được vẫn được giữ. Chỉ cần để tab này mở.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Trang đã chuyển sang video khác nên đã dừng. Phụ đề đã tạo đến giờ sẽ vào hàng đợi dịch.",
   "Transcribing in the background: {time} · {n} lines": "Đang chép lời trong nền: {time} · {n} dòng",
   "Translating the lines so far: {lang}": "Đang dịch các dòng đến giờ: {lang}",

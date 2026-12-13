@@ -663,6 +663,7 @@
   "You’ll get a notification.": "알림을 받게 됩니다.",
   "Could not listen to this tab.": "이 탭을 들을 수 없습니다.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "동영상을 재생하세요. 끝까지 재생되는 동안 자막이 만들어집니다.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "일시정지됨. 원할 때 재생을 누르세요: 받아쓰기가 여기서부터 이어지고, 지금까지 만든 자막은 그대로 남습니다. 이 탭만 열어 두세요.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "사이트가 다른 동영상으로 넘어가서 중지되었습니다. 지금까지 만든 자막은 번역 대기열로 갑니다.",
   "Transcribing in the background: {time} · {n} lines": "백그라운드에서 받아쓰는 중: {time} · {n}줄",
   "Translating the lines so far: {lang}": "지금까지의 줄 번역 중: {lang}",

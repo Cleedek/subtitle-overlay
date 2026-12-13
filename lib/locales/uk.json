@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Ти отримаєш сповіщення.",
   "Could not listen to this tab.": "Не вдалося слухати цю вкладку.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Увімкни відео: субтитри створюються, поки воно грає до кінця.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "На паузі. Увімкни відео, коли захочеш: розшифрування продовжиться з цього місця, а вже готові субтитри збережуться. Тільки не закривай цю вкладку.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Сайт перейшов до іншого відео, тому зупинено. Уже створені субтитри йдуть у чергу перекладів.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Транскрибування у фоні: {time} · {n} рядок","few":"Транскрибування у фоні: {time} · {n} рядки","many":"Транскрибування у фоні: {time} · {n} рядків","other":"Транскрибування у фоні: {time} · {n} рядка"},
   "Translating the lines so far: {lang}": "Перекладаю наявні рядки: {lang}",

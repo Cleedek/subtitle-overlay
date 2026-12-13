@@ -663,6 +663,7 @@
   "You’ll get a notification.": "你会收到一条通知。",
   "Could not listen to this tab.": "无法聆听此标签页。",
   "Press Play on the video: the subtitles are made while it plays to the end.": "请播放视频：字幕会在视频播放到结尾的过程中生成。",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "已暂停。随时按播放即可：转写会从这里继续，已生成的字幕都会保留。只需保持此标签页打开。",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "网站切换到了另一个视频，因此已停止。目前生成的字幕会进入翻译队列。",
   "Transcribing in the background: {time} · {n} lines": "正在后台转写：{time} · {n} 行",
   "Translating the lines so far: {lang}": "正在翻译目前的字幕行：{lang}",

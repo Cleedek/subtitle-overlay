@@ -537,8 +537,11 @@
   }
 
   // Stops the request that's out now (a local model stops working too).
+  // Fixing a transcript asks in the spoken language (job.spoken), translating
+  // in the target one: the request is filed under that, so both are stopped.
   function stopCurrent() {
-    if (current) chrome.runtime.sendMessage({ type: 'ai-stop', to: current.lang }).catch(() => {});
+    if (!current) return;
+    for (const to of new Set([current.lang, current.spoken].filter(Boolean))) chrome.runtime.sendMessage({ type: 'ai-stop', to }).catch(() => {});
   }
 
   $('pause').addEventListener('click', async () => {
@@ -934,6 +937,8 @@
     pause.classList.toggle('primary', paused);
     pause.classList.toggle('ghost', !paused);
     pause.classList.toggle('paused', paused);
+    // Paused: the running job's bar stands still too (no sweep).
+    $('jobs').classList.toggle('paused', paused);
     pause.querySelector('span').textContent = paused ? t('Resume') : '';
     pause.title = paused ? '' : t('Pause');
     pause.setAttribute('aria-label', t(paused ? 'Resume' : 'Pause'));
@@ -994,7 +999,11 @@
       const last = labels[labels.length - 1];
       const name = el('span', '', last.textContent);
       last.textContent = '';
-      last.append(name, el('span', 'step-eta', eta));
+      // A long one ("Translation starts in about 12 min · About 25 min left")
+      // breaks between its parts, never inside one, and stays in the card.
+      const etaEl = el('span', 'step-eta');
+      eta.split(' · ').forEach((piece, i) => { if (i) etaEl.append(' · '); etaEl.append(el('span', '', piece)); });
+      last.append(name, etaEl);
     }
     box.append(...bars, ...labels);
     return box;
@@ -1015,7 +1024,8 @@
 
     const total = job.lines.length;
     const fixing = job.status === 'running' && job.phase === 'clean';
-    const n = job.status === 'done' ? total : fixing ? cleanDone(job) : linesDone(job);
+    // Paused while fixing the transcript: the bar keeps how far the fixing got (nothing is lost).
+    const n = job.status === 'done' ? total : fixing || (job.status === 'waiting' && job.phase === 'clean') ? cleanDone(job) : linesDone(job);
     const prog = job.status === 'running' && !job.retry ? SubSettings.jobProgress(job) : null;
     const bar = el('div', 'job-bar');
     const fill = el('span');

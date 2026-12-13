@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Θα λάβεις ειδοποίηση.",
   "Could not listen to this tab.": "Δεν ήταν δυνατή η ακρόαση αυτής της καρτέλας.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Πάτα αναπαραγωγή στο βίντεο: οι υπότιτλοι δημιουργούνται όσο παίζει μέχρι το τέλος.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Σε παύση. Πάτησε Αναπαραγωγή όποτε θέλεις: η απομαγνητοφώνηση συνεχίζει από εδώ και οι υπότιτλοι που έγιναν ως τώρα κρατιούνται. Απλώς άφησε αυτή την καρτέλα ανοιχτή.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Ο ιστότοπος πέρασε σε άλλο βίντεο, γι’ αυτό σταμάτησε. Οι υπότιτλοι μέχρι τώρα πηγαίνουν στην ουρά μετάφρασης.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Απομαγνητοφώνηση στο παρασκήνιο: {time} · {n} γραμμή","other":"Απομαγνητοφώνηση στο παρασκήνιο: {time} · {n} γραμμές"},
   "Translating the lines so far: {lang}": "Μετάφραση των γραμμών μέχρι τώρα: {lang}",

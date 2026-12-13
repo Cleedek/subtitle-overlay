@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Vei primi o notificare.",
   "Could not listen to this tab.": "Nu s-a putut asculta această filă.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Pornește videoclipul: subtitrările se creează cât rulează până la final.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Pe pauză. Apasă Redare când vrei: transcrierea continuă de aici, iar subtitrările făcute până acum rămân. Doar lasă această filă deschisă.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Site-ul a trecut la alt videoclip, așa că s-a oprit. Subtitrările făcute până acum merg în coada de traducere.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Transcriere în fundal: {time} · {n} rând","few":"Transcriere în fundal: {time} · {n} rânduri","other":"Transcriere în fundal: {time} · {n} de rânduri"},
   "Translating the lines so far: {lang}": "Traduc rândurile de până acum: {lang}",

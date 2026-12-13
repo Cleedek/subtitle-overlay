@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Dobit ćeš obavijest.",
   "Could not listen to this tab.": "Nije moguće slušati ovu karticu.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Pokreni videozapis: titlovi nastaju dok se reproducira do kraja.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Pauzirano. Pritisni Reproduciraj kad želiš: prijepis se nastavlja odavde, a dosad napravljeni titlovi ostaju. Samo ostavi ovu karticu otvorenom.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Stranica je prešla na drugi videozapis, pa je zaustavljeno. Dosad napravljeni titlovi idu u red prijevoda.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Transkripcija u pozadini: {time} · {n} redak","few":"Transkripcija u pozadini: {time} · {n} retka","other":"Transkripcija u pozadini: {time} · {n} redaka"},
   "Translating the lines so far: {lang}": "Prevodim dosadašnje retke: {lang}",

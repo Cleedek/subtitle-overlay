@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Gausi pranešimą.",
   "Could not listen to this tab.": "Nepavyko klausytis šio skirtuko.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Paspausk Groti vaizdo įraše: subtitrai kuriami, kol jis groja iki galo.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Pristabdyta. Spausk Groti, kada nori: transkribavimas tęsiasi nuo čia, o iki šiol sukurti subtitrai išlieka. Tik palik šį skirtuką atidarytą.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Svetainė perėjo prie kito vaizdo įrašo, todėl darbas sustabdytas. Iki šiol sukurti subtitrai keliauja į vertimų eilę.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Užrašau fone: {time} · {n} eilutė","few":"Užrašau fone: {time} · {n} eilutės","many":"Užrašau fone: {time} · {n} eilutės","other":"Užrašau fone: {time} · {n} eilučių"},
   "Translating the lines so far: {lang}": "Verčiu iki šiol užrašytas eilutes: {lang}",

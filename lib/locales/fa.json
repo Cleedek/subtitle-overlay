@@ -663,6 +663,7 @@
   "You’ll get a notification.": "یک اعلان دریافت خواهید کرد.",
   "Could not listen to this tab.": "گوش دادن به این زبانه ممکن نشد.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "ویدیو را پخش کنید: زیرنویس در حین پخش تا پایان ساخته می‌شود.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "متوقف شد. هر وقت خواستی پخش را بزن: رونویسی از همین‌جا ادامه می‌یابد و زیرنویس‌های ساخته‌شده تا اینجا حفظ می‌شوند. فقط این زبانه را باز نگه دار.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "سایت به ویدیوی دیگری رفت، پس متوقف شد. زیرنویس‌های ساخته‌شده تا اینجا به صف ترجمه می‌روند.",
   "Transcribing in the background: {time} · {n} lines": {"one":"رونویسی در پس‌زمینه: {time} · {n} سطر","other":"رونویسی در پس‌زمینه: {time} · {n} سطر"},
   "Translating the lines so far: {lang}": "در حال ترجمهٔ سطرهای تا اینجا: {lang}",

@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Dobil boš obvestilo.",
   "Could not listen to this tab.": "Tega zavihka ni bilo mogoče poslušati.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Pritisni Predvajaj na videu: podnapisi nastajajo, medtem ko se predvaja do konca.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Začasno ustavljeno. Pritisni Predvajaj, ko želiš: prepis se nadaljuje od tu, dozdaj narejeni podnapisi pa ostanejo. Le pusti ta zavihek odprt.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Spletno mesto je preklopilo na drug video, zato je bilo ustavljeno. Do zdaj narejeni podnapisi gredo v čakalno vrsto prevodov.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Prepisujem v ozadju: {time} · {n} vrstica","two":"Prepisujem v ozadju: {time} · {n} vrstici","few":"Prepisujem v ozadju: {time} · {n} vrstice","other":"Prepisujem v ozadju: {time} · {n} vrstic"},
   "Translating the lines so far: {lang}": "Prevajam dosedanje vrstice: {lang}",

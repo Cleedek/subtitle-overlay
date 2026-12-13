@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Dostaneš oznámení.",
   "Could not listen to this tab.": "Tuhle záložku se nepodařilo poslouchat.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Spusť video: titulky vznikají, zatímco hraje až do konce.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Pozastaveno. Až budeš chtít, pusť video: přepis pokračuje odsud a dosud vytvořené titulky zůstanou. Jen nech tuhle záložku otevřenou.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Stránka přešla na jiné video, proto se přepis zastavil. Dosud hotové titulky jdou do fronty překladů.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Přepisuju na pozadí: {time} · {n} řádek","few":"Přepisuju na pozadí: {time} · {n} řádky","many":"Přepisuju na pozadí: {time} · {n} řádku","other":"Přepisuju na pozadí: {time} · {n} řádků"},
   "Translating the lines so far: {lang}": "Překládám dosavadní řádky: {lang}",

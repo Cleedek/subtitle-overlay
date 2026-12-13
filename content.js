@@ -1455,7 +1455,9 @@
   // Where the video was at each moment (every 250 ms while listening): a line
   // arrives seconds after it was said, and goes where it was said, also after
   // a pause or a jump in between.
-  let liveTimes = [], liveTimer = 0, livePausedAt = 0, livePauseSent = false, liveShownAt = 0;
+  // livePlayed: it has played since the run began (a pause then is yours, not
+  // the browser refusing to start it); livePauseShown: the pause was told.
+  let liveTimes = [], liveTimer = 0, livePausedAt = 0, livePauseSent = false, liveShownAt = 0, livePlayed = false, livePauseShown = false, liveAliveAt = 0;
   const clock = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(s / 3600); const m = Math.floor(s / 60) % 60;
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
   function liveBegin(mode) {
@@ -1497,6 +1499,7 @@
         else v.addEventListener('playing', toStart, { once: true });
       }
       v.addEventListener('ended', liveEnded);
+      v.addEventListener('playing', livePlaying);
       // The browser may refuse to start it without a click on the page (or the
       // site's player stops it): then it says so, and listening goes on as soon
       // as you press Play yourself.
@@ -1510,7 +1513,9 @@
     liveTimes = [];
     livePausedAt = 0;
     livePauseSent = false;
-    liveShownAt = Date.now();
+    livePlayed = !v.paused && !v.ended; // already playing when it began: no 'playing' event comes
+    livePauseShown = false;
+    liveShownAt = liveAliveAt = Date.now();
     clearInterval(liveTimer);
     const note = () => {
       if (!video) return;
@@ -1529,18 +1534,32 @@
         return;
       }
       if (liveSwitchAt) return;
-      // Stopped for a minute (not at the end): say so, once per stop.
-      if (video.paused && !video.ended) {
+      // A sign of life for the extension's background, paused or not: Chrome
+      // puts it to sleep after half a minute without one (no sound, no lines).
+      if (Date.now() - liveAliveAt > 20000) { liveAliveAt = Date.now(); send({ type: 'live-alive' }); }
+      const paused = video.paused && !video.ended;
+      // Paused by you (or the site) after it played: nothing is lost, Play goes
+      // on from there. Said a moment after the pause (not for a quick one), then
+      // every 20 s with the rest below. Stopped for a minute: a notification too, once per stop.
+      const pauseText = t('Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.');
+      const pauseNote = () => notice(pauseText, 15000);
+      if (paused) {
         if (!livePausedAt) livePausedAt = Date.now();
+        if (livePlayed && !livePauseShown && Date.now() - livePausedAt > 1500) { livePauseShown = true; liveShownAt = Date.now(); pauseNote(); }
         if (!livePauseSent && Date.now() - livePausedAt > 60000) {
           livePauseSent = true;
           send({ type: 'live-paused', time: clock(video.currentTime * 1000) });
         }
-      } else { livePausedAt = 0; livePauseSent = false; }
+      } else {
+        // Playing again: the pause message goes at once (it would stay up 15 s).
+        if (livePauseShown && toastEl && toastEl.textContent === pauseText) { clearTimeout(toastTimer); toastEl.classList.remove('on'); }
+        livePausedAt = 0; livePauseSent = livePauseShown = false;
+      }
       if (Date.now() - liveShownAt > 20000) {
         liveShownAt = Date.now();
         const total = Number.isFinite(video.duration) ? ' / ' + clock(video.duration * 1000) : '';
-        if (video.paused && !video.ended) notice(t('Press Play on the video: the subtitles are made while it plays to the end.'), 15000);
+        if (paused && livePlayed) pauseNote();
+        else if (paused) notice(t('Press Play on the video: the subtitles are made while it plays to the end.'), 15000);
         else notice(t('Transcribing in the background: {time} · {n} lines', { time: clock(video.currentTime * 1000) + total, n: liveCues.length }), 6000);
       }
     };
@@ -1559,6 +1578,9 @@
     };
     stop();
   }
+  // From the video itself, not the 250 ms check: in a background tab Chrome
+  // runs that check only once a second, and a short play could slip by it.
+  function livePlaying() { livePlayed = true; }
   function liveEnded() {
     if (liveOn && liveMode === 'transcribe') { send({ type: 'live-finish' }); holdStill(); }
   }
@@ -1566,7 +1588,7 @@
     liveOn = false;
     clearInterval(liveTimer);
     liveTimer = 0;
-    if (video) video.removeEventListener('ended', liveEnded);
+    if (video) { video.removeEventListener('ended', liveEnded); video.removeEventListener('playing', livePlaying); }
   }
   // The video's time (ms) at a moment of this computer's clock.
   function videoTimeAt(at) {

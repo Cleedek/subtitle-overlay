@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Rebràs una notificació.",
   "Could not listen to this tab.": "No s'ha pogut escoltar aquesta pestanya.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Prem Reprodueix al vídeo: els subtítols es creen mentre es reprodueix fins al final.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "En pausa. Prem Reprodueix quan vulguis: la transcripció continua des d'aquí i els subtítols fets fins ara es conserven. Només deixa aquesta pestanya oberta.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "El lloc ha passat a un altre vídeo, així que s'ha aturat. Els subtítols fets fins ara van a la cua de traduccions.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Transcrivint en segon pla: {time} · {n} línia","other":"Transcrivint en segon pla: {time} · {n} línies"},
   "Translating the lines so far: {lang}": "Traduint les línies fetes fins ara: {lang}",

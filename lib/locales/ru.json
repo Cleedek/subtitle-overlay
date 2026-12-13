@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Ты получишь уведомление.",
   "Could not listen to this tab.": "Не удалось слушать эту вкладку.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Включи видео: субтитры создаются, пока оно играет до конца.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "На паузе. Включи видео, когда захочешь: расшифровка продолжится с этого места, а уже готовые субтитры сохранятся. Только не закрывай эту вкладку.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Сайт перешёл к другому видео, поэтому запись остановлена. Уже созданные субтитры идут в очередь переводов.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Расшифровка в фоне: {time} · {n} строка","few":"Расшифровка в фоне: {time} · {n} строки","many":"Расшифровка в фоне: {time} · {n} строк","other":"Расшифровка в фоне: {time} · {n} строки"},
   "Translating the lines so far: {lang}": "Перевожу готовые строки: {lang}",

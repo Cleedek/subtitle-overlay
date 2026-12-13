@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Riceverai una notifica.",
   "Could not listen to this tab.": "Impossibile ascoltare questa scheda.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Avvia il video: i sottotitoli vengono creati mentre viene riprodotto fino alla fine.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "In pausa. Premi Riproduci quando vuoi: la trascrizione riprende da qui e i sottotitoli fatti finora restano. Lascia solo aperta questa scheda.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Il sito è passato a un altro video, quindi è stato interrotto. I sottotitoli creati finora vanno nella coda di traduzione.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Trascrizione in background: {time} · {n} riga","many":"Trascrizione in background: {time} · {n} righe","other":"Trascrizione in background: {time} · {n} righe"},
   "Translating the lines so far: {lang}": "Traduzione delle righe finora: {lang}",

@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Je krijgt een melding.",
   "Could not listen to this tab.": "Kon niet naar dit tabblad luisteren.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Start de video: de ondertitels ontstaan terwijl hij tot het einde speelt.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Gepauzeerd. Druk op Afspelen wanneer je wilt: het uitschrijven gaat hier verder en de ondertitels tot nu toe blijven bewaard. Laat dit tabblad gewoon open.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "De site ging naar een andere video, dus het is gestopt. De ondertitels tot nu toe gaan naar de vertaalwachtrij.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Transcriberen op de achtergrond: {time} · {n} regel","other":"Transcriberen op de achtergrond: {time} · {n} regels"},
   "Translating the lines so far: {lang}": "Regels tot nu toe vertalen: {lang}",

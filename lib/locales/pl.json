@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Dostaniesz powiadomienie.",
   "Could not listen to this tab.": "Nie udało się słuchać tej karty.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Włącz film: napisy powstają, gdy odtwarza się do końca.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Wstrzymano. Naciśnij Odtwórz, kiedy chcesz: transkrypcja ruszy stąd dalej, a dotychczasowe napisy zostaną. Tylko zostaw tę kartę otwartą.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Strona przeszła do innego filmu, więc zatrzymano. Dotychczasowe napisy trafiają do kolejki tłumaczeń.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Transkrypcja w tle: {time} · {n} wiersz","few":"Transkrypcja w tle: {time} · {n} wiersze","many":"Transkrypcja w tle: {time} · {n} wierszy","other":"Transkrypcja w tle: {time} · {n} wiersza"},
   "Translating the lines so far: {lang}": "Tłumaczę dotychczasowe wiersze: {lang}",

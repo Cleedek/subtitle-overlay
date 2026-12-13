@@ -663,6 +663,7 @@
   "You’ll get a notification.": "Értesítést kapsz.",
   "Could not listen to this tab.": "Nem sikerült figyelni ezt a lapot.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "Indítsd el a videót: a felirat a végéig tartó lejátszás közben készül.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Szüneteltetve. Indítsd el, amikor szeretnéd: az átirat innen folytatódik, és az eddig elkészült felirat megmarad. Csak hagyd nyitva ezt a lapot.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Az oldal másik videóra váltott, ezért leállt. Az eddig elkészült felirat a fordítási várólistára kerül.",
   "Transcribing in the background: {time} · {n} lines": {"one":"Átírás a háttérben: {time} · {n} sor","other":"Átírás a háttérben: {time} · {n} sor"},
   "Translating the lines so far: {lang}": "Az eddigi sorok fordítása: {lang}",

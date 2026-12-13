@@ -663,6 +663,7 @@
   "You’ll get a notification.": "आपको एक सूचना मिलेगी।",
   "Could not listen to this tab.": "इस टैब को सुना नहीं जा सका।",
   "Press Play on the video: the subtitles are made while it plays to the end.": "वीडियो चलाएँ: सबटाइटल तब बनते हैं जब यह अंत तक चलता है।",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "रुका हुआ है। जब चाहें प्ले दबाएँ: ट्रांसक्रिप्शन यहीं से जारी रहेगा, और अब तक बने सबटाइटल बने रहेंगे। बस यह टैब खुला रखें।",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "साइट दूसरे वीडियो पर चली गई, इसलिए रोक दिया गया। अब तक बने सबटाइटल अनुवाद कतार में जाते हैं।",
   "Transcribing in the background: {time} · {n} lines": {"one":"बैकग्राउंड में लिखा जा रहा है: {time} · {n} पंक्ति","other":"बैकग्राउंड में लिखा जा रहा है: {time} · {n} पंक्तियाँ"},
   "Translating the lines so far: {lang}": "अब तक की पंक्तियों का अनुवाद: {lang}",

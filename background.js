@@ -1610,18 +1610,27 @@ async function liveStop(error) {
 // What Whisper heard in one piece of sound: parts [{ text, from, to }] (ms
 // from saidAt, by Whisper's own timestamps). Live: translated side by side
 // with the next pieces. Sent on in the order they were said.
-async function liveHeard(msg) {
-  if (!live) {
-    // This worker restarted while listening: carry on from here.
+// This worker may have been put to sleep while listening (a long pause: no
+// sound, no messages): the run comes back from session storage, with the
+// language Whisper heard, and carries on from here.
+let liveWaking = null;
+async function liveBack(tabId) {
+  if (live) return live.tabId === tabId ? live : null;
+  if (!liveWaking) liveWaking = (async () => {
     const s = await chrome.storage.session.get('live').catch(() => ({}));
-    if (!s.live || s.live.tabId !== msg.tabId) return;
+    if (!s.live || live) return;
     const mode = s.live.mode || 'live';
     const { cfg, to } = mode === 'live' ? await liveTranslator().catch(() => ({})) : { cfg: null, to: (await SubSettings.loadTranslation()).translateTo };
-    if (!to) return liveStop();
-    if (!live) live = Object.assign(liveRun(msg.tabId, mode, cfg, to), { page: s.live.page, title: s.live.title });
-  }
-  const run = live;
-  if (run.tabId !== msg.tabId) return;
+    if (!to) { await liveStop(); return; }
+    if (!live) live = Object.assign(liveRun(s.live.tabId, mode, cfg, to), { page: s.live.page, title: s.live.title, lang: s.live.lang || '' });
+  })().finally(() => { liveWaking = null; });
+  await liveWaking;
+  return live && live.tabId === tabId ? live : null;
+}
+
+async function liveHeard(msg) {
+  const run = await liveBack(msg.tabId);
+  if (!run) return;
   const index = run.arrived++;
   let parts = (msg.parts && msg.parts.length) ? msg.parts : (msg.text ? [{ text: msg.text, from: 0, to: msg.ms }] : []);
   if (parts.length && run.mode === 'live') {
@@ -1766,7 +1775,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 
     case 'live-stop':
       // Transcribing: Stop sends what is written down so far to the queue.
-      (live && live.mode === 'transcribe' && live.tabId === tabId ? liveFinish(tabId) : liveStop()).then(() => reply({ ok: true }));
+      liveBack(tabId).then((run) => (run && run.mode === 'transcribe' ? liveFinish(tabId) : liveStop())).then(() => reply({ ok: true }));
       return true;
 
     case 'live-retranslate':
@@ -1777,19 +1786,27 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 
     case 'live-finish':
       // The video ended (content.js).
-      liveFinish(tabId);
+      liveBack(tabId).then(() => liveFinish(tabId));
+      return;
+
+    case 'live-alive':
+      // Transcribing, also while paused (content.js, every 20 s): each message
+      // keeps this worker awake, so nothing has to be woken up when Play is pressed.
+      liveBack(tabId);
       return;
 
     case 'live-paused':
       // Transcribing, and the video stopped playing for a while (content.js).
-      if (live && live.tabId === tabId) notify('live-paused:' + tabId, tr('Transcribing waits'), tr('The video stopped playing at {time}. Transcription continues when it plays again.', { time: msg.time }));
+      liveBack(tabId).then((run) => run && notify('live-paused:' + tabId, tr('Transcribing waits'), tr('The video stopped playing at {time}. Transcription continues when it plays again.', { time: msg.time })));
       return;
 
     case 'live-state':
       chrome.storage.session.get(['live', 'liveError']).then((s) => {
         const err = s.liveError && s.liveError.tabId === msg.tabId ? s.liveError.error : '';
         if (err) chrome.storage.session.remove('liveError');
-        reply({ on: !!(live && live.tabId === msg.tabId), mode: live && live.tabId === msg.tabId ? live.mode : '', error: err });
+        // From storage too: this worker may have slept through a long pause.
+        const run = live || s.live;
+        reply({ on: !!(run && run.tabId === msg.tabId), mode: run && run.tabId === msg.tabId ? run.mode : '', error: err });
       });
       return true;
 
@@ -1799,10 +1816,15 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 
     case 'live-progress':
       // Whisper's first download, then "ready": shown over the video.
-      if (live && live.tabId === msg.tabId) {
-        if (msg.language) live.lang = msg.language;
+      liveBack(msg.tabId).then((run) => {
+        if (!run) return;
+        if (msg.language && run.lang !== msg.language) {
+          run.lang = msg.language;
+          // Kept for a worker that wakes up again later (liveBack): the file is named for it.
+          chrome.storage.session.get('live').then((s) => s.live && s.live.tabId === msg.tabId && chrome.storage.session.set({ live: Object.assign(s.live, { lang: msg.language }) })).catch(() => {});
+        }
         chrome.tabs.sendMessage(msg.tabId, Object.assign({}, msg, { type: 'live-progress' })).catch(() => {});
-      }
+      });
       return;
 
     case 'live-failed':

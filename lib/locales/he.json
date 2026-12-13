@@ -663,6 +663,7 @@
   "You’ll get a notification.": "תקבלו התראה.",
   "Could not listen to this tab.": "לא ניתן היה להאזין לכרטיסייה הזו.",
   "Press Play on the video: the subtitles are made while it plays to the end.": "לחצו על ניגון בסרטון: הכתוביות נוצרות בזמן שהוא מתנגן עד הסוף.",
+  "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "מושהה. לחץ על הפעלה מתי שתרצה: התמלול ממשיך מכאן, והכתוביות שנוצרו עד עכשיו נשמרות. רק השאר את הכרטיסייה הזו פתוחה.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "האתר עבר לסרטון אחר, ולכן התהליך נעצר. הכתוביות שנוצרו עד עכשיו עוברות לתור התרגום.",
   "Transcribing in the background: {time} · {n} lines": {"one":"מתמלל ברקע: {time} · {n} שורה","two":"מתמלל ברקע: {time} · {n} שורות","other":"מתמלל ברקע: {time} · {n} שורות"},
   "Translating the lines so far: {lang}": "מתרגם את השורות עד עכשיו: {lang}",
