@@ -2,6 +2,25 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro 1.4.0 (příprava 14. 12. 2026)
+
+**Co je nového proti 1.3.2:**
+- Oprava řádku ručně nad videem: při pauze má každý přeložený řádek tlačítko **Opravit** (be74992). Texty byly jen v EN + CS, teď ve všech 42 jazycích.
+- Popup: když se po 10 s přehrávání nenajdou titulky, karta nejdřív poradí CC v přehrávači, pak nabídne titulky ze zvuku, s rozbalovacím "Jak to funguje" (6f10049).
+- Pauza při tvorbě titulků ze zvuku je bezpečná a nad videem to stojí (96de78c). Pauza ve frontě zastaví i opravu přepisu hned.
+- Lokální AI opravuje překlad Googlu místo překladu od nuly (012950e); bez vymyšlených jmen mluvčích (2d84bfb).
+- Gemma 4 E2B jako Nejmenší pro vi, ar, es, it, pt, id, ms, fa (b2ba19c).
+- Nápověda nad videem: pár otázek před nahlášením (df9deac).
+- Karta Co je nového 1.4.0: 4 body pro všechny + Gemma bod jen pro 8 jazyků + "drobná vylepšení", ve všech 42 jazycích.
+
+**Co se nemění:** oprávnění (manifest má jen novou verzi), popisy, screenshoty, videa, Privacy practices v Dashboardu (nic nového se neposílá jinam).
+
+**Zásady ochrany soukromí** (store/privacy-policy.html, datum 14. 12.): přibyly weby, kde jsi zavřel kartu "Zatím žádné titulky", ručně opravené řádky (uložené v prohlížeči) a věta, že oprava ve sdílených titulcích se při zapnutém sdílení nahraje znovu. Na cleedek.com je potřeba nasadit taky.
+
+**Nahrání:** Dashboard, **Package > Upload new package**, soubor `dist/subtitle-overlay-1.4.0.zip` (stejných 147 souborů jako 1.3.2), pak **Submit for review** (Filip).
+
+**Neověřeno:** Opravit na Netflixu, karta bez titulků v Arcu na skutečném webu. Překlady nových textů psal Claude, rodilí mluvčí nekontrolovali.
+
 ## Postup pro 1.3.2 (příprava 10. 12. 2026)
 
 **Proč:** 1.3.1 je v obchodě od 9. 12. (balíček `dist/subtitle-overlay-1.3.1.zip`). 10. 12. přišlo varování **Blue Argon** (lhůta 30 dní): "remotely hosted code" v `lib/vendor/transformers/transformers.min.js`, záložní adresa na cdn.jsdelivr.net pro ONNX Runtime, kterou rozšíření nikdy nepoužilo (offscreen.js nastavuje vlastní cestu). Opraveno: záložní adresa míří do složky knihovny v balíčku (`new URL("./", import.meta.url)`).
