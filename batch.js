@@ -997,13 +997,15 @@
     const eta = SubSettings.etaText(prog, t);
     if (eta) {
       const last = labels[labels.length - 1];
+      // Translation not started yet: "Translation starts in about 5 min · About 14 min left"
+      // already says what comes, so it takes the place of "Translating", up top like the other labels.
+      const waiting = prog.startsIn != null && last.classList.contains('next');
       const name = el('span', '', last.textContent);
       last.textContent = '';
-      // A long one ("Translation starts in about 12 min · About 25 min left")
-      // breaks between its parts, never inside one, and stays in the card.
-      const etaEl = el('span', 'step-eta');
+      // A long one breaks between its parts, never inside one, and stays in the card.
+      const etaEl = el('span', 'step-eta' + (waiting ? ' alone' : ''));
       eta.split(' · ').forEach((piece, i) => { if (i) etaEl.append(' · '); etaEl.append(el('span', '', piece)); });
-      last.append(name, etaEl);
+      last.append(...(waiting ? [] : [name]), etaEl);
     }
     box.append(...bars, ...labels);
     return box;

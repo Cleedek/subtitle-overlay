@@ -188,3 +188,4 @@ a.job-name:hover { text-decoration: underline; }
 .step-label:last-child { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
 .step-eta { margin-left: auto; min-width: 0; color: var(--muted); text-align: right; }
 .step-eta > span { white-space: nowrap; }
+.step-eta.alone { margin-left: 0; text-align: left; }
