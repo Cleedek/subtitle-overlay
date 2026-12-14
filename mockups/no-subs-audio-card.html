@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No subtitles: offer "Make subtitles from the audio" at the top</title>
+<!-- The popup's own stylesheet, so the versions look like the real thing. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  body { width: auto; padding: 24px; }
+  .intro { max-width: 1200px; margin: 0 0 20px; }
+  .intro h1 { margin: 0 0 6px; font-size: 18px; }
+  .intro p { margin: 0 0 4px; color: var(--muted); }
+  .row3 { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .col { width: 380px; }
+  .col > h2 { margin: 0 0 4px; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .col > p.why { margin: 0 0 10px; color: var(--muted); font-size: 12px; min-height: 52px; }
+  .pop { width: 380px; box-sizing: border-box; padding: 16px 16px 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; height: 560px; position: relative; }
+  .pop::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .pop .tabbar { position: static; }
+  .fake-select { min-width: 150px; text-align: start; }
+
+  /* ----- A: one quiet row ----- */
+  .nosubs-row { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 8px 8px 8px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .nosubs-row .txt { flex: 1; min-width: 0; font-size: 12.5px; color: var(--muted); }
+  .nosubs-row .txt b { display: block; color: var(--text); font-weight: 600; }
+  .nosubs-row button { flex: none; display: flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 12.5px; }
+
+  /* ----- B: a card that explains ----- */
+  .nosubs-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 0 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .nosubs-card > strong { font-size: 13.5px; font-weight: 650; padding-inline-end: 22px; }
+  .nosubs-card > p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .nosubs-card .transcribe-btn { margin-top: 2px; }
+  .nosubs-card .small-link { font-size: 11.5px; color: var(--faint); }
+  .nosubs-card .small-link a { color: var(--link); text-decoration: none; }
+
+  /* ----- C: two ways, in the "How to start" card's style ----- */
+  .ways { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; }
+  .ways li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: start; }
+  .ways .dot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; background: var(--accent-tint); color: var(--accent-text); }
+  .ways b { display: block; font-weight: 600; }
+  .ways small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .ways .transcribe-btn { margin-top: 8px; width: 100%; }
+  .or { display: flex; align-items: center; gap: 8px; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>No subtitles on this video: three ways to offer "Make subtitles from the audio"</h1>
+  <p>Shown only when a video has played for a while and no subtitles were found. On videos with subtitles the popup stays as it is now.</p>
+  <p>The full button and its settings stay at the bottom of the Subtitles tab in all three.</p>
+</div>
+
+<div class="row3">
+
+  <!-- ===================== A ===================== -->
+  <div class="col">
+    <h2>A · One quiet row</h2>
+    <p class="why">Smallest. One line under the site switch, a small button on the right. Easy to ignore when you don't need it.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span id="siteName">iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-row">
+        <span class="txt"><b>No subtitles found</b>Make them from what is said.</span>
+        <button class="primary">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          From the audio
+        </button>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+      <section><h2>Translation</h2>
+        <div class="settings"><div class="setting first"><div class="setting-head"><span class="setting-label">Translate to</span><button class="fake-select">🇻🇳 Vietnamese</button></div></div>
+        <div class="setting"><div class="setting-head"><span class="setting-label">Translate automatically</span><label class="toggle"><input type="checkbox" checked><span></span></label></div></div></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== B ===================== -->
+  <div class="col">
+    <h2>B · A card that explains</h2>
+    <p class="why">Says what will happen before you click: it runs on your computer, plays the video to the end, and goes to the queue. Has a close cross for this site.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span id="siteName">iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-card">
+        <strong>This video has no subtitles</strong>
+        <button class="news-close" title="Not on this site" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p>They can be written down from the sound, on this computer, and then translated. The video plays to the end in this tab; you can use other tabs meanwhile.</p>
+        <button class="wide transcribe-btn primary">
+          <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Make subtitles from the audio</span>
+          <span class="beta-chip">Beta</span>
+        </button>
+        <span class="small-link">Some sites send subtitles only after you turn them on in the player.</span>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+      <section><h2>Translation</h2>
+        <div class="settings"><div class="setting first"><div class="setting-head"><span class="setting-label">Translate to</span><button class="fake-select">🇻🇳 Vietnamese</button></div></div></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== C ===================== -->
+  <div class="col">
+    <h2>C · Two ways, try the player first</h2>
+    <p class="why">Like the "How to start" card. First: turn on the site's own subtitles (often they're there, just not sent yet). Second: make them from the audio.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span id="siteName">iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="guide-card">
+        <strong>No subtitles found yet</strong>
+        <button class="news-close" title="Close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <ul class="ways">
+          <li><span class="dot"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 8h2M9 8h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <div><b>Turn on subtitles in the player</b><small>The CC button. Some sites send them only then.</small></div></li>
+        </ul>
+        <div class="or">or</div>
+        <ul class="ways">
+          <li><span class="dot"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <div><b>Make them from the audio</b><small>Written down on this computer while the video plays to the end.</small>
+              <button class="transcribe-btn">
+                <span>Start</span>
+                <span class="beta-chip">Beta</span>
+              </button>
+            </div></li>
+        </ul>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+      <section><h2>Translation</h2></section>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

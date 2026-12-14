@@ -5084,6 +5084,13 @@
 
   // ---------- popup / background messages ----------
 
+  // Seconds of this video watched so far (the popup offers subtitles from the
+  // audio only once a video has played a while and none were found).
+  function playedFor(v) {
+    let sec = 0;
+    try { for (let i = 0; i < v.played.length; i++) sec += v.played.end(i) - v.played.start(i); } catch (e) { /* none */ }
+    return Math.round(sec);
+  }
   function videoList() {
     const current = video && cues.length ? video : pickVideo();
     return findVideos().map((v, index) => {
@@ -5095,7 +5102,7 @@
       })).filter((t) => t.count > 0);
       return {
         index, width: Math.round(r.width), height: Math.round(r.height), visible: area(v) > 0,
-        playing: isPlaying(v), current: v === current, tracks,
+        playing: isPlaying(v), current: v === current, tracks, played: playedFor(v),
       };
     }).filter((x) => x.visible || x.tracks.length);
   }

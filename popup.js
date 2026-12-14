@@ -1351,6 +1351,10 @@
     $('liveMsg').textContent = msg;
     $('liveMsg').classList.toggle('error', !!error);
     $('liveMsg').hidden = !msg;
+    // Started (or failed) from the card at the top: it goes, and what happened is shown.
+    const fromCard = !$('noSubsCard').hidden;
+    renderGuide();
+    if (fromCard && msg) requestAnimationFrame(() => $('liveMsg').scrollIntoView({ block: 'center' }));
   }
   chrome.runtime.sendMessage({ type: 'live-state', tabId: tab.id }).then((s) => {
     transcribing = !!(s && s.on);
@@ -1570,6 +1574,7 @@
 
   function renderGuide() {
     const card = $('startGuide');
+    if (renderNoSubs()) { card.hidden = true; return; }
     if (!guide || guide.done || guide.videos > 0 || frames === null || (!$('siteRow').hidden && !$('siteOn').checked)) { card.hidden = true; return; }
     const vids = allVideos().filter((v) => v.visible);
     const lf = loadedFrame();
@@ -1606,6 +1611,54 @@
     card.hidden = false;
     if (done) endGuide(); // shown done this once
   }
+
+  // ---------- No subtitles found yet ----------
+
+  // A video played for a while and no subtitles came: first the player's CC
+  // button (some sites send subtitles only then), else make them from the audio.
+  // Not on YouTube (it nearly always has captions, sent only after CC) and not
+  // while transcribing. The cross hides it on this site for good.
+  const NO_SUBS_AFTER = 10; // seconds played
+  var noSubsHidden = null; // sites where the cross was pressed (var: renderGuide may run first)
+  chrome.storage.local.get('noSubsHidden').then(({ noSubsHidden: list }) => { noSubsHidden = Array.isArray(list) ? list : []; renderGuide(); }, () => {});
+  function renderNoSubs() {
+    const card = $('noSubsCard');
+    const vids = allVideos().filter((v) => v.visible);
+    const host = tab.url ? new URL(tab.url).hostname.replace(/^www\./, '') : '';
+    let show = false;
+    // Called early, the state further down may not exist yet: then not now, the next render decides.
+    try { show = !!(noSubsHidden && frames && vids.length && host && !/(^|\.)(youtube\.com|youtu\.be)$/.test(host)
+      && !noSubsHidden.includes(host) && ($('siteRow').hidden || $('siteOn').checked) && !transcribing
+      && vids.some((v) => v.played >= NO_SUBS_AFTER) && !loadedFrame() && !capturedItems.length && !vids.some((v) => v.tracks && v.tracks.length)); } catch (e) { show = false; }
+    if (show && !$('noSubsCc').childNodes.length) {
+      // "Turn on subtitles with [CC] in the player…": the key is drawn where {cc} stands.
+      const [before, after = ''] = t('Turn on subtitles with {cc} in the player. Some sites send them only then.').split('{cc}');
+      const key = document.createElement('span');
+      key.className = 'cc-key';
+      key.textContent = 'CC';
+      $('noSubsCc').replaceChildren(before, key, after);
+    }
+    card.hidden = !show;
+    return show;
+  }
+  $('noSubsClose').addEventListener('click', () => {
+    const host = new URL(tab.url).hostname.replace(/^www\./, '');
+    noSubsHidden = [host, ...(noSubsHidden || []).filter((h) => h !== host)].slice(0, 100);
+    chrome.storage.local.set({ noSubsHidden }).catch(() => {});
+    $('noSubsCard').hidden = true;
+  });
+  // "How it works": the parts that depend on this computer, filled when it opens.
+  $('noSubsHow').addEventListener('toggle', async () => {
+    if (!$('noSubsHow').open) return;
+    $('noSubsLocal').hidden = prefs.translator !== 'local';
+    const model = SubSettings.AUDIO_MODELS[prefs.audioModel] || SubSettings.AUDIO_MODELS[SubSettings.TRANSLATION.audioModel];
+    const res = await chrome.runtime.sendMessage({ type: 'speech-model' }).catch(() => null);
+    const have = !!(res && res.ok && res.bytes);
+    $('noSubsDlHead').textContent = have ? t('No download needed.') : t('A download the first time.');
+    $('noSubsDl').textContent = have ? t('The speech model is already on this computer.') : t('The speech model takes about {size}, once.', { size: model.size.replace(' ', '\u00a0') }); // "1.6 GB" never split over two lines
+  });
+  // The same start as the button under "Your own subtitles" (still this click, so Chrome allows it).
+  $('noSubsStart').addEventListener('click', () => $('transcribeBtn').click());
 
   function renderCaptured() {
     renderGuide();

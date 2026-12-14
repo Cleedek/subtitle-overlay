@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No subtitles card (B2): three ways to add "How it works"</title>
+<!-- The popup's own stylesheet, so the versions look like the real thing. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  body { width: auto; padding: 24px; }
+  .intro { max-width: 1200px; margin: 0 0 20px; }
+  .intro h1 { margin: 0 0 6px; font-size: 18px; }
+  .intro p { margin: 0 0 4px; color: var(--muted); }
+  .row3 { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .col { width: 380px; }
+  .col > h2 { margin: 0 0 4px; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .col > p.why { margin: 0 0 10px; color: var(--muted); font-size: 12px; min-height: 68px; }
+  .pop { width: 380px; box-sizing: border-box; padding: 16px 16px 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; height: 760px; position: relative; }
+  .pop::after { content: ""; position: absolute; inset: auto 0 0 0; height: 50px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .pop .tabbar { position: static; }
+  .state { margin: 6px 0 0; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* The B2 card, as built in popup.css */
+  .nosubs-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 0 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .nosubs-card > strong { font-size: 13.5px; font-weight: 650; padding-inline-end: 22px; }
+  .nosubs-card p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .nosubs-card .nosubs-lead { font-size: 13px; color: var(--text); }
+  .nosubs-still { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .nosubs-still::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .cc-key { display: inline-grid; place-items: center; height: 11px; padding: 0 2.5px; margin: 0 1px; border: 1.3px solid currentColor; border-radius: 2.5px; font-size: 7.5px; font-weight: 800; letter-spacing: .03em; line-height: 1; vertical-align: middle; position: relative; top: -1px; }
+
+  /* Shared: the facts, each with a small icon */
+  .facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .facts li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; }
+  .facts svg { margin-top: 1px; color: var(--faint); }
+  .facts b { color: var(--text); font-weight: 600; }
+
+  /* 1: a fold under the button, like "Subtitles from audio" */
+  .how > summary { font-size: 12.5px; }
+  .how .body { padding: 2px 12px 12px; }
+
+  /* 2: a one-line summary that opens */
+  .glance { border: 0; }
+  .glance > summary { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; padding: 2px 0; font-size: 11.5px; color: var(--faint); cursor: pointer; }
+  .glance > summary::-webkit-details-marker { display: none; }
+  .glance > summary span { display: inline-flex; align-items: center; gap: 4px; }
+  .glance > summary .more { color: var(--link); }
+  .glance .facts { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+  /* 3: steps, then what to expect */
+  .how-link { margin-inline-start: auto; color: var(--link); font-size: 11px; text-transform: none; letter-spacing: 0; background: none; border: 0; padding: 0; cursor: pointer; }
+  .nosubs-still.with-link::after { order: 1; }
+  .nosubs-still.with-link .how-link { order: 2; }
+  .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 2px 0 4px; }
+  .steps3 div { padding: 8px 6px; border-radius: 8px; background: var(--bg); text-align: center; font-size: 11px; line-height: 1.35; color: var(--muted); }
+  .steps3 b { display: block; margin-bottom: 2px; font-size: 11.5px; color: var(--text); font-weight: 600; }
+  .expect { font-size: 10.5px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>"How it works" in the no-subtitles card: three options</h1>
+  <p>The same three facts in each: it slows the computer while it works (most with the local AI), it downloads a speech model once (about 1.6 GB, more with the local AI), and it makes mistakes.</p>
+  <p>Each version is shown opened. Closed, it is one line.</p>
+</div>
+
+<div class="row3">
+
+  <!-- ===================== 1 ===================== -->
+  <div class="col">
+    <h2>1 · A fold under the button</h2>
+    <p class="why">A "How it works" row under the button, the same fold as "Subtitles from audio" lower down. Closed, it's one quiet line; open, three points with small icons.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span>iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-card">
+        <strong>No subtitles found yet</strong>
+        <button class="news-close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="nosubs-lead">Turn on subtitles with <span class="cc-key">CC</span> in the player. Some sites send them only then.</p>
+        <div class="nosubs-still">Still nothing?</div>
+        <p>They can be written down from the sound on this computer, then translated. The video plays to the end in this tab.</p>
+        <button class="wide transcribe-btn primary">
+          <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Make subtitles from the audio</span><span class="beta-chip">Beta</span>
+        </button>
+        <details class="ai-details how" open>
+          <summary><span>How it works</span></summary>
+          <div class="body">
+            <ul class="facts">
+              <li><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5M8 11v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span><b>Your computer does the work.</b> Use it as usual meanwhile, but it may be slower, most of all while the local AI translates.</span></li>
+              <li><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><b>A download the first time.</b> The speech model takes about 1.6 GB, once. The local AI needs a few GB more.</span></li>
+              <li><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1.8 14.5 13.5h-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.5v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span><b>Expect some mistakes.</b> Good for following along, not as good as subtitles made by a translator. Music and many voices make it harder.</span></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+    </div>
+  </div>
+
+  <!-- ===================== 2 ===================== -->
+  <div class="col">
+    <h2>2 · The facts at a glance, details on click</h2>
+    <p class="why">Under the button, one small line already says the three things: "Uses this computer · 1.6 GB once · Some mistakes". Clicking it opens the same three points. Most people get the gist without opening anything.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span>iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-card">
+        <strong>No subtitles found yet</strong>
+        <button class="news-close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="nosubs-lead">Turn on subtitles with <span class="cc-key">CC</span> in the player. Some sites send them only then.</p>
+        <div class="nosubs-still">Still nothing?</div>
+        <p>They can be written down from the sound on this computer, then translated. The video plays to the end in this tab.</p>
+        <button class="wide transcribe-btn primary">
+          <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Make subtitles from the audio</span><span class="beta-chip">Beta</span>
+        </button>
+        <details class="glance" open>
+          <summary>
+            <span>Uses this computer</span><span>·</span><span>1.6 GB once</span><span>·</span><span>Some mistakes</span><span class="more">Details ⌃</span>
+          </summary>
+          <ul class="facts">
+            <li><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5M8 11v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>Use your computer as usual meanwhile. It may be slower, most of all while the local AI translates.</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>The speech model downloads once (about 1.6 GB). The local AI needs a few GB more.</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1.8 14.5 13.5h-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.5v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Not as good as subtitles made by a translator: expect some mistakes, more with music or many voices.</span></li>
+          </ul>
+        </details>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+    </div>
+  </div>
+
+  <!-- ===================== 3 ===================== -->
+  <div class="col">
+    <h2>3 · "How it works" link, then steps + what to expect</h2>
+    <p class="why">A small link at the end of the "Still nothing?" line. Open, it shows the three steps (listens, writes down, translates) as tiles, then what to expect. The most explaining, and the tallest when open.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span>iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-card">
+        <strong>No subtitles found yet</strong>
+        <button class="news-close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="nosubs-lead">Turn on subtitles with <span class="cc-key">CC</span> in the player. Some sites send them only then.</p>
+        <div class="nosubs-still with-link">Still nothing? <button class="how-link">How it works ⌃</button></div>
+        <div class="steps3">
+          <div><b>1 · Listens</b>The video plays to the end in this tab, muted</div>
+          <div><b>2 · Writes down</b>A speech model on this computer</div>
+          <div><b>3 · Translates</b>In the queue, with your translator</div>
+        </div>
+        <p class="expect">What to expect</p>
+        <ul class="facts">
+          <li><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5M8 11v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Your computer may be slower meanwhile, most of all while the local AI translates.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>About 1.6 GB downloads the first time. The local AI needs a few GB more.</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 1.8 14.5 13.5h-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.5v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Some mistakes: not as good as subtitles made by a translator.</span></li>
+        </ul>
+        <button class="wide transcribe-btn primary">
+          <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Make subtitles from the audio</span><span class="beta-chip">Beta</span>
+        </button>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

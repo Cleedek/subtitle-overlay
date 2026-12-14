@@ -1031,6 +1031,22 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 .guide-card.done > strong { color: var(--success); }
 
 
+/* No subtitles found yet (popup.js renderNoSubs): the CC tip, "Still nothing?", then the audio button. */
+.nosubs-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 0 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.nosubs-card > strong { font-size: 13.5px; font-weight: 650; padding-inline-end: 22px; }
+.nosubs-card p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.nosubs-card .nosubs-lead { font-size: 13px; color: var(--text); }
+.nosubs-still { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.nosubs-still::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.nosubs-card .transcribe-btn { margin-top: 2px; }
+.nosubs-how > summary { font-size: 12.5px; }
+.nosubs-facts { list-style: none; margin: 0; padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 9px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.nosubs-facts li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; }
+.nosubs-facts svg { margin-top: 1px; color: var(--faint); }
+.nosubs-facts b { color: var(--text); font-weight: 600; }
+/* A small CC key, as in players, sitting in the middle of its line of text. */
+.cc-key { display: inline-grid; place-items: center; height: 11px; padding: 0 2.5px; margin: 0 1px; border: 1.3px solid currentColor; border-radius: 2.5px; font-size: 7.5px; font-weight: 800; letter-spacing: .03em; line-height: 1; vertical-align: middle; position: relative; top: -1px; }
+
 /* Transcribe (beta), under the file buttons: listening icon, label, a small Beta chip. */
 .transcribe { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .transcribe-btn { display: flex; align-items: center; justify-content: center; gap: 8px; }

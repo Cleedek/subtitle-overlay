@@ -202,6 +202,33 @@
     <ol id="guideSteps" class="guide-steps"></ol>
   </div>
 
+  <!-- No subtitles on a video that has played a while: first the player's CC button (some
+       sites send subtitles only then), else subtitles from the audio (popup.js renderNoSubs). -->
+  <div id="noSubsCard" class="nosubs-card" hidden>
+    <strong>No subtitles found yet</strong>
+    <button id="noSubsClose" class="news-close" title="Close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p id="noSubsCc" class="nosubs-lead"></p>
+    <div class="nosubs-still">Still nothing?</div>
+    <p class="nosubs-text">They can be written down from the sound on this computer, then translated. The video plays to the end in this tab.</p>
+    <button id="noSubsStart" class="wide transcribe-btn primary">
+      <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Make subtitles from the audio</span>
+      <span class="beta-chip">Beta</span>
+    </button>
+    <!-- What to expect before starting: the computer works, a download once, some mistakes (popup.js fills the parts that depend on settings). -->
+    <details class="ai-details nosubs-how" id="noSubsHow">
+      <summary><span>How it works</span></summary>
+      <ul class="nosubs-facts">
+        <li><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5M8 11v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span><b>Your computer does the work.</b> <span>Use it as usual meanwhile, but it may be slower.</span> <span id="noSubsLocal" hidden>Most of all while the local AI translates.</span></span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b id="noSubsDlHead">A download the first time.</b> <span id="noSubsDl"></span></span></li>
+        <li><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.5 13.5h-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.5v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span><b>Expect some mistakes.</b> <span>Good for following along, not as good as subtitles made by a translator. Music and many voices make it harder.</span></span></li>
+      </ul>
+    </details>
+  </div>
+
   <!-- Shown once after an update that has news (lib/whats-new.js). -->
   <div id="whatsNew" class="news-card" hidden>
     <div class="news-head"><strong>What's new</strong> <span id="newsVersion"></span></div>

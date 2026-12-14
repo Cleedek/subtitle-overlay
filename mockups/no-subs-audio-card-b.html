@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No subtitles card: three takes on B with the CC tip up front</title>
+<!-- The popup's own stylesheet, so the versions look like the real thing. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  body { width: auto; padding: 24px; }
+  .intro { max-width: 1200px; margin: 0 0 20px; }
+  .intro h1 { margin: 0 0 6px; font-size: 18px; }
+  .intro p { margin: 0 0 4px; color: var(--muted); }
+  .row3 { display: flex; gap: 28px; align-items: flex-start; flex-wrap: wrap; }
+  .col { width: 380px; }
+  .col > h2 { margin: 0 0 4px; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .col > p.why { margin: 0 0 10px; color: var(--muted); font-size: 12px; min-height: 52px; }
+  .pop { width: 380px; box-sizing: border-box; padding: 16px 16px 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; height: 600px; position: relative; }
+  .pop::after { content: ""; position: absolute; inset: auto 0 0 0; height: 60px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .pop .tabbar { position: static; }
+
+  /* B's card */
+  .nosubs-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 0 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .nosubs-card > strong { font-size: 13.5px; font-weight: 650; padding-inline-end: 22px; }
+  .nosubs-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .nosubs-card .transcribe-btn { margin-top: 2px; }
+
+  /* A small "CC" key, like the one in players */
+  .cc { display: inline-grid; place-items: center; min-width: 22px; height: 16px; padding: 0 3px; border-radius: 3px; border: 1.5px solid currentColor; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; line-height: 1; vertical-align: -2px; color: var(--text); }
+
+  /* B1: the tip as a tinted strip at the top */
+  .tip { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 9px 10px; border-radius: 8px; background: var(--accent-tint); color: var(--accent-text); font-size: 12.5px; line-height: 1.45; }
+  .tip b { display: block; color: var(--text); font-weight: 600; }
+  .tip .cc { margin-top: 2px; color: var(--accent-text); }
+
+  /* B2: "Still nothing?" divider */
+  .lead { font-size: 13px !important; color: var(--text) !important; }
+  .still { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .still::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* B3: the title itself says it */
+  .sub-title { margin-top: -4px !important; }
+  .first { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px dashed var(--line-strong); border-radius: 8px; font-size: 12.5px; color: var(--text); }
+  .first .cc { flex: none; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Option B, with "press CC first" easy to see</h1>
+  <p>Same card as B: shown only when a video has played and no subtitles were found. The difference is where the CC tip sits.</p>
+</div>
+
+<div class="row3">
+
+  <!-- ===================== B1 ===================== -->
+  <div class="col">
+    <h2>B1 · The tip on top, highlighted</h2>
+    <p class="why">The CC tip comes first, in a tinted strip with a little CC key you'd recognize from the player. The audio part follows, as in B.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span>iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-card">
+        <strong>No subtitles found yet</strong>
+        <button class="news-close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="tip"><span class="cc">CC</span><span><b>Try the player's CC button first</b>Some sites send their subtitles only after you turn them on.</span></div>
+        <p>None there? They can be written down from the sound on this computer, then translated. The video plays to the end in this tab.</p>
+        <button class="wide transcribe-btn primary">
+          <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Make subtitles from the audio</span><span class="beta-chip">Beta</span>
+        </button>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+      <section><h2>Translation</h2></section>
+    </div>
+  </div>
+
+  <!-- ===================== B2 ===================== -->
+  <div class="col">
+    <h2>B2 · "Still nothing?" splits it in two</h2>
+    <p class="why">The card's first sentence is the CC tip, in normal text. A "Still nothing?" divider then leads to the audio part, so the order reads as step 1, step 2.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span>iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-card">
+        <strong>No subtitles found yet</strong>
+        <button class="news-close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p class="lead">Turn on subtitles with <span class="cc">CC</span> in the player. Some sites send them only then.</p>
+        <div class="still">Still nothing?</div>
+        <p>They can be written down from the sound on this computer, then translated. The video plays to the end in this tab.</p>
+        <button class="wide transcribe-btn primary">
+          <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Make subtitles from the audio</span><span class="beta-chip">Beta</span>
+        </button>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+      <section><h2>Translation</h2></section>
+    </div>
+  </div>
+
+  <!-- ===================== B3 ===================== -->
+  <div class="col">
+    <h2>B3 · Right above the button</h2>
+    <p class="why">B's text stays as it was. The CC tip moves to a dashed box right above the button: the last thing you read before you click.</p>
+    <div class="pop">
+      <header>
+        <h1>Subtitle Overlay</h1>
+        <p class="muted">1 video on this page</p>
+        <div class="site-row"><span class="setting-label">On <span>iprima.cz</span></span><label class="toggle"><input type="checkbox" role="switch" checked><span></span></label></div>
+      </header>
+      <div class="nosubs-card">
+        <strong>This video has no subtitles</strong>
+        <button class="news-close" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <p>They can be written down from the sound, on this computer, and then translated. The video plays to the end in this tab; you can use other tabs meanwhile.</p>
+        <div class="first"><span class="cc">CC</span><span>First check the player's CC button: some sites send subtitles only then.</span></div>
+        <button class="wide transcribe-btn primary">
+          <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Make subtitles from the audio</span><span class="beta-chip">Beta</span>
+        </button>
+      </div>
+      <nav class="tabbar"><div class="segmented tabs"><button aria-selected="true">Subtitles</button><button>Style</button><button>Controls</button></div></nav>
+      <section><h2>Translation</h2></section>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
