@@ -2757,6 +2757,7 @@
     if (translating && translating.to === to) return translating.answer;
     if (original ? file.translatedTo === to : origLang && sameLanguage(origLang, to)) {
       // Back to what is on screen while another one was on its way.
+      if (translating) notice(original ? t('Translated to {lang}', { lang: SubSettings.languageName(to) }) : t('Original subtitles'), 3000); // in place of "Translating…"
       translating = null;
       refreshLangs();
       return { ok: true };
