@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No subtitles: the final card over the video</title>
+<!-- Looks like the cards over the video (content.js .help). Drag and snap from Stage (meet-stage, lib/stage-ui.js draggable). -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  body { width: auto; padding: 28px; }
+  .intro { max-width: 760px; margin: 0 0 16px; }
+  .intro h1 { margin: 0 0 6px; font-size: 20px; }
+  .intro p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .states { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .states button { font-size: 12.5px; padding: 5px 12px; color: var(--muted); }
+  .states button[aria-pressed=true] { color: var(--text); background: var(--panel-hover); border-color: var(--line-strong); }
+  .browser { max-width: 980px; }
+  .toolbar { display: flex; justify-content: flex-end; align-items: center; height: 40px; padding: 0 16px; border-radius: 12px 12px 0 0; background: var(--panel); border: 1px solid var(--line); border-bottom: 0; }
+  .toolbar img { width: 20px; height: 20px; border-radius: 5px; }
+  .toolbar.point img { outline: 2px solid var(--accent-text); outline-offset: 4px; }
+  .player { position: relative; height: 520px; overflow: hidden; border-radius: 0 0 12px 12px; background: linear-gradient(160deg, #47606f, #26343f 55%, #12181d); color: #fff; font: 500 13px/1.45 system-ui, -apple-system, sans-serif; }
+  .ctl { position: absolute; inset: auto 0 0; height: 48px; display: flex; align-items: center; gap: 18px; padding: 0 18px; background: linear-gradient(transparent, rgba(0,0,0,.75)); font-size: 12.5px; }
+  .ctl::before { content: ""; position: absolute; inset: 0 14px auto; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #f03 12%, rgba(255,255,255,.35) 12%); }
+  .ctl span:nth-child(2) { flex: 1; }
+
+  .card { position: absolute; left: 0; top: 0; width: 292px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: rgba(20,20,20,.94); box-shadow: 0 12px 32px -8px rgba(0,0,0,.6); cursor: grab; touch-action: none; user-select: none; }
+  .card.glide { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+  .card.dragging { cursor: grabbing; box-shadow: 0 20px 44px -8px rgba(0,0,0,.75); }
+  .card[hidden] { display: none; }
+  .card strong { font-size: 14.5px; font-weight: 700; padding-inline-end: 26px; }
+  .card p { margin: 0; color: rgba(255,255,255,.75); font-size: 12.5px; }
+  .card button { color: #fff; border: 0; font-size: 13px; font-weight: 600; }
+  .card .go { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; background: #7a41e4; }
+  .card .go:hover { background: #8450ea; }
+  .card .quiet { align-self: center; padding: 2px 8px; background: none; color: rgba(255,255,255,.6); font-size: 12px; font-weight: 500; }
+  .card .quiet:hover { color: #fff; }
+  .card .x { position: absolute; top: 9px; right: 9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 7px; background: none; color: rgba(255,255,255,.65); }
+  .card .x:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .cc { display: inline-grid; place-items: center; min-width: 22px; height: 16px; padding: 0 3px; border-radius: 3px; border: 1.5px solid currentColor; font-size: 9.5px; font-weight: 800; line-height: 1; color: #fff; vertical-align: middle; position: relative; top: -1px; }
+  .notes { max-width: 760px; margin: 18px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .notes b { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .card.glide { transition: none; } }
+</style>
+</head>
+<body>
+<div class="intro"><h1>No subtitles: the final card</h1><p>Drag it anywhere, it snaps to the nearest corner or side. A quick flick works too.</p></div>
+<div class="states"></div>
+<div class="browser">
+  <div class="toolbar"><img src="../icons/icon48.png" alt="Subtitle Overlay icon"></div>
+  <div class="player"><div class="ctl"><span>▶</span><span>0:14 / 6:40</span><span>⚙</span><span>⛶</span></div><div class="card"></div></div>
+</div>
+<ul class="notes">
+  <li><b>YouTube:</b> shows only when the video really has no captions. Otherwise they now turn on by themselves.</li>
+  <li><b>Other sites:</b> shows after 10 seconds without subtitles. It mentions CC first, because the extension can't press it there.</li>
+  <li><b>Closing:</b> the cross hides it on this video, "Don't show here" on the whole site. Its place is remembered.</li>
+</ul>
+<script>
+const X = '<button class="x" aria-label="Close"><svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
+const WAVE = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const GO = `<button class="go" data-go="After the click">${WAVE}Make them from the audio</button><button class="quiet" data-hide>Don’t show here</button>`;
+const V = {
+  'YouTube': `${X}<strong>This video has no subtitles</strong><p>I can write them from the audio and translate them. It takes about as long as the video, and expect some mistakes.</p>${GO}`,
+  'Other sites': `${X}<strong>No subtitles yet</strong><p>Try <span class="cc">CC</span> in the player first. Nothing there? I can write them from the audio and translate them. It takes about as long as the video, and expect some mistakes.</p>${GO}`,
+  'After the click': `${X}<strong>One more click</strong><p>Open Subtitle Overlay in the browser toolbar and press the highlighted button. Chrome only lets me listen from there.</p><button class="go" data-go="YouTube">Got it</button>`,
+};
+const card = document.querySelector('.card'), player = document.querySelector('.player');
+const SPOTS = ['tl', 'tr', 'ml', 'mr', 'bl', 'br'], M = 14, BAR = 58;
+let spot = 'br', pos = { x: 0, y: 0 };
+const at = (s) => { const W = player.clientWidth, H = player.clientHeight, w = card.offsetWidth, h = card.offsetHeight;
+  return { x: s[1] === 'l' ? M : W - w - M, y: s[0] === 't' ? M : s[0] === 'b' ? H - h - BAR : (H - h) / 2 }; };
+const place = (glide) => { pos = at(spot); card.classList.toggle('glide', glide); card.style.transform = `translate(${pos.x}px, ${pos.y}px)`; };
+function show(state) {
+  card.hidden = false;
+  card.innerHTML = V[state];
+  document.querySelector('.toolbar').classList.toggle('point', state === 'After the click');
+  document.querySelector('.states').innerHTML = Object.keys(V).map((s) => `<button data-go="${s}" aria-pressed="${s === state}">${s}</button>`).join('');
+  place(false);
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); else if (e.target.closest('.x, [data-hide]')) card.hidden = true; });
+card.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || e.target.closest('button')) return;
+  e.preventDefault(); card.setPointerCapture(e.pointerId);
+  const s = { x: e.clientX, y: e.clientY, px: pos.x, py: pos.y }, trail = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
+  card.classList.remove('glide'); card.classList.add('dragging');
+  const move = (ev) => { pos = { x: s.px + ev.clientX - s.x, y: s.py + ev.clientY - s.y }; card.style.transform = `translate(${pos.x}px, ${pos.y}px)`; trail.push({ x: ev.clientX, y: ev.clientY, t: ev.timeStamp }); if (trail.length > 6) trail.shift(); };
+  const up = (ev) => {
+    card.removeEventListener('pointermove', move); card.removeEventListener('pointerup', up); card.removeEventListener('pointercancel', up);
+    card.classList.remove('dragging');
+    const a = trail[0], b = trail.at(-1), dt = Math.max(1, b.t - a.t), still = ev.timeStamp - b.t > 90;
+    const x = pos.x + (still ? 0 : (b.x - a.x) / dt * 180), y = pos.y + (still ? 0 : (b.y - a.y) / dt * 180);
+    spot = SPOTS.map((n) => [n, Math.hypot(at(n).x - x, at(n).y - y)]).sort((m, n) => m[1] - n[1])[0][0];
+    place(true);
+  };
+  card.addEventListener('pointermove', move); card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+});
+addEventListener('resize', () => place(false));
+show('YouTube');
+</script>
+</body>
+</html>

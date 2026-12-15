@@ -177,7 +177,7 @@ function offer(tabId, id, attempt = 0) {
 // yt: the YouTube video the captions belong to (content.js finds its translation from last time with it).
 // file: the name it gets once loaded (content.js recognises subtitles already on screen by it).
 // asr: YouTube's automatic captions (speech recognition), never put on the video by themselves.
-const foundItem = (item) => ({ id: item.id, lang: item.lang || '', name: item.name || stripQuery(item.url).split('/').pop(), yt: item.yt || '', file: fileName(item), asr: !!item.asr });
+const foundItem = (item) => ({ id: item.id, lang: item.lang || '', name: item.name || stripQuery(item.url).split('/').pop(), yt: item.yt || '', file: fileName(item), asr: !!item.asr, t: item.loadedAt || item.time || 0 });
 const FOUND_FRESH_MS = 60000;
 
 // ---------- the site's own subtitles in your language ----------
@@ -564,7 +564,7 @@ const TRANSLATOR_URL = 'https://translate-subtitles.com/en';
 // Google Translate's free web endpoint (the one its own widgets use, no key).
 // One `q` per subtitle line comes back as one result per line, so timing stays
 // line for line. Lines go as HTML so <i>/<b> and line breaks survive.
-const GOOGLE_URL = 'https://translate.googleapis.com/translate_a/t?client=gtx&sl=auto&format=html&tl=';
+const GOOGLE_URL = 'https://translate.googleapis.com/translate_a/t?client=gtx&format=html';
 const BATCH_CHARS = 4000;
 
 // ---------- shared improved subtitles ----------
@@ -607,12 +607,12 @@ async function shareSend(job) {
   return r;
 }
 
-async function translateBatch(lines, to) {
+async function translateBatch(lines, to, from = 'auto') {
   const body = new URLSearchParams();
   for (const l of lines) body.append('q', SubLib.unshout(l));
   let r;
   // A request that never answers would leave the translation waiting forever.
-  try { r = await fetch(GOOGLE_URL + encodeURIComponent(to), { method: 'POST', body, signal: AbortSignal.timeout(30000) }); }
+  try { r = await fetch(GOOGLE_URL + '&sl=' + encodeURIComponent(from) + '&tl=' + encodeURIComponent(to), { method: 'POST', body, signal: AbortSignal.timeout(30000) }); }
   catch (e) { throw new Error(tr('Can’t reach Google Translate. Check your internet connection.')); }
   if (r.status === 429) throw new Error(tr('Google Translate says "too many requests". Wait a few minutes and try again.'));
   if (!r.ok) throw new Error(tr('Google Translate answered HTTP {status}.', { status: r.status }));
@@ -620,6 +620,29 @@ async function translateBatch(lines, to) {
   if (!Array.isArray(data) || data.length !== lines.length) throw new Error(tr('Google Translate sent back something unexpected.'));
   // With sl=auto each result is [text, detected language]; a single line can come back bare.
   return data.map((d) => (Array.isArray(d) ? d : [d, '']));
+}
+
+// Google guesses the language of every line on its own, and a short one often wrong
+// (Spanish "Once." stayed "Once." instead of "Eleven."). Short lines it took for
+// another language than the rest are asked again with the file's language. Longer
+// ones are left alone: there the guess is good, and they may really be in another one.
+const SHORT_WORDS = 4;
+async function redoShort(texts, pairs, to, lang, votes) {
+  const known = Object.values(votes).reduce((a, b) => a + b, 0);
+  // Too little text, or a file that mixes languages: no telling which one is right.
+  if (!lang || known < 150 || votes[lang] < known / 2 || SubLib.langMatch(lang, to)) return;
+  const again = [];
+  pairs.forEach(([, l], i) => {
+    const plain = texts[i].replace(/<[^>]*>/g, ' ').trim();
+    if (l && l !== lang && /\p{L}/u.test(plain) && plain.split(/\s+/).length <= SHORT_WORDS) again.push(i);
+  });
+  for (let k = 0; k < again.length; k += 120) {
+    const part = again.slice(k, k + 120);
+    // Not worth failing the whole translation for: the first answer stays.
+    const res = await translateBatch(part.map((i) => texts[i]), to, lang).catch(() => null);
+    if (!res) return;
+    part.forEach((i, j) => { if (res[j][0]) pairs[i] = [res[j][0], lang]; });
+  }
 }
 
 // onProgress(done, total) after each batch, in lines: the card over the video shows how far it got.
@@ -644,10 +667,12 @@ async function translateTexts(texts, to, onProgress) {
     }
   };
   await Promise.all([worker(), worker()]);
-  // The language most lines were detected as names the original (for the dual subtitles switch).
+  // The language most of the text was detected as names the original (for the dual subtitles switch).
   const pairs = out.flat(), votes = {};
-  for (const [, lang] of pairs) if (lang) votes[lang] = (votes[lang] || 0) + 1;
+  // By length: the guess is good for long lines, and many short ones mustn't outvote them.
+  pairs.forEach(([, lang], i) => { if (lang) votes[lang] = (votes[lang] || 0) + texts[i].length; });
   const detected = Object.keys(votes).sort((a, b) => votes[b] - votes[a])[0] || '';
+  await redoShort(texts, pairs, to, detected, votes);
   return { texts: pairs.map((p) => p[0]), detected };
 }
 

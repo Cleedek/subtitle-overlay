@@ -32,6 +32,8 @@
   "Translate to": "Орчуулах хэл",
   "Used by every Translate button and by automatic mode.": "Бүх Орчуулах товч болон автомат горимд хэрэглэгдэнэ.",
   "Translate automatically": "Автоматаар орчуулах",
+  "Turn on YouTube captions for me": "YouTube-ийн хадмалыг миний өмнөөс асаах",
+  "Only when the video is in another language. The CC button still turns them off.": "Зөвхөн видео өөр хэл дээр байхад. CC товчоор хэвээрээ унтраана.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "Сайтын тоглуулагч дээр хадмалыг асаавал видео дээр орчуулагдсан байдлаар гарна. Сайтын өөрийн хадмал нуугдана.",
   "Found on this page": "Энэ хуудаснаас олдсон",
   "Sync": "Синхрон",

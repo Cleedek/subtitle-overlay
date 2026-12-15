@@ -32,6 +32,8 @@
   "Translate to": "Prevedi v",
   "Used by every Translate button and by automatic mode.": "Velja za vse gumbe Prevedi in za samodejni način.",
   "Translate automatically": "Prevajaj samodejno",
+  "Turn on YouTube captions for me": "Vklopi podnapise YouTube namesto mene",
+  "Only when the video is in another language. The CC button still turns them off.": "Samo ko je video v drugem jeziku. Gumb CC jih še vedno izklopi.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "Vklopi podnapise v predvajalniku spletnega mesta in pojavijo se nad videom, že prevedeni. Podnapisi spletnega mesta se skrijejo.",
   "Found on this page": "Najdeno na tej strani",
   "Sync": "Sinhronizacija",

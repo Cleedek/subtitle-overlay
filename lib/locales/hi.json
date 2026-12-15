@@ -32,6 +32,8 @@
   "Translate to": "इसमें अनुवाद करें",
   "Used by every Translate button and by automatic mode.": "हर अनुवाद बटन और स्वचालित मोड इसी का उपयोग करते हैं।",
   "Translate automatically": "अपने आप अनुवाद करें",
+  "Turn on YouTube captions for me": "मेरे लिए YouTube कैप्शन चालू करें",
+  "Only when the video is in another language. The CC button still turns them off.": "सिर्फ़ तब जब वीडियो किसी दूसरी भाषा में हो। CC बटन से ये पहले की तरह बंद हो जाते हैं।",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "साइट के प्लेयर में सबटाइटल चालू करें और वे अनुवादित होकर वीडियो के ऊपर दिखेंगे। साइट के अपने सबटाइटल छिप जाते हैं।",
   "Found on this page": "इस पेज पर मिले",
   "Sync": "सिंक",

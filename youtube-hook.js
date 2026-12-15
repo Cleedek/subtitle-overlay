@@ -33,6 +33,17 @@
     fire(detail);
   };
   document.addEventListener('subtitle-overlay-yt-ask', () => recent.forEach(fire));
+  // Which captions the video has, known before the CC button is pressed (the
+  // button's own label says "unavailable" even when there are some). Answered at once.
+  document.addEventListener('subtitle-overlay-yt-tracks-ask', () => {
+    let detail = null;
+    try {
+      const r = document.getElementById('movie_player').getPlayerResponse();
+      const list = (r.captions && r.captions.playerCaptionsTracklistRenderer && r.captions.playerCaptionsTracklistRenderer.captionTracks) || [];
+      detail = { v: r.videoDetails.videoId, live: !!r.videoDetails.isLive, tracks: list.map((t) => ({ lang: t.languageCode || '', asr: t.kind === 'asr' })) };
+    } catch (e) { /* the player isn't ready */ }
+    document.dispatchEvent(new CustomEvent('subtitle-overlay-yt-tracks', { detail: JSON.stringify(detail) }));
+  });
 
   const origFetch = window.fetch;
   window.fetch = function (input, init) {

@@ -32,6 +32,8 @@
   "Translate to": "번역할 언어",
   "Used by every Translate button and by automatic mode.": "모든 번역 버튼과 자동 모드에 적용돼요.",
   "Translate automatically": "자동 번역",
+  "Turn on YouTube captions for me": "YouTube 자막 자동으로 켜기",
+  "Only when the video is in another language. The CC button still turns them off.": "영상이 다른 언어일 때만 켜져요. CC 버튼으로 언제든 끌 수 있어요.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "사이트 플레이어에서 자막을 켜면 번역된 자막이 동영상 위에 바로 나타나요. 사이트 자체 자막은 숨겨져요.",
   "Found on this page": "이 페이지에서 찾음",
   "Sync": "싱크",

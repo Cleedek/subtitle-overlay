@@ -32,6 +32,8 @@
   "Translate to": "Çevrilecek dil",
   "Used by every Translate button and by automatic mode.": "Tüm Çevir düğmeleri ve otomatik mod bunu kullanır.",
   "Translate automatically": "Otomatik çevir",
+  "Turn on YouTube captions for me": "YouTube altyazılarını benim için aç",
+  "Only when the video is in another language. The CC button still turns them off.": "Yalnızca video başka bir dildeyken. CC düğmesi yine kapatır.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "Sitenin oynatıcısında altyazıyı aç, video üzerinde çevrilmiş olarak görünsün. Sitenin kendi altyazıları gizlenir.",
   "Found on this page": "Bu sayfada bulunanlar",
   "Sync": "Senkronizasyon",

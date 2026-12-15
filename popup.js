@@ -369,10 +369,14 @@
   // remembered as your favourite and used by every Translate button.
   const prefs = await SubSettings.loadTranslation();
   let lang = prefs.translateTo;
-  for (const key of ['autoTranslate', 'aiNotices', 'aiSaveFile']) {
+  for (const key of ['autoTranslate', 'ytCaptions', 'aiNotices', 'aiSaveFile']) {
     $(key).checked = prefs[key];
     $(key).addEventListener('change', () => SubSettings.saveTranslation({ [key]: $(key).checked }));
   }
+  // Turning YouTube's captions on belongs to automatic mode: without it there is nothing to turn on for.
+  const showYtCaptions = () => { $('ytCaptionsRow').hidden = !$('autoTranslate').checked; };
+  $('autoTranslate').addEventListener('change', showYtCaptions);
+  showYtCaptions();
   // How long improved subtitles stay under Saved subtitles.
   const keepNames = { off: t('Don’t keep'), 1: t('1 day'), 7: t('7 days'), 30: t('1 month'), 90: t('3 months'), forever: t('Forever') };
   $('keepFor').replaceChildren(...SubSettings.KEEP_FOR.map((v) => {
@@ -1301,7 +1305,24 @@
     // Each language has its own picks: the guide's sizes, the size row and the card follow.
     if (inSetup() && setupShown) renderSetupPick();
     else if (translator === 'local' && localInfo) renderLocal();
+    if (lf) relanguage(lf.frameId);
   });
+
+  // Subtitles already translated on the video change to the new language by
+  // themselves (content.js); this shows that they're on their way.
+  async function relanguage(frameId) {
+    const to = lang;
+    const b = $('translateBtn');
+    b.disabled = true;
+    const slow = setTimeout(() => { if (lang === to) b.textContent = t('Translating…'); }, 300);
+    const res = await chrome.tabs.sendMessage(tab.id, { type: 'relanguage', to }, { frameId }).catch(() => null);
+    clearTimeout(slow);
+    if (lang !== to) return; // another one picked meanwhile: its own round ends this
+    await scan();
+    if (lang !== to) return;
+    b.disabled = false;
+    if (res && !res.ok) translateMsg(res.error || t('Translation failed.'));
+  }
 
   // ---------- live subtitles (beta) ----------
   // Chrome lets the extension hear this tab only right after you opened the

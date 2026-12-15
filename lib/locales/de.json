@@ -32,6 +32,8 @@
   "Translate to": "Übersetzen in",
   "Used by every Translate button and by automatic mode.": "Gilt für jede Übersetzen-Schaltfläche und den automatischen Modus.",
   "Translate automatically": "Automatisch übersetzen",
+  "Turn on YouTube captions for me": "YouTube-Untertitel für mich einschalten",
+  "Only when the video is in another language. The CC button still turns them off.": "Nur wenn das Video in einer anderen Sprache ist. Die CC-Taste schaltet sie weiterhin aus.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "Schalte die Untertitel im Player der Seite ein, dann erscheinen sie schon übersetzt über dem Video. Die eigenen Untertitel der Seite werden ausgeblendet.",
   "Found on this page": "Auf dieser Seite gefunden",
   "Sync": "Synchronisation",

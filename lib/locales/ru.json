@@ -32,6 +32,8 @@
   "Translate to": "Перевести на",
   "Used by every Translate button and by automatic mode.": "Применяется ко всем кнопкам «Перевести» и к автоматическому режиму.",
   "Translate automatically": "Переводить автоматически",
+  "Turn on YouTube captions for me": "Включать субтитры YouTube за меня",
+  "Only when the video is in another language. The CC button still turns them off.": "Только если видео на другом языке. Кнопка CC по-прежнему их выключает.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "Включи субтитры в плеере сайта, и они появятся поверх видео уже переведёнными. Субтитры сайта будут скрыты.",
   "Found on this page": "Найдено на этой странице",
   "Sync": "Синхронизация",

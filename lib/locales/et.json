@@ -32,6 +32,8 @@
   "Translate to": "Tõlgi keelde",
   "Used by every Translate button and by automatic mode.": "Kehtib kõigile nuppudele Tõlgi ja automaatrežiimile.",
   "Translate automatically": "Tõlgi automaatselt",
+  "Turn on YouTube captions for me": "Lülita YouTube’i subtiitrid minu eest sisse",
+  "Only when the video is in another language. The CC button still turns them off.": "Ainult siis, kui video on teises keeles. CC-nupp lülitab need endiselt välja.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "Lülita saidi pleieris subtiitrid sisse ja need ilmuvad video peale juba tõlgituna. Saidi enda subtiitrid peidetakse.",
   "Found on this page": "Sellelt lehelt leitud",
   "Sync": "Sünkroonimine",

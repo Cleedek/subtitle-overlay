@@ -32,6 +32,8 @@
   "Translate to": "Prevedi na",
   "Used by every Translate button and by automatic mode.": "Koristi ga svaki gumb Prevedi i automatski način.",
   "Translate automatically": "Prevodi automatski",
+  "Turn on YouTube captions for me": "Uključi YouTube titlove umjesto mene",
+  "Only when the video is in another language. The CC button still turns them off.": "Samo kad je video na drugom jeziku. Gumb CC ih i dalje isključuje.",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "Uključi titlove u playeru stranice i pojavit će se preko videa, već prevedeni. Titlovi same stranice bit će skriveni.",
   "Found on this page": "Pronađeno na ovoj stranici",
   "Sync": "Sinkronizacija",

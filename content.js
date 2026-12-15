@@ -73,6 +73,7 @@
         if (changes[k]) prefs[k] = changes[k].newValue != null ? changes[k].newValue : SubSettings.TRANSLATION[k];
       }
       if ((changes.secondLang || changes.audioSecond) && cues.length) { wantSecond(); ensureSecond(); lastKey = ''; position(true); render(true); refreshLangs(); }
+      if (changes.translateTo) { relabelFound(); relanguageSoon(); }
       if (['translator', 'geminiKey', 'geminiModel', 'claudeKey', 'claudeModel', 'openaiKey', 'openaiModel', 'localUrl', 'localKey', 'localModel'].some((k) => changes[k])) aiChanged();
     }
     if (area !== 'local' || !changes.settings) return;
@@ -2730,14 +2731,56 @@
     if (!cues.length) return { ok: false, error: t('Nothing loaded.') };
     const mine = translating = { to, done: 0, total: baseOf().cues.length };
     refreshLangs();
+    return mine.answer = finishTranslation(mine);
+  }
+  async function finishTranslation(mine) {
+    const { to } = mine;
     const r = await fetchTranslation(to);
-    if (translating === mine) { translating = null; refreshLangs(); }
+    const latest = translating === mine;
+    if (latest) { translating = null; refreshLangs(); }
     if (!r.ok) return r;
+    // Another language was picked meanwhile: that one goes on screen. This one is kept for later.
+    if (!latest) return { ok: true, count: r.list.length };
     showTranslation(to, r.list);
     // With an AI translator set up, the card over the video shows its Improve button for a moment.
     if (aiReady()) showLangs();
     return { ok: true, count: r.list.length };
   }
+
+  // Another language picked (popup, welcome page, queue) while a translation is
+  // on the video: it changes right here, without a reload. Subtitles shown as they
+  // are get translated only in automatic mode. A translation already made comes back at once.
+  let wentBack = null; // the original shown only because its own language was picked
+  async function relanguage(to) {
+    if (off || !cues.length || (file && file.live)) return { ok: true }; // live lines: liveRelanguage
+    if (!original && !translating && file !== wentBack && !(prefs.autoTranslate && autoLoaded)) return { ok: true };
+    if (translating && translating.to === to) return translating.answer;
+    if (original ? file.translatedTo === to : origLang && sameLanguage(origLang, to)) {
+      // Back to what is on screen while another one was on its way.
+      translating = null;
+      refreshLangs();
+      return { ok: true };
+    }
+    // The original is in that language: nothing to translate.
+    if (original && origLang && sameLanguage(origLang, to) && !translations.has(to)) {
+      translating = null;
+      showOriginal();
+      wentBack = file;
+      ensureSecond();
+      return { ok: true };
+    }
+    const r = await translate(to);
+    ensureSecond(); // it may have been the same language as the main ones until now
+    return r;
+  }
+  // A tab in the background waits until you come back to it: ten open videos
+  // would otherwise all be translated at once.
+  let relangWaiting = false;
+  function relanguageSoon() {
+    relangWaiting = document.hidden;
+    if (!relangWaiting) relanguage(prefs.translateTo);
+  }
+  document.addEventListener('visibilitychange', () => { if (relangWaiting && !document.hidden) { relangWaiting = false; relanguage(prefs.translateTo); } });
 
   // Second subtitles: the original or another language, at the opposite edge.
   // Two people can each read their own language (Czech and Vietnamese over a French film).
@@ -4817,6 +4860,20 @@
     return true;
   }
 
+  // Some players (Laracasts) download every language at once. The newest file
+  // used to win, so the translation jumped from one language to another. Files in
+  // different languages that came within a few seconds of each other: the one in
+  // your language wins, then English, then the first. Otherwise the newer one, as
+  // when you pick another language in the player.
+  const TOGETHER_MS = 3000;
+  let lastAuto = null; // the file automatic mode took last
+  function betterFile(item, than) {
+    const a = (item.lang || '').toLowerCase(), b = (than.lang || '').toLowerCase();
+    if (item.yt || !a || !b || a === b || Math.abs((item.t || 0) - (than.t || 0)) > TOGETHER_MS) return true;
+    const rank = (l) => (SubLib.langMatch(l, prefs.translateTo) ? 2 : SubLib.langMatch(l, 'en') ? 1 : 0);
+    return rank(a) > rank(b);
+  }
+
   function flushFound() {
     if (!waiting.length) return;
     // Automatic mode decides below: not before we know whether it's on.
@@ -4845,7 +4902,7 @@
     // A file you loaded yourself is never replaced. The very captions already
     // on screen (brought back after a reload) aren't offered again: the card
     // would only cover the language switches for a while.
-    const item = fresh[fresh.length - 1].item;
+    const item = fresh.map((w) => w.item).reduce((a, b) => (betterFile(b, a) ? b : a));
     if (showing(item)) return;
     // Our own press made the player download its default captions: not news,
     // and they must not replace the ones on screen.
@@ -4853,7 +4910,7 @@
     if (prefs.autoTranslate) {
       // Subtitles you put on yourself (or brought back) stay, and no card asks
       // about the new file: its button waits in the language panel (offered).
-      if (!cues.length || autoLoaded) autoShow(item);
+      if ((!cues.length || autoLoaded) && (!lastAuto || betterFile(item, lastAuto))) { lastAuto = item; autoShow(item); }
     } else { renderFound(); offerSaved(item); }
     position(true);
   }
@@ -5008,6 +5065,14 @@
   document.addEventListener('timeupdate', onSitePlay, true);
   document.addEventListener('volumechange', flushFound, true);
 
+  // The card's Translate buttons name the language picked now.
+  function relabelFound() {
+    if (!foundEl) return;
+    for (const b of foundEl.querySelectorAll('button[data-to]')) {
+      if (!b.disabled) b.textContent = t('Translate to {lang}', { lang: SubSettings.languageName(prefs.translateTo) });
+    }
+  }
+
   function renderFound(message) {
     const head = el('div', 'found-head');
     head.append(el('span', '', t(found.length > 1 ? 'Subtitles found on this page' : 'Subtitles found')));
@@ -5034,6 +5099,7 @@
         return t('Showing {n} lines.', { n: r.count }) + offHint();
       }));
       const tr = el('button', '', t('Translate to {lang}', { lang: SubSettings.languageName(prefs.translateTo) }));
+      tr.dataset.to = '1';
       tr.title = t('Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.');
       tr.addEventListener('click', () => foundAction(tr, tr.textContent, { type: 'fetch-item', id: item.id }, async (res) => {
         const r = loadBytes(res.name, res.b64, 'auto', liveVideo(), res.asr);
@@ -5190,6 +5256,10 @@
         return;
       case 'translate':
         translate(msg.to).then(reply);
+        return true;
+      case 'relanguage':
+        // The popup's language picker: answers when the new language is on the video.
+        relanguage(msg.to).then(reply);
         return true;
       case 'translate-progress':
         if (translating && translating.to === msg.to && msg.done > translating.done) {
@@ -5380,6 +5450,39 @@
       // Back where you had it: your own state again.
       if (want === ccBefore) ccBefore = null;
     }
+    // Automatic mode: YouTube sends captions only with its button on, and many
+    // people never press it. Pressed for you, once a video, when the video is in
+    // another language than yours. Nothing came: syncCcButton takes the press back.
+    // Switched off by you (ccOffEarly): stays off on this video.
+    let autoCcId = '';
+    function autoCaptions() {
+      if (off || !prefsLoaded || !prefs.autoTranslate || !prefs.ytCaptions || cues.length || location.pathname !== '/watch') return;
+      const id = SubSettings.youTubeId(location.href);
+      if (!id || id === autoCcId || id === ccOffEarly) return;
+      if (!ccButton || !ccButton.isConnected || !ccButton.offsetParent || ccButton.getAttribute('aria-pressed') === 'true') return;
+      // Really playing, not an ad, and a moment in: subtitles from last time come back by themselves first.
+      const player = ccButton.closest('.html5-video-player');
+      const v = player && player.querySelector('video');
+      if (!v || v.paused || v.currentTime < 1 || player.classList.contains('ad-showing')) return;
+      const now = Date.now();
+      if (now - ccTouchedAt < 1500 || now - ccPressedAt < 5000) return;
+      let info = null;
+      const got = (e) => { try { info = JSON.parse(e.detail); } catch (err) { /* no list */ } };
+      document.addEventListener('subtitle-overlay-yt-tracks', got);
+      document.dispatchEvent(new CustomEvent('subtitle-overlay-yt-tracks-ask'));
+      document.removeEventListener('subtitle-overlay-yt-tracks', got);
+      if (!info || info.v !== id) return; // the player still holds the previous video
+      autoCcId = id;
+      if (info.live || !info.tracks.length) return;
+      // The automatic captions are in the language spoken. With none, the ones written by people tell.
+      const spoken = info.tracks.filter((x) => x.asr);
+      if ((spoken.length ? spoken : info.tracks).every((x) => SubLib.langMatch(x.lang, prefs.translateTo))) return;
+      ccBefore = false;
+      ccMemory = localStorage.getItem(CC_MEMORY);
+      ccPressedAt = now;
+      ccButton.click();
+      keepCcMemory();
+    }
     // YouTube remembers the button's state for later videos: that stays your
     // own choice. It writes a moment after the press, once the captions have
     // loaded, so this repeats for as long as the press is ours.
@@ -5387,6 +5490,8 @@
       if (ccMemory === null) localStorage.removeItem(CC_MEMORY);
       else localStorage.setItem(CC_MEMORY, ccMemory);
     }
+    // Leaving right after our press, before the next round below.
+    window.addEventListener('pagehide', () => { if (ccBefore !== null) keepCcMemory(); });
     const ccWatch = new MutationObserver(() => {
       const yours = Date.now() - ccTouchedAt < 1500;
       if (yours) ccBefore = null;
@@ -5420,6 +5525,7 @@
         ccButton = b;
         ccWatch.observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
       }
+      autoCaptions();
       syncCcButton();
       if (ccBefore !== null) keepCcMemory();
     }, 1000);

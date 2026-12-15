@@ -32,6 +32,8 @@
   "Translate to": "翻譯成",
   "Used by every Translate button and by automatic mode.": "所有「翻譯」按鈕和自動模式都會使用此語言。",
   "Translate automatically": "自動翻譯",
+  "Turn on YouTube captions for me": "自動開啟 YouTube 字幕",
+  "Only when the video is in another language. The CC button still turns them off.": "僅在影片是其他語言時。仍可用 CC 按鈕關閉。",
   "Turn on subtitles in the site’s player and they appear over the video, already translated. The site’s own subtitles are hidden.": "在網站播放器中開啟字幕後，翻譯好的字幕就會顯示在影片上，網站本身的字幕會隱藏。",
   "Found on this page": "在此頁面找到",
   "Sync": "同步",
