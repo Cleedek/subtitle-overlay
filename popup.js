@@ -373,7 +373,7 @@
     $(key).checked = prefs[key];
     $(key).addEventListener('change', () => SubSettings.saveTranslation({ [key]: $(key).checked }));
   }
-  // Turning YouTube's captions on belongs to automatic mode: without it there is nothing to turn on for.
+  // Turning subtitles on for you belongs to automatic mode: without it there is nothing to turn on for.
   const showYtCaptions = () => { $('ytCaptionsRow').hidden = !$('autoTranslate').checked; };
   $('autoTranslate').addEventListener('change', showYtCaptions);
   showYtCaptions();

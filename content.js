@@ -4867,6 +4867,7 @@
   // when you pick another language in the player.
   const TOGETHER_MS = 3000;
   let lastAuto = null; // the file automatic mode took last
+  let autoBusy = false; // it is being loaded and translated now
   function betterFile(item, than) {
     const a = (item.lang || '').toLowerCase(), b = (than.lang || '').toLowerCase();
     if (item.yt || !a || !b || a === b || Math.abs((item.t || 0) - (than.t || 0)) > TOGETHER_MS) return true;
@@ -4910,9 +4911,54 @@
     if (prefs.autoTranslate) {
       // Subtitles you put on yourself (or brought back) stay, and no card asks
       // about the new file: its button waits in the language panel (offered).
-      if ((!cues.length || autoLoaded) && (!lastAuto || betterFile(item, lastAuto))) { lastAuto = item; autoShow(item); }
+      if ((!cues.length || autoLoaded) && (!lastAuto || betterFile(item, lastAuto))) {
+        lastAuto = item;
+        autoBusy = true;
+        autoShow(item).finally(() => { autoBusy = false; });
+      }
     } else { renderFound(); offerSaved(item); }
     position(true);
+  }
+
+  // Automatic mode: subtitles the stream only lists (the player loads them once
+  // you turn them on there) are put on by themselves too, as on YouTube
+  // (autoCaptions), once a video: closed or switched off, they stay so. It has
+  // to play with sound for a few seconds first: a file the player loads by
+  // itself goes first. Ads, clips and small previews are left alone.
+  const LISTED_MIN = 60; // seconds long at least
+  const listedDone = new Set();
+  let listedTimer = 0, listedSince = 0;
+  let listedFor = { key: '', ticks: 0 };
+  function watchListed() {
+    listedSince = Date.now();
+    if (!listedTimer) listedTimer = setInterval(checkListed, 1000);
+  }
+  // The same video again after an ad, or at a changed address.
+  const listedKeys = (v) => [v.currentSrc, location.pathname + '|' + Math.round(v.duration)];
+  async function checkListed() {
+    if (off || document.hidden || !prefsLoaded || !prefs.autoTranslate || !prefs.ytCaptions || restorePending || liveOn || autoBusy) return;
+    const stop = () => { clearInterval(listedTimer); listedTimer = 0; };
+    if (cues.length) {
+      if (video) listedKeys(video).forEach((k) => listedDone.add(k));
+      return;
+    }
+    const v = watched();
+    if (!v) {
+      if (Date.now() - listedSince > WAIT_MS && !findVideos().length) stop(); // a frame without the player
+      return;
+    }
+    if (!(v.duration >= LISTED_MIN) || !Number.isFinite(v.duration) || (v.loop && v.muted) || area(v) < 300 * 160) return;
+    const keys = listedKeys(v);
+    if (keys.some((k) => listedDone.has(k))) return;
+    if (listedFor.key !== keys[1]) listedFor = { key: keys[1], ticks: 0 };
+    const n = ++listedFor.ticks;
+    if (n * 1000 < SETTLE_MS || n % 5) return;
+    const item = await send({ type: 'listed-track', dur: v.duration });
+    // Nothing fits this video: the list may still be on its way, so a few more tries.
+    if (!item && n < 30) return;
+    if (cues.length || autoBusy || !isPlaying(v)) return;
+    keys.forEach((k) => listedDone.add(k));
+    if (item && item.id) showFound(item, true);
   }
 
   // The subtitles on screen started from this file. YouTube's captions are
@@ -5035,6 +5081,8 @@
     } catch (e) {
       message = t('Automatic translation didn’t work: {error}', { error: e.message });
     }
+    // Nobody asked for these: no card about them if they couldn't even be read.
+    if (item.listed && !cues.length) { toastEl?.classList.remove('on'); return; }
     renderFound(message);
   }
 
@@ -5311,6 +5359,10 @@
         // YouTube downloads its captions right after you turn CC on: those count as asked for.
         reply({ shown: showFound(msg.item, !!msg.item.yt && Date.now() - ccAskedAt < 10000) });
         return;
+      case 'subs-listed':
+        watchListed();
+        reply(true);
+        return;
       case 'page-changed':
         // Another episode without a new page: files found before belong to the previous one.
         waiting.length = 0;
@@ -5388,8 +5440,12 @@
     const item = (items || []).find((i) => i.yt === id);
     if (item && !cues.length) showFound(item, true);
   }
-  if (/(^|\.)youtube\.com$/.test(location.hostname)) {
+  if (/(^|\.)youtube(-nocookie)?\.com$/.test(location.hostname)) {
     let ccButton = null;
+    // YouTube's player on other sites has buttons of its own.
+    const onEmbed = location.pathname.startsWith('/embed/');
+    const CC_BUTTON = '.ytp-subtitles-button' + (onEmbed ? ', .ytmClosedCaptioningButtonButton' : '');
+    const CC_PLACES = CC_BUTTON + ', .ytp-settings-menu';
     let ytPlayer = null;
     const barWatch = new MutationObserver(liftForControls);
     // YouTube also flips the button by itself now and then (seen while
@@ -5399,7 +5455,7 @@
     let ccTouchedAt = 0;
     let ccHid = null; // shownBefore when the button hid ours: switching back on by itself brings them back
     document.addEventListener('pointerdown', (e) => {
-      if (e.isTrusted && e.composedPath().some((n) => n.classList && (n.classList.contains('ytp-subtitles-button') || n.classList.contains('ytp-settings-menu')))) ccTouchedAt = Date.now();
+      if (e.isTrusted && e.composedPath().some((n) => n.matches && n.matches(CC_PLACES))) ccTouchedAt = Date.now();
     }, true);
     document.addEventListener('keydown', (e) => {
       if (e.isTrusted && (e.code === 'KeyC' || /^c$/i.test(e.key)) && !e.altKey && !e.ctrlKey && !e.metaKey && !isTyping(e)) ccTouchedAt = Date.now();
@@ -5443,7 +5499,7 @@
       // it off too, or YouTube's own captions would show in their place.
       else if (fromYouTube()) want = visible || dualVisible;
       if (want === on) return;
-      if (ccBefore === null) { ccBefore = on; ccMemory = localStorage.getItem(CC_MEMORY); }
+      if (ccBefore === null) { ccBefore = on; readCcMemory(); }
       ccPressedAt = now;
       ccButton.click();
       keepCcMemory();
@@ -5455,15 +5511,18 @@
     // another language than yours. Nothing came: syncCcButton takes the press back.
     // Switched off by you (ccOffEarly): stays off on this video.
     let autoCcId = '';
+    // Also in YouTube's player on other sites: there only with sound, as pages
+    // play muted ones as decoration.
     function autoCaptions() {
-      if (off || !prefsLoaded || !prefs.autoTranslate || !prefs.ytCaptions || cues.length || location.pathname !== '/watch') return;
+      if (off || !prefsLoaded || !prefs.autoTranslate || !prefs.ytCaptions || cues.length || (location.pathname !== '/watch' && !onEmbed)) return;
       const id = SubSettings.youTubeId(location.href);
       if (!id || id === autoCcId || id === ccOffEarly) return;
       if (!ccButton || !ccButton.isConnected || !ccButton.offsetParent || ccButton.getAttribute('aria-pressed') === 'true') return;
       // Really playing, not an ad, and a moment in: subtitles from last time come back by themselves first.
-      const player = ccButton.closest('.html5-video-player');
+      const player = ccButton.closest('.html5-video-player') || document.getElementById('movie_player');
       const v = player && player.querySelector('video');
       if (!v || v.paused || v.currentTime < 1 || player.classList.contains('ad-showing')) return;
+      if (onEmbed && !audible(v)) return;
       const now = Date.now();
       if (now - ccTouchedAt < 1500 || now - ccPressedAt < 5000) return;
       let info = null;
@@ -5478,7 +5537,7 @@
       const spoken = info.tracks.filter((x) => x.asr);
       if ((spoken.length ? spoken : info.tracks).every((x) => SubLib.langMatch(x.lang, prefs.translateTo))) return;
       ccBefore = false;
-      ccMemory = localStorage.getItem(CC_MEMORY);
+      readCcMemory();
       ccPressedAt = now;
       ccButton.click();
       keepCcMemory();
@@ -5486,9 +5545,15 @@
     // YouTube remembers the button's state for later videos: that stays your
     // own choice. It writes a moment after the press, once the captions have
     // loaded, so this repeats for as long as the press is ours.
+    // (On another site the browser may not let YouTube's player keep anything.)
+    function readCcMemory() {
+      try { ccMemory = localStorage.getItem(CC_MEMORY); } catch (e) { ccMemory = null; }
+    }
     function keepCcMemory() {
-      if (ccMemory === null) localStorage.removeItem(CC_MEMORY);
-      else localStorage.setItem(CC_MEMORY, ccMemory);
+      try {
+        if (ccMemory === null) localStorage.removeItem(CC_MEMORY);
+        else localStorage.setItem(CC_MEMORY, ccMemory);
+      } catch (e) { /* nothing is kept */ }
     }
     // Leaving right after our press, before the next round below.
     window.addEventListener('pagehide', () => { if (ccBefore !== null) keepCcMemory(); });
@@ -5519,7 +5584,7 @@
         barWatch.observe(p, { attributes: true, attributeFilter: ['class'] });
         liftForControls();
       }
-      const b = document.querySelector('.ytp-subtitles-button');
+      const b = document.querySelector(CC_BUTTON);
       if (b && b !== ccButton) {
         ccWatch.disconnect();
         ccButton = b;

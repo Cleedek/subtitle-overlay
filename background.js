@@ -101,7 +101,7 @@ const stripQuery = (url) => url.split(/[?#]/)[0];
 
 // YouTube's captions all come from one address (/api/timedtext); the video,
 // language and kind are in the query, so they tell the files apart.
-const YT_CAPTIONS = /^https:\/\/(www\.|m\.)?youtube\.com\/api\/timedtext\b/;
+const YT_CAPTIONS = /^https:\/\/(www\.|m\.)?youtube(-nocookie)?\.com\/api\/timedtext\b/;
 function ytInfo(url) {
   const q = new URL(url).searchParams;
   return { v: q.get('v') || '', lang: q.get('tlang') || q.get('lang') || '', asr: q.get('kind') === 'asr' };
@@ -150,7 +150,8 @@ async function addItem(tabId, item) {
     item.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     item.time = Date.now();
     t.items.unshift(item);
-    if (t.items.length > 60) t.items.length = 60;
+    // TED lists over 60 languages after the file its player loaded: that one must stay.
+    if (t.items.length > 150) t.items.length = 150;
     if (loaded(item)) offer(tabId, item.id);
   }
   saveTab(tabId);
@@ -172,6 +173,58 @@ function offer(tabId, id, attempt = 0) {
     if (!res || !res.shown) res = await chrome.tabs.sendMessage(tabId, msg).catch(() => null);
     if ((!res || !res.shown) && attempt < 15) offer(tabId, id, attempt + 1);
   }, attempt ? 1000 : 1500);
+}
+
+// The page script hears that the stream lists subtitles the player hasn't loaded:
+// in automatic mode it asks for the best one ('listed-track') once the video plays.
+// The frame that read the stream may still be starting, so it is told again until
+// it answers; the others once, in case the player is in one of them.
+function tellListed(tabId, frameId, attempt = 0) {
+  setTimeout(async () => {
+    const msg = { type: 'subs-listed' };
+    if (!attempt) chrome.tabs.sendMessage(tabId, msg).catch(() => {});
+    const heard = await chrome.tabs.sendMessage(tabId, msg, { frameId: frameId || 0 }).catch(() => null);
+    if (!heard && attempt < 15) tellListed(tabId, frameId, attempt + 1);
+  }, 1000);
+}
+
+// The track to show by itself out of those the playing video's stream lists, or
+// null. `dur`: the video's length in seconds. It tells the video's own stream
+// from an ad's or a trailer's, whose subtitles the tab may list too. In the
+// language spoken, if the stream says which; else in yours, in English, or the
+// first. { own: true } when yours is spoken (or may be: one of several sounds,
+// and it isn't known which one plays), or when it's live: nothing to show.
+async function listedTrack(tabId, dur) {
+  const t = await getTab(tabId);
+  const items = visibleItems(t);
+  // The player loads its own: see offer(). One that came a while ago and still shows nothing didn't work.
+  if (items.some((i) => (i.kind === 'file' || i.segments) && Date.now() - (i.loadedAt || i.time) < 10000)) return null;
+  const to = (await SubSettings.loadTranslation()).translateTo;
+  const sdh = (await SubSettings.load()).forDeaf ? 0.5 : -0.5;
+  const same = (a, b) => !!a && (SubLib.langMatch(a, b) || SubLib.langMatch(b, a)) > 0;
+  const listed = items.filter((i) => i.from && !i.forced && !/forced/i.test(i.name || '')).reverse(); // as the stream lists them
+  for (const from of [...new Set(listed.map((i) => i.from))].reverse()) { // the newest stream first
+    const tracks = listed.filter((i) => i.from === from);
+    const { audio, live, seconds } = tracks[0].sound;
+    const played = audio.filter((a) => a.url && t.seen.includes(a.url)).sort((a, b) => t.seen.indexOf(b.url) - t.seen.indexOf(a.url)).slice(0, 1);
+    const main = audio.filter((a) => a.main);
+    const heard = played.length ? played : main.length ? main : audio;
+    const spoken = heard.length && heard.every((a) => same(a.lang, heard[0].lang)) ? heard[0].lang.split('-')[0] : '';
+    const score = (i) => (same(i.lang, spoken) ? 8 : same(i.lang, to) ? 6 : same(i.lang, 'en') ? 4 : 2) + (i.cc ? sdh : 0);
+    const item = tracks.reduce((a, b) => (score(b) > score(a) ? b : a));
+    let length = seconds, onAir = live;
+    if (item.kind === 'hls') {
+      const text = await fetchText(item.url, tabId, item.frameId).catch(() => '');
+      if (!text.includes('#EXTINF')) continue;
+      onAir = !/#EXT-X-ENDLIST|PLAYLIST-TYPE:VOD/.test(text);
+      length = text.split('#EXTINF:').slice(1).reduce((sum, x) => sum + (parseFloat(x) || 0), 0);
+    }
+    // Subtitles may end a while before the video does.
+    if (!onAir && !(length > dur * 0.8 - 15 && length < dur * 1.05 + 15)) continue;
+    if (onAir || heard.some((a) => same(a.lang, to))) return { own: true };
+    return Object.assign(foundItem(item), { listed: true });
+  }
+  return null;
 }
 
 // yt: the YouTube video the captions belong to (content.js finds its translation from last time with it).
@@ -408,7 +461,10 @@ async function inspectPlaylist(tabId, frameId, url) {
   } catch (e) { return; }
   if (!text.startsWith('#EXTM3U')) return;
   // Master playlist: lists the subtitle tracks even before they are switched on.
-  for (const track of SubLib.subtitleTracks(text, url)) addItem(tabId, Object.assign({ kind: 'hls', frameId }, track));
+  const listed = SubLib.subtitleTracks(text, url);
+  const sound = listed.length ? SubLib.soundInfo(text, url) : null;
+  for (const track of listed) addItem(tabId, Object.assign({ kind: 'hls', frameId, from: key, sound }, track));
+  if (listed.length) tellListed(tabId, frameId);
   // Media playlist whose pieces are WebVTT files.
   if (text.includes('#EXTINF')) {
     const segs = segmentUrls(text, url);
@@ -438,19 +494,24 @@ async function inspectManifest(tabId, frameId, url) {
   try {
     text = await fetchText(url, tabId, frameId);
   } catch (e) { return; }
-  for (const track of SubLib.dashTracks(text, url)) {
-    const item = { kind: 'dash', url: dashItemUrl(url, track), mpd: url, track: track.key, frameId,
+  const listed = SubLib.dashTracks(text, url);
+  const sound = listed.length ? SubLib.soundInfo(text, url) : null;
+  if (listed.length) tellListed(tabId, frameId);
+  for (const track of listed) {
+    const item = { kind: 'dash', url: dashItemUrl(url, track), mpd: url, track: track.key, frameId, from: key, sound,
       lang: track.lang, name: track.name, forced: track.forced, cc: track.cc };
     if (track.parts) {
       // What all its pieces' addresses start with ("…/t/vi/" or "…/sub-vi-00").
-      const a = stripQuery(track.parts[0]), b = stripQuery(track.parts[1] || track.parts[0]);
-      let n = 0;
-      while (n < a.length && a[n] === b[n]) n++;
-      item.segmentPrefix = a.length === b.length && n === a.length ? a : a.slice(0, n);
+      item.segmentPrefix = samePrefix(stripQuery(track.parts[0]), stripQuery(track.parts[1] || track.parts[0]));
       item.pieces = track.parts.length;
     }
     addItem(tabId, item);
   }
+}
+function samePrefix(a, b) {
+  let n = 0;
+  while (n < a.length && a[n] === b[n]) n++;
+  return a.slice(0, n);
 }
 const dashItemUrl = (mpd, tr) => stripQuery(mpd).replace(/\.mpd$/i, '') + '/subtitles-' + (tr.lang || 'x') + '-' + tr.key.replace(/[^\w.-]+/g, '_');
 
@@ -462,7 +523,7 @@ async function loadDash(tabId, item) {
     const cues = SubLib.parse(SubLib.decode(await fetchBytes(track.file, tabId, item.frameId), 'auto').text);
     return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues };
   }
-  const texts = await mapLimit(track.parts, 6, (s) => fetchText(s, tabId, item.frameId));
+  const texts = await mapLimit(track.parts, PIECES_AT_ONCE, (s) => fetchText(s, tabId, item.frameId));
   const cues = SubLib.stitchSegments(texts);
   if (!cues.length) throw new Error(tr('The pieces are not plain WebVTT text.'));
   return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues };
@@ -507,6 +568,8 @@ async function fetchText(url, tabId, frameId) {
   return SubLib.decode(await fetchBytes(url, tabId, frameId), 'utf-8').text;
 }
 
+// Small text files, and a long video has hundreds (Apple's: one for every 6 seconds).
+const PIECES_AT_ONCE = 16;
 async function mapLimit(list, limit, fn) {
   const out = new Array(list.length);
   let next = 0;
@@ -543,7 +606,9 @@ async function loadItem(tabId, item) {
   }
   const segs = segmentUrls(text, url);
   if (!segs.length) throw new Error(tr('The subtitle playlist is empty.'));
-  const texts = await mapLimit(segs, 6, (s) => fetchText(s, tabId, item.frameId));
+  // Pieces the page itself has to download (fetchBytes) aren't new finds.
+  if (!item.segmentPrefix) item.segmentPrefix = samePrefix(stripQuery(segs[0]), stripQuery(segs[segs.length - 1]));
+  const texts = await mapLimit(segs, PIECES_AT_ONCE, (s) => fetchText(s, tabId, item.frameId));
   const cues = SubLib.stitchSegments(texts);
   if (!cues.length) throw new Error(tr('The pieces are not plain WebVTT text.'));
   return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues };
@@ -1924,6 +1989,10 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       });
       return;
     }
+
+    case 'listed-track':
+      listedTrack(tabId, msg.dur).then(reply, () => reply(null));
+      return true;
 
     case 'native-track':
       // Subtitles the site itself has in this language: used as they are instead
