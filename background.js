@@ -78,6 +78,7 @@ async function checkPage(tabId, url) {
   if (moved) {
     t.items = [];
     t.seen = [];
+    t.audio = [];
     chrome.tabs.sendMessage(tabId, { type: 'page-changed' }).catch(() => {});
   }
   saveTab(tabId);
@@ -194,13 +195,15 @@ function tellListed(tabId, frameId, attempt = 0) {
 // language spoken, if the stream says which; else in yours, in English, or the
 // first. { own: true } when yours is spoken (or may be: one of several sounds,
 // and it isn't known which one plays), or when it's live: nothing to show.
+// Deaf or hard of hearing: yours is shown too.
 async function listedTrack(tabId, dur) {
   const t = await getTab(tabId);
   const items = visibleItems(t);
   // The player loads its own: see offer(). One that came a while ago and still shows nothing didn't work.
   if (items.some((i) => (i.kind === 'file' || i.segments) && Date.now() - (i.loadedAt || i.time) < 10000)) return null;
   const to = (await SubSettings.loadTranslation()).translateTo;
-  const sdh = (await SubSettings.load()).forDeaf ? 0.5 : -0.5;
+  const { forDeaf } = await SubSettings.load();
+  const sdh = forDeaf ? 0.5 : -0.5;
   const same = (a, b) => !!a && (SubLib.langMatch(a, b) || SubLib.langMatch(b, a)) > 0;
   const listed = items.filter((i) => i.from && !i.forced && !/forced/i.test(i.name || '')).reverse(); // as the stream lists them
   for (const from of [...new Set(listed.map((i) => i.from))].reverse()) { // the newest stream first
@@ -221,7 +224,7 @@ async function listedTrack(tabId, dur) {
     }
     // Subtitles may end a while before the video does.
     if (!onAir && !(length > dur * 0.8 - 15 && length < dur * 1.05 + 15)) continue;
-    if (onAir || heard.some((a) => same(a.lang, to))) return { own: true };
+    if (onAir || (!forDeaf && heard.some((a) => same(a.lang, to)))) return { own: true };
     return Object.assign(foundItem(item), { listed: true });
   }
   return null;
@@ -462,7 +465,8 @@ async function inspectPlaylist(tabId, frameId, url) {
   if (!text.startsWith('#EXTM3U')) return;
   // Master playlist: lists the subtitle tracks even before they are switched on.
   const listed = SubLib.subtitleTracks(text, url);
-  const sound = listed.length ? SubLib.soundInfo(text, url) : null;
+  const sound = SubLib.soundInfo(text, url);
+  if (sound.audio.length) t.audio = spokenLangs(sound);
   for (const track of listed) addItem(tabId, Object.assign({ kind: 'hls', frameId, from: key, sound }, track));
   if (listed.length) tellListed(tabId, frameId);
   // Media playlist whose pieces are WebVTT files.
@@ -495,7 +499,8 @@ async function inspectManifest(tabId, frameId, url) {
     text = await fetchText(url, tabId, frameId);
   } catch (e) { return; }
   const listed = SubLib.dashTracks(text, url);
-  const sound = listed.length ? SubLib.soundInfo(text, url) : null;
+  const sound = SubLib.soundInfo(text, url);
+  t.audio = spokenLangs(sound);
   if (listed.length) tellListed(tabId, frameId);
   for (const track of listed) {
     const item = { kind: 'dash', url: dashItemUrl(url, track), mpd: url, track: track.key, frameId, from: key, sound,
@@ -507,6 +512,10 @@ async function inspectManifest(tabId, frameId, url) {
     }
     addItem(tabId, item);
   }
+}
+// The languages a stream's sound comes in, or [] when any of them isn't named.
+function spokenLangs({ audio }) {
+  return audio.every((a) => a.lang) ? [...new Set(audio.map((a) => a.lang))] : [];
 }
 function samePrefix(a, b) {
   let n = 0;
@@ -1992,6 +2001,15 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 
     case 'listed-track':
       listedTrack(tabId, msg.dur).then(reply, () => reply(null));
+      return true;
+
+    case 'no-subs-check':
+      // Before the "no subtitles" card (content.js): does this tab have any after all (found, or only
+      // listed in the stream), is a tab being listened to already (one at a time), and the stream's spoken languages.
+      Promise.all([getTab(tabId), chrome.storage.session.get('live')]).then(([t, s]) => reply({
+        subs: visibleItems(t).length > 0 || !!(t.site && t.site.tracks.length) || (t.netflix || []).some((m) => m.tracks.length),
+        listening: !!s.live, audio: t.audio || [],
+      }), () => reply(null));
       return true;
 
     case 'native-track':

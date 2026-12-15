@@ -1039,6 +1039,7 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 .nosubs-still { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
 .nosubs-still::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .nosubs-card .transcribe-btn { margin-top: 2px; }
+.nosubs-card.asked :is(.nosubs-lead, .nosubs-still) { display: none; } /* came from the card over the video, which said that */
 .nosubs-how > summary { font-size: 12.5px; }
 .nosubs-facts { list-style: none; margin: 0; padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 9px; font-size: 12px; line-height: 1.45; color: var(--muted); }
 .nosubs-facts li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; }

@@ -1127,7 +1127,7 @@
   function checkCovered() {
     if (!host || !video || !host.isConnected) return;
     coverAt = performance.now();
-    for (const el of [subsEl, dualEl, langsEl, askEl, shareEl, rateEl, fsBtn, foundEl, hintEl, restoreEl, siteNoteEl, toastEl, helpEl]) {
+    for (const el of [subsEl, dualEl, langsEl, askEl, shareEl, rateEl, fsBtn, foundEl, hintEl, restoreEl, siteNoteEl, toastEl, helpEl, noSubsEl]) {
       // The notice only fades out and keeps its size: testing it while gone costs as much as shown.
       if (!el || (el === toastEl && !el.classList.contains('on'))) continue;
       el.classList.toggle('covered', !document.fullscreenElement && covered(el));
@@ -3725,6 +3725,7 @@
       && !(v.closest && v.closest('.ad-showing')) && document.visibilityState === 'visible';
     if (!watching) return;
     helpPlayed += 1000;
+    noSubsWatch(v);
     if (!helpArmed && helpPlayed >= HELP_AFTER_MS) armHelp(v);
   }
 
@@ -3740,6 +3741,8 @@
     if (hasSubs() || helpMode) return;
     const sites = Array.isArray(st.helpSites) ? st.helpSites : [];
     if (st.helpOff || !site || sites.includes(site)) return;
+    if (noSubsUp || await noSubsKind(v)) return; // the "no subtitles" card says it
+    if (hasSubs() || helpMode) return;
     chrome.storage.local.set({ helpSites: sites.concat(site).slice(-200) }).catch(() => {});
     showHint();
   }
@@ -3748,7 +3751,7 @@
     document[on ? 'addEventListener' : 'removeEventListener']('mousemove', onHelpMouse, { passive: true, capture: true });
   }
   function onHelpMouse(e) {
-    if (helpMouseQueued || !helpArmed || helpMode || hasSubs() || !helpVideo || off) return;
+    if (helpMouseQueued || !helpArmed || helpMode || noSubsUp || hasSubs() || !helpVideo || off) return;
     if (pillShown >= PILL_MAX || Date.now() < pillRestUntil) return;
     helpMouseQueued = true;
     requestAnimationFrame(() => {
@@ -3828,6 +3831,292 @@
       hideHelp();
     }, ms);
   }
+
+  // ---------- "This video has no subtitles" card ----------
+
+  // Automatic mode, a real video that has played 10 s with sound, and no subtitles
+  // anywhere: the card offers to write them from the audio. Where the player has a CC
+  // button it says to try that first, as some sites send subtitles only then. On YouTube
+  // only when the video's own list of captions is empty. It can be dragged and snaps to
+  // the corners and side middles. Design: mockups/no-subs-on-video.html.
+  const NO_SUBS_MS = 10000;
+  const NO_SUBS_SPOTS = ['tl', 'tr', 'ml', 'mr', 'bl', 'br'], NO_SUBS_GAP = 14;
+  let noSubsEl = null;
+  let noSubsUp = null;    // { v, page, len } the card is up for
+  let noSubsPlay = { v: null, page: '', len: 0, ms: 0, tries: 0 }; // the video being watched for it
+  let noSubsSpot = 'br';  // where it was dragged last (kept for all sites)
+  let noSubsSites = null; // sites where it's off ("Don't show here", and the cross in the popup's card)
+  let noSubsClosed = [];  // videos it was closed on: [fingerprint of the page, length in seconds]
+  let noSubsPos = { x: 0, y: 0 }, noSubsBar = 76, noSubsTimer = 0, noSubsSize = null;
+  chrome.storage.local.get(['noSubsHidden', 'noSubsClosed', 'noSubsSpot']).then((v) => {
+    noSubsSites = Array.isArray(v.noSubsHidden) ? v.noSubsHidden : [];
+    noSubsClosed = (Array.isArray(v.noSubsClosed) ? v.noSubsClosed : []).concat(noSubsClosed);
+    if (NO_SUBS_SPOTS.includes(v.noSubsSpot)) noSubsSpot = v.noSubsSpot;
+  }).catch(() => {});
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.noSubsHidden) noSubsSites = changes.noSubsHidden.newValue || [];
+    if (changes.noSubsClosed) noSubsClosed = changes.noSubsClosed.newValue || [];
+    if (changes.noSubsSpot && NO_SUBS_SPOTS.includes(changes.noSubsSpot.newValue)) { noSubsSpot = changes.noSubsSpot.newValue; placeNoSubs(false); }
+    if (noSubsUp && (changes.noSubsHidden || changes.noSubsClosed)) noSubsCheck();
+  });
+
+  const noSubsPage = () => SubSettings.fingerprint(String(SubSettings.pageOf(location.href)));
+  // A live stream's length grows, so it never stays the same video for 10 s.
+  const sameNoSubs = (s, v) => s.v === v && s.page === noSubsPage() && Math.abs(v.duration - s.len) <= 2;
+
+  // What can be told at once: a film or a clip of its own, not an ad, a live
+  // stream, a preview or a background loop, and nothing loaded or on its way.
+  function noSubsMay(v) {
+    const d = v.duration, page = noSubsPage();
+    if (off || !prefsLoaded || !prefs.autoTranslate || !site || !noSubsSites || noSubsSites.includes(site)) return false;
+    if (hasSubs() || waiting.length || liveOn || restorePending || helpMode) return false;
+    if (!(d >= 60 && d < 12 * 3600) || v.loop || v.webkitAudioDecodedByteCount === 0 || !v.isConnected || !area(v) || smallPlayer(v)) return false;
+    if (v.closest('.ad-showing, .jw-flag-ads, .vjs-ad-playing') || /(^|\.)(imasdk\.googleapis|doubleclick)\./.test(location.hostname)) return false;
+    if (noSubsClosed.some(([p, len]) => p === page && Math.abs(len - d) <= 2)) return false;
+    // Subtitles the page has: read by the player already, or files listed with the video.
+    if ([...v.textTracks].some((x) => /subtitles|captions/.test(x.kind) && x.cues && x.cues.length)) return false;
+    if (v.querySelector('track[src]:not([kind=chapters], [kind=metadata], [kind=descriptions])')) return false;
+    return !queueJobs.some((j) => j && j.page && SubSettings.pageOf(j.page) === SubSettings.pageOf(location.href));
+  }
+
+  // YouTube's list of the video's captions, from the page itself (youtube-hook.js).
+  function noSubsYouTube() {
+    let info = null;
+    const got = (e) => { try { info = JSON.parse(e.detail); } catch (err) { /* no list */ } };
+    document.addEventListener('subtitle-overlay-yt-tracks', got);
+    document.dispatchEvent(new CustomEvent('subtitle-overlay-yt-tracks-ask'));
+    document.removeEventListener('subtitle-overlay-yt-tracks', got);
+    return !!info && !!info.v && info.v === SubSettings.youTubeId(location.href) && !info.live && !info.tracks.length;
+  }
+
+  // The player's own CC or subtitles button, also while its bar is faded out.
+  const CC_WORDS = /caption|subtitle|\bcc\b|untertitel|sous-titre|titulk|subt[ií]t|sottotitol|legenda|napisy|ondertitel|undertext|undertekst|tekstity|altyaz|субтитр|字幕|자막/i;
+  // Elements lying over the video or on the bar right under it, also inside open shadow roots.
+  function onPlayer(v, selector) {
+    const r = v.getBoundingClientRect(), hits = [];
+    const walk = (root) => {
+      for (const n of root.querySelectorAll(selector)) {
+        const b = n.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+        if (b.width && b.height && x > r.left && x < r.right && y > r.top && y < r.bottom + 60 && n !== host) hits.push(n);
+      }
+      for (const n of root.querySelectorAll('*')) if (n.shadowRoot) walk(n.shadowRoot);
+    };
+    walk(document);
+    return hits;
+  }
+  function hasCcButton(v) {
+    if (v.controls && [...v.textTracks].some((x) => /subtitles|captions/.test(x.kind))) return true; // the browser's own player
+    return onPlayer(v, 'button, a, [role=button], [role=switch], [role=menuitemcheckbox], media-captions-button').some((b) => !b.disabled && b.getAttribute('aria-disabled') !== 'true'
+      && CC_WORDS.test([b.localName, b.getAttribute('aria-label'), b.title, b.getAttribute('data-testid'), b.getAttribute('data-plyr'), b.getAttribute('class'), (b.textContent || '').length < 25 ? b.textContent : ''].join(' ')));
+  }
+
+  // '' (no card), 'audio', or 'cc': the player's button first, then the audio.
+  async function noSubsKind(v) {
+    if (!noSubsMay(v)) return '';
+    const yt = /(^|\.)youtube(-nocookie)?\.com$/.test(location.hostname);
+    if (yt && !noSubsYouTube()) return '';
+    const tab = await send({ type: 'no-subs-check' });
+    if (!tab || tab.subs || tab.listening || !noSubsMay(v)) return '';
+    // Said in your language already (known from the stream): only the deaf need it written down.
+    if (tab.audio.length && !settings.forDeaf && tab.audio.every((l) => SubLib.langMatch(l, prefs.translateTo))) return '';
+    return !yt && hasCcButton(v) ? 'cc' : 'audio';
+  }
+
+  // Once a second while a video plays with sound and without subtitles (helpWatch).
+  async function noSubsWatch(v) {
+    if (noSubsUp) return;
+    const p = noSubsPlay;
+    if (!sameNoSubs(p, v)) { noSubsPlay = { v, page: noSubsPage(), len: v.duration, ms: 0, tries: 0 }; return; }
+    p.ms += 1000;
+    // Asked again a little later if not yet: the page may still be starting, or the video is too small.
+    if (p.ms < NO_SUBS_MS * (p.tries + 1) || p.tries >= 6) return;
+    p.tries++;
+    const kind = await noSubsKind(v);
+    if (kind && !noSubsUp && p === noSubsPlay && sameNoSubs(p, v)) showNoSubs(v, kind);
+  }
+
+  const NO_SUBS_CSS = `
+    :host([data-rtl]) .nosubs { direction: rtl; }
+    .nosubs {
+      position: absolute; left: 0; top: 0; width: 292px; box-sizing: border-box; display: none; flex-direction: column; gap: 10px;
+      padding: 14px; border-radius: 12px; background: rgba(20,20,20,.94); box-shadow: 0 12px 32px -8px rgba(0,0,0,.6);
+      font: 500 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; text-align: start;
+      pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    .nosubs.on { display: flex; animation: nosubs-in .3s ease-out both; }
+    @keyframes nosubs-in { from { opacity: 0; } }
+    .nosubs.tight { visibility: hidden; } /* no room for it without covering the controls */
+    .nosubs.glide { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+    .nosubs.dragging { cursor: grabbing; box-shadow: 0 20px 44px -8px rgba(0,0,0,.75); }
+    @media (prefers-reduced-motion: reduce) { .nosubs.on { animation: none; } .nosubs.glide { transition: none; } }
+    .nosubs strong { font-size: 14.5px; font-weight: 700; padding-inline-end: 26px; }
+    .nosubs p { margin: 0; color: rgba(255,255,255,.75); font-size: 12.5px; }
+    .nosubs button { margin: 0; border: 0; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; }
+    .nosubs .go { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; background: var(--so-acc); color: var(--so-ink); }
+    .nosubs .go:hover { background: var(--so-hover); }
+    .nosubs .go svg { flex: none; }
+    .nosubs .quiet { align-self: center; padding: 2px 8px; background: none; color: rgba(255,255,255,.6); font-size: 12px; font-weight: 500; }
+    .nosubs .quiet:hover { color: #fff; }
+    .nosubs .x { position: absolute; top: 9px; inset-inline-end: 9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 7px; background: none; color: rgba(255,255,255,.65); }
+    .nosubs .x:hover { background: rgba(255,255,255,.14); color: #fff; }
+    .nosubs button:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
+    .nosubs .cc { display: inline-grid; place-items: center; min-width: 22px; height: 16px; box-sizing: border-box; padding: 0 3px; border-radius: 3px; border: 1.5px solid currentColor; font-size: 9.5px; font-weight: 800; line-height: 1; color: #fff; vertical-align: middle; position: relative; top: -1px; }
+  `;
+
+  function showNoSubs(v, kind) {
+    if (video !== v) attach(v); // the overlay sits over this video
+    ensureHost();
+    if (!noSubsEl) {
+      const style = document.createElement('style');
+      style.textContent = hoverCss(NO_SUBS_CSS);
+      noSubsEl = el('div', 'nosubs');
+      noSubsEl.setAttribute('role', 'dialog');
+      for (const type of ['pointerdown', 'mousedown', 'pointermove', 'mousemove', 'pointerup', 'mouseup', 'click', 'dblclick', 'keydown', 'keyup', 'keypress', 'wheel']) noSubsEl.addEventListener(type, (e) => e.stopPropagation());
+      noSubsEl.addEventListener('pointerdown', dragNoSubs);
+      shadow.append(style, noSubsEl);
+      noSubsSize = new ResizeObserver(() => placeNoSubs(false));
+      noSubsSize.observe(host);
+      noSubsSize.observe(noSubsEl);
+    }
+    noSubsUp = { v, page: noSubsPage(), len: v.duration };
+    // The hint to turn subtitles on in the player would say the same on the next video.
+    chrome.storage.local.get('helpSites').then(({ helpSites }) => {
+      const list = Array.isArray(helpSites) ? helpSites : [];
+      if (!list.includes(site)) chrome.storage.local.set({ helpSites: list.concat(site).slice(-200) });
+    }).catch(() => {});
+    fillNoSubs(kind);
+    noSubsEl.classList.add('on');
+    placeHost();
+    position(true);
+    measureNoSubsBar();
+    placeNoSubs(false);
+    checkCovered();
+    clearInterval(noSubsTimer);
+    noSubsTimer = setInterval(noSubsCheck, 500);
+  }
+
+  function fillNoSubs(kind) {
+    const go = (text, onClick, icon) => { const b = button('go', '', onClick); b.innerHTML = icon || ''; b.append(el('span', '', text)); return b; };
+    const title = t(kind === 'click' ? 'One more click' : kind === 'cc' ? 'No subtitles yet' : 'This video has no subtitles');
+    const text = el('p');
+    const nodes = [closeButton(() => closeNoSubs(true)), el('strong', '', title), text];
+    if (kind === 'click') {
+      text.textContent = t('Open Subtitle Overlay in the browser toolbar and press the highlighted button. Chrome only lets me listen from there.');
+      nodes.push(go(t('Got it'), () => closeNoSubs(false)));
+    } else {
+      // "Try [CC] in the player first…": the key is drawn where {cc} stands.
+      const [before, after] = t(kind === 'cc' ? 'Try {cc} in the player first. Nothing there? I can write them from the audio and translate them. It takes about as long as the video, and expect some mistakes.'
+        : 'I can write them from the audio and translate them. It takes about as long as the video, and expect some mistakes.').split('{cc}');
+      text.append(before);
+      if (after != null) text.append(el('span', 'cc', 'CC'), after);
+      nodes.push(
+        go(t('Make them from the audio'), noSubsGo, '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'),
+        button('quiet', t('Don’t show here'), () => {
+          noSubsSites = [site, ...(noSubsSites || []).filter((s) => s !== site)].slice(0, 100);
+          chrome.storage.local.set({ noSubsHidden: noSubsSites }).catch(() => {});
+          hideNoSubs();
+        }));
+    }
+    noSubsEl.setAttribute('aria-label', title);
+    noSubsEl.replaceChildren(...nodes);
+  }
+
+  // Chrome lets only the extension's window, opened from the toolbar, listen to a tab (a
+  // window opened from here with action.openPopup() is refused, tested in Chrome 159). So
+  // the card says where to go, and the button is lit up there (popup.js audioNudge).
+  function noSubsGo() {
+    chrome.storage.local.set({ audioNudge: Date.now() }).catch(() => {});
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); // the toolbar is hidden there
+    fillNoSubs('click');
+  }
+
+  // keep: also after a reload (the cross). "Got it" is only for now: nothing may have been started.
+  function closeNoSubs(keep) {
+    if (noSubsUp) {
+      noSubsClosed = [[noSubsUp.page, Math.round(noSubsUp.len)], ...noSubsClosed].slice(0, 100);
+      if (keep) chrome.storage.local.set({ noSubsClosed }).catch(() => {});
+    }
+    pillShown = PILL_MAX; // no "No subtitles? Help" right after it either
+    hideNoSubs();
+  }
+  function hideNoSubs() {
+    clearInterval(noSubsTimer);
+    noSubsUp = null;
+    noSubsPlay = { v: null, page: '', len: 0, ms: 0, tries: 0 }; // another 10 s before it may come again
+    if (noSubsEl) noSubsEl.classList.remove('on');
+  }
+  // Subtitles turned up, an ad or another video started, the audio is being written down: it goes.
+  function noSubsCheck() {
+    if (!noSubsUp) return;
+    if (!sameNoSubs(noSubsUp, noSubsUp.v) || !noSubsMay(noSubsUp.v)) hideNoSubs();
+    else checkCoveredSoon();
+  }
+
+  // How much of the bottom the player's controls take: from the top of its progress
+  // line or buttons, as they lie when shown (they keep their place while faded out).
+  function measureNoSubsBar() {
+    const v = noSubsUp && noSubsUp.v;
+    if (!v) return;
+    const b = host.getBoundingClientRect();
+    const tops = onPlayer(v, '[role=slider], input[type=range], progress, button, .ytp-chrome-bottom')
+      .map((n) => n.getBoundingClientRect()).filter((r) => r.height < 90 && r.top > b.bottom - 130 && r.top < b.bottom).map((r) => b.bottom - r.top);
+    noSubsBar = Math.max(v.controls ? 84 : 64, ...tops.map((h) => Math.round(h) + 10));
+  }
+  function noSubsAt(spot) {
+    const W = host.clientWidth, H = host.clientHeight, w = noSubsEl.offsetWidth, h = noSubsEl.offsetHeight;
+    return { x: spot[1] === 'l' ? NO_SUBS_GAP : W - w - NO_SUBS_GAP,
+      y: spot[0] === 't' ? NO_SUBS_GAP : Math.max(NO_SUBS_GAP, spot[0] === 'b' ? H - h - noSubsBar : Math.min((H - h) / 2, H - h - noSubsBar)) };
+  }
+  const moveNoSubs = () => { noSubsEl.style.transform = `translate(${Math.round(noSubsPos.x)}px, ${Math.round(noSubsPos.y)}px)`; };
+  function placeNoSubs(glide) {
+    if (!noSubsUp || !noSubsEl || noSubsEl.classList.contains('dragging')) return;
+    noSubsEl.classList.toggle('tight', host.clientWidth < noSubsEl.offsetWidth + 2 * NO_SUBS_GAP || host.clientHeight < noSubsEl.offsetHeight + NO_SUBS_GAP + noSubsBar);
+    noSubsPos = noSubsAt(noSubsSpot);
+    noSubsEl.classList.toggle('glide', glide);
+    moveNoSubs();
+  }
+  // Drag and snap from Stage (stage-ui.js draggable): a quick flick counts where it was heading.
+  function dragNoSubs(e) {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    e.preventDefault();
+    const card = noSubsEl;
+    card.setPointerCapture(e.pointerId);
+    const start = { x: e.clientX - noSubsPos.x, y: e.clientY - noSubsPos.y };
+    const trail = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
+    card.classList.remove('glide');
+    card.classList.add('dragging');
+    const move = (ev) => {
+      noSubsPos = { x: ev.clientX - start.x, y: ev.clientY - start.y };
+      moveNoSubs();
+      trail.push({ x: ev.clientX, y: ev.clientY, t: ev.timeStamp });
+      if (trail.length > 6) trail.shift();
+    };
+    const up = (ev) => {
+      card.removeEventListener('pointermove', move);
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) card.removeEventListener(type, up);
+      card.classList.remove('dragging');
+      const a = trail[0], b = trail[trail.length - 1], dt = Math.max(1, b.t - a.t);
+      const flick = trail.length < 2 || ev.timeStamp - b.t > 90 ? 0 : 180 / dt; // stopped before letting go: no flick
+      const x = noSubsPos.x + (b.x - a.x) * flick, y = noSubsPos.y + (b.y - a.y) * flick;
+      const far = (s) => { const p = noSubsAt(s); return Math.hypot(p.x - x, p.y - y); };
+      const spot = NO_SUBS_SPOTS.reduce((m, s) => (far(s) < far(m) ? s : m));
+      if (spot !== noSubsSpot) { noSubsSpot = spot; chrome.storage.local.set({ noSubsSpot }).catch(() => {}); }
+      placeNoSubs(true);
+    };
+    card.addEventListener('pointermove', move);
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) card.addEventListener(type, up);
+  }
+  // The overlay follows the video by itself only while subtitles show; the card needs it too.
+  const followNoSubs = () => { if (noSubsUp) position(false); };
+  window.addEventListener('resize', followNoSubs);
+  window.addEventListener('scroll', followNoSubs, { capture: true, passive: true });
+  document.addEventListener('fullscreenchange', () => {
+    if (!noSubsUp) return;
+    placeHost();
+    // The player lays its controls out again first.
+    for (const ms of [0, 300]) setTimeout(() => { if (noSubsUp) { position(true); measureNoSubsBar(); placeNoSubs(false); } }, ms);
+  });
 
   // ---------- the check and the report ----------
 
@@ -5535,7 +5824,7 @@
       if (info.live || !info.tracks.length) return;
       // The automatic captions are in the language spoken. With none, the ones written by people tell.
       const spoken = info.tracks.filter((x) => x.asr);
-      if ((spoken.length ? spoken : info.tracks).every((x) => SubLib.langMatch(x.lang, prefs.translateTo))) return;
+      if (!settings.forDeaf && (spoken.length ? spoken : info.tracks).every((x) => SubLib.langMatch(x.lang, prefs.translateTo))) return;
       ccBefore = false;
       readCcMemory();
       ccPressedAt = now;
