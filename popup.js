@@ -1410,13 +1410,17 @@
 
   // "Subtitles from the audio" over the video (content.js) can't start the listening itself:
   // Chrome lets only this window do it. So it says to come here, and for a few minutes the
-  // button is shown and lit up when this window opens.
-  chrome.storage.local.get('audioNudge').then(({ audioNudge }) => {
+  // button is shown and lit up when this window opens: the one in the "no subtitles" card at
+  // the top, or the one under "Your own subtitles" when that card has no place here.
+  var audioNudged = false; // (var: renderGuide may run first)
+  const nudgeAudio = () => chrome.storage.local.get('audioNudge').then(({ audioNudge }) => {
     if (!audioNudge || Date.now() - audioNudge > 5 * 60000 || transcribing) return;
     chrome.storage.local.remove('audioNudge').catch(() => {});
     const subsTab = $('tabSubs');
     if (subsTab && subsTab.getAttribute('aria-selected') !== 'true') showTab(subsTab);
-    const b = $('transcribeBtn');
+    audioNudged = true;
+    renderGuide();
+    const b = $('noSubsCard').hidden ? $('transcribeBtn') : $('noSubsStart');
     requestAnimationFrame(() => b.scrollIntoView({ block: 'center' }));
     b.classList.add('nudge');
     setTimeout(() => b.classList.remove('nudge'), 3600); // also ends the still outline with reduced motion
@@ -1641,16 +1645,17 @@
   // while transcribing. The cross hides it on this site for good.
   const NO_SUBS_AFTER = 10; // seconds played
   var noSubsHidden = null; // sites where the cross was pressed (var: renderGuide may run first)
-  chrome.storage.local.get('noSubsHidden').then(({ noSubsHidden: list }) => { noSubsHidden = Array.isArray(list) ? list : []; renderGuide(); }, () => {});
+  chrome.storage.local.get('noSubsHidden').then(({ noSubsHidden: list }) => { noSubsHidden = Array.isArray(list) ? list : []; renderNoSubsSites(); renderGuide(); }, () => {});
   function renderNoSubs() {
     const card = $('noSubsCard');
     const vids = allVideos().filter((v) => v.visible);
     const host = tab.url ? new URL(tab.url).hostname.replace(/^www\./, '') : '';
     let show = false;
     // Called early, the state further down may not exist yet: then not now, the next render decides.
-    try { show = !!(noSubsHidden && frames && vids.length && host && !/(^|\.)(youtube\.com|youtu\.be)$/.test(host)
-      && !noSubsHidden.includes(host) && ($('siteRow').hidden || $('siteOn').checked) && !transcribing
-      && vids.some((v) => v.played >= NO_SUBS_AFTER) && !loadedFrame() && !capturedItems.length && !vids.some((v) => v.tracks && v.tracks.length)); } catch (e) { show = false; }
+    try { show = !!(noSubsHidden && frames && vids.length && host && ($('siteRow').hidden || $('siteOn').checked) && !transcribing && !loadedFrame()
+      && (audioNudged || (!/(^|\.)(youtube\.com|youtu\.be)$/.test(host) && !noSubsHidden.includes(host)
+        && vids.some((v) => v.played >= NO_SUBS_AFTER) && !capturedItems.length && !vids.some((v) => v.tracks && v.tracks.length)))); } catch (e) { show = false; }
+    card.classList.toggle('asked', audioNudged); // sent here by the card over the video: without the CC tip
     if (show && !$('noSubsCc').childNodes.length) {
       // "Turn on subtitles with [CC] in the player…": the key is drawn where {cc} stands.
       const [before, after = ''] = t('Turn on subtitles with {cc} in the player. Some sites send them only then.').split('{cc}');
@@ -1666,6 +1671,8 @@
     const host = new URL(tab.url).hostname.replace(/^www\./, '');
     noSubsHidden = [host, ...(noSubsHidden || []).filter((h) => h !== host)].slice(0, 100);
     chrome.storage.local.set({ noSubsHidden }).catch(() => {});
+    audioNudged = false;
+    renderNoSubsSites();
     $('noSubsCard').hidden = true;
   });
   // "How it works": the parts that depend on this computer, filled when it opens.
@@ -2466,6 +2473,26 @@
   const site = SubSettings.siteOf(tab.url || '');
   let offSites = await SubSettings.loadOffSites();
 
+  // Sites where the "no subtitles" card was turned off, here or over the video (content.js).
+  function renderNoSubsSites() {
+    $('noSubsSection').hidden = !(noSubsHidden && noSubsHidden.length);
+    $('noSubsSites').replaceChildren(...(noSubsHidden || []).map((s) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = s;
+      const on = document.createElement('button');
+      on.textContent = t('Turn on');
+      on.addEventListener('click', () => {
+        noSubsHidden = noSubsHidden.filter((h) => h !== s);
+        chrome.storage.local.set({ noSubsHidden }).catch(() => {});
+        renderNoSubsSites();
+        renderGuide();
+      });
+      li.append(name, on);
+      return li;
+    }));
+  }
+
   function renderSite() {
     const off = SubSettings.isOff(offSites, site);
     $('siteRow').hidden = !site;
@@ -2535,4 +2562,5 @@
     await scan();
     refreshCaptured();
   }
+  nudgeAudio();
 })();

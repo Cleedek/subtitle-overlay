@@ -78,6 +78,7 @@ async function checkPage(tabId, url) {
   if (moved) {
     t.items = [];
     t.seen = [];
+    t.audio = [];
     chrome.tabs.sendMessage(tabId, { type: 'page-changed' }).catch(() => {});
   }
   saveTab(tabId);
@@ -407,6 +408,7 @@ async function inspectPlaylist(tabId, frameId, url) {
     text = await fetchText(url, tabId, frameId);
   } catch (e) { return; }
   if (!text.startsWith('#EXTM3U')) return;
+  if (text.includes('TYPE=AUDIO')) t.audio = SubLib.audioLangs(text);
   // Master playlist: lists the subtitle tracks even before they are switched on.
   for (const track of SubLib.subtitleTracks(text, url)) addItem(tabId, Object.assign({ kind: 'hls', frameId }, track));
   // Media playlist whose pieces are WebVTT files.
@@ -438,6 +440,7 @@ async function inspectManifest(tabId, frameId, url) {
   try {
     text = await fetchText(url, tabId, frameId);
   } catch (e) { return; }
+  t.audio = SubLib.audioLangs(text);
   for (const track of SubLib.dashTracks(text, url)) {
     const item = { kind: 'dash', url: dashItemUrl(url, track), mpd: url, track: track.key, frameId,
       lang: track.lang, name: track.name, forced: track.forced, cc: track.cc };
@@ -1924,6 +1927,15 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       });
       return;
     }
+
+    case 'no-subs-check':
+      // Before the "no subtitles" card (content.js): does this tab have any after all (found, or only
+      // listed in the stream), is a tab being listened to already (one at a time), and the stream's spoken languages.
+      Promise.all([getTab(tabId), chrome.storage.session.get('live')]).then(([t, s]) => reply({
+        subs: visibleItems(t).length > 0 || !!(t.site && t.site.tracks.length) || (t.netflix || []).some((m) => m.tracks.length),
+        listening: !!s.live, audio: t.audio || [],
+      }), () => reply(null));
+      return true;
 
     case 'native-track':
       // Subtitles the site itself has in this language: used as they are instead
