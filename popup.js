@@ -1301,7 +1301,24 @@
     // Each language has its own picks: the guide's sizes, the size row and the card follow.
     if (inSetup() && setupShown) renderSetupPick();
     else if (translator === 'local' && localInfo) renderLocal();
+    if (lf) relanguage(lf.frameId);
   });
+
+  // Subtitles already translated on the video change to the new language by
+  // themselves (content.js); this shows that they're on their way.
+  async function relanguage(frameId) {
+    const to = lang;
+    const b = $('translateBtn');
+    b.disabled = true;
+    const slow = setTimeout(() => { if (lang === to) b.textContent = t('Translating…'); }, 300);
+    const res = await chrome.tabs.sendMessage(tab.id, { type: 'relanguage', to }, { frameId }).catch(() => null);
+    clearTimeout(slow);
+    if (lang !== to) return; // another one picked meanwhile: its own round ends this
+    await scan();
+    if (lang !== to) return;
+    b.disabled = false;
+    if (res && !res.ok) translateMsg(res.error || t('Translation failed.'));
+  }
 
   // ---------- live subtitles (beta) ----------
   // Chrome lets the extension hear this tab only right after you opened the

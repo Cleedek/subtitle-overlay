@@ -73,6 +73,7 @@
         if (changes[k]) prefs[k] = changes[k].newValue != null ? changes[k].newValue : SubSettings.TRANSLATION[k];
       }
       if ((changes.secondLang || changes.audioSecond) && cues.length) { wantSecond(); ensureSecond(); lastKey = ''; position(true); render(true); refreshLangs(); }
+      if (changes.translateTo) { relabelFound(); relanguageSoon(); }
       if (['translator', 'geminiKey', 'geminiModel', 'claudeKey', 'claudeModel', 'openaiKey', 'openaiModel', 'localUrl', 'localKey', 'localModel'].some((k) => changes[k])) aiChanged();
     }
     if (area !== 'local' || !changes.settings) return;
@@ -2730,14 +2731,57 @@
     if (!cues.length) return { ok: false, error: t('Nothing loaded.') };
     const mine = translating = { to, done: 0, total: baseOf().cues.length };
     refreshLangs();
+    return mine.answer = finishTranslation(mine);
+  }
+  async function finishTranslation(mine) {
+    const { to } = mine;
     const r = await fetchTranslation(to);
-    if (translating === mine) { translating = null; refreshLangs(); }
+    const latest = translating === mine;
+    if (latest) { translating = null; refreshLangs(); }
     if (!r.ok) return r;
+    // Another language was picked meanwhile: that one goes on screen. This one is kept for later.
+    if (!latest) return { ok: true, count: r.list.length };
     showTranslation(to, r.list);
     // With an AI translator set up, the card over the video shows its Improve button for a moment.
     if (aiReady()) showLangs();
     return { ok: true, count: r.list.length };
   }
+
+  // Another language picked (popup, welcome page, queue) while a translation is
+  // on the video: it changes right here, without a reload. Subtitles shown as they
+  // are get translated only in automatic mode. A translation already made comes back at once.
+  let wentBack = null; // the original shown only because its own language was picked
+  async function relanguage(to) {
+    if (off || !cues.length || (file && file.live)) return { ok: true }; // live lines: liveRelanguage
+    if (!original && !translating && file !== wentBack && !(prefs.autoTranslate && autoLoaded)) return { ok: true };
+    if (translating && translating.to === to) return translating.answer;
+    if (original ? file.translatedTo === to : origLang && sameLanguage(origLang, to)) {
+      // Back to what is on screen while another one was on its way.
+      if (translating) notice(original ? t('Translated to {lang}', { lang: SubSettings.languageName(to) }) : t('Original subtitles'), 3000); // in place of "Translating…"
+      translating = null;
+      refreshLangs();
+      return { ok: true };
+    }
+    // The original is in that language: nothing to translate.
+    if (original && origLang && sameLanguage(origLang, to) && !translations.has(to)) {
+      translating = null;
+      showOriginal();
+      wentBack = file;
+      ensureSecond();
+      return { ok: true };
+    }
+    const r = await translate(to);
+    ensureSecond(); // it may have been the same language as the main ones until now
+    return r;
+  }
+  // A tab in the background waits until you come back to it: ten open videos
+  // would otherwise all be translated at once.
+  let relangWaiting = false;
+  function relanguageSoon() {
+    relangWaiting = document.hidden;
+    if (!relangWaiting) relanguage(prefs.translateTo);
+  }
+  document.addEventListener('visibilitychange', () => { if (relangWaiting && !document.hidden) { relangWaiting = false; relanguage(prefs.translateTo); } });
 
   // Second subtitles: the original or another language, at the opposite edge.
   // Two people can each read their own language (Czech and Vietnamese over a French film).
@@ -5008,6 +5052,14 @@
   document.addEventListener('timeupdate', onSitePlay, true);
   document.addEventListener('volumechange', flushFound, true);
 
+  // The card's Translate buttons name the language picked now.
+  function relabelFound() {
+    if (!foundEl) return;
+    for (const b of foundEl.querySelectorAll('button[data-to]')) {
+      if (!b.disabled) b.textContent = t('Translate to {lang}', { lang: SubSettings.languageName(prefs.translateTo) });
+    }
+  }
+
   function renderFound(message) {
     const head = el('div', 'found-head');
     head.append(el('span', '', t(found.length > 1 ? 'Subtitles found on this page' : 'Subtitles found')));
@@ -5034,6 +5086,7 @@
         return t('Showing {n} lines.', { n: r.count }) + offHint();
       }));
       const tr = el('button', '', t('Translate to {lang}', { lang: SubSettings.languageName(prefs.translateTo) }));
+      tr.dataset.to = '1';
       tr.title = t('Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.');
       tr.addEventListener('click', () => foundAction(tr, tr.textContent, { type: 'fetch-item', id: item.id }, async (res) => {
         const r = loadBytes(res.name, res.b64, 'auto', liveVideo(), res.asr);
@@ -5190,6 +5243,10 @@
         return;
       case 'translate':
         translate(msg.to).then(reply);
+        return true;
+      case 'relanguage':
+        // The popup's language picker: answers when the new language is on the video.
+        relanguage(msg.to).then(reply);
         return true;
       case 'translate-progress':
         if (translating && translating.to === msg.to && msg.done > translating.done) {
