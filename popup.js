@@ -110,7 +110,7 @@
   // The 💜 in the sentence becomes the heart icon of "Support the creator", in the accent
   // color (popup.css .credit-heart): it follows the chosen color and light or dark.
   const [before, after] = t('Created with 💜 by {name} in Vietnam').split('{name}');
-  const author = Object.assign(document.createElement('a'), { href: 'https://cleedek.com', target: '_blank', rel: 'noopener', textContent: 'Cleedek' });
+  const author = Object.assign(document.createElement('a'), { href: 'https://cleedek.com/?utm_source=subtitle-overlay.author', target: '_blank', rel: 'noopener', textContent: 'Cleedek' });
   const withHeart = (text) => text.split(/💜\uFE0F?/u).flatMap((part, i) => {
     if (!i) return [part];
     const heart = document.createElement('span');
