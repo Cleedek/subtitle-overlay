@@ -2,7 +2,9 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
-## Postup pro 1.4.0 (příprava 14. 12. 2026)
+## Postup pro 1.4.0 (příprava 14. 12., doplněno 17. 12. 2026)
+
+V obchodě je pořád 1.3.2 (ověřeno 17. 12. na stránce obchodu). Balíček 1.4.0 ze 14. 12. nikdy nevyšel, takže 1.4.0 obsahuje i práci z 15. až 17. 12. Starý balíček je přejmenovaný na `dist/subtitle-overlay-1.4.0-built-2410ce4.zip`.
 
 **Co je nového proti 1.3.2:**
 - Oprava řádku ručně nad videem: při pauze má každý přeložený řádek tlačítko **Opravit** (be74992). Texty byly jen v EN + CS, teď ve všech 42 jazycích.
@@ -11,15 +13,29 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 - Lokální AI opravuje překlad Googlu místo překladu od nuly (012950e); bez vymyšlených jmen mluvčích (2d84bfb).
 - Gemma 4 E2B jako Nejmenší pro vi, ar, es, it, pt, id, ms, fa (b2ba19c).
 - Nápověda nad videem: pár otázek před nahlášením (df9deac).
-- Karta Co je nového 1.4.0: 4 body pro všechny + Gemma bod jen pro 8 jazyků + "drobná vylepšení", ve všech 42 jazycích.
+- Karta nad videem, když video nemá titulky: nejdřív CC tam, kde je, jinak **Vytvořit je ze zvuku**; dá se přetáhnout, "Tady neukazovat" se vrací v Ovládání (c95e36d).
+- **Zapínat titulky za mě** (dřív "Zapínat titulky na YouTube za mě"): načte stopu, kterou stream jen nabízí, a stiskne CC ve videích z YouTube vložených na jiné weby, i youtube-nocookie.com (64637ed). Nová shoda obsahového skriptu nepřidává varování o oprávnění, `<all_urls>` už rozšíření má.
+- Změna jazyka přeloží titulky ve videu hned, bez obnovení stránky (4fc1157).
+- Drobnosti: odhad času ve frontě místo popisku Překládám (9440b48), odkazy na cleedek.com nesou pevný utm_source (08e13c6).
+- Karta Co je nového 1.4.0, varianta A (Filip vybral 17. 12.): 6 bodů pro všechny + Gemma bod jen pro 8 jazyků + "drobná vylepšení", ve všech 42 jazycích. Ověřeno v headless Chrome ze zipu (aktualizace z 1.3.2): en, cs, ar, vi, ja, de.
 
-**Co se nemění:** oprávnění (manifest má jen novou verzi), popisy, screenshoty, videa, Privacy practices v Dashboardu (nic nového se neposílá jinam).
+**Co je nového (anglicky, pro changelog):**
+1. Pause the video and **Fix** any translated line by hand
+2. No subtitles? A card over the video points to the player's CC button, or offers **Make them from the audio**
+3. **Turn on subtitles for me** now finds subtitles the player didn't load, and works in YouTube videos on other websites
+4. Change the language and the subtitles on the video retranslate at once, no reload
+5. Making subtitles from the audio: **pause** any time and carry on, nothing is lost
+6. Local AI now improves Google's translation line by line instead of starting over
+7. (vi, ar, es, it, pt, id, ms, fa) Local AI: a faster **Smallest** model for your language
+8. Plus lots of smaller improvements and bug fixes
 
-**Zásady ochrany soukromí** (store/privacy-policy.html, datum 14. 12.): přibyly weby, kde jsi zavřel kartu "Zatím žádné titulky", ručně opravené řádky (uložené v prohlížeči) a věta, že oprava ve sdílených titulcích se při zapnutém sdílení nahraje znovu. Na cleedek.com je potřeba nasadit taky.
+**Co se nemění:** oprávnění (manifest má novou verzi a obsahový skript i pro youtube-nocookie.com, bez nového varování), popisy, screenshoty, videa, Privacy practices v Dashboardu (nic nového se neposílá jinam).
 
-**Nahrání:** Dashboard, **Package > Upload new package**, soubor `dist/subtitle-overlay-1.4.0.zip` (stejných 147 souborů jako 1.3.2), pak **Submit for review** (Filip).
+**Zásady ochrany soukromí** (store/privacy-policy.html, datum 14. 12.): přibyly weby, kde jsi zavřel kartu "Zatím žádné titulky", ručně opravené řádky (uložené v prohlížeči) a věta, že oprava ve sdílených titulcích se při zapnutém sdílení nahraje znovu. Na cleedek.com je potřeba nasadit taky (17. 12. tam ještě nebylo; připraveno v cleedek-portfolio).
 
-**Neověřeno:** Opravit na Netflixu, karta bez titulků v Arcu na skutečném webu. Překlady nových textů psal Claude, rodilí mluvčí nekontrolovali.
+**Nahrání:** Dashboard, **Package > Upload new package**, soubor `dist/subtitle-overlay-1.4.0.zip` (sestaven 17. 12., stejných 147 souborů jako 1.3.2; kdyby Dashboard 1.4.0 odmítl, protože už tam leží dřívější nahraný 1.4.0, zvednout na 1.4.1), pak **Submit for review** (Filip).
+
+**Neověřeno:** Opravit na Netflixu, karta bez titulků v Arcu na skutečném webu, Zapínat titulky za mě na skutečném vloženém YouTube videu. Překlady nových textů psal Claude, rodilí mluvčí nekontrolovali.
 
 ## Postup pro 1.3.2 (příprava 10. 12. 2026)
 
