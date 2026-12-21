@@ -705,10 +705,17 @@
     const picks = SubSettings.localPicks(lang);
     if (!picks[setupSize]) setupSize = SIZES.find((s) => picks[s]) || 'best';
     const pick = picks[setupSize];
-    if (!pick) return;
-    const m = LM[pick.model];
     langPill($('lsLang'), lang);
     sizeButtons($('lsSizes'), picks, setupSize, (s) => { setupSize = s; renderSetupPick(); });
+    // No model translates this language well enough: only "not yet", nothing to download.
+    $('lsPullStart').classList.toggle('no-model', !pick);
+    if (!pick) {
+      $('lsNotYet').hidden = false;
+      $('lsNotYet').textContent = t('Smaller models don’t translate this language well enough yet. We check again every month.');
+      renderPull();
+      return;
+    }
+    const m = LM[pick.model];
     sizePanel($('lsPanel'), pick, setupSize === 'best', picks.best && picks.best.model, picks.best && picks.best.q, 'Compared with Most accurate: {diff}.');
     $('lsNotYet').hidden = !!picks.small; // a gap in the middle only says "not yet" on its button
     $('lsNotYet').textContent = t('Smaller models don’t translate this language well enough yet. We check again every month.');
@@ -1294,6 +1301,7 @@
   $('lang').addEventListener('change', async () => {
     showAudioImprove();
     lang = $('lang').value;
+    showTranscribe();
     await SubSettings.saveTranslation({ translateTo: lang });
     translateMsg('');
     const lf = loadedFrame();
@@ -1363,7 +1371,10 @@
     SubSettings.saveTranslation({ audioNotify: on });
     showAudioImprove();
   });
+  // Not offered for some languages (SubSettings.audioOffered), but a run under way can still be stopped.
+  const showTranscribe = () => { $('transcribeBox').hidden = !transcribing && !SubSettings.audioOffered(lang); };
   function renderLive(error) {
+    showTranscribe();
     $('transcribeLabel').textContent = transcribing ? t('Stop and translate what’s done') : t('Make subtitles from the audio');
     $('transcribeBtn').classList.toggle('primary', transcribing);
     $('transcribeHint').hidden = transcribing || !!error;
@@ -1414,7 +1425,7 @@
   // the top, or the one under "Your own subtitles" when that card has no place here.
   var audioNudged = false; // (var: renderGuide may run first)
   const nudgeAudio = () => chrome.storage.local.get('audioNudge').then(({ audioNudge }) => {
-    if (!audioNudge || Date.now() - audioNudge > 5 * 60000 || transcribing) return;
+    if (!audioNudge || Date.now() - audioNudge > 5 * 60000 || transcribing || !SubSettings.audioOffered(lang)) return;
     chrome.storage.local.remove('audioNudge').catch(() => {});
     const subsTab = $('tabSubs');
     if (subsTab && subsTab.getAttribute('aria-selected') !== 'true') showTab(subsTab);
@@ -1655,7 +1666,8 @@
     try { show = !!(noSubsHidden && frames && vids.length && host && ($('siteRow').hidden || $('siteOn').checked) && !transcribing && !loadedFrame()
       && (audioNudged || (!/(^|\.)(youtube\.com|youtu\.be)$/.test(host) && !noSubsHidden.includes(host)
         && vids.some((v) => v.played >= NO_SUBS_AFTER) && !capturedItems.length && !vids.some((v) => v.tracks && v.tracks.length)))); } catch (e) { show = false; }
-    card.classList.toggle('asked', audioNudged); // sent here by the card over the video: without the CC tip
+    card.classList.toggle('cc-only', !SubSettings.audioOffered(lang)); // just the CC tip
+    card.classList.toggle('asked', audioNudged && SubSettings.audioOffered(lang)); // sent here by the card over the video: without the CC tip
     if (show && !$('noSubsCc').childNodes.length) {
       // "Turn on subtitles with [CC] in the player…": the key is drawn where {cc} stands.
       const [before, after = ''] = t('Turn on subtitles with {cc} in the player. Some sites send them only then.').split('{cc}');

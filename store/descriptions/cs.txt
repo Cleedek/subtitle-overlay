@@ -4,7 +4,7 @@ Subtitle Overlay zobrazí titulky přes přehrávač na jakémkoli webu, i na ce
 
 ★ TO HLAVNÍ
 ★ Jakýkoli web, jakékoli video: titulky přes přehrávač, v okně i na celé obrazovce, vždy v synchronizaci
-★ Překlad do 43 jazyků jedním klikem, nebo úplně sám, jakmile zapneš titulky v přehrávači webu
+★ Překlad do 51 jazyků jedním klikem, nebo úplně sám, jakmile zapneš titulky v přehrávači webu
 ★ Video úplně bez titulků? Bezplatný model řeči ve tvém počítači zapíše, co zaznělo, a pak se to přeloží do tvého jazyka (beta)
 ★ Sdílené titulky: když stejné titulky už někdo vylepšil pomocí AI, dostaneš jeho verzi hned, a jestli budeš sdílet ty svoje, rozhodneš sám
 ★ S AI zní překlad přirozeně, zdarma ve tvém počítači (Gemma) nebo s vlastním klíčem Gemini, Claude či OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay zobrazí titulky přes přehrávač na jakémkoli webu, i na ce
 
 ━━━━━━━━━━━━━━━━━━━━
 
-PŘEKLAD DO 43 JAZYKŮ
+PŘEKLAD DO 51 JAZYKŮ
 • Jedním klikem přeložíš načtené titulky přes Google Translate, přímo v rozšíření
 • Volitelně: klikneš na Vylepšit a AI (Gemma ve tvém počítači, nebo Gemini, Claude či OpenAI) rychlý překlad od Googlu přepíše, aby zněl přirozeně (víc níže). Když pohneš myší nad videem, uvidíš, kolik už je hotovo
 • Jazyk si vybereš jednou a platí pro všechna tlačítka Přeložit
@@ -25,7 +25,7 @@ PŘEKLAD DO 43 JAZYKŮ
 • Titulky psané VELKÝMI PÍSMENY se nejdřív převedou na normální věty, aby překlad zněl přirozeně
 • Původní titulky webu se schovají, dokud běží naše, a vrátí se, jakmile naše vypneš
 • Kdykoli se vrátíš k originálu, nebo si překlad uložíš jako .srt
-• Jazyky: angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená i tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština, vietnamština
+• Jazyky: amharština, angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená i tradiční), dánština, estonština, filipínština, finština, francouzština, gudžarátština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, kannadština, katalánština, korejština, litevština, lotyština, maďarština, malajálamština, malajština, maráthština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, svahilština, španělština, švédština, tamilština, telugština, thajština, turečtina, ukrajinština, vietnamština
 
 PŘIROZENÝ PŘEKLAD S AI (VOLITELNĚ)
 Google Translate je rychlý, ale překládá řádek po řádku, slovo od slova. Klikni na Vylepšit a AI model titulky přepíše s ohledem na celou scénu, od místa, kde se díváš.
@@ -104,8 +104,8 @@ Alt + [ / ] načasování · Alt + Shift + [ / ] načasování po 1 s · Alt + 0
 Na Windows a Linuxu: Alt + Enter celá obrazovka s titulky · Alt + , / Alt + . načasování po 1 s
 Každou zkratku si na záložce Ovládání změníš nebo vypneš.
 
-ROZHRANÍ V 43 JAZYCÍCH
-Angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, katalánština, korejština, litevština, lotyština, maďarština, malajština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, španělština, švédština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu.
+ROZHRANÍ V 51 JAZYCÍCH
+Amharština, angličtina, arabština, bengálština, bulharština, čeština, čínština (zjednodušená), čínština (tradiční), dánština, estonština, filipínština, finština, francouzština, gudžarátština, hebrejština, hindština, chorvatština, indonéština, italština, japonština, kannadština, katalánština, korejština, litevština, lotyština, maďarština, malajálamština, malajština, maráthština, mongolština, němčina, nizozemština, norština, perština, polština, portugalština, rumunština, ruština, řečtina, slovenština, slovinština, srbština, svahilština, španělština, švédština, tamilština, telugština, thajština, turečtina, ukrajinština a vietnamština. Řídí se prohlížečem, nebo si jazyk vybereš dole v popupu.
 
 PRO ŠŤOURALY
 Záložka "Subtitles" v DevTools ukáže všechny soubory titulků, které stránka načetla, a uloží je jako .vtt nebo .srt.

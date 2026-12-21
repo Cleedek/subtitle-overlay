@@ -4,7 +4,7 @@ Subtitle Overlay attēlo subtitrus virs jebkuras vietnes video atskaņotāja, ar
 
 ★ SVARĪGĀKAIS
 ★ Jebkura vietne, jebkurš video: subtitri virs atskaņotāja, logā vai pilnekrānā, vienmēr sinhroni
-★ Tulkojums 43 valodās ar vienu klikšķi vai pilnīgi automātiski, tiklīdz ieslēdz subtitrus vietnes atskaņotājā
+★ Tulkojums 51 valodā ar vienu klikšķi vai pilnīgi automātiski, tiklīdz ieslēdz subtitrus vietnes atskaņotājā
 ★ Subtitru nav vispār? Bezmaksas runas modelis tavā datorā pieraksta teikto, un tas tiek iztulkots tavā valodā (beta)
 ★ Kopīgoti subtitri: ja kāds tos pašus subtitrus jau uzlaboja ar MI, uzreiz saņem viņa versiju, bet savus kopīgot ir tava izvēle
 ★ Ar MI tulkojums skan dabiski, bez maksas tavā datorā (Gemma) vai ar tavu Gemini, Claude vai OpenAI atslēgu
@@ -16,7 +16,7 @@ Subtitle Overlay attēlo subtitrus virs jebkuras vietnes video atskaņotāja, ar
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TULKOJUMS 43 VALODĀS
+TULKOJUMS 51 VALODĀ
 • Viens klikšķis iztulko ielādētos subtitrus ar Google Tulkotāju, tieši paplašinājumā
 • Pēc izvēles: noklikšķini Uzlabot, un MI (Gemma tavā datorā vai Gemini, Claude vai OpenAI) pārrakstīs ātro Google versiju, lai tā skanētu dabiski (vairāk zemāk). Pavelc peli virs video, lai redzētu, cik daudz jau izdarīts
 • Valodu izvēlies vienreiz; tā paliek iecienītākā visām pogām Tulkot
@@ -25,7 +25,7 @@ TULKOJUMS 43 VALODĀS
 • Subtitri, kas rakstīti AR LIELAJIEM BURTIEM, vispirms tiek pārvērsti parastos teikumos, lai tulkojums skanētu dabiski
 • Vietnes pašas subtitri ir paslēpti, kamēr ieslēgti mūsējie, un atgriežas, tiklīdz mūsējos izslēdz
 • Jebkurā brīdī pārslēdzies atpakaļ uz oriģinālu vai saglabā tulkojumu kā .srt failu
-• Valodas: angļu, arābu, bengāļu, bulgāru, čehu, dāņu, filipīniešu, franču, grieķu, hindi, holandiešu, horvātu, igauņu, indonēziešu, itāļu, ivrita, japāņu, katalāņu, korejiešu, krievu, ķīniešu (vienkāršotā un tradicionālā), latviešu, lietuviešu, malajiešu, mongoļu, norvēģu, persiešu, poļu, portugāļu, rumāņu, serbu, slovāku, slovēņu, somu, spāņu, taju, turku, ukraiņu, ungāru, vācu, vjetnamiešu, zviedru
+• Valodas: amharu, angļu, arābu, bengāļu, bulgāru, čehu, dāņu, filipīniešu, franču, grieķu, gudžaratu, hindi, holandiešu, horvātu, igauņu, indonēziešu, itāļu, ivrita, japāņu, kannadu, katalāņu, korejiešu, krievu, ķīniešu (vienkāršotā un tradicionālā), latviešu, lietuviešu, malajalu, malajiešu, marathu, mongoļu, norvēģu, persiešu, poļu, portugāļu, rumāņu, serbu, slovāku, slovēņu, somu, spāņu, svahili, taju, tamilu, telugu, turku, ukraiņu, ungāru, vācu, vjetnamiešu, zviedru
 
 LAI SKANĒTU DABISKI (PĒC IZVĒLES)
 Google Tulkotājs ir ātrs, bet tulko rindu pa rindai, vārdu pa vārdam. Noklikšķini Uzlabot, un MI modelis pārrakstīs subtitrus, ņemot vērā visu ainu, sākot no vietas, kur skaties.
@@ -104,8 +104,8 @@ Alt + [ / ] sinhronizācija · Alt + Shift + [ / ] sinhronizācija par 1 s · Al
 Windows un Linux: Alt + Enter pilnekrāns ar subtitriem · Alt + , / Alt + . sinhronizācija par 1 s
 Katru īsinājumtaustiņu var mainīt vai izslēgt cilnē Vadība.
 
-SASKARNE 43 VALODĀS
-Angļu, arābu, bengāļu, bulgāru, čehu, dāņu, filipīniešu, franču, grieķu, hindi, holandiešu, horvātu, igauņu, indonēziešu, itāļu, ivrita, japāņu, katalāņu, korejiešu, krievu, ķīniešu vienkāršotā, ķīniešu tradicionālā, latviešu, lietuviešu, malajiešu, mongoļu, norvēģu, persiešu, poļu, portugāļu, rumāņu, serbu, slovāku, slovēņu, somu, spāņu, taju, turku, ukraiņu, ungāru, vācu, vjetnamiešu un zviedru. Tā seko tavam pārlūkam, vai izvēlies valodu paplašinājuma loga apakšā.
+SASKARNE 51 VALODĀ
+Amharu, angļu, arābu, bengāļu, bulgāru, čehu, dāņu, filipīniešu, franču, grieķu, gudžaratu, hindi, holandiešu, horvātu, igauņu, indonēziešu, itāļu, ivrita, japāņu, kannadu, katalāņu, korejiešu, krievu, ķīniešu vienkāršotā, ķīniešu tradicionālā, latviešu, lietuviešu, malajalu, malajiešu, marathu, mongoļu, norvēģu, persiešu, poļu, portugāļu, rumāņu, serbu, slovāku, slovēņu, somu, spāņu, svahili, taju, tamilu, telugu, turku, ukraiņu, ungāru, vācu, vjetnamiešu un zviedru. Tā seko tavam pārlūkam, vai izvēlies valodu paplašinājuma loga apakšā.
 
 ZIŅKĀRĪGAJIEM
 Cilne "Subtitles" rīkos DevTools uzskaita visus lapas ielādētos subtitru failus un saglabā tos kā .vtt vai .srt.

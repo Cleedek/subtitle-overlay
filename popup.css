@@ -750,6 +750,7 @@ a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accen
 .ls-step.done .ls-n { background: color-mix(in oklch, var(--success) 22%, transparent); border-color: transparent; color: var(--success); }
 .ls-t { font-size: 13px; line-height: 22px; font-weight: 500; color: var(--muted); }
 .ls-step.now .ls-t { font-weight: 600; color: var(--text); }
+#lsPullStart.no-model > :not(#lsSizes, #lsNotYet) { display: none; }
 .ls-body[hidden], #lsPullStart[hidden], #lsPullRun[hidden] { display: none; }
 .ls-d { margin: 2px 0 0; font-size: 11.5px; color: var(--faint); }
 .ls-act { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -1040,6 +1041,7 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 .nosubs-still::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .nosubs-card .transcribe-btn { margin-top: 2px; }
 .nosubs-card.asked :is(.nosubs-lead, .nosubs-still) { display: none; } /* came from the card over the video, which said that */
+.nosubs-card.cc-only :is(.nosubs-still, .nosubs-text, .transcribe-btn, .nosubs-how) { display: none; } /* languages without subtitles from the audio */
 .nosubs-how > summary { font-size: 12.5px; }
 .nosubs-facts { list-style: none; margin: 0; padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 9px; font-size: 12px; line-height: 1.45; color: var(--muted); }
 .nosubs-facts li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; }

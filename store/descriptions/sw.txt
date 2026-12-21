@@ -1,0 +1,130 @@
+Tazama video yoyote ya wavuti ikiwa na manukuu kwa lugha yako.
+
+Subtitle Overlay huweka manukuu juu ya kichezaji cha video cha tovuti yoyote, hata kwenye skrini nzima, na huyaweka sambamba na video: kusitisha, kusogeza mbele au nyuma na kasi ya kucheza hufanya kazi bila shida. Tumia manukuu ambayo tovuti tayari inayo, yakiwa yametafsiriwa kwa lugha yako, au ulete faili yako mwenyewe ya .srt, .vtt, .ass, .ssa au .ttml.
+
+★ MAMBO MUHIMU
+★ Tovuti yoyote, video yoyote: manukuu juu ya kichezaji, kwenye dirisha au skrini nzima, sambamba kila wakati
+★ Tafsiri kwa lugha 51 kwa mbofyo mmoja, au kiotomatiki kabisa mara tu unapowasha manukuu kwenye kichezaji cha tovuti
+★ Hakuna manukuu kabisa? Modeli ya matamshi isiyolipishwa kwenye kompyuta yako huandika yanayosemwa, kisha hutafsiriwa kwa lugha yako (beta)
+★ Manukuu yaliyoshirikiwa: ikiwa mtu tayari ameboresha manukuu yale yale kwa AI, utapata toleo lake papo hapo, na kushiriki yako ni hiari yako
+★ Fanya tafsiri isikike asilia kwa AI, bila malipo kwenye kompyuta yako (Gemma) au kwa ufunguo wako mwenyewe wa Gemini, Claude au OpenAI
+★ Ikiwa tovuti tayari ina manukuu kwa lugha yako, utapata hayo, na tafsiri huingia tu yasipokuwepo
+★ Lugha mbili kwa wakati mmoja: moja juu na moja chini kwa kutazama pamoja, au MPYA: zikiwa zimepangana moja karibu na nyingine kwa kujifunza lugha
+★ Hupata manukuu ambayo ukurasa unapakia, ikiwemo YouTube, kwa hivyo ni nadra kuhitaji faili
+★ Mtindo wako: Google Fonts zaidi ya 1,800, ukingo wa herufi, kivuli, kisanduku cha mandharinyuma, ukubwa na mahali
+★ Bila malipo na programu huria: hakuna matangazo, hakuna akaunti, hakuna ufuatiliaji, na kila mstari wa msimbo uko wazi kwa umma
+
+━━━━━━━━━━━━━━━━━━━━
+
+TAFSIRI KWA LUGHA 51
+• Mbofyo mmoja hutafsiri manukuu yaliyopakiwa kwa Google Translate, moja kwa moja kwenye kiendelezi
+• Si lazima: bofya Boresha na AI (Gemma kwenye kompyuta yako, au Gemini, Claude au OpenAI) itaandika upya toleo la haraka la Google ili lisikike asilia (maelezo zaidi hapa chini). Sogeza kipanya juu ya video ili uone imefika wapi
+• Chagua lugha yako mara moja; itabaki kuwa lugha unayoipendelea kwa kila kitufe cha Tafsiri
+• Hali ya kiotomatiki: washa manukuu kwenye kichezaji cha tovuti na yataonekana juu ya video yakiwa tayari yametafsiriwa, pamoja na ujumbe mfupi wa "Yametafsiriwa kwa …" badala ya dirisha ibukizi. Kwenye usakinishaji mpya, hali hii huwa imewashwa tangu mwanzo, ikitafsiri kwa lugha ya kivinjari chako
+• Ikiwa tovuti ina manukuu kwa lugha yako (YouTube na tovuti za kutiririsha), hayo hutangulia; Google au AI hutafsiri tu yasipokuwepo
+• Manukuu yaliyoandikwa kwa HERUFI KUBWA hubadilishwa kwanza kuwa sentensi za kawaida, ili tafsiri isomeke vizuri
+• Manukuu ya tovuti yenyewe hufichwa wakati yetu yamewashwa na hurudi mara tu unapozima yetu
+• Rudi kwenye manukuu asili wakati wowote, au uhifadhi tafsiri kama faili ya .srt
+• Lugha: Kiajemi, Kiamhari, Kiarabu, Kibengali, Kibulgaria, Kicheki, Kichina (Kilichorahisishwa na cha Jadi), Kideni, Kiebrania, Kiestonia, Kifaransa, Kifilipino, Kifini, Kigiriki, Kigujarati, Kihindi, Kihispania, Kiholanzi, Kihungaria, Kiindonesia, Kiingereza, Kiitaliano, Kijapani, Kijerumani, Kikannada, Kikatalani, Kikorasia, Kikorea, Kilatvia, Kilithuania, Kimalayalam, Kimalei, Kimarathi, Kimongolia, Kinorwe, Kipolandi, Kireno, Kiromania, Kirusi, Kiserbia, Kislovakia, Kislovenia, Kiswahili, Kiswidi, Kitamil, Kitelugu, Kithai, Kituruki, Kiukraine, Kivietinamu
+
+IFANYE ISIKIKE ASILIA (SI LAZIMA)
+Google Translate ni ya haraka, lakini hutafsiri mstari kwa mstari, neno kwa neno. Bofya Boresha na modeli ya AI itaandika upya manukuu kwa kuzingatia tukio zima, kuanzia mahali unapotazama.
+• Bila malipo: Gemma, modeli huria ya Google, hufanya kazi kwenye kompyuta yako mwenyewe kupitia Ollama au LM Studio, kwa hivyo hatua ya AI hubaki kwenye kompyuta yako.
+• Dirisha la kiendelezi hukuongoza: sakinisha Ollama kutoka ollama.com, kisha uchague ukubwa wa modeli unaofaa lugha yako na uipakue kwa mbofyo mmoja. Kila ukubwa huonyesha ukubwa wa upakuaji (takriban GB 3 hadi 8) na kumbukumbu inayohitajika (RAM ya GB 8 hadi 16). Maelezo zaidi kuhusu modeli tunazopendekeza kwa sasa: cleedek.com/subtitle-overlay/ai
+• Au utumie ufunguo wako mwenyewe wa API: Gemini (ina kiwango kisicholipishwa), Claude au OpenAI (za kulipia).
+• Kabla ya kuanza, hupitia faili nzima na kubaini nani ni nani, ili jinsia, namna watu wanavyoitana na majina visibadilike kuanzia mstari wa kwanza hadi wa mwisho.
+• Haianzi yenyewe kamwe: hakuna kinachoendeshwa wala gharama inayotozwa bila wewe kubofya.
+• Pia kwa manukuu ya kiotomatiki ya YouTube kwa lugha yako mwenyewe: Boresha huongeza uakifishaji na kurekebisha maneno yaliyosikika vibaya, bila kutafsiri.
+
+MANUKUU YALIYOSHIRIKIWA
+• Ikiwa mtu tayari ameboresha manukuu yale yale kwa AI na kuyashiriki, kadi iliyo juu ya video hukupa toleo lake, likiwa na alama ya "Yameshirikiwa". Bofya Tumia mara moja, na hakuna kusubiri wala kazi ya AI kwenye kompyuta yako
+• Kuyatafuta kumewashwa tangu mwanzo na hutuma tu herufi 5 za kwanza za alama bainifu ya njia moja ya manukuu pamoja na lugha, kamwe si ukurasa, video wala jina lake. "Tafuta manukuu ya wengine" hukuzima
+• "Tumia yaliyoshirikiwa kiotomatiki" (imezimwa kwa chaguomsingi) hutumia toleo lililoshirikiwa bila kubofya. Toleo la Google liko umbali wa mbofyo mmoja kila wakati
+• Kushiriki yako hubaki kumezimwa hadi ukubali kwenye kadi baada ya uboreshaji wa AI. Ni matoleo yaliyokamilika pekee kutoka kwenye modeli ya kwenye kompyuta ya 12B au zaidi, au modeli ya kulipia, yanayoweza kushirikiwa. "Futa manukuu niliyoshiriki" huondoa kila kitu ulichoshiriki kwa mbofyo mmoja
+• Nakala mbaya? "Ripoti tatizo" > "Tafsiri si sahihi" huiripoti, na ripoti tatu huificha
+
+LUGHA MBILI KWA WAKATI MMOJA
+• Pamoja: manukuu ya pili kwa lugha yoyote, Kiingereza juu kwa ajili yako, Kivietinamu chini kwa ajili ya mwenzi wako, kila moja ikiwa na umbali wake kutoka ukingoni
+• MPYA, kwa kujifunza: lugha asili hukaa juu au chini kabisa ya tafsiri, ikiwa ndogo zaidi ukipenda na kwa fonti yake, ili macho yako yaruke kati yake papo hapo
+• Paneli ndogo juu ya video huwasha au kuzima kila lugha, karibu na bendera yake; ile nyingine huhamia mahali pa kawaida
+
+HUPATA MANUKUU AMBAYO TOVUTI INAPAKIA
+• Ukurasa unapopakia manukuu (faili za VTT au orodha za kucheza za manukuu ya kutiririsha), kadi ndogo hukupa manukuu hayo, pamoja na jina la filamu au kipindi ukurasa unapolitoa
+• YouTube: washa CC na usome manukuu kwa lugha yako; kitufe cha CC cha YouTube yenyewe huyawasha na kuyazima, na mistari husogea juu vidhibiti vya kichezaji vinapoonekana
+• Yaonyeshe, yatafsiri au uyahifadhi kama .srt kwa mbofyo mmoja
+• Kuna video kadhaa kwenye ukurasa mmoja? Chagua manukuu ni ya ipi
+
+MANUKUU KUTOKANA NA SAUTI (BETA)
+• Hakuna manukuu kabisa? Bofya "Tengeneza manukuu kutokana na sauti" kwenye dirisha la kiendelezi. Modeli ya matamshi isiyolipishwa (Whisper) kwenye kompyuta yako huandika yanayosemwa huku video ikicheza hadi mwisho
+• Hutasikia kichupo hicho wakati huo: tumia vichupo vingine kwa uhuru, acha tu hicho kikiwa wazi. Arifa inaweza kukujulisha manukuu yakiwa tayari
+• Kisha hutafsiriwa kwenye foleni ya tafsiri na kuonekana juu ya video kwa lugha yako, pamoja na yaliyosemwa kama mstari wa pili ukitaka
+• Sauti haitoki kamwe kwenye kompyuta yako na manukuu haya hayashirikiwi kamwe. Modeli ya matamshi hupakuliwa mara moja (MB 560 hadi GB 1.9, unachagua ukubwa)
+• AI ikiwa imewashwa, pia hurekebisha maneno yaliyosikika vibaya na kuondoa mistari ambayo modeli ya matamshi ilibuni wakati wa muziki; kwenye foleni unaweza kurudisha wowote kati yake
+• Inaweza kufanya makosa ambayo mtu hangefanya, na hufanya kazi vizuri zaidi kwa matamshi yaliyo wazi
+
+FOLENI YA TAFSIRI NA MANUKUU YALIYOHIFADHIWA
+• Dondosha faili kadhaa za .srt, .vtt, .ass, .ssa au .ttml, au ubofye "Ongeza kwenye foleni" kwenye manukuu ambayo tovuti inapakia. Hutafsiriwa moja baada ya nyingine huku ukifanya mambo mengine; kichupo cha foleni kinaweza kubaki chinichini
+• Hufanya kazi na Google, Gemini, Claude, OpenAI au modeli yako ya kwenye kompyuta
+• Faili ikiwa kwenye foleni, kadi iliyo juu ya video yake huonyesha imefika wapi, na faili iliyokamilika huchukua nafasi ya mistari ya Google yenyewe
+• Manukuu yaliyoboreshwa huwekwa kwenye kiendelezi kwa muda unaochagua, na hurudi unaporudi kwenye video, na kwenye ukurasa mwingine wowote wenye manukuu yale yale, bila kuiuliza AI tena
+• Cheza hufungua video pamoja na manukuu yake, "Onyesha kwenye…" huyaweka juu ya video iliyo wazi tayari kwenye kichupo kingine, na Pakua huhifadhi .srt
+• Faili hujipanga kwa jina, kwa hivyo kipindi cha 2 huja kabla ya kipindi cha 10, na Panga hubadilisha mpangilio
+
+YAPE MTINDO UNAOPENDA
+• Google Fonts zaidi ya 1,800, zilizochujwa ili kuonyesha zenye herufi za lugha yako (č ř ž, ư ế ộ, Kisiriliki, Kigiriki, Kijapani na nyingine)
+• Ukubwa, unene, rangi, ukingo wa herufi (wenye ukolezi wake), kivuli, kisanduku cha mandharinyuma (chenye ukungu nyuma yake ukipenda) na upana wa mstari
+• Chini, katikati au juu ya video
+• Mitindo iliyo tayari (Safi, Kwenye kisanduku, Utofautishaji wa juu) pamoja na mionekano yako uliyohifadhi
+• Maandishi hubadilika ukubwa pamoja na kichezaji, na unaona hakikisho la moja kwa moja kwenye dirisha la kiendelezi
+• Dirisha nadhifu lenye vichupo vitatu: Manukuu, Mtindo na Vidhibiti, kwa mwonekano wa giza au wa mwangaza (au kufuata mfumo wako)
+• Huficha maelezo ya sauti kama [Muziki] na alama za >> za mzungumzaji (swichi moja huyarudisha)
+
+REKEBISHA MUDA
+• Wahisha au uchelewesha manukuu kwa hatua za sekunde 0.1 au sekunde 1, kutoka kwenye dirisha la kiendelezi au kibodi
+• Badiliko la muda hukumbukwa pamoja na ukurasa
+
+IMETENGENEZWA KWA AJILI YA KUJIFUNZA
+• Umekosa mstari? Alt + R huucheza tena kuanzia mwanzo
+• Bofya mstari wowote ili uunakili, kwa ajili ya kamusi au madokezo yako
+
+FAILI YAKO MWENYEWE
+• Chagua faili ya .srt, .vtt, .ass, .ssa au .ttml, au uiburute moja kwa moja hadi kwenye video
+• Herufi zimeharibika? Usimbaji wa maandishi hutambuliwa kiotomatiki (pia kwa faili za Kijapani, Kichina na Kikorea) na unaweza kuubadilisha mwenyewe
+• Manukuu yako hurudi unapopakia upya ukurasa au unaporudi baadaye
+
+SKRINI NZIMA INAYOBAKIZA MANUKUU
+• Alt + F au kitufe kilicho juu ya video; F au kitufe cha "Ondoka kwenye skrini nzima" hukutoa tena
+• Manukuu husogea pembeni menyu au arifa ya tovuti inapoyafunika
+
+TOVUTI KWA TOVUTI
+• Izime kwenye tovuti yoyote kwa swichi moja; orodha ya tovuti zilizozimwa iko umbali wa mbofyo mmoja
+
+MIKATO YA KIBODI
+Alt + [ / ] usawazishaji · Alt + Shift + [ / ] usawazishaji kwa sekunde 1 · Alt + 0 rudisha usawazishaji · Alt + R rudia mstari · Alt + S onyesha au ficha · Alt + 1 / Alt + 2 onyesha au ficha lugha moja tu · Alt + ↑ / ↓ sogeza · Alt + = / Alt + − makubwa au madogo zaidi · Alt + F skrini nzima yenye manukuu
+Kwenye Windows na Linux: Alt + Enter skrini nzima yenye manukuu · Alt + , / Alt + . usawazishaji kwa sekunde 1
+Kila mkato unaweza kubadilishwa au kuzimwa kwenye kichupo cha Vidhibiti.
+
+KIOLESURA KWA LUGHA 51
+Kiajemi, Kiamhari, Kiarabu, Kibengali, Kibulgaria, Kicheki, Kichina (cha Jadi), Kichina (Kilichorahisishwa), Kideni, Kiebrania, Kiestonia, Kifaransa, Kifilipino, Kifini, Kigiriki, Kigujarati, Kihindi, Kihispania, Kiholanzi, Kihungaria, Kiindonesia, Kiingereza, Kiitaliano, Kijapani, Kijerumani, Kikannada, Kikatalani, Kikorasia, Kikorea, Kilatvia, Kilithuania, Kimalayalam, Kimalei, Kimarathi, Kimongolia, Kinorwe, Kipolandi, Kireno, Kiromania, Kirusi, Kiserbia, Kislovakia, Kislovenia, Kiswahili, Kiswidi, Kitamil, Kitelugu, Kithai, Kituruki, Kiukraine na Kivietinamu. Hufuata kivinjari chako, au uchague moja chini ya dirisha la kiendelezi.
+
+KWA WAPENDA KUCHUNGUZA
+Kichupo cha "Manukuu" kwenye DevTools huorodhesha kila faili ya manukuu ambayo ukurasa ulipakia na kuihifadhi kama .vtt au .srt.
+
+FARAGHA
+Hakuna akaunti, hakuna takwimu za matumizi, hakuna ufuatiliaji. Maandishi ya manukuu hutumwa kwa Google Translate wakati tu manukuu yanatafsiriwa (kwa wewe kubofya au kwa hali ya kiotomatiki), na kwa Gemini, Claude, OpenAI au modeli yako ya kwenye kompyuta wakati tu unapobofya Boresha. Ili kupata manukuu yaliyoshirikiwa, herufi 5 za kwanza za alama bainifu ya njia moja ya manukuu pamoja na lugha hutumwa kwenye seva yangu (subs.cleedek.com); manukuu uliyoboresha mwenyewe hutumwa huko ikiwa tu umekubali kuyashiriki. Vinginevyo, manukuu yanayokumbukwa na yaliyohifadhiwa hubaki kwenye kivinjari chako. Ukiniandikia kupitia "Niandikie" kwenye dirisha la kiendelezi, ujumbe wako hunifikia kwa barua pepe. Ripoti ya tatizo hutumwa tu unapobonyeza Tuma na hubeba jina la tovuti, kamwe si anwani ya ukurasa. Maelezo zaidi yako kwenye sera ya faragha.
+Manukuu kutokana na sauti: sauti ya kichupo hubadilishwa kuwa maandishi kwenye kompyuta yako pekee na haitumwi popote kamwe. Modeli ya matamshi hupakuliwa mara moja kutoka Hugging Face, na manukuu haya hayashirikiwi kamwe; maandishi yake hutafsiriwa kama manukuu mengine yoyote.
+
+UNA TATIZO AU WAZO?
+Bofya "Una tatizo au wazo?" chini ya dirisha la kiendelezi na uniandikie. Ninasoma kila ujumbe. Manukuu hayaonekani kwenye tovuti fulani? Lebo ya "Usaidizi" kwenye video hukuongoza hatua kwa hatua, na "Ripoti tatizo" hunitumia jina la tovuti ili niweze kulirekebisha.
+
+PROGRAMU HURIA
+Kiendelezi chote ni programu huria (GPL-3.0), kwa hivyo mtu yeyote anaweza kukagua hasa kinachofanya: github.com/Cleedek/subtitle-overlay. Ukikipenda, nyota kwenye GitHub husaidia watu wengine kukipata.
+
+MSAIDIE MSANIDI
+Subtitle Overlay hailipishwi na kila kipengele kitabaki bila malipo. Ikiwa inafanya jioni zako ziwe nzuri zaidi, dirisha la kiendelezi lina ukurasa wa "Msaidie msanidi" wenye Ko-fi na njia nyingine chache za kulipa. Baada ya video nyingi zilizotafsiriwa, kadi ndogo juu ya video pia huuliza mara moja (kwenye video tatu zisizozidi; ibofye mara moja na itaondoka kabisa). Ni hiari kabisa, na asante!
+
+Imetengenezwa kwa 💜 na Cleedek nchini Vietnamu.
+
+Subtitle Overlay ni mradi unaojitegemea. Hauna uhusiano na, haujaidhinishwa na wala haufadhiliwi na tovuti au huduma zozote za kutiririsha unazofanya kazi nazo. Uwezo wa kufanya kazi nazo ni kazi yetu wenyewe: tuliujaribu kwenye tovuti hizo na, kwa baadhi yake, tukaurekebisha ulingane na vichezaji vyake. Majina na nembo za huduma hizo ni mali ya wamiliki wake.
+
+Picha za skrini zinaonyesha fremu kutoka Tears of Steel, © Blender Foundation, mango.blender.org, yenye leseni ya CC BY 3.0.

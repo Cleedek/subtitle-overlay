@@ -4,7 +4,7 @@ Subtitle Overlay hiển thị phụ đề ngay trên trình phát video của b�
 
 ★ ĐIỂM NỔI BẬT
 ★ Mọi trang web, mọi video: phụ đề hiện trên trình phát, trong cửa sổ hay toàn màn hình, luôn khớp thời gian
-★ Dịch sang 43 ngôn ngữ chỉ với một cú nhấp, hoặc hoàn toàn tự động ngay khi bạn bật phụ đề trong trình phát của trang
+★ Dịch sang 51 ngôn ngữ chỉ với một cú nhấp, hoặc hoàn toàn tự động ngay khi bạn bật phụ đề trong trình phát của trang
 ★ Không có phụ đề nào? Một mô hình giọng nói miễn phí trên máy tính của bạn ghi lại lời nói, rồi dịch sang ngôn ngữ của bạn (beta)
 ★ Phụ đề chia sẻ: nếu đã có người cải thiện cùng bộ phụ đề đó bằng AI, bạn nhận ngay bản của họ, còn có chia sẻ bản của bạn hay không là do bạn quyết định
 ★ Dùng AI để bản dịch nghe tự nhiên hơn, miễn phí ngay trên máy tính của bạn (Gemma) hoặc bằng khóa Gemini, Claude hay OpenAI của riêng bạn
@@ -16,7 +16,7 @@ Subtitle Overlay hiển thị phụ đề ngay trên trình phát video của b�
 
 ━━━━━━━━━━━━━━━━━━━━
 
-DỊCH SANG 43 NGÔN NGỮ
+DỊCH SANG 51 NGÔN NGỮ
 • Chỉ một cú nhấp là phụ đề đã tải được dịch bằng Google Translate, ngay trong tiện ích
 • Tùy chọn: bấm Cải thiện, AI (Gemma trên máy tính của bạn, hoặc Gemini, Claude hay OpenAI) sẽ viết lại bản dịch nhanh của Google cho tự nhiên hơn (xem thêm bên dưới). Di chuột lên video để xem đã làm được tới đâu
 • Chọn ngôn ngữ một lần, ngôn ngữ đó sẽ được dùng cho mọi nút Dịch
@@ -25,7 +25,7 @@ DỊCH SANG 43 NGÔN NGỮ
 • Phụ đề viết toàn CHỮ IN HOA được chuyển thành câu bình thường trước, nên bản dịch đọc tự nhiên
 • Phụ đề gốc của trang được ẩn khi phụ đề của chúng tôi đang bật, và hiện lại ngay khi bạn tắt phụ đề của chúng tôi
 • Quay lại bản gốc bất cứ lúc nào, hoặc lưu bản dịch thành tệp .srt
-• Ngôn ngữ: tiếng Ả Rập, tiếng Anh, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovakia, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (giản thể và phồn thể), tiếng Ukraina, tiếng Việt, tiếng Ý
+• Ngôn ngữ: tiếng Ả Rập, tiếng Amharic, tiếng Anh, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Gujarati, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Kannada, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Malayalam, tiếng Marathi, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovakia, tiếng Slovenia, tiếng Swahili, tiếng Tamil, tiếng Tây Ban Nha, tiếng Telugu, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (giản thể và phồn thể), tiếng Ukraina, tiếng Việt, tiếng Ý
 
 BẢN DỊCH TỰ NHIÊN HƠN VỚI AI (TÙY CHỌN)
 Google Translate dịch nhanh, nhưng dịch từng dòng, từng chữ. Bấm Cải thiện, một mô hình AI sẽ viết lại phụ đề dựa trên ngữ cảnh của cả cảnh phim, bắt đầu từ đoạn bạn đang xem.
@@ -104,8 +104,8 @@ Alt + [ / ] chỉnh đồng bộ · Alt + Shift + [ / ] chỉnh đồng bộ 1 g
 Trên Windows và Linux: Alt + Enter toàn màn hình kèm phụ đề · Alt + , / Alt + . chỉnh 1 giây
 Mọi phím tắt đều có thể đổi hoặc tắt trong tab Điều khiển.
 
-GIAO DIỆN 43 NGÔN NGỮ
-Tiếng Ả Rập, tiếng Anh, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Italy, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovak, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Ukraina và tiếng Việt. Tự theo ngôn ngữ của trình duyệt, hoặc bạn chọn ở cuối cửa sổ tiện ích.
+GIAO DIỆN 51 NGÔN NGỮ
+Tiếng Ả Rập, tiếng Amharic, tiếng Anh, tiếng Ba Lan, tiếng Ba Tư, tiếng Bengal, tiếng Bồ Đào Nha, tiếng Bulgaria, tiếng Catalan, tiếng Croatia, tiếng Do Thái, tiếng Đan Mạch, tiếng Đức, tiếng Estonia, tiếng Filipino, tiếng Gujarati, tiếng Hà Lan, tiếng Hàn, tiếng Hindi, tiếng Hungary, tiếng Hy Lạp, tiếng Indonesia, tiếng Italy, tiếng Kannada, tiếng Latvia, tiếng Litva, tiếng Mã Lai, tiếng Malayalam, tiếng Marathi, tiếng Mông Cổ, tiếng Na Uy, tiếng Nga, tiếng Nhật, tiếng Pháp, tiếng Phần Lan, tiếng Romania, tiếng Séc, tiếng Serbia, tiếng Slovak, tiếng Slovenia, tiếng Swahili, tiếng Tamil, tiếng Tây Ban Nha, tiếng Telugu, tiếng Thái, tiếng Thổ Nhĩ Kỳ, tiếng Thụy Điển, tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Ukraina và tiếng Việt. Tự theo ngôn ngữ của trình duyệt, hoặc bạn chọn ở cuối cửa sổ tiện ích.
 
 DÀNH CHO NGƯỜI THÍCH VỌC VẠCH
 Tab "Subtitles" trong DevTools liệt kê mọi tệp phụ đề mà trang đã tải và lưu thành .vtt hoặc .srt.

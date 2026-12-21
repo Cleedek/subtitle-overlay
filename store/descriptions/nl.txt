@@ -4,7 +4,7 @@ Subtitle Overlay toont ondertitels over de videospeler van elke website, ook op 
 
 ★ DE HOOGTEPUNTEN
 ★ Elke site, elke video: ondertitels over de speler, in een venster of op volledig scherm, altijd synchroon
-★ Vertaal met één klik naar 43 talen, of helemaal automatisch zodra je de ondertitels aanzet in de speler van de site
+★ Vertaal met één klik naar 51 talen, of helemaal automatisch zodra je de ondertitels aanzet in de speler van de site
 ★ Helemaal geen ondertitels? Een gratis spraakmodel op je computer schrijft op wat er gezegd wordt, en daarna wordt het naar jouw taal vertaald (bèta)
 ★ Gedeelde ondertitels: heeft iemand dezelfde ondertitels al met AI verbeterd, dan krijg je meteen die versie, en of je de jouwe deelt, bepaal je zelf
 ★ Laat de vertaling natuurlijk klinken met AI, gratis op je eigen computer (Gemma) of met je eigen sleutel voor Gemini, Claude of OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay toont ondertitels over de videospeler van elke website, ook op 
 
 ━━━━━━━━━━━━━━━━━━━━
 
-VERTAAL NAAR 43 TALEN
+VERTAAL NAAR 51 TALEN
 • Eén klik vertaalt de geladen ondertitels met Google Translate, direct in de extensie
 • Optioneel: klik op Verbeteren en AI (Gemma op je computer, of Gemini, Claude of OpenAI) herschrijft de snelle versie van Google zodat die natuurlijk klinkt (meer hieronder). Beweeg de muis over de video om te zien hoe ver het al is
 • Kies je taal één keer; die blijft je favoriet voor elke knop Vertalen
@@ -25,7 +25,7 @@ VERTAAL NAAR 43 TALEN
 • Ondertitels in HOOFDLETTERS worden eerst omgezet naar gewone zinnen, zodat de vertaling natuurlijk leest
 • De eigen ondertitels van de site worden verborgen zolang de onze aan staan, en komen terug zodra je de onze uitzet
 • Schakel op elk moment terug naar het origineel, of sla de vertaling op als .srt-bestand
-• Talen: Arabisch, Bengaals, Bulgaars, Catalaans, Chinees (vereenvoudigd en traditioneel), Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Mongools, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees, Zweeds
+• Talen: Amhaars, Arabisch, Bengaals, Bulgaars, Catalaans, Chinees (vereenvoudigd en traditioneel), Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Gujarati, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Kannada, Koreaans, Kroatisch, Lets, Litouws, Malayalam, Maleis, Marathi, Mongools, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Swahili, Tamil, Telugu, Thai, Tsjechisch, Turks, Vietnamees, Zweeds
 
 NATUURLIJKE VERTALING MET AI (OPTIONEEL)
 Google Translate is snel, maar werkt regel voor regel, woord voor woord. Klik op Verbeteren en een AI-model herschrijft de ondertitels met de hele scène in gedachten, vanaf het punt waar je kijkt.
@@ -104,8 +104,8 @@ Alt + [ / ] synchroniseren · Alt + Shift + [ / ] synchroniseren per 1 s · Alt 
 Op Windows en Linux: Alt + Enter volledig scherm met ondertitels · Alt + , / Alt + . synchroniseren per 1 s
 Elke sneltoets kun je wijzigen of uitzetten op het tabblad Bediening.
 
-INTERFACE IN 43 TALEN
-Arabisch, Bengaals, Bulgaars, Catalaans, Vereenvoudigd Chinees, Traditioneel Chinees, Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Mongools, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees en Zweeds. De taal volgt je browser, of kies er zelf een onderaan de pop-up.
+INTERFACE IN 51 TALEN
+Amhaars, Arabisch, Bengaals, Bulgaars, Catalaans, Gujarati, Kannada, Malayalam, Marathi, Swahili, Tamil, Telugu, Vereenvoudigd Chinees, Traditioneel Chinees, Deens, Duits, Engels, Estisch, Filipijns, Fins, Frans, Grieks, Hebreeuws, Hindi, Hongaars, Indonesisch, Italiaans, Japans, Koreaans, Kroatisch, Lets, Litouws, Maleis, Mongools, Nederlands, Noors, Oekraïens, Perzisch, Pools, Portugees, Roemeens, Russisch, Servisch, Sloveens, Slowaaks, Spaans, Thai, Tsjechisch, Turks, Vietnamees en Zweeds. De taal volgt je browser, of kies er zelf een onderaan de pop-up.
 
 VOOR KNUTSELAARS
 Een tabblad "Subtitles" in DevTools toont elk ondertitelbestand dat de pagina heeft geladen en slaat het op als .vtt of .srt.

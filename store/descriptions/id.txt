@@ -4,7 +4,7 @@ Subtitle Overlay menampilkan subtitle di atas pemutar video situs mana pun, juga
 
 ★ SOROTAN UTAMA
 ★ Situs apa pun, video apa pun: subtitle di atas pemutar, dalam jendela atau layar penuh, selalu sinkron
-★ Terjemahkan ke 43 bahasa dengan sekali klik, atau sepenuhnya otomatis begitu kamu menyalakan subtitle di pemutar situs
+★ Terjemahkan ke 51 bahasa dengan sekali klik, atau sepenuhnya otomatis begitu kamu menyalakan subtitle di pemutar situs
 ★ Tidak ada subtitle sama sekali? Model ucapan gratis di komputermu menuliskan apa yang diucapkan, lalu diterjemahkan ke bahasamu (beta)
 ★ Subtitle yang dibagikan: kalau ada yang sudah menyempurnakan subtitle yang sama dengan AI, kamu langsung dapat versinya, dan kamu sendiri yang memutuskan apakah mau membagikan punyamu
 ★ Terjemahan terdengar alami berkat AI, gratis di komputermu sendiri (Gemma) atau dengan kunci Gemini, Claude, atau OpenAI milikmu
@@ -16,7 +16,7 @@ Subtitle Overlay menampilkan subtitle di atas pemutar video situs mana pun, juga
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TERJEMAHKAN KE 43 BAHASA
+TERJEMAHKAN KE 51 BAHASA
 • Sekali klik menerjemahkan subtitle yang dimuat dengan Google Terjemahan, langsung di ekstensi
 • Opsional: klik Sempurnakan dan AI (Gemma di komputermu, atau Gemini, Claude, atau OpenAI) menulis ulang versi cepat dari Google agar terdengar alami (selengkapnya di bawah). Arahkan mouse ke video untuk melihat sejauh mana prosesnya
 • Pilih bahasamu sekali saja; bahasa itu jadi favoritmu untuk setiap tombol Terjemahkan
@@ -25,7 +25,7 @@ TERJEMAHKAN KE 43 BAHASA
 • Subtitle yang seluruhnya ditulis dengan HURUF KAPITAL diubah dulu menjadi kalimat biasa, supaya terjemahannya terdengar alami
 • Subtitle bawaan situs disembunyikan selama subtitle kami menyala, dan kembali begitu kamu mematikan subtitle kami
 • Kembali ke versi asli kapan saja, atau simpan terjemahannya sebagai file .srt
-• Bahasa: Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Katalan, Korea, Kroasia, Latvia, Lituania, Melayu, Mongolia, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swedia, Thai, Tionghoa (Sederhana dan Tradisional), Turki, Ukraina, Vietnam, Yunani
+• Bahasa: Amharik, Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Gujarat, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Kannada, Katalan, Korea, Kroasia, Latvia, Lituania, Malayalam, Marathi, Melayu, Mongolia, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swahili, Swedia, Tamil, Telugu, Thai, Tionghoa (Sederhana dan Tradisional), Turki, Ukraina, Vietnam, Yunani
 
 BUAT TERDENGAR ALAMI (OPSIONAL)
 Google Terjemahan memang cepat, tetapi menerjemahkan baris demi baris, kata demi kata. Klik Sempurnakan dan model AI menulis ulang subtitle dengan memperhatikan seluruh adegan, mulai dari bagian yang sedang kamu tonton.
@@ -104,8 +104,8 @@ Alt + [ / ] sinkronkan · Alt + Shift + [ / ] sinkronkan per 1 detik · Alt + 0 
 Di Windows dan Linux: Alt + Enter layar penuh dengan subtitle · Alt + , / Alt + . sinkron per 1 dtk
 Setiap pintasan bisa diubah atau dimatikan di tab Kontrol.
 
-ANTARMUKA DALAM 43 BAHASA
-Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Katalan, Korea, Kroasia, Latvia, Lituania, Melayu, Mongolia, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swedia, Thai, Tionghoa Sederhana, Tionghoa Tradisional, Turki, Ukraina, Vietnam, dan Yunani. Mengikuti bahasa browser-mu, atau pilih sendiri di bagian bawah jendela ekstensi.
+ANTARMUKA DALAM 51 BAHASA
+Amharik, Arab, Belanda, Bengali, Bulgaria, Ceko, Denmark, Estonia, Filipino, Finlandia, Gujarat, Hindi, Hongaria, Ibrani, Indonesia, Inggris, Italia, Jepang, Jerman, Kannada, Katalan, Korea, Kroasia, Latvia, Lituania, Malayalam, Marathi, Melayu, Mongolia, Norwegia, Persia, Polandia, Portugis, Prancis, Rumania, Rusia, Serbia, Slovenia, Slowakia, Spanyol, Swahili, Swedia, Tamil, Telugu, Thai, Tionghoa Sederhana, Tionghoa Tradisional, Turki, Ukraina, Vietnam, dan Yunani. Mengikuti bahasa browser-mu, atau pilih sendiri di bagian bawah jendela ekstensi.
 
 UNTUK YANG SUKA MENGULIK
 Tab "Subtitles" di DevTools menampilkan setiap file subtitle yang dimuat halaman dan menyimpannya sebagai .vtt atau .srt.

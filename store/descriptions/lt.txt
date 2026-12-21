@@ -4,7 +4,7 @@ Subtitle Overlay rodo subtitrus virš bet kurios svetainės vaizdo grotuvo, taip
 
 ★ SVARBIAUSIA
 ★ Bet kuri svetainė, bet kuris vaizdo įrašas: subtitrai virš grotuvo, lange ar visame ekrane, visada sinchroniški
-★ Vertimas į 43 kalbas vienu spustelėjimu arba visiškai automatiškai, vos įjungus subtitrus svetainės grotuve
+★ Vertimas į 51 kalbą vienu spustelėjimu arba visiškai automatiškai, vos įjungus subtitrus svetainės grotuve
 ★ Visai nėra subtitrų? Nemokamas kalbos modelis tavo kompiuteryje užrašo, kas pasakyta, ir tai išverčiama į tavo kalbą (beta)
 ★ Bendrinti subtitrai: jei kas nors jau patobulino tuos pačius subtitrus su DI, iš karto gauni jo versiją, o dalytis savo yra tavo pasirinkimas
 ★ Su DI vertimas skamba natūraliai, nemokamai tavo kompiuteryje (Gemma) arba su tavo Gemini, Claude ar OpenAI raktu
@@ -16,7 +16,7 @@ Subtitle Overlay rodo subtitrus virš bet kurios svetainės vaizdo grotuvo, taip
 
 ━━━━━━━━━━━━━━━━━━━━
 
-VERTIMAS Į 43 KALBAS
+VERTIMAS Į 51 KALBĄ
 • Vienas spustelėjimas išverčia įkeltus subtitrus Google Vertėju, tiesiai plėtinyje
 • Pasirinktinai: spustelėk Patobulinti ir DI (Gemma tavo kompiuteryje arba Gemini, Claude ar OpenAI) perrašys greitą Google versiją, kad ji skambėtų natūraliai (daugiau žemiau). Užvesk pelę ant vaizdo įrašo ir pamatysi, kiek jau padaryta
 • Kalbą pasirenki vieną kartą; ji lieka mėgstamiausia visiems mygtukams Versti
@@ -25,7 +25,7 @@ VERTIMAS Į 43 KALBAS
 • DIDŽIOSIOMIS RAIDĖMIS parašyti subtitrai pirmiausia paverčiami įprastais sakiniais, todėl vertimas skamba natūraliai
 • Svetainės subtitrai paslepiami, kol įjungti mūsiškiai, ir sugrįžta, vos juos išjungi
 • Bet kada grįžk prie originalo arba išsaugok vertimą kaip .srt failą
-• Kalbos: anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, katalonų, kinų (supaprastinta ir tradicinė), korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, mongolų, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių, vokiečių
+• Kalbos: amharų, anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, gudžaratų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, kanadų, katalonų, kinų (supaprastinta ir tradicinė), korėjiečių, kroatų, latvių, lenkų, lietuvių, malajalių, malajiečių, maratų, mongolų, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suahilių, suomių, švedų, tajų, tamilų, telugų, turkų, ukrainiečių, vengrų, vietnamiečių, vokiečių
 
 KAD SKAMBĖTŲ NATŪRALIAI (PASIRINKTINAI)
 Google Vertėjas greitas, bet verčia eilutę po eilutės, žodis į žodį. Spustelėk Patobulinti ir DI modelis perrašys subtitrus atsižvelgdamas į visą sceną, pradedant nuo vietos, kurią žiūri.
@@ -104,8 +104,8 @@ Alt + [ / ] sinchronizavimas · Alt + Shift + [ / ] sinchronizavimas 1 s · Alt 
 Windows ir Linux sistemose: Alt + Enter visas ekranas su subtitrais · Alt + , / Alt + . sinchronizavimas 1 s
 Kiekvieną spartųjį klavišą gali pakeisti ar išjungti skirtuke Valdymas.
 
-SĄSAJA 43 KALBOMIS
-Anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, katalonų, supaprastintoji kinų, tradicinė kinų, korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, mongolų, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių ir vokiečių. Ji seka tavo naršyklę, arba pasirink kalbą plėtinio lango apačioje.
+SĄSAJA 51 KALBA
+Amharų, anglų, arabų, bengalų, bulgarų, čekų, danų, estų, filipiniečių, graikų, gudžaratų, hebrajų, hindi, indoneziečių, ispanų, italų, japonų, kanadų, katalonų, malajalių, maratų, suahilių, supaprastintoji kinų, tamilų, telugų, tradicinė kinų, korėjiečių, kroatų, latvių, lenkų, lietuvių, malajiečių, mongolų, norvegų, olandų, persų, portugalų, prancūzų, rumunų, rusų, serbų, slovakų, slovėnų, suomių, švedų, tajų, turkų, ukrainiečių, vengrų, vietnamiečių ir vokiečių. Ji seka tavo naršyklę, arba pasirink kalbą plėtinio lango apačioje.
 
 SMALSIEMS
 Skirtukas "Subtitles" DevTools įrankiuose išvardija visus puslapio įkeltus subtitrų failus ir išsaugo juos kaip .vtt ar .srt.

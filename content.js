@@ -3914,7 +3914,7 @@
 
   // '' (no card), 'audio', or 'cc': the player's button first, then the audio.
   async function noSubsKind(v) {
-    if (!noSubsMay(v)) return '';
+    if (!noSubsMay(v) || !SubSettings.audioOffered(prefs.translateTo)) return '';
     const yt = /(^|\.)youtube(-nocookie)?\.com$/.test(location.hostname);
     if (yt && !noSubsYouTube()) return '';
     const tab = await send({ type: 'no-subs-check' });
@@ -4223,9 +4223,11 @@
         step('now', '2', t('Turn on subtitles in the player'), t('Use the CC or Subtitles button in the site’s player and let the video play a few seconds. This check updates by itself.')),
         step('todo', '3', t('Still nothing? Reload the page'), t('Needed after the extension updates. Then start the video again.'),
           button('btn', t('Reload page'), () => location.reload())),
-        step('todo', '4', t('Video has no subtitles?'), t('I can write them from the audio, then translate them.'),
-          button('btn', t('Subtitles from the audio'), () => openAudio('check'))),
       );
+      if (SubSettings.audioOffered(prefs.translateTo)) {
+        list.append(step('todo', '4', t('Video has no subtitles?'), t('I can write them from the audio, then translate them.'),
+          button('btn', t('Subtitles from the audio'), () => openAudio('check'))));
+      }
       out.push(list);
       acts.append(report());
     } else {
@@ -4319,7 +4321,7 @@
     if (d.problem === 'no_subs') {
       out.push(el('p', 'q', t('Does the player have a CC or Subtitles button?')),
         opts(CC_ANSWERS, (k) => wiz.cc === k, (k) => { wiz.cc = wiz.cc === k ? '' : k; redrawSend(); }));
-      if (wiz.cc === 'none' || wiz.cc === 'burned') {
+      if ((wiz.cc === 'none' || wiz.cc === 'burned') && SubSettings.audioOffered(prefs.translateTo)) {
         const tip = el('div', 'tip');
         tip.append(el('span', '', t(wiz.cc === 'none' ? 'Then I can make them from the audio. No report needed.' : 'I can’t read subtitles that are part of the picture. Subtitles from the audio can help.')),
           button('btn main', t('Subtitles from the audio'), () => openAudio('send')));
