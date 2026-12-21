@@ -2,6 +2,34 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro 1.4.1: osm nových jazyků (příprava 22. 12. 2026, necommitnuto)
+
+Telugština, tamilština, maráthština, svahilština, malajálamština, kannadština, gudžarátština, amharština (kód v commitu 909aa0a, větev `eight-languages`). Celkem **51 jazyků** včetně angličtiny.
+
+**Připraveno na disku:**
+- `store/descriptions/`: 8 nových popisů (te, ta, mr, sw, ml, kn, gu, am), ve zbylých 43 je už číslo 51.
+- `store/images/<jazyk>/`: 5 screenshotů pro každý z 8 nových jazyků (40 obrázků).
+- Screenshoty 1 a 3 ve všech 43 starších sadách (86 obrázků) a bannery EN + CS: 43 -> 51.
+- Screenshot 2 v he, sr, ca, sl, lt, lv, et: video teď ukazuje řádek vylepšený AI, ne řádek od Googlu.
+
+**Co se v nových jazycích liší:**
+- kn, ml, sw, am: žádný lokální model nepřekládá dost dobře, takže popis, krátký popis i screenshoty slibují jen AI s vlastním klíčem (Gemini, Claude, OpenAI).
+- te, gu, ml, am: titulky ze zvuku tam nejsou, takže o nich popis nemluví a screenshot 4 ukazuje frontu překladů.
+- mr, gu, ta, te: lokální AI jen gemma3:12b (asi 8 GB, 16 GB RAM).
+
+**Balíček 1.4.1** (sestaven 22. 12. z pracovní složky, `dist/subtitle-overlay-1.4.1.zip`, 163 souborů: stejných 147 jako 1.4.0 + 16 za nové jazyky):
+- Co je nového 1.4.1: jeden bod "The interface and translation now come in **Telugu**" atd., vidí ho jen lidé s daným jazykem. Ostatním se karta neukáže (dřív by byla prázdná). Kdo přechází ze starší verze, uvidí novinky 1.4.0.
+- Obsahuje i dosud necommitnutou opravu `lib/goodbye.js`: stránka po odinstalaci se otevře v jazyce prohlížeče, ne anglicky.
+- Ověřeno v headless Chrome ze zipu: karta ve všech 8 jazycích, en, cs, ja z 1.4.0 (žádná karta), en a te z 1.3.2; bez chyb.
+
+**Zbývá:**
+1. Dashboard: **Package > Upload new package**, `dist/subtitle-overlay-1.4.1.zip`.
+2. 8 nových jazyků (popis + 5 screenshotů), všech 43 starších popisů, screenshoty 1 + 3, screenshot 2 pro he, sr, ca, sl, lt, lv, et a bannery.
+3. **Submit for review** (Filip).
+4. Až vyjde: changelog a počet jazyků na cleedek.com.
+
+**Neověřeno:** texty psal Claude, rodilí mluvčí je nekontrolovali.
+
 ## Postup pro 1.4.0 (příprava 14. 12., doplněno 17. 12. 2026)
 
 V obchodě je pořád 1.3.2 (ověřeno 17. 12. na stránce obchodu). Balíček 1.4.0 ze 14. 12. nikdy nevyšel, takže 1.4.0 obsahuje i práci z 15. až 17. 12. Starý balíček je přejmenovaný na `dist/subtitle-overlay-1.4.0-built-2410ce4.zip`.

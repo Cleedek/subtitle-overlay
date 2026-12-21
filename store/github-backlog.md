@@ -13,11 +13,9 @@ Already there: `bug`, `enhancement`, `help wanted`.
 What I'm working on and thinking about. Vote with 👍 on the issues you care about, and say more in their comments. No dates: this is one person's free project.
 
 **Done, coming in the next version**
-- YouTube captions turn on by themselves (#2)
+- Subtitles turn on by themselves, on YouTube and many other sites (#2)
 - Better translation of short lines (#3)
 - One language stays on sites that load them all at once (#4)
-
-**Planned**
 - A card that offers subtitles from the audio (#5)
 
 **Looking into it**
@@ -26,12 +24,19 @@ What I'm working on and thinking about. Vote with 👍 on the issues you care ab
 
 Something missing? Open a new issue. One idea per issue, please.
 
-## 2. YouTube captions turn on by themselves
+## 2. Subtitles turn on by themselves
 Labels: `enhancement`, `next version`
 
-YouTube sends captions only after you press CC, so many people saw no subtitles and thought the extension was broken.
+Many players load subtitles only after you press CC, so many people saw none and thought the extension was broken.
 
-From the next version, with automatic translation on, the extension presses CC for you when the video is in another language than yours. Pressing CC still turns them off, and there's a switch for it in the popup.
+From the next version, with automatic translation on, they turn on by themselves when the video is in another language than yours:
+
+- **YouTube:** the extension presses CC for you, also in YouTube videos on other sites.
+- **Other sites:** when the video's stream lists its subtitles, the extension loads them without CC. Tested on TED, Arte, Al Jazeera, SVT Play, Vimeo and Apple's developer videos.
+
+You can still turn them off in the player or the popup, and there's a switch for all of it.
+
+**You can help:** if a site has subtitles and they don't turn on by themselves, write its name here.
 
 ## 3. Short lines translated from the wrong language
 Labels: `bug`, `next version`
@@ -46,11 +51,13 @@ Labels: `bug`, `next version`
 Some sites (Laracasts, for example) download the subtitles in every language at once, and the last one won. From the next version, the one in your language wins, then English.
 
 ## 5. A card over the video when there are no subtitles
-Labels: `enhancement`, `planned`
+Labels: `enhancement`, `next version`
 
-When a video has no subtitles, a small card offers to make them from the audio. You can drag it to any corner, and turn it off for a site.
+From the next version, when a video has no subtitles, a small card offers to make them from the audio. If the player has a CC button, the card suggests trying that first.
 
-**Tell me:** would you want this on every video without subtitles, or only when you ask for it?
+You can drag it to any corner, close it for one video, or turn it off for a whole site. Chrome only lets the extension listen after you open it from the toolbar, so it takes one more click there.
+
+**Tell me:** does it show up where it shouldn't, or is it missing where you'd want it?
 
 ## 6. Subtitles packed inside video files
 Labels: `enhancement`, `looking into it`, `help wanted`

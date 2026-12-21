@@ -1,24 +1,14 @@
 #!/bin/zsh
-# Runs the JS file $1 in Arc and prints the result.
-# ARC_WIN_ID + ARC_TAB_ID: in that exact tab (fast, works while Filip uses another tab; find ids with arcids.sh).
-# ARC_TAB: in the first tab whose URL contains it (slow, ~4 s). Otherwise in the active tab.
-if [[ -n "$ARC_TAB_ID" ]]; then
-  osascript -e 'on run argv
-    set js to read POSIX file (item 1 of argv) as «class utf8»
-    tell application "Arc" to tell tab id (item 3 of argv) of window id (item 2 of argv) to return (execute javascript js)
-  end run' "$1" "$ARC_WIN_ID" "$ARC_TAB_ID"
-  exit
-fi
-osascript -e 'on run argv
-  set js to read POSIX file (item 1 of argv) as «class utf8»
-  set needle to item 2 of argv
-  tell application "Arc"
-    if needle is "" then tell front window to tell active tab to return (execute javascript js)
-    repeat with w in windows
-      repeat with t in tabs of w
-        if (URL of t) contains needle then tell t to return (execute javascript js)
-      end repeat
-    end repeat
-  end tell
-  return "NO TAB"
-end run' "$1" "${ARC_TAB:-}"
+# Runs the JS file $1 in the Dashboard tab through the cra CLI (Cra = Arc renamed; AppleScript JS is off there).
+# CRA_TAB = the tab id from `cra --json tabs_search query=devconsole`. Prints a string result as is, anything else as JSON.
+python3 - "$1" "$CRA_TAB" <<'PY'
+import json, subprocess, sys
+code = open(sys.argv[1], encoding='utf-8').read()
+r = subprocess.run(['/Users/filip/.local/bin/cra', '--json', 'page_evaluate', f'tabId={sys.argv[2]}', f'expression={code}'], capture_output=True, text=True)
+try:
+    res = json.loads(r.stdout)['result']['result']
+    v = res.get('value')
+    print(v if isinstance(v, str) else json.dumps(v))
+except Exception:
+    print((r.stdout + r.stderr).strip()[:500])
+PY

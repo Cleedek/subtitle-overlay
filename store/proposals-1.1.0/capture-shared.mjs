@@ -145,7 +145,8 @@ const wiggle = async (tab) => {
   await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 640, y: 320 }, tab.sessionId);
   await sleep(400);
 };
-const hideFs = (tab) => tab.evalIn(`(() => { const sh = ${SHADOW}; const s = document.createElement('style'); s.textContent = '.fs{display:none!important}'; sh.append(s); return true; })()`, true);
+// Small players show the card's model row only on hover; the picture shows it open, at normal size.
+const hideFs = (tab) => tab.evalIn(`(() => { const sh = ${SHADOW}; const s = document.createElement('style'); s.textContent = '.fs{display:none!important} .langs.on{zoom:1!important} .langs.on>.ai{display:flex!important} .langs.on>.report{display:none!important}'; sh.append(s); return true; })()`, true);
 
 // Fake Google (the real Vietnamese Google lines) and a fake shared copy (the real gemma3:12b lines).
 const GOOGLE = Object.fromEntries(EXAMPLE.map((r, i) => [r.en, pair(i, 'google')]));

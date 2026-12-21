@@ -7,7 +7,7 @@ Subtitle Overlay huweka manukuu juu ya kichezaji cha video cha tovuti yoyote, ha
 ★ Tafsiri kwa lugha 51 kwa mbofyo mmoja, au kiotomatiki kabisa mara tu unapowasha manukuu kwenye kichezaji cha tovuti
 ★ Hakuna manukuu kabisa? Modeli ya matamshi isiyolipishwa kwenye kompyuta yako huandika yanayosemwa, kisha hutafsiriwa kwa lugha yako (beta)
 ★ Manukuu yaliyoshirikiwa: ikiwa mtu tayari ameboresha manukuu yale yale kwa AI, utapata toleo lake papo hapo, na kushiriki yako ni hiari yako
-★ Fanya tafsiri isikike asilia kwa AI, bila malipo kwenye kompyuta yako (Gemma) au kwa ufunguo wako mwenyewe wa Gemini, Claude au OpenAI
+★ Fanya tafsiri isikike asilia kwa AI, kwa ufunguo wako mwenyewe wa Gemini (ina kiwango kisicholipishwa), Claude au OpenAI
 ★ Ikiwa tovuti tayari ina manukuu kwa lugha yako, utapata hayo, na tafsiri huingia tu yasipokuwepo
 ★ Lugha mbili kwa wakati mmoja: moja juu na moja chini kwa kutazama pamoja, au MPYA: zikiwa zimepangana moja karibu na nyingine kwa kujifunza lugha
 ★ Hupata manukuu ambayo ukurasa unapakia, ikiwemo YouTube, kwa hivyo ni nadra kuhitaji faili
@@ -18,7 +18,7 @@ Subtitle Overlay huweka manukuu juu ya kichezaji cha video cha tovuti yoyote, ha
 
 TAFSIRI KWA LUGHA 51
 • Mbofyo mmoja hutafsiri manukuu yaliyopakiwa kwa Google Translate, moja kwa moja kwenye kiendelezi
-• Si lazima: bofya Boresha na AI (Gemma kwenye kompyuta yako, au Gemini, Claude au OpenAI) itaandika upya toleo la haraka la Google ili lisikike asilia (maelezo zaidi hapa chini). Sogeza kipanya juu ya video ili uone imefika wapi
+• Si lazima: bofya Boresha na AI (Gemini, Claude au OpenAI) itaandika upya toleo la haraka la Google ili lisikike asilia (maelezo zaidi hapa chini). Sogeza kipanya juu ya video ili uone imefika wapi
 • Chagua lugha yako mara moja; itabaki kuwa lugha unayoipendelea kwa kila kitufe cha Tafsiri
 • Hali ya kiotomatiki: washa manukuu kwenye kichezaji cha tovuti na yataonekana juu ya video yakiwa tayari yametafsiriwa, pamoja na ujumbe mfupi wa "Yametafsiriwa kwa …" badala ya dirisha ibukizi. Kwenye usakinishaji mpya, hali hii huwa imewashwa tangu mwanzo, ikitafsiri kwa lugha ya kivinjari chako
 • Ikiwa tovuti ina manukuu kwa lugha yako (YouTube na tovuti za kutiririsha), hayo hutangulia; Google au AI hutafsiri tu yasipokuwepo
@@ -29,9 +29,8 @@ TAFSIRI KWA LUGHA 51
 
 IFANYE ISIKIKE ASILIA (SI LAZIMA)
 Google Translate ni ya haraka, lakini hutafsiri mstari kwa mstari, neno kwa neno. Bofya Boresha na modeli ya AI itaandika upya manukuu kwa kuzingatia tukio zima, kuanzia mahali unapotazama.
-• Bila malipo: Gemma, modeli huria ya Google, hufanya kazi kwenye kompyuta yako mwenyewe kupitia Ollama au LM Studio, kwa hivyo hatua ya AI hubaki kwenye kompyuta yako.
-• Dirisha la kiendelezi hukuongoza: sakinisha Ollama kutoka ollama.com, kisha uchague ukubwa wa modeli unaofaa lugha yako na uipakue kwa mbofyo mmoja. Kila ukubwa huonyesha ukubwa wa upakuaji (takriban GB 3 hadi 8) na kumbukumbu inayohitajika (RAM ya GB 8 hadi 16). Maelezo zaidi kuhusu modeli tunazopendekeza kwa sasa: cleedek.com/subtitle-overlay/ai
-• Au utumie ufunguo wako mwenyewe wa API: Gemini (ina kiwango kisicholipishwa), Claude au OpenAI (za kulipia).
+• Tumia ufunguo wako mwenyewe wa API: Gemini (ina kiwango kisicholipishwa), Claude au OpenAI (za kulipia).
+• AI isiyolipishwa inayofanya kazi kwenye kompyuta yako mwenyewe (Gemma kupitia Ollama au LM Studio) bado haitafsiri Kiswahili vizuri vya kutosha, ila lugha nyingine nyingi. Tunakagua tena kila mwezi: cleedek.com/subtitle-overlay/ai
 • Kabla ya kuanza, hupitia faili nzima na kubaini nani ni nani, ili jinsia, namna watu wanavyoitana na majina visibadilike kuanzia mstari wa kwanza hadi wa mwisho.
 • Haianzi yenyewe kamwe: hakuna kinachoendeshwa wala gharama inayotozwa bila wewe kubofya.
 • Pia kwa manukuu ya kiotomatiki ya YouTube kwa lugha yako mwenyewe: Boresha huongeza uakifishaji na kurekebisha maneno yaliyosikika vibaya, bila kutafsiri.
