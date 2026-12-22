@@ -232,9 +232,19 @@
   // ---------- leaving ----------
 
   $('privacyLink').href = SubSettings.PRIVACY_URL;
-  $('done').addEventListener('click', async () => {
+  async function closeTab() {
     const tab = await chrome.tabs.getCurrent().catch(() => null);
     if (tab) chrome.tabs.remove(tab.id).catch(() => window.close());
     else window.close();
+  }
+  // "Done" leads to one last, optional question (lib/found.js) in place of the guide.
+  setupFound({ ext: 'subtitle-overlay', i18n: SubI18n, close: closeTab });
+  $('done').addEventListener('click', () => {
+    video.pause();
+    for (const id of ['guide', 'foot', 'credit']) $(id).hidden = true;
+    $('headTitle').textContent = t("You're all set");
+    $('headText').textContent = t('Play a video and turn on its subtitles');
+    $('stepFound').hidden = false;
+    scrollTo(0, 0);
   });
 })();

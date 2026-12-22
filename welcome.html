@@ -15,11 +15,11 @@
   <main>
     <header>
       <img class="logo" src="icons/icon128.png" width="44" height="44" alt="">
-      <h1>Subtitles in your language, on any video</h1>
-      <p class="lede">It’s installed and switched on. This is what it looks like:</p>
+      <h1 id="headTitle">Subtitles in your language, on any video</h1>
+      <p id="headText" class="lede">It’s installed and switched on. This is what it looks like:</p>
     </header>
 
-    <div class="grid">
+    <div id="guide" class="grid">
       <div class="demo">
         <!-- A short muted loop with four lines of our own, translated for real
              into the chosen language and drawn the way the overlay draws them. -->
@@ -87,11 +87,36 @@
       </ol>
     </div>
 
-    <footer>
+    <footer id="foot">
       <p class="privacy"><span>Google Translate does the translating, so the subtitle text goes to Google. No account, no tracking.</span> <a id="privacyLink" href="https://cleedek.com/subtitle-overlay/privacy" target="_blank" rel="noopener">What leaves your browser</a></p>
-      <button id="done" class="primary" type="button">Done, close this page</button>
+      <button id="done" class="primary" type="button">Done</button>
     </footer>
-    <p class="film-credit">Video: Tears of Steel © Blender Foundation, mango.blender.org, CC BY 3.0</p>
+    <p id="credit" class="film-credit">Video: Tears of Steel © Blender Foundation, mango.blender.org, CC BY 3.0</p>
+
+    <!-- All set. Not a step: the question is optional, and only the answer is sent, on Send (feedback.cleedek.com/found). -->
+    <div id="stepFound" hidden>
+      <form id="foundForm" class="w-step">
+        <div>
+          <h2 id="foundTitle" class="w-title">Where did you find Subtitle Overlay?</h2>
+          <p class="muted w-under">I make it on my own, and I'd love to see who's talking about it.</p>
+        </div>
+        <div id="foundSources" class="w-chips" role="radiogroup" aria-labelledby="foundTitle"></div>
+        <div id="foundMore" class="w-more-field" hidden>
+          <label for="foundDetail"><span id="foundAsk"></span> <span class="muted">(optional)</span></label>
+          <input id="foundDetail" type="text" maxlength="200" autocomplete="off">
+        </div>
+        <p id="foundError" class="error" role="alert" hidden>The message couldn't be sent</p>
+        <div class="w-actions">
+          <button id="foundSend" class="primary" disabled>Send</button>
+          <button id="foundSkip" type="button" class="ghost">Skip</button>
+        </div>
+        <p class="hint">Only your answer is sent, and only when you press Send.</p>
+      </form>
+      <div id="foundThanks" class="w-step" hidden>
+        <h2 id="foundThanksTitle" class="w-title" tabindex="-1">Thank you, that helps a lot</h2>
+        <div class="w-actions"><button id="foundClose" class="primary">Close</button></div>
+      </div>
+    </div>
   </main>
 
   <script src="lib/i18n.js"></script>
@@ -99,6 +124,7 @@
   <script src="lib/settings.js"></script>
   <script src="lib/flags.js"></script>
   <script src="lib/render.js"></script>
+  <script src="lib/found.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>

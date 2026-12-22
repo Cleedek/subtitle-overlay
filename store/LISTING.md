@@ -2,6 +2,17 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Příští verze (větev `found-us`): "Where did you find Subtitle Overlay?"
+
+Nepovinná otázka po kliknutí na Done na uvítací stránce (`lib/found.js`, stejný soubor ve všech rozšířeních). **Do rozdělané verze 1.4.2 nepatří.** Pořadí při vydání:
+
+1. Nasadit server (`~/extension-feedback`, `npx wrangler deploy`), jinak Odeslat skončí chybou.
+2. Zveřejnit text z `store/privacy-found-us-draft.md` na cleedek.com/subtitle-overlay/privacy.
+3. Sloučit větev, zvýšit číslo verze a nahrát balíček. Oprávnění se nemění.
+4. Data usage: odpověď patří pod Personal communications (můj odhad, neověřeno u obchodu).
+
+Popisy v obchodě se neměnily. Překlady psal Claude, rodilý mluvčí je nekontroloval.
+
 ## Postup pro 1.4.2: menu na YouTube + dalších osm jazyků (příprava 22. 12. 2026)
 
 Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázerbájdžánština, bosenština. Celkem **59 jazyků** včetně angličtiny. Store tyto jazyky pro stránky rozšíření nenabízí, takže nemají vlastní popis ani screenshoty.
