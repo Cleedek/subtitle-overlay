@@ -967,7 +967,7 @@
     const c = list[i];
     if (!settings.holdLines) return c.end;
     const next = list[i + 1];
-    const chars = String(c.text || '').replace(/<[^>]*>/g, '').length;
+    const chars = SubLib.noTags(String(c.text || '')).length;
     const want = c.start + Math.min(7000, Math.max(2000, (chars / 13) * 1000));
     return Math.max(c.end, Math.min(want, next ? next.start - 80 : want));
   }
@@ -1329,8 +1329,8 @@
     if (!chrome.i18n || !chrome.i18n.detectLanguage) return;
     // Up to 80 lines from all over the file: the first minutes are often only names and music.
     const step = Math.max(1, Math.floor(list.length / 80));
-    const sample = list.filter((c, i) => i % step === 0).slice(0, 80)
-      .map((c) => SubLib.cleanCaption ? SubLib.cleanCaption(c.text) : c.text).join('\n').replace(/<[^>]+>/g, '');
+    const sample = SubLib.noTags(list.filter((c, i) => i % step === 0).slice(0, 80)
+      .map((c) => SubLib.cleanCaption ? SubLib.cleanCaption(c.text) : c.text).join('\n'));
     let job = null;
     job = langPending = new Promise((done) => chrome.i18n.detectLanguage(sample, (r) => {
       try {
@@ -2340,8 +2340,16 @@
       const src = await srcKeyOf(base);
       const res = src && await send({ type: 'share-find', src, lang: to });
       if (!res || !res.srt || !res.item) return null;
-      const list = SubLib.parse(res.srt);
-      if (list.length !== base.cues.length) return null;
+      // A stranger's file: read as plain .srt only, and no line longer than the server takes (MAX_CUE there).
+      const list = SubLib.parseSRT(res.srt);
+      const tooLong = () => list.some((c) => c.text.length > 1000);
+      if (list.length !== base.cues.length || tooLong()) return null;
+      // Saved and read again after a reload, its codes (&#10;) turn into characters, which could make
+      // other lines or another format of it. So they're turned now, and it must read back the same.
+      for (const c of list) for (let n = 0; n < 3; n++) c.text = SubLib.cleanText(c.text, false);
+      if (tooLong()) return null; // that can also make them longer
+      const again = SubLib.parse(SubLib.toSRT(list));
+      if (again.length !== list.length || list.some((c, i) => c.start !== again[i].start || c.end !== again[i].end || c.text !== again[i].text)) return null;
       list.forEach((c, i) => { c.start = base.cues[i].start; c.end = base.cues[i].end; });
       const chunks = new Set();
       for (let i = 0; i < list.length; i += AI_CHUNK) chunks.add(i);

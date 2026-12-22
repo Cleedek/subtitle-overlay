@@ -10,7 +10,7 @@
   if (window.__subOverlayNetflix) return;
   window.__subOverlayNetflix = true;
   const MAX_BYTES = 5 * 1024 * 1024; // the largest subtitle files are far smaller
-  const TTML = /^\s*(?:<\?xml[^>]*\?>\s*|<!--[\s\S]*?-->\s*)*<(?:[\w.-]+:)?tt[\s>]/;
+  const TTML = /^\s*(?:<\?(?:(?!\?>)[\s\S])*\?>\s*|<!--(?:(?!-->)[\s\S])*-->\s*)*<(?:[\w.-]+:)?tt[\s>]/; // as TTML_START in lib/subtitles.js
   const decoder = new TextDecoder();
   const looksLike = (bytes) => TTML.test(decoder.decode(bytes.subarray(0, 1024)));
 
