@@ -955,7 +955,7 @@
   "Getting the subtitles…": "सबटाइटल लाए जा रहे हैं…",
   "Couldn’t get this video’s subtitles.": "इस वीडियो के सबटाइटल नहीं मिल सके।",
   "This video already has subtitles in {lang}.": "इस वीडियो में पहले से सबटाइटल हैं ({lang})।",
-  "An ad comes before this video. Open it to translate the subtitles.": "इस वीडियो से पहले विज्ञापन है। सबटाइटल का अनुवाद करने के लिए वीडियो खोलें।",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "इस वीडियो से पहले विज्ञापन है। वीडियो खोलने पर सबटाइटल का अनुवाद हो जाएगा।",
   "Open the video": "वीडियो खोलें",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube के ⋮ मेन्यू में नया: **सबटाइटल का अनुवाद करें**। वीडियो खोलने पर अनुवाद तैयार मिलता है"
 }

@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Pobieranie napisów…",
   "Couldn’t get this video’s subtitles.": "Nie udało się pobrać napisów tego filmu.",
   "This video already has subtitles in {lang}.": "Ten film ma już napisy ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Przed tym filmem jest reklama. Otwórz go, aby przetłumaczyć napisy.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Przed tym filmem jest reklama. Napisy zostaną przetłumaczone, gdy go otworzysz.",
   "Open the video": "Otwórz film",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Nowość w menu ⋮ na YouTube: **Przetłumacz napisy**. Tłumaczenie jest gotowe, gdy otwierasz film"
 }

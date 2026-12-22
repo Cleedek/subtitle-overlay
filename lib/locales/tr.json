@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Altyazılar alınıyor…",
   "Couldn’t get this video’s subtitles.": "Bu videonun altyazıları alınamadı.",
   "This video already has subtitles in {lang}.": "Bu videoda zaten altyazı var ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Bu videodan önce reklam var. Altyazıları çevirmek için videoyu aç.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Bu videodan önce reklam var. Altyazılar videoyu açtığında çevrilecek.",
   "Open the video": "Videoyu aç",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube’un ⋮ menüsünde yeni: **Altyazıları çevir**. Videoyu açtığında çeviri hazır olur"
 }

@@ -957,7 +957,7 @@
   "Getting the subtitles…": "正在取得字幕…",
   "Couldn’t get this video’s subtitles.": "無法取得這部影片的字幕。",
   "This video already has subtitles in {lang}.": "這部影片已有字幕({lang})。",
-  "An ad comes before this video. Open it to translate the subtitles.": "這部影片前有廣告。請開啟影片來翻譯字幕。",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "這部影片前有廣告。開啟影片時會翻譯字幕。",
   "Open the video": "開啟影片",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube 的 ⋮ 選單新增:**翻譯字幕**。開啟影片時譯文已準備好"
 }

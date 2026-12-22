@@ -955,7 +955,7 @@
   "Getting the subtitles…": "กำลังดึงคำบรรยาย…",
   "Couldn’t get this video’s subtitles.": "ดึงคำบรรยายของวิดีโอนี้ไม่ได้",
   "This video already has subtitles in {lang}.": "วิดีโอนี้มีคำบรรยายอยู่แล้ว ({lang})",
-  "An ad comes before this video. Open it to translate the subtitles.": "มีโฆษณาก่อนวิดีโอนี้ เปิดวิดีโอเพื่อแปลคำบรรยาย",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "มีโฆษณาก่อนวิดีโอนี้ คำบรรยายจะถูกแปลเมื่อคุณเปิดวิดีโอ",
   "Open the video": "เปิดวิดีโอ",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "ใหม่ในเมนู ⋮ ของ YouTube: **แปลคำบรรยาย** เมื่อเปิดวิดีโอ คำแปลก็พร้อมแล้ว"
 }

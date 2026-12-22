@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Obtendo as legendas…",
   "Couldn’t get this video’s subtitles.": "Não foi possível obter as legendas deste vídeo.",
   "This video already has subtitles in {lang}.": "Este vídeo já tem legendas ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Há um anúncio antes deste vídeo. Abra-o para traduzir as legendas.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Há um anúncio antes deste vídeo. As legendas serão traduzidas quando o vídeo for aberto.",
   "Open the video": "Abrir o vídeo",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Novidade no menu ⋮ do YouTube: **Traduzir legendas**. A tradução já está pronta ao abrir o vídeo"
 }

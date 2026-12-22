@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Mengambil subtitle…",
   "Couldn’t get this video’s subtitles.": "Subtitle video ini tidak bisa diambil.",
   "This video already has subtitles in {lang}.": "Video ini sudah punya subtitle ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Ada iklan sebelum video ini. Buka videonya untuk menerjemahkan subtitle.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Ada iklan sebelum video ini. Subtitle akan diterjemahkan saat kamu membuka videonya.",
   "Open the video": "Buka video",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Baru di menu ⋮ YouTube: **Terjemahkan subtitle**. Terjemahan sudah siap saat videonya dibuka"
 }

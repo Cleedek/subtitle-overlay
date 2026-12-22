@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Henter underteksterne…",
   "Couldn’t get this video’s subtitles.": "Kunne ikke hente videoens undertekster.",
   "This video already has subtitles in {lang}.": "Videoen har allerede undertekster ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Der er en reklame før videoen. Åbn den for at oversætte underteksterne.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Der er en reklame før videoen. Underteksterne bliver oversat, når du åbner den.",
   "Open the video": "Åbn videoen",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Nyt i YouTubes ⋮-menu: **Oversæt undertekster**. Oversættelsen er klar, når du åbner videoen"
 }

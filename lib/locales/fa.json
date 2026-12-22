@@ -955,7 +955,7 @@
   "Getting the subtitles…": "در حال دریافت زیرنویس…",
   "Couldn’t get this video’s subtitles.": "زیرنویس این ویدیو دریافت نشد.",
   "This video already has subtitles in {lang}.": "این ویدیو از قبل زیرنویس دارد ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "پیش از این ویدیو یک تبلیغ هست. برای ترجمهٔ زیرنویس، ویدیو را باز کنید.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "پیش از این ویدیو یک تبلیغ هست. وقتی ویدیو را باز کنید، زیرنویس ترجمه می‌شود.",
   "Open the video": "باز کردن ویدیو",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "تازه در منوی ⋮ یوتیوب: **ترجمهٔ زیرنویس**. وقتی ویدیو را باز کنید، ترجمه آماده است"
 }

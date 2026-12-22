@@ -956,7 +956,7 @@
   "Getting the subtitles…": "Gaunami subtitrai…",
   "Couldn’t get this video’s subtitles.": "Nepavyko gauti šio vaizdo įrašo subtitrų.",
   "This video already has subtitles in {lang}.": "Šis vaizdo įrašas jau turi subtitrus ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Prieš šį vaizdo įrašą yra reklama. Atidaryk jį, kad subtitrai būtų išversti.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Prieš šį vaizdo įrašą yra reklama. Subtitrai bus išversti, kai jį atidarysi.",
   "Open the video": "Atidaryti vaizdo įrašą",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Nauja „YouTube“ ⋮ meniu: **Versti subtitrus**. Atidarius vaizdo įrašą vertimas jau paruoštas"
 }

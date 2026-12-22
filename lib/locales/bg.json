@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Взимам субтитрите…",
   "Couldn’t get this video’s subtitles.": "Субтитрите на това видео не можаха да се вземат.",
   "This video already has subtitles in {lang}.": "Това видео вече има субтитри ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Преди това видео има реклама. Отвори го, за да се преведат субтитрите.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Преди това видео има реклама. Субтитрите ще се преведат, когато го отвориш.",
   "Open the video": "Отвори видеото",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Ново в менюто ⋮ на YouTube: **Преведи субтитрите**. Преводът е готов, когато отвориш видеото"
 }

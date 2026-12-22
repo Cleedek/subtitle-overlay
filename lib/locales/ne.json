@@ -1003,7 +1003,7 @@
   "Getting the subtitles…": "सबटाइटल ल्याउँदै…",
   "Couldn’t get this video’s subtitles.": "यो भिडियोका सबटाइटल ल्याउन सकिएन।",
   "This video already has subtitles in {lang}.": "यो भिडियोमा पहिल्यै सबटाइटल छन्: {lang}।",
-  "An ad comes before this video. Open it to translate the subtitles.": "यो भिडियोअघि विज्ञापन छ। सबटाइटल अनुवाद गर्न भिडियो खोल्नुहोस्।",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "यो भिडियोअघि विज्ञापन छ। भिडियो खोल्दा सबटाइटल अनुवाद हुनेछ।",
   "Open the video": "भिडियो खोल्नुहोस्",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube को ⋮ मेनुमा नयाँ: **सबटाइटल अनुवाद गर्नुहोस्**। भिडियो खोल्दा अनुवाद तयार हुन्छ",
   "The interface and translation now come in **Nepali**": "इन्टरफेस र अनुवाद अब **नेपाली** मा पनि उपलब्ध छन्",

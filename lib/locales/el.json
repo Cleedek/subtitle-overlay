@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Λήψη υποτίτλων…",
   "Couldn’t get this video’s subtitles.": "Δεν ήταν δυνατή η λήψη των υποτίτλων αυτού του βίντεο.",
   "This video already has subtitles in {lang}.": "Αυτό το βίντεο έχει ήδη υπότιτλους ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Πριν από αυτό το βίντεο υπάρχει διαφήμιση. Άνοιξέ το για να μεταφραστούν οι υπότιτλοι.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Πριν από αυτό το βίντεο υπάρχει διαφήμιση. Οι υπότιτλοι θα μεταφραστούν όταν το ανοίξεις.",
   "Open the video": "Άνοιγμα του βίντεο",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Νέο στο μενού ⋮ του YouTube: **Μετάφραση υποτίτλων**. Η μετάφραση είναι έτοιμη όταν ανοίξεις το βίντεο"
 }

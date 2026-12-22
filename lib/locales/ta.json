@@ -1007,7 +1007,7 @@
   "Getting the subtitles…": "சப்டைட்டில் பெறப்படுகிறது…",
   "Couldn’t get this video’s subtitles.": "இந்த வீடியோவின் சப்டைட்டிலைப் பெற முடியவில்லை.",
   "This video already has subtitles in {lang}.": "இந்த வீடியோவில் ஏற்கனவே சப்டைட்டில் உள்ளது ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "இந்த வீடியோவுக்கு முன் விளம்பரம் உள்ளது. சப்டைட்டிலை மொழிபெயர்க்க வீடியோவைத் திற.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "இந்த வீடியோவுக்கு முன் விளம்பரம் உள்ளது. வீடியோவைத் திறக்கும்போது சப்டைட்டில் மொழிபெயர்க்கப்படும்.",
   "Open the video": "வீடியோவைத் திற",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-இன் ⋮ மெனுவில் புதியது: **சப்டைட்டிலை மொழிபெயர்**. வீடியோவைத் திறக்கும்போது மொழிபெயர்ப்பு தயாராக இருக்கும்"
 }

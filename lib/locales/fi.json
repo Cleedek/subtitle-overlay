@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Haetaan tekstityksiä…",
   "Couldn’t get this video’s subtitles.": "Tämän videon tekstityksiä ei saatu haettua.",
   "This video already has subtitles in {lang}.": "Tässä videossa on jo tekstitykset ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Ennen tätä videota on mainos. Käännä tekstitykset avaamalla video.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Ennen tätä videota on mainos. Tekstitykset käännetään, kun avaat videon.",
   "Open the video": "Avaa video",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Uutta YouTuben ⋮-valikossa: **Käännä tekstitykset**. Käännös on valmiina, kun avaat videon"
 }

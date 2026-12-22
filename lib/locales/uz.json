@@ -1003,7 +1003,7 @@
   "Getting the subtitles…": "Subtitrlar olinmoqda…",
   "Couldn’t get this video’s subtitles.": "Bu videoning subtitrlarini olib boʻlmadi.",
   "This video already has subtitles in {lang}.": "Bu videoda subtitrlar allaqachon bor: {lang}.",
-  "An ad comes before this video. Open it to translate the subtitles.": "Bu videodan oldin reklama bor. Subtitrlarni tarjima qilish uchun videoni oching.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Bu videodan oldin reklama bor. Subtitrlar videoni ochganingizda tarjima qilinadi.",
   "Open the video": "Videoni ochish",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTubeʼning ⋮ menyusida yangi: **Subtitrlarni tarjima qilish**. Videoni ochganingizda tarjima tayyor boʻladi",
   "The interface and translation now come in **Uzbek**": "Interfeys va tarjima endi **oʻzbek tilida** ham bor",

@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Feliratok lekérése…",
   "Couldn’t get this video’s subtitles.": "Nem sikerült lekérni a videó feliratait.",
   "This video already has subtitles in {lang}.": "Ennek a videónak már van felirata ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "A videó előtt reklám van. Nyisd meg a feliratok lefordításához.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "A videó előtt reklám van. A feliratokat a megnyitásakor fordítjuk le.",
   "Open the video": "Videó megnyitása",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Újdonság a YouTube ⋮ menüjében: **Feliratok fordítása**. Mire megnyitod a videót, kész a fordítás"
 }

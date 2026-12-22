@@ -174,7 +174,10 @@
       })(12000);
     }
     if (got.have) return say(t('This video already has subtitles in {lang}.', { lang: SubSettings.languageName(translateTo) }))(6000);
-    if (got.ad) return say(t('An ad comes before this video. Open it to translate the subtitles.'), t('Open the video'), () => window.open(page, '_blank', 'noopener'))(12000);
+    if (got.ad) {
+      await SubSettings.setWhenOpened(id, true);
+      return say(t('An ad comes before this video. The subtitles will be translated when you open it.'), t('Open the video'), () => window.open(page, '_blank', 'noopener'))(12000);
+    }
     if (!got.lines) return failed(id);
     const res = await chrome.runtime.sendMessage({ type: 'add-to-queue', page, title: got.title, dur: got.dur, lines: got.lines, lang: translateTo,
       fileName: 'youtube-' + id + (got.lang ? '.' + got.lang : ''), show: true });

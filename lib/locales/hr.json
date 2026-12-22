@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Dohvaćanje titlova…",
   "Couldn’t get this video’s subtitles.": "Titlove ovog videa nije bilo moguće dohvatiti.",
   "This video already has subtitles in {lang}.": "Ovaj video već ima titlove ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Prije ovog videa ide oglas. Otvori ga za prijevod titlova.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Prije ovog videa ide oglas. Titlovi će se prevesti kad ga otvoriš.",
   "Open the video": "Otvori video",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Novo u izborniku ⋮ na YouTubeu: **Prevedi titlove**. Prijevod je spreman kad otvoriš video"
 }

@@ -1007,7 +1007,7 @@
   "Getting the subtitles…": "సబ్‌టైటిల్స్ తీసుకుంటోంది…",
   "Couldn’t get this video’s subtitles.": "ఈ వీడియో సబ్‌టైటిల్స్ పొందడం సాధ్యం కాలేదు.",
   "This video already has subtitles in {lang}.": "ఈ వీడియోకు ఇప్పటికే సబ్‌టైటిల్స్ ఉన్నాయి ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "ఈ వీడియోకు ముందు ప్రకటన ఉంది. సబ్‌టైటిల్స్‌ను అనువదించడానికి వీడియోను తెరవండి.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "ఈ వీడియోకు ముందు ప్రకటన ఉంది. వీడియో తెరిచినప్పుడు సబ్‌టైటిల్స్ అనువదించబడతాయి.",
   "Open the video": "వీడియోను తెరవండి",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube ⋮ మెనూలో కొత్తది: **సబ్‌టైటిల్స్‌ను అనువదించండి**. వీడియో తెరిచేసరికి అనువాదం సిద్ధంగా ఉంటుంది"
 }

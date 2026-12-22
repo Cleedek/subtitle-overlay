@@ -955,7 +955,7 @@
   "Getting the subtitles…": "Mendapatkan sari kata…",
   "Couldn’t get this video’s subtitles.": "Sari kata video ini tidak dapat diperoleh.",
   "This video already has subtitles in {lang}.": "Video ini sudah ada sari kata ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Ada iklan sebelum video ini. Buka video untuk menterjemah sari kata.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Ada iklan sebelum video ini. Sari kata akan diterjemah apabila anda membuka video.",
   "Open the video": "Buka video",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Baharu dalam menu ⋮ YouTube: **Terjemah sari kata**. Terjemahan sudah sedia apabila video dibuka"
 }

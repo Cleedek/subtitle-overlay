@@ -955,7 +955,7 @@
   "Getting the subtitles…": "자막을 가져오는 중…",
   "Couldn’t get this video’s subtitles.": "이 동영상의 자막을 가져오지 못했습니다.",
   "This video already has subtitles in {lang}.": "이 동영상에는 이미 자막이 있습니다({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "이 동영상 앞에 광고가 있습니다. 자막을 번역하려면 동영상을 여세요.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "이 동영상 앞에 광고가 있습니다. 동영상을 열면 자막이 번역됩니다.",
   "Open the video": "동영상 열기",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube ⋮ 메뉴의 새 기능: **자막 번역**. 동영상을 열면 번역이 준비되어 있습니다"
 }

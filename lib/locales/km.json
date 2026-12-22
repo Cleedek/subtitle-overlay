@@ -986,7 +986,7 @@
   "Getting the subtitles…": "កំពុងយកអក្សររត់…",
   "Couldn’t get this video’s subtitles.": "មិនអាចយកអក្សររត់របស់វីដេអូនេះបានទេ។",
   "This video already has subtitles in {lang}.": "វីដេអូនេះមានអក្សររត់រួចហើយ៖ {lang}។",
-  "An ad comes before this video. Open it to translate the subtitles.": "មានពាណិជ្ជកម្មមុនវីដេអូនេះ។ បើកវីដេអូដើម្បីបកប្រែអក្សររត់។",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "មានពាណិជ្ជកម្មមុនវីដេអូនេះ។ អក្សររត់នឹងត្រូវបានបកប្រែ នៅពេលអ្នកបើកវីដេអូ។",
   "Open the video": "បើកវីដេអូ",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "ថ្មីក្នុងម៉ឺនុយ ⋮ របស់ YouTube៖ **បកប្រែអក្សររត់**។ ការបកប្រែរួចរាល់ពេលអ្នកបើកវីដេអូ",
   "The interface and translation now come in **Khmer**": "ចំណុចប្រទាក់ និងការបកប្រែ ឥឡូវមានជា **ភាសាខ្មែរ** ផងដែរ",

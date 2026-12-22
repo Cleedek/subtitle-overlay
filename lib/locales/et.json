@@ -956,7 +956,7 @@
   "Getting the subtitles…": "Subtiitrite hankimine…",
   "Couldn’t get this video’s subtitles.": "Selle video subtiitreid ei õnnestunud hankida.",
   "This video already has subtitles in {lang}.": "Sellel videol on juba subtiitrid ({lang}).",
-  "An ad comes before this video. Open it to translate the subtitles.": "Selle video ees on reklaam. Subtiitrite tõlkimiseks ava video.",
+  "An ad comes before this video. The subtitles will be translated when you open it.": "Selle video ees on reklaam. Subtiitrid tõlgitakse, kui video avad.",
   "Open the video": "Ava video",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Uus YouTube’i ⋮-menüüs: **Tõlgi subtiitrid**. Tõlge on valmis, kui video avad"
 }

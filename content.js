@@ -3878,6 +3878,19 @@
     if (Object.keys(v).length) { audioAsked = SubSettings.pageOf(location.href); chrome.storage.session.remove('audio-ask:' + audioAsked); }
   }).catch(() => {});
 
+  // "Translate subtitles" was pressed for this video in YouTube's menu, but an ad came
+  // first (youtube-menu.js): it goes the way of automatic mode here, also with that off.
+  let whenOpened = [], openedId = '';
+  if (/(^|\.)youtube\.com$/.test(location.hostname)) {
+    SubSettings.loadWhenOpened().then((list) => { whenOpened = list; }).catch(() => {});
+    chrome.storage.onChanged.addListener((c, where) => { if (where === 'local' && c.whenOpened) whenOpened = c.whenOpened.newValue || []; });
+  }
+  function askedToTranslate() {
+    const id = SubSettings.youTubeId(location.href);
+    if (id && whenOpened.includes(id)) openedId = id;
+    return !!id && id === openedId; // also after it was taken off the list
+  }
+
   // What can be told at once: a film or a clip of its own, not an ad, a live
   // stream, a preview or a background loop, and nothing loaded or on its way.
   function noSubsMay(v) {
@@ -5213,13 +5226,17 @@
     // Our own press made the player download its default captions: not news,
     // and they must not replace the ones on screen.
     if (item.yt && cues.length && Date.now() - ccPressedAt < 5000) return;
-    if (prefs.autoTranslate) {
+    if (prefs.autoTranslate || askedToTranslate()) {
       // Subtitles you put on yourself (or brought back) stay, and no card asks
       // about the new file: its button waits in the language panel (offered).
       if ((!cues.length || autoLoaded) && (!lastAuto || betterFile(item, lastAuto))) {
         lastAuto = item;
         autoBusy = true;
-        autoShow(item).finally(() => { autoBusy = false; });
+        const id = SubSettings.youTubeId(location.href);
+        autoShow(item).finally(() => {
+          autoBusy = false;
+          if (cues.length && whenOpened.includes(id)) SubSettings.setWhenOpened(id, false).catch(() => {});
+        });
       }
     } else { renderFound(); offerSaved(item); }
     position(true);
@@ -5819,7 +5836,8 @@
     // Also in YouTube's player on other sites: there only with sound, as pages
     // play muted ones as decoration.
     function autoCaptions() {
-      if (off || !prefsLoaded || !prefs.autoTranslate || !prefs.ytCaptions || cues.length || (location.pathname !== '/watch' && !onEmbed)) return;
+      if (off || !prefsLoaded || cues.length || (location.pathname !== '/watch' && !onEmbed)) return;
+      if (!(prefs.autoTranslate && prefs.ytCaptions) && !askedToTranslate()) return;
       const id = SubSettings.youTubeId(location.href);
       if (!id || id === autoCcId || id === ccOffEarly) return;
       if (!ccButton || !ccButton.isConnected || !ccButton.offsetParent || ccButton.getAttribute('aria-pressed') === 'true') return;
