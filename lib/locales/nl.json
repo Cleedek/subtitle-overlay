@@ -950,5 +950,11 @@
   "Your email": "Je e-mail",
   "Only to write to you about this.": "Alleen om je hierover te schrijven.",
   "This email doesn’t look right.": "Dit e-mailadres lijkt niet te kloppen.",
-  "Pick one answer. I don’t know is fine too.": "Kies één antwoord. Weet ik niet mag ook."
+  "Pick one answer. I don’t know is fine too.": "Kies één antwoord. Weet ik niet mag ook.",
+  "Translate subtitles": "Ondertitels vertalen",
+  "Getting the subtitles…": "Ondertitels ophalen…",
+  "Couldn’t get this video’s subtitles.": "De ondertitels van deze video konden niet worden opgehaald.",
+  "This video already has subtitles in {lang}.": "Deze video heeft al ondertitels ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Er komt een advertentie voor deze video. Open hem om de ondertitels te vertalen.",
+  "Open the video": "Video openen"
 }

@@ -950,5 +950,11 @@
   "Your email": "Email của bạn",
   "Only to write to you about this.": "Chỉ để báo cho bạn về việc này.",
   "This email doesn’t look right.": "Email này có vẻ không đúng.",
-  "Pick one answer. I don’t know is fine too.": "Chọn một câu trả lời. Không biết cũng được."
+  "Pick one answer. I don’t know is fine too.": "Chọn một câu trả lời. Không biết cũng được.",
+  "Translate subtitles": "Dịch phụ đề",
+  "Getting the subtitles…": "Đang lấy phụ đề…",
+  "Couldn’t get this video’s subtitles.": "Không lấy được phụ đề của video này.",
+  "This video already has subtitles in {lang}.": "Video này đã có phụ đề ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Có quảng cáo trước video này. Hãy mở video để dịch phụ đề.",
+  "Open the video": "Mở video"
 }

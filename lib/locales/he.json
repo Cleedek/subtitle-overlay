@@ -951,5 +951,11 @@
   "Your email": "האימייל שלכם",
   "Only to write to you about this.": "רק כדי לכתוב לכם על זה.",
   "This email doesn’t look right.": "האימייל הזה לא נראה תקין.",
-  "Pick one answer. I don’t know is fine too.": "בחרו תשובה אחת. גם \"אין לי מושג\" זה בסדר."
+  "Pick one answer. I don’t know is fine too.": "בחרו תשובה אחת. גם \"אין לי מושג\" זה בסדר.",
+  "Translate subtitles": "תרגום הכתוביות",
+  "Getting the subtitles…": "הכתוביות בדרך…",
+  "Couldn’t get this video’s subtitles.": "לא ניתן היה לקבל את הכתוביות של הסרטון הזה.",
+  "This video already has subtitles in {lang}.": "לסרטון הזה כבר יש כתוביות ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "לפני הסרטון הזה יש פרסומת. כדי לתרגם את הכתוביות צריך לפתוח אותו.",
+  "Open the video": "פתיחת הסרטון"
 }

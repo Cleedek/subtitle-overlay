@@ -950,5 +950,11 @@
   "Your email": "आपका ईमेल",
   "Only to write to you about this.": "सिर्फ इसी बारे में आपको लिखने के लिए।",
   "This email doesn’t look right.": "यह ईमेल सही नहीं लग रहा।",
-  "Pick one answer. I don’t know is fine too.": "एक जवाब चुनें। \"पता नहीं\" भी चलेगा।"
+  "Pick one answer. I don’t know is fine too.": "एक जवाब चुनें। \"पता नहीं\" भी चलेगा।",
+  "Translate subtitles": "सबटाइटल का अनुवाद करें",
+  "Getting the subtitles…": "सबटाइटल लाए जा रहे हैं…",
+  "Couldn’t get this video’s subtitles.": "इस वीडियो के सबटाइटल नहीं मिल सके।",
+  "This video already has subtitles in {lang}.": "इस वीडियो में पहले से सबटाइटल हैं ({lang})।",
+  "An ad comes before this video. Open it to translate the subtitles.": "इस वीडियो से पहले विज्ञापन है। सबटाइटल का अनुवाद करने के लिए वीडियो खोलें।",
+  "Open the video": "वीडियो खोलें"
 }

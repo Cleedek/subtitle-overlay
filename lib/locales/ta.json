@@ -1002,5 +1002,11 @@
   "Your email": "உங்கள் மின்னஞ்சல்",
   "Only to write to you about this.": "இதைப் பற்றி உங்களுக்கு எழுத மட்டும்.",
   "This email doesn’t look right.": "இந்த மின்னஞ்சல் சரியாகத் தெரியவில்லை.",
-  "Pick one answer. I don’t know is fine too.": "ஒரு பதிலைத் தேர்வுசெய்யவும். தெரியவில்லை என்பதும் சரிதான்."
+  "Pick one answer. I don’t know is fine too.": "ஒரு பதிலைத் தேர்வுசெய்யவும். தெரியவில்லை என்பதும் சரிதான்.",
+  "Translate subtitles": "சப்டைட்டிலை மொழிபெயர்",
+  "Getting the subtitles…": "சப்டைட்டில் பெறப்படுகிறது…",
+  "Couldn’t get this video’s subtitles.": "இந்த வீடியோவின் சப்டைட்டிலைப் பெற முடியவில்லை.",
+  "This video already has subtitles in {lang}.": "இந்த வீடியோவில் ஏற்கனவே சப்டைட்டில் உள்ளது ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "இந்த வீடியோவுக்கு முன் விளம்பரம் உள்ளது. சப்டைட்டிலை மொழிபெயர்க்க வீடியோவைத் திற.",
+  "Open the video": "வீடியோவைத் திற"
 }

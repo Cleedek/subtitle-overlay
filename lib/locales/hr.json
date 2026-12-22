@@ -950,5 +950,11 @@
   "Your email": "Tvoj e-mail",
   "Only to write to you about this.": "Samo da ti mogu pisati o ovome.",
   "This email doesn’t look right.": "Ovaj e-mail ne izgleda ispravno.",
-  "Pick one answer. I don’t know is fine too.": "Odaberi jedan odgovor. Može i Ne znam."
+  "Pick one answer. I don’t know is fine too.": "Odaberi jedan odgovor. Može i Ne znam.",
+  "Translate subtitles": "Prevedi titlove",
+  "Getting the subtitles…": "Dohvaćanje titlova…",
+  "Couldn’t get this video’s subtitles.": "Titlove ovog videa nije bilo moguće dohvatiti.",
+  "This video already has subtitles in {lang}.": "Ovaj video već ima titlove ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Prije ovog videa ide oglas. Otvori ga za prijevod titlova.",
+  "Open the video": "Otvori video"
 }

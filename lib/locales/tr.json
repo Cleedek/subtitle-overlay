@@ -950,5 +950,11 @@
   "Your email": "E-postan",
   "Only to write to you about this.": "Yalnızca sana bu konuda yazmak için.",
   "This email doesn’t look right.": "Bu e-posta doğru görünmüyor.",
-  "Pick one answer. I don’t know is fine too.": "Bir cevap seç. \"Bilmiyorum\" da olur."
+  "Pick one answer. I don’t know is fine too.": "Bir cevap seç. \"Bilmiyorum\" da olur.",
+  "Translate subtitles": "Altyazıları çevir",
+  "Getting the subtitles…": "Altyazılar alınıyor…",
+  "Couldn’t get this video’s subtitles.": "Bu videonun altyazıları alınamadı.",
+  "This video already has subtitles in {lang}.": "Bu videoda zaten altyazı var ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Bu videodan önce reklam var. Altyazıları çevirmek için videoyu aç.",
+  "Open the video": "Videoyu aç"
 }

@@ -950,5 +950,11 @@
   "Your email": "Tu correo",
   "Only to write to you about this.": "Solo para escribirte sobre esto.",
   "This email doesn’t look right.": "Este correo no parece correcto.",
-  "Pick one answer. I don’t know is fine too.": "Elige una respuesta. No lo sé también vale."
+  "Pick one answer. I don’t know is fine too.": "Elige una respuesta. No lo sé también vale.",
+  "Translate subtitles": "Traducir subtítulos",
+  "Getting the subtitles…": "Obteniendo los subtítulos…",
+  "Couldn’t get this video’s subtitles.": "No se pudieron obtener los subtítulos de este vídeo.",
+  "This video already has subtitles in {lang}.": "Este vídeo ya tiene subtítulos ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Hay un anuncio antes de este vídeo. Ábrelo para traducir los subtítulos.",
+  "Open the video": "Abrir el vídeo"
 }

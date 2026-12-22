@@ -951,5 +951,11 @@
   "Your email": "El teu correu",
   "Only to write to you about this.": "Només per escriure't sobre això.",
   "This email doesn’t look right.": "Aquest correu no sembla correcte.",
-  "Pick one answer. I don’t know is fine too.": "Tria una resposta. No ho sé també val."
+  "Pick one answer. I don’t know is fine too.": "Tria una resposta. No ho sé també val.",
+  "Translate subtitles": "Tradueix els subtítols",
+  "Getting the subtitles…": "S’estan obtenint els subtítols…",
+  "Couldn’t get this video’s subtitles.": "No s’han pogut obtenir els subtítols d’aquest vídeo.",
+  "This video already has subtitles in {lang}.": "Aquest vídeo ja té subtítols ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Hi ha un anunci abans d’aquest vídeo. Obre’l per traduir-ne els subtítols.",
+  "Open the video": "Obre el vídeo"
 }

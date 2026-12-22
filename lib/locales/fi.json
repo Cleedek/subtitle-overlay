@@ -950,5 +950,11 @@
   "Your email": "Sähköpostisi",
   "Only to write to you about this.": "Vain, jotta voin kirjoittaa sinulle tästä.",
   "This email doesn’t look right.": "Tämä sähköpostiosoite ei näytä oikealta.",
-  "Pick one answer. I don’t know is fine too.": "Valitse yksi vastaus. En tiedä käy myös."
+  "Pick one answer. I don’t know is fine too.": "Valitse yksi vastaus. En tiedä käy myös.",
+  "Translate subtitles": "Käännä tekstitykset",
+  "Getting the subtitles…": "Haetaan tekstityksiä…",
+  "Couldn’t get this video’s subtitles.": "Tämän videon tekstityksiä ei saatu haettua.",
+  "This video already has subtitles in {lang}.": "Tässä videossa on jo tekstitykset ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Ennen tätä videota on mainos. Käännä tekstitykset avaamalla video.",
+  "Open the video": "Avaa video"
 }

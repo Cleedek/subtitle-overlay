@@ -950,5 +950,11 @@
   "Your email": "Email mo",
   "Only to write to you about this.": "Para lang masulatan ka tungkol dito.",
   "This email doesn’t look right.": "Mukhang mali ang email na ito.",
-  "Pick one answer. I don’t know is fine too.": "Pumili ng isang sagot. Puwede rin ang Hindi ko alam."
+  "Pick one answer. I don’t know is fine too.": "Pumili ng isang sagot. Puwede rin ang Hindi ko alam.",
+  "Translate subtitles": "Isalin ang mga subtitle",
+  "Getting the subtitles…": "Kinukuha ang mga subtitle…",
+  "Couldn’t get this video’s subtitles.": "Hindi nakuha ang mga subtitle ng video na ito.",
+  "This video already has subtitles in {lang}.": "May mga subtitle na ang video na ito ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "May ad bago ang video na ito. Buksan ito para maisalin ang mga subtitle.",
+  "Open the video": "Buksan ang video"
 }

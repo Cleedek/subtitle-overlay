@@ -1002,5 +1002,11 @@
   "Your email": "तुमचा ईमेल",
   "Only to write to you about this.": "फक्त याबद्दल तुम्हाला लिहिण्यासाठी.",
   "This email doesn’t look right.": "हा ईमेल बरोबर वाटत नाही.",
-  "Pick one answer. I don’t know is fine too.": "एक उत्तर निवडा. \"मला माहीत नाही\" हेही चालेल."
+  "Pick one answer. I don’t know is fine too.": "एक उत्तर निवडा. \"मला माहीत नाही\" हेही चालेल.",
+  "Translate subtitles": "सबटायटल्सचे भाषांतर करा",
+  "Getting the subtitles…": "सबटायटल्स आणत आहे…",
+  "Couldn’t get this video’s subtitles.": "या व्हिडिओची सबटायटल्स मिळाली नाहीत.",
+  "This video already has subtitles in {lang}.": "या व्हिडिओमध्ये आधीच सबटायटल्स आहेत ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "या व्हिडिओआधी जाहिरात आहे. सबटायटल्सचे भाषांतर करण्यासाठी व्हिडिओ उघडा.",
+  "Open the video": "व्हिडिओ उघडा"
 }

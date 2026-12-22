@@ -950,5 +950,11 @@
   "Your email": "Deine E-Mail",
   "Only to write to you about this.": "Nur um dir dazu zu schreiben.",
   "This email doesn’t look right.": "Diese E-Mail sieht nicht richtig aus.",
-  "Pick one answer. I don’t know is fine too.": "Wähle eine Antwort. Weiß nicht geht auch."
+  "Pick one answer. I don’t know is fine too.": "Wähle eine Antwort. Weiß nicht geht auch.",
+  "Translate subtitles": "Untertitel übersetzen",
+  "Getting the subtitles…": "Untertitel werden geholt…",
+  "Couldn’t get this video’s subtitles.": "Die Untertitel dieses Videos konnten nicht geholt werden.",
+  "This video already has subtitles in {lang}.": "Dieses Video hat schon Untertitel ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Vor diesem Video läuft Werbung. Öffne es, um die Untertitel zu übersetzen.",
+  "Open the video": "Video öffnen"
 }

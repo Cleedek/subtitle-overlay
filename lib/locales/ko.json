@@ -950,5 +950,11 @@
   "Your email": "이메일",
   "Only to write to you about this.": "이 건으로 연락드릴 때만 써요.",
   "This email doesn’t look right.": "이메일 주소가 올바르지 않은 것 같아요.",
-  "Pick one answer. I don’t know is fine too.": "하나를 골라 주세요. \"모르겠어요\"도 괜찮아요."
+  "Pick one answer. I don’t know is fine too.": "하나를 골라 주세요. \"모르겠어요\"도 괜찮아요.",
+  "Translate subtitles": "자막 번역",
+  "Getting the subtitles…": "자막을 가져오는 중…",
+  "Couldn’t get this video’s subtitles.": "이 동영상의 자막을 가져오지 못했습니다.",
+  "This video already has subtitles in {lang}.": "이 동영상에는 이미 자막이 있습니다({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "이 동영상 앞에 광고가 있습니다. 자막을 번역하려면 동영상을 여세요.",
+  "Open the video": "동영상 열기"
 }

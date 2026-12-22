@@ -59,6 +59,15 @@
     },
     {
       "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "youtube-menu.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
         "https://www.youtube.com/*",
         "https://m.youtube.com/*",
         "https://www.youtube-nocookie.com/*"

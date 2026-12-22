@@ -951,5 +951,11 @@
   "Your email": "Tavs e-pasts",
   "Only to write to you about this.": "Tikai lai varētu tev par to uzrakstīt.",
   "This email doesn’t look right.": "Šis e-pasts neizskatās pareizs.",
-  "Pick one answer. I don’t know is fine too.": "Izvēlies vienu atbildi. Der arī Nezinu."
+  "Pick one answer. I don’t know is fine too.": "Izvēlies vienu atbildi. Der arī Nezinu.",
+  "Translate subtitles": "Tulkot subtitrus",
+  "Getting the subtitles…": "Iegūst subtitrus…",
+  "Couldn’t get this video’s subtitles.": "Neizdevās iegūt šī video subtitrus.",
+  "This video already has subtitles in {lang}.": "Šim video jau ir subtitri ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Pirms šī video ir reklāma. Atver to, lai iztulkotu subtitrus.",
+  "Open the video": "Atvērt video"
 }

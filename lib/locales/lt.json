@@ -951,5 +951,11 @@
   "Your email": "Tavo el. paštas",
   "Only to write to you about this.": "Tik tam, kad galėčiau tau apie tai parašyti.",
   "This email doesn’t look right.": "Šis el. paštas atrodo neteisingas.",
-  "Pick one answer. I don’t know is fine too.": "Pasirink vieną atsakymą. Tinka ir Nežinau."
+  "Pick one answer. I don’t know is fine too.": "Pasirink vieną atsakymą. Tinka ir Nežinau.",
+  "Translate subtitles": "Versti subtitrus",
+  "Getting the subtitles…": "Gaunami subtitrai…",
+  "Couldn’t get this video’s subtitles.": "Nepavyko gauti šio vaizdo įrašo subtitrų.",
+  "This video already has subtitles in {lang}.": "Šis vaizdo įrašas jau turi subtitrus ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Prieš šį vaizdo įrašą yra reklama. Atidaryk jį, kad subtitrai būtų išversti.",
+  "Open the video": "Atidaryti vaizdo įrašą"
 }

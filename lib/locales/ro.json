@@ -950,5 +950,11 @@
   "Your email": "E-mailul tău",
   "Only to write to you about this.": "Doar ca să-ți scriu despre asta.",
   "This email doesn’t look right.": "Acest e-mail nu pare corect.",
-  "Pick one answer. I don’t know is fine too.": "Alege un răspuns. Și Nu știu e în regulă."
+  "Pick one answer. I don’t know is fine too.": "Alege un răspuns. Și Nu știu e în regulă.",
+  "Translate subtitles": "Tradu subtitrările",
+  "Getting the subtitles…": "Se preiau subtitrările…",
+  "Couldn’t get this video’s subtitles.": "Subtitrările acestui videoclip nu au putut fi preluate.",
+  "This video already has subtitles in {lang}.": "Acest videoclip are deja subtitrări ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Înaintea acestui videoclip este o reclamă. Deschide-l ca să traduci subtitrările.",
+  "Open the video": "Deschide videoclipul"
 }

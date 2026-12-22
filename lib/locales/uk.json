@@ -950,5 +950,11 @@
   "Your email": "Твій e-mail",
   "Only to write to you about this.": "Лише щоб написати тобі про це.",
   "This email doesn’t look right.": "Цей e-mail виглядає неправильно.",
-  "Pick one answer. I don’t know is fine too.": "Вибери одну відповідь. Можна й Не знаю."
+  "Pick one answer. I don’t know is fine too.": "Вибери одну відповідь. Можна й Не знаю.",
+  "Translate subtitles": "Перекласти субтитри",
+  "Getting the subtitles…": "Отримую субтитри…",
+  "Couldn’t get this video’s subtitles.": "Не вдалося отримати субтитри цього відео.",
+  "This video already has subtitles in {lang}.": "Це відео вже має субтитри ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Перед цим відео йде реклама. Відкрий його, щоб перекласти субтитри.",
+  "Open the video": "Відкрити відео"
 }

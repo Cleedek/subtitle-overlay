@@ -952,5 +952,11 @@
   "Your email": "你的邮箱",
   "Only to write to you about this.": "只用于就此事联系你。",
   "This email doesn’t look right.": "这个邮箱地址好像不对。",
-  "Pick one answer. I don’t know is fine too.": "请选一个答案。选\"不知道\"也可以。"
+  "Pick one answer. I don’t know is fine too.": "请选一个答案。选\"不知道\"也可以。",
+  "Translate subtitles": "翻译字幕",
+  "Getting the subtitles…": "正在获取字幕…",
+  "Couldn’t get this video’s subtitles.": "无法获取此视频的字幕。",
+  "This video already has subtitles in {lang}.": "此视频已有字幕({lang})。",
+  "An ad comes before this video. Open it to translate the subtitles.": "此视频前有广告。请打开视频来翻译字幕。",
+  "Open the video": "打开视频"
 }
