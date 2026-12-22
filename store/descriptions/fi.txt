@@ -49,7 +49,7 @@ KAKSI KIELTÄ KERRALLA
 • Pieni paneeli videon päällä laittaa kunkin kielen päälle tai pois sen lipun vierestä; toinen siirtyy tavalliselle paikalleen
 
 LÖYTÄÄ SIVUSTON LATAAMAT TEKSTITYKSET
-• Kun sivu lataa tekstityksiä (VTT-tiedostoja tai suoratoiston tekstityssoittolistoja), pieni kortti tarjoaa niitä, elokuvan tai jakson nimen kera, jos sivu kertoo sen
+• Kun sivu lataa tekstityksiä (VTT-tiedostoja tai suoratoiston tekstityssoittolistoja), pieni kortti tarjoaa niitä
 • YouTube: laita CC päälle ja lue tekstitys omalla kielelläsi; YouTuben oma CC-painike kytkee sen päälle ja pois, ja rivit siirtyvät ylös, kun soittimen säätimet tulevat näkyviin
 • UUTTA YouTubessa: valitse videon ⋮-valikosta "Käännä tekstitykset" avaamatta videota. Jos videossa on tekstitys, se menee käännösjonoon, ja käännös näkyy, kun avaat videon. Jos video alkaa mainoksella, avaa se kääntääksesi tekstityksen
 • Näytä, käännä tai tallenna .srt-tiedostona yhdellä klikkauksella

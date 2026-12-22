@@ -49,7 +49,7 @@ TWEE TALEN TEGELIJK
 • Een klein paneel over de video zet elke taal aan of uit, naast de bijbehorende vlag; de andere schuift naar de gewone plek
 
 VINDT DE ONDERTITELS DIE EEN SITE LAADT
-• Als een pagina ondertitels laadt (VTT-bestanden of streaming-playlists met ondertitels), biedt een klein kaartje ze aan, met de titel van de film of aflevering als de pagina die deelt
+• Als een pagina ondertitels laadt (VTT-bestanden of streaming-playlists met ondertitels), biedt een klein kaartje ze aan
 • YouTube: zet CC aan en lees de ondertitels in jouw taal; de eigen CC-knop van YouTube zet ze aan en uit, en de regels schuiven omhoog als de bediening van de speler verschijnt
 • NIEUW op YouTube: kies "Ondertitels vertalen" in het ⋮-menu van een video zonder die te openen. Heeft de video ondertitels, dan gaan ze naar de vertaalwachtrij, en de vertaling verschijnt als je de video opent. Begint de video met een advertentie, open hem dan om ze te vertalen
 • Toon, vertaal of bewaar ze als .srt met één klik

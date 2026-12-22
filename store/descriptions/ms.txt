@@ -49,7 +49,7 @@ DUA BAHASA SERENTAK
 • Panel kecil di atas video menghidupkan atau mematikan setiap bahasa, di sebelah benderanya; bahasa yang satu lagi beralih ke tempat biasa
 
 MENGESAN SARI KATA YANG DIMUATKAN LAMAN
-• Apabila halaman memuatkan sari kata (fail VTT atau senarai main sari kata penstriman), kad kecil akan menawarkannya, berserta tajuk filem atau episod jika halaman itu berkongsinya
+• Apabila halaman memuatkan sari kata (fail VTT atau senarai main sari kata penstriman), kad kecil akan menawarkannya
 • YouTube: hidupkan CC dan baca kapsyen dalam bahasa anda; butang CC YouTube sendiri menghidupkan dan mematikannya, dan baris sari kata naik ke atas apabila kawalan pemain muncul
 • BAHARU di YouTube: pilih "Terjemah sari kata" dalam menu ⋮ sesebuah video tanpa membukanya. Jika ada sari kata, ia masuk ke baris gilir terjemahan, dan terjemahannya muncul apabila anda membuka video itu. Jika ia bermula dengan iklan, buka video itu untuk menterjemahkannya
 • Papar, terjemah atau simpan sebagai .srt dengan satu klik

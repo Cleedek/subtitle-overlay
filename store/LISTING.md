@@ -11,10 +11,14 @@ Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázer
 - Hotovo: ve všech 51 popisech je za řádkem o CC na YouTube nový řádek o tlačítku "Translate subtitles" (název tlačítka je v každém jazyce stejný jako v rozšíření).
 - Hotovo: `store/privacy-policy.html` má bod o skryté stránce videa (datum 22. 12.). Od 23. 12. má i větu o zapamatovaném ID videa. Web: stejný text EN + CS je v repu cleedek-portfolio na místní větvi `subtitle-overlay-1.4.2`, nenasazeno. Nasadit před odesláním 1.4.2.
 - Hotovo: balíček `dist/subtitle-overlay-1.4.2.zip`. Přestavěn 23. 12.: když je před videem reklama, rozšíření si klik zapamatuje (`whenOpened`) a přeloží po otevření, i s vypnutým automatickým režimem. 172 souborů (163 z 1.4.1 + 8 jazyků + youtube-menu.js), stejné jako testovací kopie. Ověřeno v čistém Chromu: karta Co je nového (en, cs), tlačítko, zařazení a překlad videa NASA. **Reklamy:** nepřihlášený test bez Premium: 6 ze 7 videí se nezařadilo (4 Veritasium, 2 z hledání); u jednoho Veritasia ověřeno, že za to mohla reklama, u ostatních jen předpoklad. Rozšíření pak nabídne otevření videa. Proto to popisy říkají. Recenzent bez Premium to může potkat.
+- Hotovo 23. 12.: nová karta "Nalezené titulky" (jedno tlačítko, pak jen pilulka, další jazyky sbalené). Ve všech 51 popisech kvůli ní zkrácený řádek o kartě (název filmu už neukazuje) a v zásadách je i skrytí téhle karty. Stejná úprava zásad EN + CS je na místní větvi `subtitle-overlay-1.4.2` v cleedek-portfolio, nenasazeno.
+- **Balíček znovu sestaven 23. 12. s novou kartou** (`git archive` z větve `release/1.4.2`, stejných 172 souborů). Předchozí je `dist/subtitle-overlay-1.4.2-built-0075cb6.zip`, nenahrávat. Není v něm necommitnutá práce z pracovní složky (`content.js`, `lib/subtitles.js`, `netflix-hook.js`, `welcome.css`): pokud má jít do 1.4.2, commitnout a sestavit znovu. Kartu ještě vyzkoušet na YouTube a na jednom streamovacím webu.
 
 **Privacy practices v Dashboardu:** nahradit jen Host permission (limit 1 000 znaků, má 976). Ostatní beze změny, nová oprávnění nejsou.
 
 - **Host permission (1.4.2):** Videos with subtitles can be on any website, so the overlay must run on any page, hide the site's own subtitles while showing its own, and read subtitle files the page loaded. Before translating, it checks whether the site offers subtitles in the user's language and uses those: YouTube's caption address with only the language changed, the list Netflix's or Prime Video's player receives, or the HLS/DASH manifest. On netflix.com it adds the user's language to the player's subtitle list request; video data is never read. On youtube.com it adds "Translate subtitles" to a video's menu: only on that click, it loads that one video's page in a hidden frame, without playing it, reads its subtitles and removes the frame. Subtitle text goes only to the translator the user picked. To find subtitles others improved, 5 characters of a one-way fingerprint and the language go to subs.cleedek.com (developer's server); improved subtitles go there only if the user agrees to share.
+
+1.4.1 je odeslaná a čeká na kontrolu (potvrdil Filip 23. 12.; v obchodě je zatím 1.4.0). Plán pro 1.4.2: konec týdne.
 
 **Zbývá, až bude 1.4.1 schválená:**
 1. Nasadit zásady ochrany soukromí na cleedek.com (větev výše, případně upravit datum).
@@ -442,7 +446,7 @@ TWO LANGUAGES AT ONCE
 • A small panel over the video turns each language on or off, next to its flag; the other one moves to the usual spot
 
 FINDS THE SUBTITLES A SITE LOADS
-• When a page loads subtitles (VTT files or streaming subtitle playlists), a small card offers them, with the film or episode title when the page shares it
+• When a page loads subtitles (VTT files or streaming subtitle playlists), a small card offers them
 • YouTube: turn on CC and read the captions in your language; YouTube's own CC button switches them on and off, and the lines move up when the player controls appear
 • Show, translate or save them as .srt in one click
 • Several videos on one page? Pick which one the subtitles belong to

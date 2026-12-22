@@ -49,7 +49,7 @@ KÉT NYELV EGYSZERRE
 • A videó fölötti kis panelen a zászlaja melletti kapcsolóval bármelyik nyelvet be- vagy kikapcsolhatod; a másik a szokásos helyére kerül
 
 MEGTALÁLJA AZ OLDAL FELIRATAIT
-• Amikor egy oldal feliratot tölt be (VTT fájlokat vagy streamelt feliratlistákat), egy kis kártya felajánlja őket, a film vagy az epizód címével együtt, ha az oldal megadja
+• Amikor egy oldal feliratot tölt be (VTT fájlokat vagy streamelt feliratlistákat), egy kis kártya felajánlja őket
 • YouTube: kapcsold be a CC-t, és olvasd a feliratokat a saját nyelveden; a YouTube saját CC gombja ki- és bekapcsolja őket, és a sorok feljebb csúsznak, amikor megjelennek a lejátszó vezérlői
 • ÚJ a YouTube-on: válaszd a "Feliratok fordítása" lehetőséget egy videó ⋮ menüjében, a videó megnyitása nélkül. Ha van felirata, a fordítási várólistára kerül, és a fordítás megjelenik, amikor megnyitod a videót. Ha reklámmal kezdődik, a fordításhoz nyisd meg a videót
 • Megjelenítés, fordítás vagy mentés .srt formátumban egy kattintással

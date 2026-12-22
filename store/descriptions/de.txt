@@ -49,7 +49,7 @@ ZWEI SPRACHEN GLEICHZEITIG
 • Ein kleines Panel über dem Video schaltet jede Sprache neben ihrer Flagge ein oder aus; die andere rückt an die gewohnte Stelle
 
 FINDET DIE UNTERTITEL, DIE EINE SEITE LÄDT
-• Wenn eine Seite Untertitel lädt (VTT-Dateien oder Streaming-Untertitel-Playlists), bietet eine kleine Karte sie dir an, mit dem Titel des Films oder der Folge, wenn die Seite ihn verrät
+• Wenn eine Seite Untertitel lädt (VTT-Dateien oder Streaming-Untertitel-Playlists), bietet eine kleine Karte sie dir an
 • YouTube: Schalte CC ein und lies die Untertitel in deiner Sprache; der CC-Button von YouTube schaltet sie ein und aus, und die Zeilen rutschen nach oben, wenn die Player-Steuerung erscheint
 • NEU auf YouTube: Wähle "Untertitel übersetzen" im ⋮-Menü eines Videos, ohne es zu öffnen. Hat es Untertitel, kommen sie in die Übersetzungswarteschlange, und die Übersetzung erscheint, wenn du das Video öffnest. Beginnt es mit Werbung, öffne das Video, um sie zu übersetzen
 • Anzeigen, übersetzen oder als .srt speichern, mit einem Klick

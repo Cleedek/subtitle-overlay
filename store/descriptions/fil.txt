@@ -49,7 +49,7 @@ DALAWANG WIKA NANG SABAY
 • Isang maliit na panel sa ibabaw ng video ang nag-o-on o nag-o-off sa bawat wika, katabi ng watawat nito; lilipat ang isa pa sa karaniwang puwesto
 
 HINAHANAP ANG SUBTITLES NA NILO-LOAD NG SITE
-• Kapag nag-load ang page ng subtitles (VTT files o streaming subtitle playlists), iaalok ang mga ito ng isang maliit na card, kasama ang pamagat ng pelikula o episode kapag ibinibigay ito ng page
+• Kapag nag-load ang page ng subtitles (VTT files o streaming subtitle playlists), iaalok ang mga ito ng isang maliit na card
 • YouTube: i-on ang CC at basahin ang captions sa wika mo; ang sariling CC button ng YouTube ang nag-o-on at nag-o-off sa mga ito, at umaangat ang mga linya kapag lumalabas ang controls ng player
 • BAGO sa YouTube: piliin ang "Isalin ang mga subtitle" sa ⋮ menu ng video nang hindi ito binubuksan. Kung may subtitles ito, mapupunta ang mga ito sa pila ng pagsasalin, at lalabas ang salin pagbukas mo ng video. Kung nagsisimula ito sa ad, buksan ang video para maisalin ang mga ito
 • Ipakita, isalin o i-save bilang .srt sa isang click

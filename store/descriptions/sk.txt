@@ -49,7 +49,7 @@ DVA JAZYKY NARAZ
 • Malý panel nad videom zapne a vypne každý jazyk, prepínačom vedľa jeho vlajky; ten druhý sa presunie na obvyklé miesto
 
 NÁJDE TITULKY, KTORÉ WEB NAČÍTA
-• Keď stránka načíta titulky (súbory VTT alebo streamované playlisty titulkov), malá karta ti ich ponúkne, aj s názvom filmu alebo epizódy, ak ho stránka prezradí
+• Keď stránka načíta titulky (súbory VTT alebo streamované playlisty titulkov), malá karta ti ich ponúkne
 • YouTube: zapni CC a čítaj titulky vo svojom jazyku; tlačidlo CC na YouTube ich zapína a vypína a riadky sa posunú nahor, keď sa ukáže ovládanie prehrávača
 • NOVINKA na YouTube: v ponuke ⋮ pri videu vyber "Preložiť titulky", video pritom nemusíš otvárať. Ak má titulky, pridajú sa do frontu prekladov a preklad sa ukáže, keď video otvoríš. Keď sa začína reklamou, preložíš ich až po otvorení videa
 • Zobraziť, preložiť alebo uložiť ako .srt jedným klikom

@@ -49,7 +49,7 @@ TWO LANGUAGES AT ONCE
 • A small panel over the video turns each language on or off, next to its flag; the other one moves to the usual spot
 
 FINDS THE SUBTITLES A SITE LOADS
-• When a page loads subtitles (VTT files or streaming subtitle playlists), a small card offers them, with the film or episode title when the page shares it
+• When a page loads subtitles (VTT files or streaming subtitle playlists), a small card offers them
 • YouTube: turn on CC and read the captions in your language; YouTube's own CC button switches them on and off, and the lines move up when the player controls appear
 • NEW on YouTube: choose "Translate subtitles" in a video's ⋮ menu without opening the video. If it has subtitles, they go to the translation queue, and the translation shows when you open the video. If it starts with an ad, open the video to translate them
 • Show, translate or save them as .srt in one click

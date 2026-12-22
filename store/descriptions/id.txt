@@ -49,7 +49,7 @@ DUA BAHASA SEKALIGUS
 • Panel kecil di atas video menyalakan atau mematikan tiap bahasa, di samping benderanya; bahasa yang satunya pindah ke posisi biasa
 
 MENEMUKAN SUBTITLE YANG DIMUAT SITUS
-• Saat halaman memuat subtitle (file VTT atau playlist subtitle streaming), kartu kecil akan menawarkannya, lengkap dengan judul film atau episode jika halaman menyediakannya
+• Saat halaman memuat subtitle (file VTT atau playlist subtitle streaming), kartu kecil akan menawarkannya
 • YouTube: nyalakan CC dan baca teksnya dalam bahasamu; tombol CC milik YouTube menyalakan dan mematikannya, dan barisnya naik saat kontrol pemutar muncul
 • BARU di YouTube: pilih "Terjemahkan subtitle" di menu ⋮ sebuah video tanpa membukanya. Jika ada subtitle, subtitle itu masuk ke antrean terjemahan, dan terjemahannya muncul saat kamu membuka videonya. Jika diawali iklan, buka videonya untuk menerjemahkannya
 • Tampilkan, terjemahkan, atau simpan sebagai .srt dengan sekali klik

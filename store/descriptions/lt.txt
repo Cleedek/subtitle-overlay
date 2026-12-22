@@ -49,7 +49,7 @@ DVI KALBOS VIENU METU
 • Mažas skydelis virš vaizdo įrašo įjungia ar išjungia kiekvieną kalbą šalia jos vėliavos; kita persikelia į įprastą vietą
 
 RANDA SUBTITRUS, KURIUOS ĮKELIA SVETAINĖ
-• Kai puslapis įkelia subtitrus (VTT failus ar srautinių subtitrų grojaraščius), maža kortelė juos pasiūlo, su filmo ar serijos pavadinimu, jei puslapis jį pateikia
+• Kai puslapis įkelia subtitrus (VTT failus ar srautinių subtitrų grojaraščius), maža kortelė juos pasiūlo
 • YouTube: įjunk CC ir skaityk subtitrus savo kalba; YouTube mygtukas CC juos įjungia ir išjungia, o eilutės pakyla, kai pasirodo grotuvo valdikliai
 • NAUJA YouTube: vaizdo įrašo ⋮ meniu pasirink "Versti subtitrus", paties įrašo neatidarydamas. Jei jis turi subtitrus, jie patenka į vertimų eilę, o vertimas pasirodo atidarius vaizdo įrašą. Jei jis prasideda reklama, atidaryk vaizdo įrašą, kad juos išverstum
 • Rodyk, versk ar išsaugok juos kaip .srt vienu spustelėjimu

@@ -49,7 +49,7 @@ DUE LINGUE INSIEME
 • Un piccolo pannello sul video attiva o disattiva ogni lingua, accanto alla sua bandiera; l’altra si sposta nella posizione abituale
 
 TROVA I SOTTOTITOLI CHE UN SITO CARICA
-• Quando una pagina carica sottotitoli (file VTT o playlist di sottotitoli in streaming), una piccola scheda te li propone, con il titolo del film o dell’episodio se la pagina lo indica
+• Quando una pagina carica sottotitoli (file VTT o playlist di sottotitoli in streaming), una piccola scheda te li propone
 • YouTube: attiva CC e leggi i sottotitoli nella tua lingua; il pulsante CC di YouTube li attiva e disattiva, e le righe si alzano quando compaiono i controlli del player
 • NOVITÀ su YouTube: scegli "Traduci i sottotitoli" nel menu ⋮ di un video senza aprirlo. Se ha i sottotitoli, vanno nella coda di traduzione, e la traduzione appare quando apri il video. Se inizia con una pubblicità, apri il video per tradurli
 • Mostrali, traducili o salvali come .srt con un clic

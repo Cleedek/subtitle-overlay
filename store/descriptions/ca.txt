@@ -49,7 +49,7 @@ DOS IDIOMES ALHORA
 • Un petit panell sobre el vídeo activa o desactiva cada idioma al costat de la seva bandera; l'altre es mou al lloc habitual
 
 TROBA ELS SUBTÍTOLS QUE CARREGA UN LLOC
-• Quan una pàgina carrega subtítols (fitxers VTT o llistes de reproducció de subtítols en streaming), una petita targeta te'ls ofereix, amb el títol de la pel·lícula o l'episodi si la pàgina el comparteix
+• Quan una pàgina carrega subtítols (fitxers VTT o llistes de reproducció de subtítols en streaming), una petita targeta te'ls ofereix
 • YouTube: activa CC i llegeix els subtítols en el teu idioma; el botó CC de YouTube els activa i desactiva, i les línies pugen quan apareixen els controls del reproductor
 • NOU a YouTube: tria "Tradueix els subtítols" al menú ⋮ d'un vídeo sense obrir-lo. Si té subtítols, van a la cua de traduccions, i la traducció apareix quan obres el vídeo. Si comença amb un anunci, obre el vídeo per traduir-los
 • Mostra'ls, tradueix-los o desa'ls com a .srt amb un clic

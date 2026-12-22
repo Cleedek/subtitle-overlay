@@ -49,7 +49,7 @@ TVÅ SPRÅK SAMTIDIGT
 • En liten panel ovanpå videon slår på eller av varje språk, bredvid dess flagga; det andra flyttar till den vanliga platsen
 
 HITTAR UNDERTEXTERNA SOM EN WEBBPLATS LADDAR
-• När en sida laddar undertexter (VTT-filer eller spellistor med strömmade undertexter) erbjuder ett litet kort dem, med filmens eller avsnittets titel när sidan delar den
+• När en sida laddar undertexter (VTT-filer eller spellistor med strömmade undertexter) erbjuder ett litet kort dem
 • YouTube: slå på CC och läs textningen på ditt språk; YouTubes egen CC-knapp slår på och av den, och raderna flyttas upp när spelarens kontroller visas
 • NYTT på YouTube: välj "Översätt undertexter" i en videos ⋮-meny utan att öppna videon. Har den undertexter hamnar de i översättningskön, och översättningen visas när du öppnar videon. Börjar den med en annons öppnar du videon för att översätta dem
 • Visa, översätt eller spara som .srt med ett klick

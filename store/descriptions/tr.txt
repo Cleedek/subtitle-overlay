@@ -49,7 +49,7 @@ AYNI ANDA İKİ DİL
 • Videonun üzerindeki küçük bir panel, her dili bayrağının yanından açıp kapatır; diğeri her zamanki yerine geçer
 
 SİTENİN YÜKLEDİĞİ ALTYAZILARI BULUR
-• Bir sayfa altyazı yüklediğinde (VTT dosyaları veya akış altyazı oynatma listeleri) küçük bir kart bunları sunar; sayfa paylaşıyorsa film ya da bölüm adıyla birlikte
+• Bir sayfa altyazı yüklediğinde (VTT dosyaları veya akış altyazı oynatma listeleri) küçük bir kart bunları sunar
 • YouTube: CC'yi aç ve altyazıları kendi dilinde oku; YouTube'un kendi CC düğmesi onları açıp kapatır ve oynatıcı kontrolleri göründüğünde satırlar yukarı kayar
 • YouTube'da YENİ: videoyu açmadan ⋮ menüsünden "Altyazıları çevir" seçeneğini seç. Videonun altyazısı varsa çeviri kuyruğuna girer ve videoyu açtığında çeviri görünür. Video reklamla başlıyorsa çevirmek için videoyu aç
 • Tek tıkla göster, çevir veya .srt olarak kaydet
