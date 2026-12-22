@@ -22,11 +22,11 @@ Telugština, tamilština, maráthština, svahilština, malajálamština, kannad�
 - Obsahuje i dosud necommitnutou opravu `lib/goodbye.js`: stránka po odinstalaci se otevře v jazyce prohlížeče, ne anglicky.
 - Ověřeno v headless Chrome ze zipu: karta ve všech 8 jazycích, en, cs, ja z 1.4.0 (žádná karta), en a te z 1.3.2; bez chyb.
 
+**Dashboard (22. 12.):** koncept je celý vyplněný: balíček 1.4.1 (51 jazyků), 51 popisů, 51 sad screenshotů a banner. Po obnovení stránky porovnáno se soubory: všechny texty i všech 256 obrázků sedí přesně.
+
 **Zbývá:**
-1. Dashboard: **Package > Upload new package**, `dist/subtitle-overlay-1.4.1.zip`.
-2. 8 nových jazyků (popis + 5 screenshotů), všech 43 starších popisů, screenshoty 1 + 3, screenshot 2 pro he, sr, ca, sl, lt, lv, et a bannery.
-3. **Submit for review** (Filip).
-4. Až vyjde: changelog a počet jazyků na cleedek.com.
+1. **Submit for review** (Filip).
+2. Až vyjde: changelog a počet jazyků na cleedek.com.
 
 **Neověřeno:** texty psal Claude, rodilí mluvčí je nekontrolovali.
 
