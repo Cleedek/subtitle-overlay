@@ -957,5 +957,6 @@
   "Couldn’t get this video’s subtitles.": "Neizdevās iegūt šī video subtitrus.",
   "This video already has subtitles in {lang}.": "Šim video jau ir subtitri ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "Pirms šī video ir reklāma. Atver to, lai iztulkotu subtitrus.",
-  "Open the video": "Atvērt video"
+  "Open the video": "Atvērt video",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Jaunums YouTube ⋮ izvēlnē: **Tulkot subtitrus**. Tulkojums ir gatavs, kad atver video"
 }

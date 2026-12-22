@@ -956,5 +956,6 @@
   "Couldn’t get this video’s subtitles.": "Det gick inte att hämta videons undertexter.",
   "This video already has subtitles in {lang}.": "Videon har redan undertexter ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "Det är reklam före videon. Öppna den för att översätta undertexterna.",
-  "Open the video": "Öppna videon"
+  "Open the video": "Öppna videon",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Nytt i ⋮-menyn på YouTube: **Översätt undertexter**. Översättningen är klar när du öppnar videon"
 }

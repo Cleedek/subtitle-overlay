@@ -956,5 +956,6 @@
   "Couldn’t get this video’s subtitles.": "Titulky tohto videa sa nepodarilo získať.",
   "This video already has subtitles in {lang}.": "Toto video už má titulky ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "Pred týmto videom je reklama. Otvor ho a titulky sa preložia tam.",
-  "Open the video": "Otvoriť video"
+  "Open the video": "Otvoriť video",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Novinka v ponuke ⋮ na YouTube: **Preložiť titulky**. Keď video otvoríš, preklad je už hotový"
 }

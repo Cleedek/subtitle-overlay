@@ -1008,5 +1008,6 @@
   "Couldn’t get this video’s subtitles.": "የዚህን ቪዲዮ ሰብታይትል ማግኘት አልተቻለም።",
   "This video already has subtitles in {lang}.": "ይህ ቪዲዮ አስቀድሞ ሰብታይትል አለው ({lang})።",
   "An ad comes before this video. Open it to translate the subtitles.": "ከዚህ ቪዲዮ በፊት ማስታወቂያ አለ። ሰብታይትሉን ለመተርጎም ቪዲዮውን ክፈት።",
-  "Open the video": "ቪዲዮውን ክፈት"
+  "Open the video": "ቪዲዮውን ክፈት",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "በYouTube ⋮ ምናሌ ውስጥ አዲስ፦ **ሰብታይትሉን ተርጉም**። ቪዲዮውን ስትከፍት ትርጉሙ ዝግጁ ነው"
 }

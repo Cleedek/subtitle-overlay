@@ -1008,5 +1008,6 @@
   "Couldn’t get this video’s subtitles.": "આ વીડિયોના સબટાઇટલ મેળવી શકાયા નહીં.",
   "This video already has subtitles in {lang}.": "આ વીડિયોમાં પહેલેથી જ સબટાઇટલ છે ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "આ વીડિયો પહેલાં જાહેરાત છે. સબટાઇટલનો અનુવાદ કરવા વીડિયો ખોલો.",
-  "Open the video": "વીડિયો ખોલો"
+  "Open the video": "વીડિયો ખોલો",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTubeના ⋮ મેનૂમાં નવું: **સબટાઇટલનો અનુવાદ કરો**. વીડિયો ખોલો ત્યારે અનુવાદ તૈયાર હોય છે"
 }

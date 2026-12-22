@@ -1008,5 +1008,6 @@
   "Couldn’t get this video’s subtitles.": "ഈ വീഡിയോയുടെ സബ്ടൈറ്റിലുകൾ ലഭിച്ചില്ല.",
   "This video already has subtitles in {lang}.": "ഈ വീഡിയോയ്ക്ക് ഇതിനകം സബ്ടൈറ്റിലുകൾ ഉണ്ട് ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "ഈ വീഡിയോയ്ക്ക് മുമ്പ് ഒരു പരസ്യമുണ്ട്. സബ്ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യാൻ വീഡിയോ തുറക്കുക.",
-  "Open the video": "വീഡിയോ തുറക്കുക"
+  "Open the video": "വീഡിയോ തുറക്കുക",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-ന്റെ ⋮ മെനുവിൽ പുതിയത്: **സബ്ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യുക**. വീഡിയോ തുറക്കുമ്പോൾ വിവർത്തനം തയ്യാറായിരിക്കും"
 }

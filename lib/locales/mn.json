@@ -958,5 +958,6 @@
   "Couldn’t get this video’s subtitles.": "Энэ видеоны хадмалыг авч чадсангүй.",
   "This video already has subtitles in {lang}.": "Энэ видео аль хэдийн хадмалтай байна ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "Энэ видеоны өмнө зар гарна. Хадмалыг орчуулахын тулд видеог нээнэ үү.",
-  "Open the video": "Видеог нээх"
+  "Open the video": "Видеог нээх",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-ийн ⋮ цэсэнд шинэ: **Хадмал орчуулах**. Видеог нээхэд орчуулга бэлэн байна"
 }

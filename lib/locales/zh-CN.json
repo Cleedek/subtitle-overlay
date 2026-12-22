@@ -958,5 +958,6 @@
   "Couldn’t get this video’s subtitles.": "无法获取此视频的字幕。",
   "This video already has subtitles in {lang}.": "此视频已有字幕({lang})。",
   "An ad comes before this video. Open it to translate the subtitles.": "此视频前有广告。请打开视频来翻译字幕。",
-  "Open the video": "打开视频"
+  "Open the video": "打开视频",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube 的 ⋮ 菜单新增:**翻译字幕**。打开视频时译文已准备好"
 }

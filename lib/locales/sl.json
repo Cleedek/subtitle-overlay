@@ -957,5 +957,6 @@
   "Couldn’t get this video’s subtitles.": "Podnapisov tega videa ni bilo mogoče pridobiti.",
   "This video already has subtitles in {lang}.": "Ta video že ima podnapise ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "Pred tem videom je oglas. Odpri ga za prevod podnapisov.",
-  "Open the video": "Odpri video"
+  "Open the video": "Odpri video",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Novo v meniju ⋮ na YouTubu: **Prevedi podnapise**. Ko odpreš video, je prevod že pripravljen"
 }

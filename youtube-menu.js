@@ -243,7 +243,11 @@
         if (!info.ad) adSince = 0;
         else if (!adSince) adSince = Date.now();
         else if (Date.now() - adSince > 1500) return { ad: true };
-        if (!info.ad) doc.dispatchEvent(new CustomEvent('subtitle-overlay-yt-pick', { detail: JSON.stringify(pick) }));
+        if (!info.ad) {
+          doc.dispatchEvent(new CustomEvent('subtitle-overlay-yt-pick', { detail: JSON.stringify(pick) }));
+          // The player may have loaded them before we picked, and won't load the same ones twice.
+          doc.dispatchEvent(new CustomEvent('subtitle-overlay-yt-ask'));
+        }
       }
       return hiddenAt ? subtitlesOf(id, to) : {};
     } finally {

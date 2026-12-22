@@ -956,5 +956,6 @@
   "Couldn’t get this video’s subtitles.": "No se pudieron obtener los subtítulos de este vídeo.",
   "This video already has subtitles in {lang}.": "Este vídeo ya tiene subtítulos ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "Hay un anuncio antes de este vídeo. Ábrelo para traducir los subtítulos.",
-  "Open the video": "Abrir el vídeo"
+  "Open the video": "Abrir el vídeo",
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Nuevo en el menú ⋮ de YouTube: **Traducir subtítulos**. La traducción está lista cuando abres el vídeo"
 }
