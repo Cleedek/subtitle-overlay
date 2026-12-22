@@ -950,5 +950,11 @@
   "Your email": "Din e-mail",
   "Only to write to you about this.": "Kun for at skrive til dig om dette.",
   "This email doesn’t look right.": "Denne e-mail ser ikke rigtig ud.",
-  "Pick one answer. I don’t know is fine too.": "Vælg ét svar. Ved ikke er også fint."
+  "Pick one answer. I don’t know is fine too.": "Vælg ét svar. Ved ikke er også fint.",
+  "Translate subtitles": "Oversæt undertekster",
+  "Getting the subtitles…": "Henter underteksterne…",
+  "Couldn’t get this video’s subtitles.": "Kunne ikke hente videoens undertekster.",
+  "This video already has subtitles in {lang}.": "Videoen har allerede undertekster ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Der er en reklame før videoen. Åbn den for at oversætte underteksterne.",
+  "Open the video": "Åbn videoen"
 }

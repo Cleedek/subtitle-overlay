@@ -951,5 +951,11 @@
   "Your email": "Твој имејл",
   "Only to write to you about this.": "Само да ти пишем о овоме.",
   "This email doesn’t look right.": "Овај имејл не изгледа исправно.",
-  "Pick one answer. I don’t know is fine too.": "Изабери један одговор. Може и Не знам."
+  "Pick one answer. I don’t know is fine too.": "Изабери један одговор. Може и Не знам.",
+  "Translate subtitles": "Преведи титлове",
+  "Getting the subtitles…": "Преузимање титлова…",
+  "Couldn’t get this video’s subtitles.": "Титлови овог видеа нису могли да се преузму.",
+  "This video already has subtitles in {lang}.": "Овај видео већ има титлове ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Пре овог видеа иде реклама. Отвори га за превод титлова.",
+  "Open the video": "Отвори видео"
 }

@@ -950,5 +950,11 @@
   "Your email": "Tvoj e-mail",
   "Only to write to you about this.": "Len aby som ti mohol napísať o tomto.",
   "This email doesn’t look right.": "Tento e-mail nevyzerá správne.",
-  "Pick one answer. I don’t know is fine too.": "Vyber jednu odpoveď. Pokojne aj Neviem."
+  "Pick one answer. I don’t know is fine too.": "Vyber jednu odpoveď. Pokojne aj Neviem.",
+  "Translate subtitles": "Preložiť titulky",
+  "Getting the subtitles…": "Načítavam titulky…",
+  "Couldn’t get this video’s subtitles.": "Titulky tohto videa sa nepodarilo získať.",
+  "This video already has subtitles in {lang}.": "Toto video už má titulky ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Pred týmto videom je reklama. Otvor ho a titulky sa preložia tam.",
+  "Open the video": "Otvoriť video"
 }

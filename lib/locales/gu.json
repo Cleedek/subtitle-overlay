@@ -1002,5 +1002,11 @@
   "Your email": "તમારો ઇમેઇલ",
   "Only to write to you about this.": "ફક્ત તમને આ વિશે લખવા માટે.",
   "This email doesn’t look right.": "આ ઇમેઇલ બરાબર લાગતો નથી.",
-  "Pick one answer. I don’t know is fine too.": "એક જવાબ પસંદ કરો. \"મને ખબર નથી\" પણ ચાલશે."
+  "Pick one answer. I don’t know is fine too.": "એક જવાબ પસંદ કરો. \"મને ખબર નથી\" પણ ચાલશે.",
+  "Translate subtitles": "સબટાઇટલનો અનુવાદ કરો",
+  "Getting the subtitles…": "સબટાઇટલ મેળવી રહ્યાં છીએ…",
+  "Couldn’t get this video’s subtitles.": "આ વીડિયોના સબટાઇટલ મેળવી શકાયા નહીં.",
+  "This video already has subtitles in {lang}.": "આ વીડિયોમાં પહેલેથી જ સબટાઇટલ છે ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "આ વીડિયો પહેલાં જાહેરાત છે. સબટાઇટલનો અનુવાદ કરવા વીડિયો ખોલો.",
+  "Open the video": "વીડિયો ખોલો"
 }

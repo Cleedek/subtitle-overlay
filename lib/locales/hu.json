@@ -950,5 +950,11 @@
   "Your email": "Az e-mail-címed",
   "Only to write to you about this.": "Csak hogy írhassak neked erről.",
   "This email doesn’t look right.": "Ez az e-mail-cím nem tűnik helyesnek.",
-  "Pick one answer. I don’t know is fine too.": "Válassz egy választ. A Nem tudom is jó."
+  "Pick one answer. I don’t know is fine too.": "Válassz egy választ. A Nem tudom is jó.",
+  "Translate subtitles": "Feliratok fordítása",
+  "Getting the subtitles…": "Feliratok lekérése…",
+  "Couldn’t get this video’s subtitles.": "Nem sikerült lekérni a videó feliratait.",
+  "This video already has subtitles in {lang}.": "Ennek a videónak már van felirata ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "A videó előtt reklám van. Nyisd meg a feliratok lefordításához.",
+  "Open the video": "Videó megnyitása"
 }

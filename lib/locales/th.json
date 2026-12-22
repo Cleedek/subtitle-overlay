@@ -950,5 +950,11 @@
   "Your email": "อีเมลของคุณ",
   "Only to write to you about this.": "ใช้เพื่อแจ้งคุณเรื่องนี้เท่านั้น",
   "This email doesn’t look right.": "อีเมลนี้ดูไม่ถูกต้อง",
-  "Pick one answer. I don’t know is fine too.": "เลือกหนึ่งคำตอบ ตอบ \"ไม่รู้\" ก็ได้"
+  "Pick one answer. I don’t know is fine too.": "เลือกหนึ่งคำตอบ ตอบ \"ไม่รู้\" ก็ได้",
+  "Translate subtitles": "แปลคำบรรยาย",
+  "Getting the subtitles…": "กำลังดึงคำบรรยาย…",
+  "Couldn’t get this video’s subtitles.": "ดึงคำบรรยายของวิดีโอนี้ไม่ได้",
+  "This video already has subtitles in {lang}.": "วิดีโอนี้มีคำบรรยายอยู่แล้ว ({lang})",
+  "An ad comes before this video. Open it to translate the subtitles.": "มีโฆษณาก่อนวิดีโอนี้ เปิดวิดีโอเพื่อแปลคำบรรยาย",
+  "Open the video": "เปิดวิดีโอ"
 }

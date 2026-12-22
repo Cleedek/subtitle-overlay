@@ -1002,5 +1002,11 @@
   "Your email": "Barua pepe yako",
   "Only to write to you about this.": "Kwa ajili ya kukuandikia kuhusu hili pekee.",
   "This email doesn’t look right.": "Barua pepe hii haionekani kuwa sahihi.",
-  "Pick one answer. I don’t know is fine too.": "Chagua jibu moja. Sijui pia ni sawa."
+  "Pick one answer. I don’t know is fine too.": "Chagua jibu moja. Sijui pia ni sawa.",
+  "Translate subtitles": "Tafsiri manukuu",
+  "Getting the subtitles…": "Inapata manukuu…",
+  "Couldn’t get this video’s subtitles.": "Imeshindwa kupata manukuu ya video hii.",
+  "This video already has subtitles in {lang}.": "Video hii tayari ina manukuu ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Kuna tangazo kabla ya video hii. Ifungue ili kutafsiri manukuu.",
+  "Open the video": "Fungua video"
 }

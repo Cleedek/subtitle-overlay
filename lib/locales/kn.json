@@ -1002,5 +1002,11 @@
   "Your email": "ನಿಮ್ಮ ಇಮೇಲ್",
   "Only to write to you about this.": "ಇದರ ಬಗ್ಗೆ ನಿಮಗೆ ಬರೆಯಲು ಮಾತ್ರ.",
   "This email doesn’t look right.": "ಈ ಇಮೇಲ್ ಸರಿಯಾಗಿ ಕಾಣುತ್ತಿಲ್ಲ.",
-  "Pick one answer. I don’t know is fine too.": "ಒಂದು ಉತ್ತರ ಆರಿಸಿ. \"ನನಗೆ ಗೊತ್ತಿಲ್ಲ\" ಆದರೂ ಸರಿ."
+  "Pick one answer. I don’t know is fine too.": "ಒಂದು ಉತ್ತರ ಆರಿಸಿ. \"ನನಗೆ ಗೊತ್ತಿಲ್ಲ\" ಆದರೂ ಸರಿ.",
+  "Translate subtitles": "ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ಅನುವಾದಿಸಿ",
+  "Getting the subtitles…": "ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ…",
+  "Couldn’t get this video’s subtitles.": "ಈ ವೀಡಿಯೊದ ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ಪಡೆಯಲು ಆಗಲಿಲ್ಲ.",
+  "This video already has subtitles in {lang}.": "ಈ ವೀಡಿಯೊದಲ್ಲಿ ಈಗಾಗಲೇ ಸಬ್‌ಟೈಟಲ್‌ಗಳಿವೆ ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "ಈ ವೀಡಿಯೊಗೆ ಮೊದಲು ಜಾಹೀರಾತು ಇದೆ. ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ಅನುವಾದಿಸಲು ವೀಡಿಯೊ ತೆರೆಯಿರಿ.",
+  "Open the video": "ವೀಡಿಯೊ ತೆರೆಯಿರಿ"
 }

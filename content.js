@@ -6,6 +6,8 @@
 (function () {
   'use strict';
   if (window.__subOverlay) return;
+  // youtube-menu.js reads a video's subtitles in this hidden frame: nothing to show there.
+  try { if (window.frameElement && window.frameElement.hasAttribute('data-subtitle-overlay')) return; } catch (e) { /* another site's frame */ }
 
   const { SubLib, SubSettings, SubRender, SubI18n } = globalThis;
   const t = SubI18n.t;
@@ -147,6 +149,7 @@
     return m ? ytPage(m[1]) : SubSettings.pageOf(loadedOn || location.href);
   }
 
+  let shownFor = ''; // the page whose translation was asked for in YouTube's menu: it keeps coming back by itself
   async function rememberFile() {
     if (!file) return;
     const page = pageOfSubs();
@@ -168,6 +171,7 @@
     const sw = shownBefore || { visible, dualVisible };
     if (!sw.visible || !sw.dualVisible) record.off = { main: !sw.visible, second: !sw.dualVisible };
     if (reviewOn()) record.lib = review.key;
+    if (shownFor && shownFor === page) record.show = true;
     try { await chrome.storage.session.set({ [pageKey(page)]: { t: record.t } }); } catch (e) { /* reload just won't restore */ }
     // Newest first; everything past `keep` is removed.
     const prune = async (keep) => {
@@ -1814,7 +1818,8 @@
         // Subtitles made from the audio always come back by themselves: you waited
         // for them, and the video has no others (Remove in the popup drops them).
         const audio = fromAudio({ file: record.original || record });
-        if (prefs.autoTranslate || audio) ask = SubSettings.youTubeId(location.href) ? false : (record.dur > 0 ? 'length' : true);
+        // So do those asked for from YouTube's menu (youtube-menu.js).
+        if (prefs.autoTranslate || audio || record.show) ask = SubSettings.youTubeId(location.href) ? false : (record.dur > 0 ? 'length' : true);
       }
       restorePending = { record, ask, since: Date.now(), page: location.href };
       startWatch();
@@ -1880,6 +1885,7 @@
       settings.offset = SubSettings.clamp('offset', f.offset);
       SubSettings.save({ offset: settings.offset });
     }
+    if (f.show) shownFor = SubSettings.pageOf(location.href);
     offAfterLoad = f.off || null;
     if (!f.original) {
       const r = loadBytes(f.name, f.b64, f.encoding, v, f.asr, f.made);
@@ -3866,15 +3872,22 @@
   // A live stream's length grows, so it never stays the same video for 10 s.
   const sameNoSubs = (s, v) => s.v === v && s.page === noSubsPage() && Math.abs(v.duration - s.len) <= 2;
 
+  // "Make them from the audio" was pressed for this video in YouTube's menu (youtube-menu.js).
+  let audioAsked = '';
+  chrome.storage.session.get('audio-ask:' + SubSettings.pageOf(location.href)).then((v) => {
+    if (Object.keys(v).length) { audioAsked = SubSettings.pageOf(location.href); chrome.storage.session.remove('audio-ask:' + audioAsked); }
+  }).catch(() => {});
+
   // What can be told at once: a film or a clip of its own, not an ad, a live
   // stream, a preview or a background loop, and nothing loaded or on its way.
   function noSubsMay(v) {
     const d = v.duration, page = noSubsPage();
-    if (off || !prefsLoaded || !prefs.autoTranslate || !site || !noSubsSites || noSubsSites.includes(site)) return false;
+    const asked = !!audioAsked && audioAsked === SubSettings.pageOf(location.href);
+    if (off || !prefsLoaded || !site || !noSubsSites || (!asked && (!prefs.autoTranslate || noSubsSites.includes(site)))) return false;
     if (hasSubs() || waiting.length || liveOn || restorePending || helpMode) return false;
     if (!(d >= 60 && d < 12 * 3600) || v.loop || v.webkitAudioDecodedByteCount === 0 || !v.isConnected || !area(v) || smallPlayer(v)) return false;
     if (v.closest('.ad-showing, .jw-flag-ads, .vjs-ad-playing') || /(^|\.)(imasdk\.googleapis|doubleclick)\./.test(location.hostname)) return false;
-    if (noSubsClosed.some(([p, len]) => p === page && Math.abs(len - d) <= 2)) return false;
+    if (!asked && noSubsClosed.some(([p, len]) => p === page && Math.abs(len - d) <= 2)) return false;
     // Subtitles the page has: read by the player already, or files listed with the video.
     if ([...v.textTracks].some((x) => /subtitles|captions/.test(x.kind) && x.cues && x.cues.length)) return false;
     if (v.querySelector('track[src]:not([kind=chapters], [kind=metadata], [kind=descriptions])')) return false;

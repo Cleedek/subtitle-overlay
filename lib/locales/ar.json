@@ -950,5 +950,11 @@
   "Your email": "بريدك الإلكتروني",
   "Only to write to you about this.": "فقط لأكتب لك بشأن هذا.",
   "This email doesn’t look right.": "يبدو أن هذا البريد غير صحيح.",
-  "Pick one answer. I don’t know is fine too.": "اختر إجابة واحدة. \"لا أعرف\" مقبولة أيضًا."
+  "Pick one answer. I don’t know is fine too.": "اختر إجابة واحدة. \"لا أعرف\" مقبولة أيضًا.",
+  "Translate subtitles": "ترجمة نصوص الفيديو",
+  "Getting the subtitles…": "جارٍ جلب الترجمة…",
+  "Couldn’t get this video’s subtitles.": "تعذّر جلب ترجمة هذا الفيديو.",
+  "This video already has subtitles in {lang}.": "لهذا الفيديو ترجمة بالفعل ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "يسبق هذا الفيديو إعلان. افتحه لترجمة نصوصه.",
+  "Open the video": "فتح الفيديو"
 }

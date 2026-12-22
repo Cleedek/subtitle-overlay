@@ -950,5 +950,11 @@
   "Your email": "Το email σου",
   "Only to write to you about this.": "Μόνο για να σου γράψω γι’ αυτό.",
   "This email doesn’t look right.": "Αυτό το email δεν φαίνεται σωστό.",
-  "Pick one answer. I don’t know is fine too.": "Διάλεξε μία απάντηση. Και το «Δεν ξέρω» είναι εντάξει."
+  "Pick one answer. I don’t know is fine too.": "Διάλεξε μία απάντηση. Και το «Δεν ξέρω» είναι εντάξει.",
+  "Translate subtitles": "Μετάφραση υποτίτλων",
+  "Getting the subtitles…": "Λήψη υποτίτλων…",
+  "Couldn’t get this video’s subtitles.": "Δεν ήταν δυνατή η λήψη των υποτίτλων αυτού του βίντεο.",
+  "This video already has subtitles in {lang}.": "Αυτό το βίντεο έχει ήδη υπότιτλους ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Πριν από αυτό το βίντεο υπάρχει διαφήμιση. Άνοιξέ το για να μεταφραστούν οι υπότιτλοι.",
+  "Open the video": "Άνοιγμα του βίντεο"
 }

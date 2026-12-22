@@ -496,7 +496,8 @@
       await SubSettings.keepSubtitles({ name: outName(job), lang: job.lang, model: job.model || 'Google', srt: outSrt(job), ...(job.audio ? { audio: true, spoken: job.spoken || '', orig: SubLib.toSRT(job.lines), origName: job.source || job.name, heard: job.heard || job.lines.map((c) => ({ start: c.start, end: c.end, text: c.text })) } : {}),
         page: job.page, title: job.title, src: srcKey }, prefs.keepFor);
       // Subtitles made from the audio wait on their page: the next visit puts them on by themselves.
-      if (job.audio && job.page) await keepForPage(job.page, jobFile(job), job.added).catch(() => {});
+      // So do a video's from YouTube's menu (youtube-menu.js).
+      if ((job.audio || job.show) && job.page) await keepForPage(job.page, jobFile(job), job.added).catch(() => {});
     } catch (e) {
       job.status = 'error';
       job.error = e.message;
@@ -750,7 +751,7 @@
     const ai = job.model && job.chunks.length >= Math.ceil(job.lines.length / CHUNK);
     return Object.assign({ name: outName(job), b64: b64(outSrt(job)), encoding: 'utf-8', usedEncoding: 'utf-8',
       translatedTo: job.lang, origLang: job.audio ? job.spoken || '' : '', original: { name: job.source || job.name, b64: b64(SubLib.toSRT(job.lines)), encoding: 'utf-8', usedEncoding: 'utf-8' },
-      ai: ai ? { model: job.model, done: job.lines.length, chunks: [...job.chunks], stopped: false } : null, ...(job.audio ? { lib: libKeyOf(job) } : {}) }, job.dur > 0 ? { dur: job.dur } : {});
+      ai: ai ? { model: job.model, done: job.lines.length, chunks: [...job.chunks], stopped: false } : null, ...(job.audio ? { lib: libKeyOf(job) } : {}), ...(job.show ? { show: true } : {}) }, job.dur > 0 ? { dur: job.dur } : {});
   }
   // A saved transcript with what was said kept beside it: played as a translation of
   // it, as a job is, so the second line in the spoken language is those lines at once

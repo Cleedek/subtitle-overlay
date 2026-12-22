@@ -952,5 +952,11 @@
   "Your email": "你的電子郵件",
   "Only to write to you about this.": "只用於就此事聯絡你。",
   "This email doesn’t look right.": "這個電子郵件地址好像不對。",
-  "Pick one answer. I don’t know is fine too.": "請選一個答案。選「不知道」也可以。"
+  "Pick one answer. I don’t know is fine too.": "請選一個答案。選「不知道」也可以。",
+  "Translate subtitles": "翻譯字幕",
+  "Getting the subtitles…": "正在取得字幕…",
+  "Couldn’t get this video’s subtitles.": "無法取得這部影片的字幕。",
+  "This video already has subtitles in {lang}.": "這部影片已有字幕({lang})。",
+  "An ad comes before this video. Open it to translate the subtitles.": "這部影片前有廣告。請開啟影片來翻譯字幕。",
+  "Open the video": "開啟影片"
 }

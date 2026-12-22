@@ -1002,5 +1002,11 @@
   "Your email": "ኢሜይልዎ",
   "Only to write to you about this.": "ስለዚህ ጉዳይ ለእርስዎ ለመጻፍ ብቻ።",
   "This email doesn’t look right.": "ይህ ኢሜይል ትክክል አይመስልም።",
-  "Pick one answer. I don’t know is fine too.": "አንድ መልስ ይምረጡ። \"አላውቅም\"ም ይሆናል።"
+  "Pick one answer. I don’t know is fine too.": "አንድ መልስ ይምረጡ። \"አላውቅም\"ም ይሆናል።",
+  "Translate subtitles": "ሰብታይትሉን ተርጉም",
+  "Getting the subtitles…": "ሰብታይትሉን በማምጣት ላይ…",
+  "Couldn’t get this video’s subtitles.": "የዚህን ቪዲዮ ሰብታይትል ማግኘት አልተቻለም።",
+  "This video already has subtitles in {lang}.": "ይህ ቪዲዮ አስቀድሞ ሰብታይትል አለው ({lang})።",
+  "An ad comes before this video. Open it to translate the subtitles.": "ከዚህ ቪዲዮ በፊት ማስታወቂያ አለ። ሰብታይትሉን ለመተርጎም ቪዲዮውን ክፈት።",
+  "Open the video": "ቪዲዮውን ክፈት"
 }

@@ -950,5 +950,11 @@
   "Your email": "ایمیل شما",
   "Only to write to you about this.": "فقط برای اینکه دربارهٔ همین برایتان بنویسم.",
   "This email doesn’t look right.": "این ایمیل درست به نظر نمی‌رسد.",
-  "Pick one answer. I don’t know is fine too.": "یک پاسخ را انتخاب کنید. «نمی‌دانم» هم اشکالی ندارد."
+  "Pick one answer. I don’t know is fine too.": "یک پاسخ را انتخاب کنید. «نمی‌دانم» هم اشکالی ندارد.",
+  "Translate subtitles": "ترجمهٔ زیرنویس",
+  "Getting the subtitles…": "در حال دریافت زیرنویس…",
+  "Couldn’t get this video’s subtitles.": "زیرنویس این ویدیو دریافت نشد.",
+  "This video already has subtitles in {lang}.": "این ویدیو از قبل زیرنویس دارد ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "پیش از این ویدیو یک تبلیغ هست. برای ترجمهٔ زیرنویس، ویدیو را باز کنید.",
+  "Open the video": "باز کردن ویدیو"
 }

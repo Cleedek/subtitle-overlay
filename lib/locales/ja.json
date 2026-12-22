@@ -950,5 +950,11 @@
   "Your email": "メールアドレス",
   "Only to write to you about this.": "この件のご連絡にだけ使います。",
   "This email doesn’t look right.": "メールアドレスが正しくないようです。",
-  "Pick one answer. I don’t know is fine too.": "1 つ選んでください。「わからない」でもかまいません。"
+  "Pick one answer. I don’t know is fine too.": "1 つ選んでください。「わからない」でもかまいません。",
+  "Translate subtitles": "字幕を翻訳",
+  "Getting the subtitles…": "字幕を取得中…",
+  "Couldn’t get this video’s subtitles.": "この動画の字幕を取得できませんでした。",
+  "This video already has subtitles in {lang}.": "この動画にはすでに字幕があります({lang})。",
+  "An ad comes before this video. Open it to translate the subtitles.": "この動画の前に広告があります。字幕を翻訳するには動画を開いてください。",
+  "Open the video": "動画を開く"
 }

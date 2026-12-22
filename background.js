@@ -28,6 +28,13 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
     if (!installedAt) chrome.storage.local.set({ installedAt: Date.now() });
   }).catch(() => {});
 });
+// Browsers add content scripts only to pages opened from now on. In YouTube tabs
+// already open, at least the ⋮ menu gets its item without a reload.
+chrome.runtime.onInstalled.addListener(async () => {
+  for (const tab of await chrome.tabs.query({ url: 'https://www.youtube.com/*' })) {
+    chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['lib/i18n.js', 'lib/subtitles.js', 'lib/settings.js', 'youtube-menu.js'] }).catch(() => {});
+  }
+});
 const tr = SubI18n.t; // "t" is taken: it names a tab's captured state below
 SubI18n.load();
 
@@ -333,7 +340,8 @@ async function queueTab() {
 // translation on the video. The queue tab opens behind this one if needed.
 // source: the file's own name; YouTube's ("youtube-…") keep the CC button working after Play.
 // short: a transcript that ended long before the video ("0:56 / 17:21"), shown after the title.
-async function addToQueue({ lines, lang, title, fileName, notify, spoken, audio, page, short, dur }, tabId) {
+// show: nobody has the video open, so the translation waits on its page (batch.js).
+async function addToQueue({ lines, lang, title, fileName, notify, spoken, audio, page, short, dur, show }, tabId) {
   if (!Array.isArray(lines) || !lines.length) throw new Error(tr('No subtitle lines found.'));
   const tab = await chrome.tabs.get(tabId);
   title = title || tab.title || '';
@@ -343,7 +351,7 @@ async function addToQueue({ lines, lang, title, fileName, notify, spoken, audio,
   if (short) title += ' (' + short + ')';
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   await chrome.storage.local.set({ ['queue:' + id]: { id, name, source: fileName || '', lang, lines, out: [], chunks: [],
-    status: 'waiting', error: '', model: '', added: Date.now(), page: page || tab.url, title, ...(notify ? { notify: true } : {}), ...(spoken ? { spoken } : {}), ...(audio ? { audio: true } : {}), ...(dur > 0 ? { dur } : {}) } });
+    status: 'waiting', error: '', model: '', added: Date.now(), page: page || tab.url, title, ...(notify ? { notify: true } : {}), ...(spoken ? { spoken } : {}), ...(audio ? { audio: true } : {}), ...(dur > 0 ? { dur } : {}), ...(show ? { show: true } : {}) } });
   if (!(await queueTab())) await chrome.tabs.create({ url: chrome.runtime.getURL('batch.html'), active: false });
 }
 

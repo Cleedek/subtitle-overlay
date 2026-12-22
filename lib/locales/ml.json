@@ -1002,5 +1002,11 @@
   "Your email": "നിങ്ങളുടെ ഇമെയിൽ",
   "Only to write to you about this.": "ഇതിനെക്കുറിച്ച് നിങ്ങൾക്ക് എഴുതാൻ മാത്രം.",
   "This email doesn’t look right.": "ഈ ഇമെയിൽ ശരിയാണെന്ന് തോന്നുന്നില്ല.",
-  "Pick one answer. I don’t know is fine too.": "ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക. \"എനിക്കറിയില്ല\" എന്നതും മതി."
+  "Pick one answer. I don’t know is fine too.": "ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക. \"എനിക്കറിയില്ല\" എന്നതും മതി.",
+  "Translate subtitles": "സബ്ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യുക",
+  "Getting the subtitles…": "സബ്ടൈറ്റിലുകൾ എടുക്കുന്നു…",
+  "Couldn’t get this video’s subtitles.": "ഈ വീഡിയോയുടെ സബ്ടൈറ്റിലുകൾ ലഭിച്ചില്ല.",
+  "This video already has subtitles in {lang}.": "ഈ വീഡിയോയ്ക്ക് ഇതിനകം സബ്ടൈറ്റിലുകൾ ഉണ്ട് ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "ഈ വീഡിയോയ്ക്ക് മുമ്പ് ഒരു പരസ്യമുണ്ട്. സബ്ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യാൻ വീഡിയോ തുറക്കുക.",
+  "Open the video": "വീഡിയോ തുറക്കുക"
 }

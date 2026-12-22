@@ -950,5 +950,11 @@
   "Your email": "Твой e-mail",
   "Only to write to you about this.": "Только чтобы написать тебе об этом.",
   "This email doesn’t look right.": "Похоже, в e-mail ошибка.",
-  "Pick one answer. I don’t know is fine too.": "Выбери один ответ. Можно и «Не знаю»."
+  "Pick one answer. I don’t know is fine too.": "Выбери один ответ. Можно и «Не знаю».",
+  "Translate subtitles": "Перевести субтитры",
+  "Getting the subtitles…": "Получаю субтитры…",
+  "Couldn’t get this video’s subtitles.": "Не удалось получить субтитры этого видео.",
+  "This video already has subtitles in {lang}.": "У этого видео уже есть субтитры ({lang}).",
+  "An ad comes before this video. Open it to translate the subtitles.": "Перед этим видео идёт реклама. Открой его, чтобы перевести субтитры.",
+  "Open the video": "Открыть видео"
 }
