@@ -196,7 +196,6 @@
   "Drop subtitles here": "ሰብታይትል እዚህ ይጣሉ",
   "Two sets of subtitles.": "ሁለት ሰብታይትሎች እየታዩ ነው።",
   "Turn the site’s own subtitles off in its player (CC button).": "የጣቢያውን የራሱን ሰብታይትል በማጫወቻው ውስጥ ያጥፉ (የCC አዝራር)።",
-  "Turn the site’s own subtitles off in its player.": "የጣቢያውን የራሱን ሰብታይትል በማጫወቻው ውስጥ ያጥፉ።",
   "Font \"{name}\" could not load": "ፎንት \"{name}\" መጫን አልተቻለም",
   "Show": "አሳይ",
   "Subtitles from last time:": "ያለፈው ጊዜ ሰብታይትል፦",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "መቅዳት አልተቻለም",
   "Subtitle files only: {formats}": "የሰብታይትል ፋይሎች ብቻ፦ {formats}",
   "Translating to {lang}…": "ወደ {lang} በመተርጎም ላይ…",
-  "Automatic translation didn’t work: {error}": "ራስ-ሰር ትርጉሙ አልተሳካም፦ {error}",
-  "Subtitles found on this page": "በዚህ ገጽ ላይ የተገኘ ሰብታይትል",
   "Subtitles found": "ሰብታይትል ተገኝቷል",
-  "Saved to Downloads ({n} lines)": {
-    "one": "\"የወረዱ\" ውስጥ ተቀምጧል ({n} መስመር)",
-    "other": "\"የወረዱ\" ውስጥ ተቀምጧል ({n} መስመሮች)"
-  },
-  "Show over video": "ቪዲዮው ላይ አሳይ",
-  "Showing {n} lines.": {
-    "one": "{n} መስመር እየታየ ነው።",
-    "other": "{n} መስመሮች እየታዩ ነው።"
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "ይህን ሰብታይትል በGoogle Translate ተርጉሞ ቪዲዮው ላይ ያሳያል። ቋንቋውን በቅጥያው መስኮት ውስጥ ይቀይሩ።",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} መስመር በ{lang} እየታየ ነው።",
-    "other": "{n} መስመሮች በ{lang} እየታዩ ነው።"
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.comን ይከፍታል። የወረደውን ፋይል እዚያ ይስቀሉት።",
   "Didn’t work: {error}": "አልተሳካም፦ {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay በዚህ ጣቢያ ላይ ጠፍቷል።",
   "Empty file": "ባዶ ፋይል",
@@ -1009,5 +991,9 @@
   "This video already has subtitles in {lang}.": "ይህ ቪዲዮ አስቀድሞ ሰብታይትል አለው ({lang})።",
   "An ad comes before this video. The subtitles will be translated when you open it.": "ከዚህ ቪዲዮ በፊት ማስታወቂያ አለ። ስትከፍተው ሰብታይትሉ ይተረጎማል።",
   "Open the video": "ቪዲዮውን ክፈት",
-  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "በYouTube ⋮ ምናሌ ውስጥ አዲስ፦ **ሰብታይትሉን ተርጉም**። ቪዲዮውን ስትከፍት ትርጉሙ ዝግጁ ነው"
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "በYouTube ⋮ ምናሌ ውስጥ አዲስ፦ **ሰብታይትሉን ተርጉም**። ቪዲዮውን ስትከፍት ትርጉሙ ዝግጁ ነው",
+  "Show {lang}": "አሳይ: {lang}",
+  "{n} more languages": "ሌሎች ቋንቋዎች ({n})",
+  "Do this automatically?": "ይህ በራስ-ሰር ይሁን?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "ከዚያ የግርጌ ጽሑፎች በራሳቸው ይታያሉ። ይህን በቅጥያው ውስጥ ማጥፋት ይችላሉ።"
 }

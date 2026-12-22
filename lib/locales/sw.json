@@ -196,7 +196,6 @@
   "Drop subtitles here": "Dondosha manukuu hapa",
   "Two sets of subtitles.": "Manukuu yanaonekana mara mbili.",
   "Turn the site’s own subtitles off in its player (CC button).": "Zima manukuu ya tovuti yenyewe kwenye kichezaji chake (kitufe cha CC).",
-  "Turn the site’s own subtitles off in its player.": "Zima manukuu ya tovuti yenyewe kwenye kichezaji chake.",
   "Font \"{name}\" could not load": "Imeshindwa kupakia fonti \"{name}\"",
   "Show": "Onyesha",
   "Subtitles from last time:": "Manukuu ya mara ya mwisho:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "Imeshindwa kunakili",
   "Subtitle files only: {formats}": "Faili za manukuu pekee: {formats}",
   "Translating to {lang}…": "Inatafsiri kwa {lang}…",
-  "Automatic translation didn’t work: {error}": "Tafsiri ya kiotomatiki haikufaulu: {error}",
-  "Subtitles found on this page": "Manukuu yamepatikana kwenye ukurasa huu",
   "Subtitles found": "Manukuu yamepatikana",
-  "Saved to Downloads ({n} lines)": {
-    "one": "Imehifadhiwa kwenye Vipakuliwa (mstari {n})",
-    "other": "Imehifadhiwa kwenye Vipakuliwa (mistari {n})"
-  },
-  "Show over video": "Onyesha juu ya video",
-  "Showing {n} lines.": {
-    "one": "Inaonyesha mstari {n}.",
-    "other": "Inaonyesha mistari {n}."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Huonyesha manukuu haya juu ya video, yakiwa yametafsiriwa na Google Translate. Badilisha lugha kwenye dirisha la kiendelezi.",
-  "Showing {n} lines in {lang}.": {
-    "one": "Inaonyesha mstari {n} kwa {lang}.",
-    "other": "Inaonyesha mistari {n} kwa {lang}."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "Hufungua translate-subtitles.com. Pakia hapo faili uliyopakua.",
   "Didn’t work: {error}": "Haikufaulu: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay imezimwa kwenye tovuti hii.",
   "Empty file": "Faili tupu",
@@ -1009,5 +991,9 @@
   "This video already has subtitles in {lang}.": "Video hii tayari ina manukuu ({lang}).",
   "An ad comes before this video. The subtitles will be translated when you open it.": "Kuna tangazo kabla ya video hii. Manukuu yatatafsiriwa utakapoifungua.",
   "Open the video": "Fungua video",
-  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Jipya kwenye menyu ya ⋮ ya YouTube: **Tafsiri manukuu**. Tafsiri iko tayari unapofungua video"
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "Jipya kwenye menyu ya ⋮ ya YouTube: **Tafsiri manukuu**. Tafsiri iko tayari unapofungua video",
+  "Show {lang}": "Onyesha: {lang}",
+  "{n} more languages": "Lugha nyingine ({n})",
+  "Do this automatically?": "Kufanya hivi kiotomatiki?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Manukuu yataonekana yenyewe. Unaweza kuzima hili kwenye kiendelezi."
 }

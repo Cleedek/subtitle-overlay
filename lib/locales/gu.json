@@ -196,7 +196,6 @@
   "Drop subtitles here": "સબટાઇટલ અહીં મૂકો",
   "Two sets of subtitles.": "સબટાઇટલ બે વાર દેખાય છે.",
   "Turn the site’s own subtitles off in its player (CC button).": "સાઇટનાં પોતાનાં સબટાઇટલ તેના પ્લેયરમાં બંધ કરો (CC બટન).",
-  "Turn the site’s own subtitles off in its player.": "સાઇટનાં પોતાનાં સબટાઇટલ તેના પ્લેયરમાં બંધ કરો.",
   "Font \"{name}\" could not load": "ફૉન્ટ \"{name}\" લોડ ન થઈ શક્યો",
   "Show": "બતાવો",
   "Subtitles from last time:": "ગયા વખતનાં સબટાઇટલ:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "કૉપિ ન થઈ શક્યું",
   "Subtitle files only: {formats}": "ફક્ત સબટાઇટલ ફાઇલો: {formats}",
   "Translating to {lang}…": "{lang}માં અનુવાદ થઈ રહ્યો છે…",
-  "Automatic translation didn’t work: {error}": "ઑટોમૅટિક અનુવાદ ન થઈ શક્યો: {error}",
-  "Subtitles found on this page": "આ પેજ પર સબટાઇટલ મળ્યાં",
   "Subtitles found": "સબટાઇટલ મળ્યાં",
-  "Saved to Downloads ({n} lines)": {
-    "one": "ડાઉનલોડ્સમાં સાચવ્યું ({n} લાઇન)",
-    "other": "ડાઉનલોડ્સમાં સાચવ્યું ({n} લાઇન)"
-  },
-  "Show over video": "વીડિયો પર બતાવો",
-  "Showing {n} lines.": {
-    "one": "{n} લાઇન દેખાઈ રહી છે.",
-    "other": "{n} લાઇન દેખાઈ રહી છે."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "આ સબટાઇટલ Google Translate ના અનુવાદ સાથે વીડિયો પર બતાવે છે. ભાષા એક્સ્ટેન્શનના પૉપઅપમાં બદલો.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} લાઇન {lang}માં દેખાઈ રહી છે.",
-    "other": "{n} લાઇન {lang}માં દેખાઈ રહી છે."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com ખોલે છે. ડાઉનલોડ કરેલી ફાઇલ ત્યાં અપલોડ કરો.",
   "Didn’t work: {error}": "ન થઈ શક્યું: {error}",
   "Subtitle Overlay is turned off on this site.": "આ સાઇટ પર Subtitle Overlay બંધ છે.",
   "Empty file": "ખાલી ફાઇલ",
@@ -1009,5 +991,9 @@
   "This video already has subtitles in {lang}.": "આ વીડિયોમાં પહેલેથી જ સબટાઇટલ છે ({lang}).",
   "An ad comes before this video. The subtitles will be translated when you open it.": "આ વીડિયો પહેલાં જાહેરાત છે. તમે વીડિયો ખોલશો ત્યારે સબટાઇટલનો અનુવાદ થશે.",
   "Open the video": "વીડિયો ખોલો",
-  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTubeના ⋮ મેનૂમાં નવું: **સબટાઇટલનો અનુવાદ કરો**. વીડિયો ખોલો ત્યારે અનુવાદ તૈયાર હોય છે"
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTubeના ⋮ મેનૂમાં નવું: **સબટાઇટલનો અનુવાદ કરો**. વીડિયો ખોલો ત્યારે અનુવાદ તૈયાર હોય છે",
+  "Show {lang}": "બતાવો: {lang}",
+  "{n} more languages": "બીજી ભાષાઓ ({n})",
+  "Do this automatically?": "આ ઑટોમૅટિક રીતે કરવું છે?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "પછી સબટાઇટલ્સ આપોઆપ દેખાશે. તમે આને એક્સટેન્શનમાં બંધ કરી શકો છો."
 }

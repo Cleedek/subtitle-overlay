@@ -196,7 +196,6 @@
   "Drop subtitles here": "Subtitrləri bura at",
   "Two sets of subtitles.": "İki subtitr dəsti var.",
   "Turn the site’s own subtitles off in its player (CC button).": "Saytın öz subtitrlərini pleyerində söndür (CC düyməsi).",
-  "Turn the site’s own subtitles off in its player.": "Saytın öz subtitrlərini pleyerində söndür.",
   "Font \"{name}\" could not load": "\"{name}\" şrifti yüklənmədi",
   "Show": "Göstər",
   "Subtitles from last time:": "Keçən dəfəki subtitrlər:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "Kopyalanmadı",
   "Subtitle files only: {formats}": "Yalnız subtitr faylları: {formats}",
   "Translating to {lang}…": "Tərcümə olunur: {lang}…",
-  "Automatic translation didn’t work: {error}": "Avtomatik tərcümə alınmadı: {error}",
-  "Subtitles found on this page": "Bu səhifədə subtitr tapıldı",
   "Subtitles found": "Subtitr tapıldı",
-  "Saved to Downloads ({n} lines)": {
-    "one": "Yükləmələrdə saxlanıldı ({n} sətir)",
-    "other": "Yükləmələrdə saxlanıldı ({n} sətir)"
-  },
-  "Show over video": "Videonun üzərində göstər",
-  "Showing {n} lines.": {
-    "one": "{n} sətir göstərilir.",
-    "other": "{n} sətir göstərilir."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Bu subtitrləri Google Translate tərcüməsi ilə videonun üzərində göstərir. Dili uzantının pəncərəsində dəyiş.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} sətir göstərilir ({lang}).",
-    "other": "{n} sətir göstərilir ({lang})."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com saytını açır. Yüklədiyin faylı orada əlavə et.",
   "Didn’t work: {error}": "Alınmadı: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay bu saytda söndürülüb.",
   "Empty file": "Boş fayl",
@@ -1065,5 +1047,9 @@
   "lang:uz": "özbək",
   "lang:kk": "qazax",
   "lang:az": "azərbaycan",
-  "lang:bs": "bosniya"
+  "lang:bs": "bosniya",
+  "Show {lang}": "Göstər: {lang}",
+  "{n} more languages": "Digər dillər ({n})",
+  "Do this automatically?": "Bu avtomatik edilsin?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Bundan sonra subtitrlər özü görünəcək. Bunu genişlənmədə söndürə bilərsən."
 }

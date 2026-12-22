@@ -196,7 +196,6 @@
   "Drop subtitles here": "Хадмалаа энд чирж оруулна уу",
   "Two sets of subtitles.": "Хоёр хадмал зэрэг гарч байна.",
   "Turn the site’s own subtitles off in its player (CC button).": "Сайтын өөрийн хадмалыг тоглуулагч дээр нь унтраана уу (CC товч).",
-  "Turn the site’s own subtitles off in its player.": "Сайтын өөрийн хадмалыг тоглуулагч дээр нь унтраана уу.",
   "Font \"{name}\" could not load": "\"{name}\" фонт ачаалагдсангүй",
   "Show": "Харуулах",
   "Subtitles from last time:": "Өмнөх удаагийн хадмал:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "Хуулж чадсангүй",
   "Subtitle files only: {formats}": "Зөвхөн хадмалын файл: {formats}",
   "Translating to {lang}…": "Орчуулж байна ({lang})…",
-  "Automatic translation didn’t work: {error}": "Автомат орчуулга ажилласангүй: {error}",
-  "Subtitles found on this page": "Энэ хуудаснаас олдсон хадмал",
   "Subtitles found": "Олдсон хадмал",
-  "Saved to Downloads ({n} lines)": {
-    "one": "Downloads хавтаст хадгаллаа ({n} мөр)",
-    "other": "Downloads хавтаст хадгаллаа ({n} мөр)"
-  },
-  "Show over video": "Видеон дээр харуулах",
-  "Showing {n} lines.": {
-    "one": "{n} мөр харуулж байна.",
-    "other": "{n} мөр харуулж байна."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Эдгээр хадмалыг Google Translate-ээр орчуулж видеон дээр харуулна. Хэлийг өргөтгөлийн цонхонд солино уу.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} мөр харуулж байна ({lang}).",
-    "other": "{n} мөр харуулж байна ({lang})."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com сайтыг нээнэ. Татсан файлаа тэнд байршуулна уу.",
   "Didn’t work: {error}": "Болсонгүй: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay энэ сайтад унтраалттай.",
   "Empty file": "Хоосон файл",
@@ -1069,5 +1051,9 @@
   "lang:uz": "узбек",
   "lang:kk": "казах",
   "lang:az": "азербайжан",
-  "lang:bs": "босни"
+  "lang:bs": "босни",
+  "Show {lang}": "Харуулах: {lang}",
+  "{n} more languages": "Бусад хэл ({n})",
+  "Do this automatically?": "Үүнийг автоматаар хийх үү?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Дараа нь хадмал өөрөө гарч ирнэ. Үүнийг өргөтгөл дотор унтрааж болно."
 }

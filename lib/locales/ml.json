@@ -196,7 +196,6 @@
   "Drop subtitles here": "സബ്ടൈറ്റിലുകൾ ഇവിടെ ഇടുക",
   "Two sets of subtitles.": "രണ്ട് സെറ്റ് സബ്ടൈറ്റിലുകൾ കാണിക്കുന്നു.",
   "Turn the site’s own subtitles off in its player (CC button).": "സൈറ്റിന്റെ സ്വന്തം സബ്ടൈറ്റിലുകൾ അതിന്റെ പ്ലെയറിൽ ഓഫാക്കുക (CC ബട്ടൺ).",
-  "Turn the site’s own subtitles off in its player.": "സൈറ്റിന്റെ സ്വന്തം സബ്ടൈറ്റിലുകൾ അതിന്റെ പ്ലെയറിൽ ഓഫാക്കുക.",
   "Font \"{name}\" could not load": "\"{name}\" ഫോണ്ട് ലോഡ് ചെയ്യാനായില്ല",
   "Show": "കാണിക്കുക",
   "Subtitles from last time:": "കഴിഞ്ഞ തവണത്തെ സബ്ടൈറ്റിലുകൾ:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "പകർത്താനായില്ല",
   "Subtitle files only: {formats}": "സബ്ടൈറ്റിൽ ഫയലുകൾ മാത്രം: {formats}",
   "Translating to {lang}…": "{lang} ഭാഷയിലേക്ക് വിവർത്തനം ചെയ്യുന്നു…",
-  "Automatic translation didn’t work: {error}": "സ്വയമേവയുള്ള വിവർത്തനം നടന്നില്ല: {error}",
-  "Subtitles found on this page": "ഈ പേജിൽ സബ്ടൈറ്റിലുകൾ കണ്ടെത്തി",
   "Subtitles found": "സബ്ടൈറ്റിലുകൾ കണ്ടെത്തി",
-  "Saved to Downloads ({n} lines)": {
-    "one": "ഡൗൺലോഡുകളിൽ സംരക്ഷിച്ചു ({n} വരി)",
-    "other": "ഡൗൺലോഡുകളിൽ സംരക്ഷിച്ചു ({n} വരികൾ)"
-  },
-  "Show over video": "വീഡിയോയ്ക്ക് മുകളിൽ കാണിക്കുക",
-  "Showing {n} lines.": {
-    "one": "{n} വരി കാണിക്കുന്നു.",
-    "other": "{n} വരികൾ കാണിക്കുന്നു."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Google Translate വിവർത്തനം ചെയ്ത ഈ സബ്ടൈറ്റിലുകൾ വീഡിയോയ്ക്ക് മുകളിൽ കാണിക്കുന്നു. വിപുലീകരണത്തിന്റെ പോപ്പപ്പിൽ ഭാഷ മാറ്റാം.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} വരി {lang} ഭാഷയിൽ കാണിക്കുന്നു.",
-    "other": "{n} വരികൾ {lang} ഭാഷയിൽ കാണിക്കുന്നു."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com തുറക്കുന്നു. ഡൗൺലോഡ് ചെയ്ത ഫയൽ അവിടെ അപ്‌ലോഡ് ചെയ്യുക.",
   "Didn’t work: {error}": "നടന്നില്ല: {error}",
   "Subtitle Overlay is turned off on this site.": "ഈ സൈറ്റിൽ Subtitle Overlay ഓഫാണ്.",
   "Empty file": "ശൂന്യമായ ഫയൽ",
@@ -1009,5 +991,9 @@
   "This video already has subtitles in {lang}.": "ഈ വീഡിയോയ്ക്ക് ഇതിനകം സബ്ടൈറ്റിലുകൾ ഉണ്ട് ({lang}).",
   "An ad comes before this video. The subtitles will be translated when you open it.": "ഈ വീഡിയോയ്ക്ക് മുമ്പ് ഒരു പരസ്യമുണ്ട്. വീഡിയോ തുറക്കുമ്പോൾ സബ്ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യപ്പെടും.",
   "Open the video": "വീഡിയോ തുറക്കുക",
-  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-ന്റെ ⋮ മെനുവിൽ പുതിയത്: **സബ്ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യുക**. വീഡിയോ തുറക്കുമ്പോൾ വിവർത്തനം തയ്യാറായിരിക്കും"
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-ന്റെ ⋮ മെനുവിൽ പുതിയത്: **സബ്ടൈറ്റിലുകൾ വിവർത്തനം ചെയ്യുക**. വീഡിയോ തുറക്കുമ്പോൾ വിവർത്തനം തയ്യാറായിരിക്കും",
+  "Show {lang}": "കാണിക്കുക: {lang}",
+  "{n} more languages": "മറ്റ് ഭാഷകൾ ({n})",
+  "Do this automatically?": "ഇത് സ്വയമേവ ചെയ്യാൻ താൽപ്പര്യമുണ്ടോ?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "പിന്നീട് സബ്ടൈറ്റിലുകൾ തനിയെ കാണിക്കും. ഇത് എക്സ്റ്റൻഷനിൽ ഓഫാക്കാം."
 }

@@ -75,7 +75,7 @@
         if (changes[k]) prefs[k] = changes[k].newValue != null ? changes[k].newValue : SubSettings.TRANSLATION[k];
       }
       if ((changes.secondLang || changes.audioSecond) && cues.length) { wantSecond(); ensureSecond(); lastKey = ''; position(true); render(true); refreshLangs(); }
-      if (changes.translateTo) { relabelFound(); relanguageSoon(); }
+      if (changes.translateTo) { drawFound(); relanguageSoon(); }
       if (['translator', 'geminiKey', 'geminiModel', 'claudeKey', 'claudeModel', 'openaiKey', 'openaiModel', 'localUrl', 'localKey', 'localModel'].some((k) => changes[k])) aiChanged();
     }
     if (area !== 'local' || !changes.settings) return;
@@ -319,7 +319,7 @@
     const style = document.createElement('style');
     style.textContent = hoverCss(SubRender.CSS + `
       :host { all: initial; }
-      .found button.main, .found-lang, .langs .ai-act.main, .langs .ai.error .ai-acts .ai-act:first-child, .ask .main, .ask.share .pair button.main { color: var(--so-ink); }
+      .found button.main, .langs .ai-act.main, .langs .ai.error .ai-acts .ai-act:first-child, .ask .main, .ask.share .pair button.main { color: var(--so-ink); }
       :host([data-rtl]) :is(.toast, .hint, .fs, .drop, .found, .langs, .ask) { direction: rtl; }
       :host([data-rtl]) .langs button[aria-checked=true] .sw::after { transform: translateX(-12px); }
       .toast, .hint, .fs, .drop { font: 600 14px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
@@ -413,27 +413,37 @@
       }
       .drop small { font-size: 13px; font-weight: 500; opacity: .8; }
       .drop.on { display: flex; }
+      /* "Subtitles found" (drawFound): the full card the first time, after a failure and from the dots, else a pill. */
       .found {
-        position: absolute; top: var(--so-corner, 12px); right: 12px; display: none; flex-direction: column; gap: 6px;
-        pointer-events: auto; max-width: min(420px, calc(100% - 24px));
-        background: rgba(20,20,20,.92); padding-block: 10px; padding-inline: 12px 10px; border-radius: 12px;
-        font: 600 13px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
+        position: absolute; top: var(--so-corner, 12px); right: 12px; display: none; flex-direction: column; gap: 10px; box-sizing: border-box;
+        pointer-events: auto; width: 260px; max-width: calc(100% - 24px); padding: 14px; border-radius: 12px;
+        background: rgba(20,20,20,.94); box-shadow: 0 12px 32px -8px rgba(0,0,0,.6); text-align: start;
+        font: 500 13px/1.45 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
       }
       .found.on { display: flex; }
-      .found-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-      .found-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-      .found-name { flex: 1 1 120px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; opacity: .85; }
-      .found-lang { font-size: 11px; text-transform: uppercase; background: var(--so-strong); border-radius: 5px; padding: 1px 6px; }
-      .found button {
-        font: inherit; color: #fff; background: rgba(255,255,255,.16); border: 0;
-        border-radius: 7px; padding: 4px 10px; cursor: pointer; white-space: nowrap;
-      }
-      .found button:hover { background: rgba(255,255,255,.28); }
-      .found button.main { background: var(--so-acc); }
-      .found button.main:hover { background: var(--so-hover); }
-      .found .x { background: transparent; padding: 2px 6px; }
-      .found-msg { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-weight: 500; font-size: 12px; }
-      .found-msg > span { opacity: .85; }
+      .found strong { font-size: 14.5px; font-weight: 700; padding-inline-end: 26px; }
+      .found p { margin: 0; font-size: 12.5px; color: rgba(255,255,255,.72); overflow-wrap: anywhere; }
+      .found p.bad { color: #fca5a5; }
+      .found button { margin: 0; border: 0; border-radius: 7px; background: none; color: #fff; font: inherit; cursor: pointer; }
+      .found button:disabled { cursor: default; }
+      .found button:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
+      .found button.main { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border-radius: 8px; font-weight: 600; text-wrap: balance; background: var(--so-acc); }
+      .found button.main:hover:enabled { background: var(--so-hover); }
+      .found .x { flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; color: rgba(255,255,255,.65); }
+      .found .x:hover { background: rgba(255,255,255,.14); color: #fff; }
+      .found:not(.pill) > .x { position: absolute; top: 9px; inset-inline-end: 9px; }
+      .found-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-bottom: -4px; }
+      .found-links button { display: flex; align-items: center; gap: 5px; padding: 4px 9px; font-size: 12.5px; color: rgba(255,255,255,.72); }
+      .found-links button:hover { background: rgba(255,255,255,.12); color: #fff; }
+      .found-links [aria-expanded=true] svg { transform: rotate(180deg); }
+      .found-list { display: flex; flex-direction: column; max-height: 119px; overflow-y: auto; overscroll-behavior: contain; margin: 0 -8px -6px; padding: 6px 4px 0; border-top: 1px solid rgba(255,255,255,.12); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+      .found-list button { flex: none; padding: 6px 8px; text-align: start; }
+      .found-list button:hover { background: rgba(255,255,255,.12); }
+      .found.pill { flex-direction: row; align-items: center; gap: 2px; width: auto; padding: 4px; }
+      .found.pill .main { padding: 6px 12px; }
+      .found-spin { flex: none; width: 13px; height: 13px; box-sizing: border-box; border: 2px solid; border-inline-end-color: transparent; border-radius: 50%; animation: found-spin .8s linear infinite; }
+      @keyframes found-spin { to { transform: rotate(1turn); } }
+      @media (prefers-reduced-motion: reduce) { .found-spin { animation-duration: 3s; } }
       /* Dual subtitles: one switch per language, top right while the mouse moves over the video. */
       .langs {
         position: absolute; top: var(--so-corner, 12px); right: 12px; display: none; flex-direction: column; gap: 2px;
@@ -503,7 +513,6 @@
       .ai-acts { display: flex; gap: 6px; }
       .langs .ai.error .ai-acts .ai-act:first-child { background: var(--so-acc); }
       .langs .ai.error .ai-acts .ai-act:first-child:hover { background: #8b55f0; }
-      .found-msg .saved::before { content: "\\2713"; color: #86efac; font-weight: 700; margin-inline-end: 6px; }
       /* The one-time "support the creator" card, under the language switches (same dark card). */
       .ask {
         position: absolute; top: var(--so-corner, 12px); right: 12px; display: none; flex-direction: column; gap: 10px; width: 300px;
@@ -2182,7 +2191,6 @@
     return out.slice(0, 4);
   }
 
-  const offHint = () => (siteSeen ? ' ' + t('Turn the site’s own subtitles off in its player.') : '');
 
   // ---------- translation ----------
 
@@ -4455,17 +4463,10 @@
       // you removed them): one click brings them, the way the card would.
       const item = offered;
       if (!item || foundEl.classList.contains('on')) return false;
-      const b = el('button', 'offer', t('Show over video'));
-      b.title = item.lang ? (SubSettings.flag(item.lang) + ' ' + item.lang).trim() : item.name;
+      const b = el('button', 'offer', foundLabel(item));
       b.addEventListener('click', async () => {
         b.disabled = true;
-        if (prefs.autoTranslate) await autoShow(item);
-        else {
-          // loadBytes says how many lines came; only a problem needs more than that.
-          const res = await chrome.runtime.sendMessage({ type: 'fetch-item', id: item.id }).catch((e) => ({ ok: false, error: e.message }));
-          const r = res && res.ok ? loadBytes(res.name, res.b64, 'auto', liveVideo(), res.asr) : { ok: false, error: res ? res.error : t('Failed.') };
-          if (!r.ok) toast(t('Didn’t work: {error}', { error: r.error }), 5000);
-        }
+        await useFound(item);
         showLangs();
       });
       langsEl.replaceChildren(b);
@@ -5216,7 +5217,6 @@
     enableMouse(true);
     startWatch(); // the card and its button follow the player when an ad ends
     for (const w of fresh) if (!found.some((f) => f.id === w.item.id)) found.unshift(w.item);
-    found.length = Math.min(found.length, 3);
     // Automatic mode: the newest file goes straight onto the video, translated.
     // A file you loaded yourself is never replaced. The very captions already
     // on screen (brought back after a reload) aren't offered again: the card
@@ -5238,7 +5238,7 @@
           if (cues.length && whenOpened.includes(id)) SubSettings.setWhenOpened(id, false).catch(() => {});
         });
       }
-    } else { renderFound(); offerSaved(item); }
+    } else { offerFound(item); offerSaved(item); }
     position(true);
   }
 
@@ -5316,6 +5316,7 @@
     offerRestore(saved);
   }
 
+  // False when it failed.
   // No card here: the toast at the top says "Translating…" and then
   // "Translated to …". Only a failure opens the card, with its buttons.
   // This page's translation from last time comes back instead, as it was
@@ -5401,11 +5402,12 @@
       if (autoCaps) autoNote(); // in place of "Translated to …"
       return;
     } catch (e) {
-      message = t('Automatic translation didn’t work: {error}', { error: e.message });
+      message = e.message;
     }
     // Nobody asked for these: no card about them if they couldn't even be read.
     if (item.listed && !cues.length) { toastEl?.classList.remove('on'); return; }
-    renderFound(message);
+    showFoundCard(item, 'fail', message);
+    return false;
   }
 
   // Media events don't bubble, so listen in the capture phase.
@@ -5435,85 +5437,172 @@
   document.addEventListener('timeupdate', onSitePlay, true);
   document.addEventListener('volumechange', flushFound, true);
 
-  // The card's Translate buttons name the language picked now.
-  function relabelFound() {
-    if (!foundEl) return;
-    for (const b of foundEl.querySelectorAll('button[data-to]')) {
-      if (!b.disabled) b.textContent = t('Translate to {lang}', { lang: SubSettings.languageName(prefs.translateTo) });
-    }
+  // The card (or its pill) over the video, in the top right corner.
+  // Without automatic mode it asks whether to show the subtitles, and gets quieter:
+  // the full card once, then only a pill, and once that is closed nothing by itself on
+  // this site (the button that comes with the mouse stays, fillLangs). After the third
+  // use it offers automatic mode, once. A failure always shows, in automatic mode too.
+  const FOUND_ASK_AFTER = 3;
+  let foundCard = null; // { item, look: 'full' | 'pill' | 'fail' | 'ask', error, busy, open, others }
+  let foundMem = {};    // { seen, uses, asked, quiet: [sites] }, kept for all sites
+  const foundMemReady = chrome.storage.local.get('foundCard').then((v) => { foundMem = v.foundCard || {}; }).catch(() => {});
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.foundCard) foundMem = changes.foundCard.newValue || {};
+  });
+  function saveFoundMem(changes) {
+    foundMem = Object.assign({}, foundMem, changes);
+    chrome.storage.local.set({ foundCard: foundMem }).catch(() => {});
   }
 
-  function renderFound(message) {
-    const head = el('div', 'found-head');
-    head.append(el('span', '', t(found.length > 1 ? 'Subtitles found on this page' : 'Subtitles found')));
-    const close = el('button', 'x', '×');
-    close.title = t('Close');
-    close.addEventListener('click', hideFound);
-    head.append(close);
-    const rows = found.map((item) => {
-      const row = el('div', 'found-row');
-      if (item.lang) row.append(el('span', 'found-lang', (SubSettings.flag(item.lang) + ' ' + item.lang).trim()));
-      const episode = window === window.top ? pageTitle() : '';
-      const name = el('span', 'found-name', episode || item.name);
-      name.title = episode ? episode + ' (' + item.name + ')' : item.name;
-      const dl = el('button', 'main', t('Download .srt'));
-      dl.addEventListener('click', () => foundAction(dl, dl.textContent, { type: 'convert-item', id: item.id, format: 'srt' },
-        (res) => {
-          SubLib.saveText(res.text, res.filename);
-          return { text: t('Saved to Downloads ({n} lines)', { n: res.count }), translate: true, saved: true };
-        }));
-      const use = el('button', '', t('Show over video'));
-      use.addEventListener('click', () => foundAction(use, use.textContent, { type: 'fetch-item', id: item.id }, (res) => {
-        const r = loadBytes(res.name, res.b64, 'auto', liveVideo(), res.asr);
-        if (!r.ok) throw new Error(r.error);
-        return t('Showing {n} lines.', { n: r.count }) + offHint();
-      }));
-      const tr = el('button', '', t('Translate to {lang}', { lang: SubSettings.languageName(prefs.translateTo) }));
-      tr.dataset.to = '1';
-      tr.title = t('Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.');
-      tr.addEventListener('click', () => foundAction(tr, tr.textContent, { type: 'fetch-item', id: item.id }, async (res) => {
-        const r = loadBytes(res.name, res.b64, 'auto', liveVideo(), res.asr);
-        if (!r.ok) throw new Error(r.error);
-        const done = await translate(prefs.translateTo);
-        if (!done.ok) throw new Error(done.error);
-        return t('Showing {n} lines in {lang}.', { n: done.count, lang: SubSettings.languageName(prefs.translateTo) }) + offHint();
-      }));
-      row.append(name, dl, use, tr);
-      return row;
+  // What the button shows: your language, with the second one while dual subtitles are on.
+  function foundLangs(item) {
+    const second = !settings.dual ? '' : prefs.secondLang && prefs.secondLang !== 'orig' ? prefs.secondLang : item.lang;
+    return [prefs.translateTo].concat(second && !sameLanguage(second, prefs.translateTo) ? [second] : []);
+  }
+  const foundLabel = (item) => t('Show {lang}', { lang: foundLangs(item).map(SubSettings.languageName).join(' + ') });
+
+  async function offerFound(item) {
+    await foundMemReady;
+    if (off || foundCard && foundCard.busy || (foundMem.quiet || []).includes(site)) return;
+    showFoundCard(item, foundMem.seen ? 'pill' : 'full');
+    if (!foundMem.seen) saveFoundMem({ seen: true });
+  }
+
+  function showFoundCard(item, look, error) {
+    ensureHost();
+    const card = foundCard = { item, look, error: error || '', others: [] };
+    drawFound();
+    keepFound(look === 'pill' ? 8000 : 20000);
+    position(true);
+    if (look === 'ask') return;
+    // The other languages: files the player loaded, and those the site only lists.
+    send({ type: 'site-langs' }).then((listed) => {
+      if (foundCard !== card) return;
+      const shown = foundLangs(item);
+      const add = (o) => {
+        if (o.lang ? shown.some((l) => sameLanguage(l, o.lang)) || card.others.some((x) => sameLanguage(x.lang, o.lang)) : card.others.some((x) => !x.lang)) return;
+        card.others.push(o);
+      };
+      [item, ...found, ...(listed || []).map((lang) => ({ lang }))].forEach(add);
+      if (card.others.length) drawFound();
     });
-    foundEl.replaceChildren(head, ...rows);
-    if (message) {
-      const line = el('div', 'found-msg');
-      line.append(el('span', message.saved ? 'saved' : '', message.text || message));
-      if (message.translate) {
-        const tr = el('button', '', 'translate-subtitles.com \u2197');
-        tr.title = t('Opens translate-subtitles.com. Upload the downloaded file there.');
-        tr.addEventListener('click', () => send({ type: 'open-translator' }));
-        line.append(tr);
-      }
-      foundEl.append(line);
-    }
-    foundEl.classList.add('on');
-    clearTimeout(foundTimer);
-    foundTimer = setTimeout(hideFound, message ? 12000 : 20000);
   }
 
-  async function foundAction(button, label, msg, done) {
-    button.disabled = true;
-    button.textContent = '…';
-    let message;
-    try {
-      const res = await chrome.runtime.sendMessage(msg);
-      if (!res || !res.ok) throw new Error(res ? res.error : t('Failed.'));
-      message = await done(res);
-    } catch (e) {
-      message = t('Didn’t work: {error}', { error: e.message });
+  function drawFound() {
+    const c = foundCard;
+    if (!c || !foundEl) return;
+    const pill = c.look === 'pill';
+    const main = button('main', c.busy ? t('Translating…') : c.look === 'fail' ? t('Try again') : c.look === 'ask' ? t('Yes') : foundLabel(c.item), c.look === 'ask' ? foundAuto : useFromCard);
+    main.disabled = !!c.busy;
+    if (c.busy) main.prepend(el('span', 'found-spin'));
+    const close = closeButton(() => {
+      if (pill) saveFoundMem({ quiet: [site, ...(foundMem.quiet || []).filter((s) => s !== site)].slice(0, 100) });
+      hideFound();
+    });
+    if (pill) {
+      close.title = t('Don’t show here');
+      close.setAttribute('aria-label', close.title);
+      const more = button('x', '', () => { c.look = 'full'; drawFound(); keepFound(20000); });
+      more.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h.01M8 8h.01M13 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      more.title = t('Subtitles found');
+      more.setAttribute('aria-label', more.title);
+      foundEl.replaceChildren(main, more, close);
+    } else {
+      const nodes = [close, el('strong', '', t(c.look === 'fail' ? 'Translation didn’t work' : c.look === 'ask' ? 'Do this automatically?' : 'Subtitles found'))];
+      if (c.look === 'fail') nodes.push(el('p', 'bad', c.error));
+      if (c.look === 'ask') nodes.push(el('p', '', t('Subtitles will then appear by themselves. You can turn this off in the extension.')));
+      const links = el('div', 'found-links');
+      if (c.look === 'ask') links.append(button('', t('No'), hideFound));
+      else {
+        if (c.others.length) {
+          const more = button('', t('{n} more languages', { n: c.others.length }), () => { c.open = !c.open; drawFound(); keepFound(20000); });
+          more.setAttribute('aria-expanded', String(!!c.open));
+          more.insertAdjacentHTML('beforeend', '<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+          links.append(more);
+        }
+        links.append(button('', c.saved ? t('Saved to Downloads') : t('Download'), saveFound));
+      }
+      nodes.push(main, links);
+      if (c.open && c.look !== 'ask') {
+        const list = el('div', 'found-list');
+        for (const o of c.others) list.append(button('', o.lang ? cap(SubSettings.languageName(o.lang)) : t('Original'), () => showOther(o)));
+        nodes.push(list);
+      }
+      foundEl.replaceChildren(...nodes);
     }
-    renderFound(message);
+    foundEl.classList.toggle('pill', pill);
+    foundEl.classList.add('on');
+  }
+
+  // Goes away after a while, but never under the mouse or while it works.
+  function keepFound(ms) {
+    clearTimeout(foundTimer);
+    foundTimer = setTimeout(() => (foundCard && foundCard.busy || hovered(foundEl) || foundEl.matches(':focus-within') ? keepFound(2500) : hideFound()), ms);
+  }
+
+  // The same way as automatic mode: this page's subtitles from last time, the site's own
+  // in your language, or a translation. A failure opens the card (autoShow).
+  async function useFound(item) {
+    autoLoaded = true; // you asked for these: they may replace what is on screen
+    if (await autoShow(item) === false || !cues.length) return false;
+    const uses = (foundMem.uses || 0) + 1;
+    const ask = !prefs.autoTranslate && !foundMem.asked && uses >= FOUND_ASK_AFTER;
+    if (!prefs.autoTranslate && !foundMem.asked) saveFoundMem(ask ? { uses, asked: true } : { uses });
+    if (ask) showFoundCard(item, 'ask');
+    return !ask;
+  }
+  async function useFromCard() {
+    const card = foundCard;
+    card.busy = true;
+    drawFound();
+    await useFound(card.item);
+    card.busy = false;
+    if (foundCard === card) hideFound(); // else the failure or the question took its place
+  }
+  function foundAuto() {
+    SubSettings.saveTranslation({ autoTranslate: true });
+    hideFound();
+  }
+
+  // Another language the site has, as it is.
+  async function showOther(o) {
+    const card = foundCard;
+    try {
+      let name, b64, asr = false;
+      if (o.id) {
+        const res = await chrome.runtime.sendMessage({ type: 'fetch-item', id: o.id });
+        if (!res || !res.ok) throw new Error(res ? res.error : t('Failed.'));
+        ({ name, b64, asr } = res);
+      } else {
+        const own = await siteTrack(o.lang);
+        if (!own) throw new Error(t('Failed.'));
+        name = own.name;
+        b64 = SubLib.bytesToBase64(new TextEncoder().encode(own.text));
+      }
+      const r = loadBytes(name, b64, 'auto', liveVideo(), asr);
+      if (!r.ok) throw new Error(r.error);
+      if (foundCard === card) hideFound();
+    } catch (e) {
+      toast(t('Didn’t work: {error}', { error: e.message }), 5000);
+    }
+  }
+
+  async function saveFound() {
+    const card = foundCard;
+    try {
+      const res = await chrome.runtime.sendMessage({ type: 'convert-item', id: card.item.id, format: 'srt' });
+      if (!res || !res.ok) throw new Error(res ? res.error : t('Failed.'));
+      SubLib.saveText(res.text, res.filename);
+      card.saved = true;
+      if (foundCard === card) drawFound();
+    } catch (e) {
+      toast(t('Didn’t work: {error}', { error: e.message }), 5000);
+    }
   }
 
   function hideFound() {
     clearTimeout(foundTimer);
+    foundCard = null;
     if (foundEl) foundEl.classList.remove('on');
     found.length = 0;
   }

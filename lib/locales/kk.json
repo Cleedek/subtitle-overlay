@@ -196,7 +196,6 @@
   "Drop subtitles here": "Субтитрлерді осында тастаңыз",
   "Two sets of subtitles.": "Субтитрлер екі рет көрініп тұр.",
   "Turn the site’s own subtitles off in its player (CC button).": "Сайттың өз субтитрлерін ойнатқышында өшіріңіз (CC түймесі).",
-  "Turn the site’s own subtitles off in its player.": "Сайттың өз субтитрлерін ойнатқышында өшіріңіз.",
   "Font \"{name}\" could not load": "\"{name}\" қарпі жүктелмеді",
   "Show": "Көрсету",
   "Subtitles from last time:": "Өткен жолғы субтитрлер:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "Көшіру мүмкін болмады",
   "Subtitle files only: {formats}": "Тек субтитр файлдары: {formats}",
   "Translating to {lang}…": "Аударылуда: {lang}…",
-  "Automatic translation didn’t work: {error}": "Автоматты аударма істемеді: {error}",
-  "Subtitles found on this page": "Осы беттен субтитрлер табылды",
   "Subtitles found": "Субтитрлер табылды",
-  "Saved to Downloads ({n} lines)": {
-    "one": "Жүктеулерге сақталды ({n} жол)",
-    "other": "Жүктеулерге сақталды ({n} жол)"
-  },
-  "Show over video": "Бейненің үстінде көрсету",
-  "Showing {n} lines.": {
-    "one": "{n} жол көрсетілуде.",
-    "other": "{n} жол көрсетілуде."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Бұл субтитрлерді Google Translate аудармасымен бейненің үстінде көрсетеді. Тілді кеңейтім терезесінде өзгертіңіз.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} жол көрсетілуде ({lang}).",
-    "other": "{n} жол көрсетілуде ({lang})."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com сайтын ашады. Жүктеп алған файлды сол жерге салыңыз.",
   "Didn’t work: {error}": "Істемеді: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay бұл сайтта өшірілген.",
   "Empty file": "Бос файл",
@@ -1065,5 +1047,9 @@
   "lang:uz": "өзбек тілі",
   "lang:kk": "қазақ тілі",
   "lang:az": "әзірбайжан тілі",
-  "lang:bs": "босния тілі"
+  "lang:bs": "босния тілі",
+  "Show {lang}": "Көрсету: {lang}",
+  "{n} more languages": "Басқа тілдер ({n})",
+  "Do this automatically?": "Бұл автоматты түрде істелсін бе?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Содан кейін субтитрлер өздігінен шығады. Мұны кеңейтімде өшіре аласыз."
 }

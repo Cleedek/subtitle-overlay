@@ -196,7 +196,6 @@
   "Drop subtitles here": "सबटाइटल यहाँ छोड्नुहोस्",
   "Two sets of subtitles.": "सबटाइटल दोहोरो देखिँदै छन्।",
   "Turn the site’s own subtitles off in its player (CC button).": "साइटका आफ्नै सबटाइटल त्यसको प्लेयरमा अफ गर्नुहोस् (CC बटन)।",
-  "Turn the site’s own subtitles off in its player.": "साइटका आफ्नै सबटाइटल त्यसको प्लेयरमा अफ गर्नुहोस्।",
   "Font \"{name}\" could not load": "\"{name}\" फन्ट लोड भएन",
   "Show": "देखाउनुहोस्",
   "Subtitles from last time:": "अघिल्लो पटकका सबटाइटल:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "कपी भएन",
   "Subtitle files only: {formats}": "सबटाइटल फाइल मात्र: {formats}",
   "Translating to {lang}…": "अनुवाद हुँदै छ: {lang}…",
-  "Automatic translation didn’t work: {error}": "स्वचालित अनुवाद असफल भयो: {error}",
-  "Subtitles found on this page": "यस पृष्ठमा सबटाइटल भेटिए",
   "Subtitles found": "सबटाइटल भेटिए",
-  "Saved to Downloads ({n} lines)": {
-    "one": "डाउनलोडमा सुरक्षित भयो ({n} लाइन)",
-    "other": "डाउनलोडमा सुरक्षित भयो ({n} लाइन)"
-  },
-  "Show over video": "भिडियोमाथि देखाउनुहोस्",
-  "Showing {n} lines.": {
-    "one": "{n} लाइन देखाइँदै छ।",
-    "other": "{n} लाइन देखाइँदै छ।"
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "यी सबटाइटललाई Google Translate को अनुवादसहित भिडियोमाथि देखाउँछ। भाषा एक्सटेन्सनको विन्डोमा फेर्नुहोस्।",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} लाइन देखाइँदै छ ({lang})।",
-    "other": "{n} लाइन देखाइँदै छ ({lang})।"
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com खोल्छ। डाउनलोड गरेको फाइल त्यहाँ अपलोड गर्नुहोस्।",
   "Didn’t work: {error}": "काम गरेन: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay यस साइटमा अफ छ।",
   "Empty file": "खाली फाइल",
@@ -1065,5 +1047,9 @@
   "lang:uz": "उज्बेकी",
   "lang:kk": "काजाख",
   "lang:az": "अजरबैजानी",
-  "lang:bs": "बोस्नियाली"
+  "lang:bs": "बोस्नियाली",
+  "Show {lang}": "देखाउनुहोस्: {lang}",
+  "{n} more languages": "अन्य भाषाहरू ({n})",
+  "Do this automatically?": "यो स्वतः गर्ने हो?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "त्यसपछि सबटाइटल आफैं देखिनेछन्। तपाईं यसलाई एक्सटेन्सनमा अफ गर्न सक्नुहुन्छ।"
 }

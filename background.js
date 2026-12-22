@@ -326,6 +326,19 @@ async function nativeTrack(tabId, pageUrl, lang, anySdh) {
   return { ok: false };
 }
 
+// The languages of the site's own subtitles that nativeTrack can bring, as the site
+// lists them: for "more languages" on the card over the video.
+async function siteLangs(tabId, pageUrl) {
+  const t = await getTab(tabId);
+  const nf = NETFLIX_PAGE.exec(pageUrl || '');
+  const yt = t.items.find((i) => i.yt && i.tracks && !/[?&]tlang=/.test(i.url));
+  const list = nf && t.netflix && t.netflix.length ? (t.netflix.find((x) => x.movieId === nf[1]) || t.netflix[0]).tracks
+    : PRIME_PAGE.test(pageUrl || '') && t.site ? t.site.tracks
+      : yt ? yt.tracks.filter((x) => !x.asr)
+        : visibleItems(t).filter((i) => i.kind === 'hls' || i.kind === 'dash').reverse();
+  return [...new Set(list.filter((x) => x.lang && !x.forced).map((x) => x.lang))];
+}
+
 // ---------- translation queue ----------
 
 // The queue page (batch.html) translates files one after another in its own
@@ -2024,6 +2037,10 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       // Subtitles the site itself has in this language: used as they are instead
       // of a translation. Replies { ok, text (WebVTT), name, site } or { ok: false }.
       nativeTrack(tabId, sender.tab && sender.tab.url, msg.lang).then(reply, () => reply({ ok: false }));
+      return true;
+
+    case 'site-langs':
+      siteLangs(tabId, sender.tab && sender.tab.url).then(reply, () => reply([]));
       return true;
 
     case 'sdh-track':

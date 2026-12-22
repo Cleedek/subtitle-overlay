@@ -196,7 +196,6 @@
   "Drop subtitles here": "سب ٹائٹلز یہاں چھوڑیں",
   "Two sets of subtitles.": "سب ٹائٹلز دو بار نظر آ رہے ہیں۔",
   "Turn the site’s own subtitles off in its player (CC button).": "سائٹ کے اپنے سب ٹائٹلز اس کے پلیئر میں بند کریں (CC بٹن)۔",
-  "Turn the site’s own subtitles off in its player.": "سائٹ کے اپنے سب ٹائٹلز اس کے پلیئر میں بند کریں۔",
   "Font \"{name}\" could not load": "فونٹ \"{name}\" لوڈ نہیں ہوا",
   "Show": "دکھائیں",
   "Subtitles from last time:": "پچھلی بار کے سب ٹائٹلز:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "کاپی نہیں ہوا",
   "Subtitle files only: {formats}": "صرف سب ٹائٹل فائلیں: {formats}",
   "Translating to {lang}…": "ترجمہ ہو رہا ہے: {lang}…",
-  "Automatic translation didn’t work: {error}": "خودکار ترجمہ ناکام رہا: {error}",
-  "Subtitles found on this page": "اس صفحے پر سب ٹائٹلز ملے",
   "Subtitles found": "سب ٹائٹلز ملے",
-  "Saved to Downloads ({n} lines)": {
-    "one": "ڈاؤن لوڈز میں محفوظ ہو گیا ({n} لائن)",
-    "other": "ڈاؤن لوڈز میں محفوظ ہو گیا ({n} لائنیں)"
-  },
-  "Show over video": "ویڈیو پر دکھائیں",
-  "Showing {n} lines.": {
-    "one": "{n} لائن دکھائی جا رہی ہے۔",
-    "other": "{n} لائنیں دکھائی جا رہی ہیں۔"
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "یہ سب ٹائٹلز Google Translate کے ترجمے کے ساتھ ویڈیو پر دکھاتا ہے۔ زبان ایکسٹینشن کی ونڈو میں بدلیں۔",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} لائن دکھائی جا رہی ہے ({lang})۔",
-    "other": "{n} لائنیں دکھائی جا رہی ہیں ({lang})۔"
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com کھولتا ہے۔ ڈاؤن لوڈ کی ہوئی فائل وہاں اپ لوڈ کریں۔",
   "Didn’t work: {error}": "کام نہیں ہوا: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay اس سائٹ پر بند ہے۔",
   "Empty file": "خالی فائل",
@@ -1006,5 +988,9 @@
   "An ad comes before this video. The subtitles will be translated when you open it.": "اس ویڈیو سے پہلے اشتہار ہے۔ ویڈیو کھولنے پر سب ٹائٹلز کا ترجمہ ہو جائے گا۔",
   "Open the video": "ویڈیو کھولیں",
   "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube کے ⋮ مینو میں نیا: **سب ٹائٹلز کا ترجمہ کریں**۔ جب آپ ویڈیو کھولتے ہیں تو ترجمہ تیار ہوتا ہے",
-  "The interface and translation now come in **Urdu**": "انٹرفیس اور ترجمہ اب **اردو** میں بھی دستیاب ہیں"
+  "The interface and translation now come in **Urdu**": "انٹرفیس اور ترجمہ اب **اردو** میں بھی دستیاب ہیں",
+  "Show {lang}": "دکھائیں: {lang}",
+  "{n} more languages": "دیگر زبانیں ({n})",
+  "Do this automatically?": "کیا یہ خودکار طور پر کیا جائے؟",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "اس کے بعد سب ٹائٹلز خود بخود ظاہر ہوں گے۔ آپ اسے ایکسٹینشن میں بند کر سکتے ہیں۔"
 }

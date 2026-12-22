@@ -196,7 +196,6 @@
   "Drop subtitles here": "సబ్‌టైటిల్స్‌ను ఇక్కడ వదలండి",
   "Two sets of subtitles.": "రెండు సెట్ల సబ్‌టైటిల్స్ కనిపిస్తున్నాయి.",
   "Turn the site’s own subtitles off in its player (CC button).": "సైట్ సొంత సబ్‌టైటిల్స్‌ను దాని ప్లేయర్‌లో ఆఫ్ చేయండి (CC బటన్).",
-  "Turn the site’s own subtitles off in its player.": "సైట్ సొంత సబ్‌టైటిల్స్‌ను దాని ప్లేయర్‌లో ఆఫ్ చేయండి.",
   "Font \"{name}\" could not load": "\"{name}\" ఫాంట్ లోడ్ కాలేదు",
   "Show": "చూపించండి",
   "Subtitles from last time:": "గతసారి వాడిన సబ్‌టైటిల్స్:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "కాపీ చేయడం కుదరలేదు",
   "Subtitle files only: {formats}": "సబ్‌టైటిల్ ఫైల్స్ మాత్రమే: {formats}",
   "Translating to {lang}…": "{lang}‌లోకి అనువదిస్తోంది…",
-  "Automatic translation didn’t work: {error}": "ఆటోమేటిక్ అనువాదం కుదరలేదు: {error}",
-  "Subtitles found on this page": "ఈ పేజీలో సబ్‌టైటిల్స్ దొరికాయి",
   "Subtitles found": "సబ్‌టైటిల్స్ దొరికాయి",
-  "Saved to Downloads ({n} lines)": {
-    "one": "డౌన్‌లోడ్‌లలో సేవ్ అయింది ({n} లైన్)",
-    "other": "డౌన్‌లోడ్‌లలో సేవ్ అయింది ({n} లైన్లు)"
-  },
-  "Show over video": "వీడియోపై చూపించండి",
-  "Showing {n} lines.": {
-    "one": "{n} లైన్‌ను చూపిస్తోంది.",
-    "other": "{n} లైన్లను చూపిస్తోంది."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Google Translate అనువదించిన ఈ సబ్‌టైటిల్స్‌ను వీడియోపై చూపిస్తుంది. భాషను ఎక్స్‌టెన్షన్ పాప్‌అప్‌లో మార్చండి.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{lang}‌లో {n} లైన్‌ను చూపిస్తోంది.",
-    "other": "{lang}‌లో {n} లైన్లను చూపిస్తోంది."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.comను తెరుస్తుంది. డౌన్‌లోడ్ చేసిన ఫైల్‌ను అక్కడ అప్‌లోడ్ చేయండి.",
   "Didn’t work: {error}": "కుదరలేదు: {error}",
   "Subtitle Overlay is turned off on this site.": "ఈ సైట్‌లో Subtitle Overlay ఆఫ్‌లో ఉంది.",
   "Empty file": "ఖాళీ ఫైల్",
@@ -1009,5 +991,9 @@
   "This video already has subtitles in {lang}.": "ఈ వీడియోకు ఇప్పటికే సబ్‌టైటిల్స్ ఉన్నాయి ({lang}).",
   "An ad comes before this video. The subtitles will be translated when you open it.": "ఈ వీడియోకు ముందు ప్రకటన ఉంది. వీడియో తెరిచినప్పుడు సబ్‌టైటిల్స్ అనువదించబడతాయి.",
   "Open the video": "వీడియోను తెరవండి",
-  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube ⋮ మెనూలో కొత్తది: **సబ్‌టైటిల్స్‌ను అనువదించండి**. వీడియో తెరిచేసరికి అనువాదం సిద్ధంగా ఉంటుంది"
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube ⋮ మెనూలో కొత్తది: **సబ్‌టైటిల్స్‌ను అనువదించండి**. వీడియో తెరిచేసరికి అనువాదం సిద్ధంగా ఉంటుంది",
+  "Show {lang}": "చూపించండి: {lang}",
+  "{n} more languages": "ఇతర భాషలు ({n})",
+  "Do this automatically?": "దీన్ని ఆటోమేటిక్‌గా చేయాలా?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "ఆ తర్వాత సబ్‌టైటిల్స్ వాటంతటవే కనిపిస్తాయి. దీన్ని ఎక్స్‌టెన్షన్‌లో ఆఫ్ చేయవచ్చు."
 }

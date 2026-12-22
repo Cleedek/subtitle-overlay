@@ -192,7 +192,6 @@
   "Drop subtitles here": "ទម្លាក់អក្សររត់នៅទីនេះ",
   "Two sets of subtitles.": "អក្សររត់បង្ហាញពីរជាន់។",
   "Turn the site’s own subtitles off in its player (CC button).": "បិទអក្សររត់ដើមរបស់គេហទំព័រក្នុងកម្មវិធីចាក់ (ប៊ូតុង CC)។",
-  "Turn the site’s own subtitles off in its player.": "បិទអក្សររត់ដើមរបស់គេហទំព័រក្នុងកម្មវិធីចាក់។",
   "Font \"{name}\" could not load": "ពុម្ពអក្សរ \"{name}\" មិនបានផ្ទុកទេ",
   "Show": "បង្ហាញ",
   "Subtitles from last time:": "អក្សររត់ពីលើកមុន៖",
@@ -227,21 +226,7 @@
   "Couldn’t copy": "មិនអាចចម្លងបានទេ",
   "Subtitle files only: {formats}": "តែឯកសារអក្សររត់៖ {formats}",
   "Translating to {lang}…": "កំពុងបកប្រែ៖ {lang}…",
-  "Automatic translation didn’t work: {error}": "ការបកប្រែស្វ័យប្រវត្តិបរាជ័យ៖ {error}",
-  "Subtitles found on this page": "បានរកឃើញអក្សររត់លើទំព័រនេះ",
   "Subtitles found": "បានរកឃើញអក្សររត់",
-  "Saved to Downloads ({n} lines)": {
-    "other": "បានរក្សាទុកក្នុងការទាញយក ({n} បន្ទាត់)"
-  },
-  "Show over video": "បង្ហាញលើវីដេអូ",
-  "Showing {n} lines.": {
-    "other": "កំពុងបង្ហាញ {n} បន្ទាត់។"
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "បង្ហាញអក្សររត់ទាំងនេះលើវីដេអូដោយបកប្រែតាម Google Translate។ ប្ដូរភាសាក្នុងផ្ទាំងផ្នែកបន្ថែម។",
-  "Showing {n} lines in {lang}.": {
-    "other": "កំពុងបង្ហាញ {n} បន្ទាត់ ({lang})។"
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "បើក translate-subtitles.com។ ផ្ទុកឯកសារដែលបានទាញយកឡើងនៅទីនោះ។",
   "Didn’t work: {error}": "មិនដំណើរការទេ៖ {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay ត្រូវបានបិទលើគេហទំព័រនេះ។",
   "Empty file": "ឯកសារទទេ",
@@ -1048,5 +1033,9 @@
   "lang:uz": "អ៊ូសបេគ",
   "lang:kk": "កាហ្សាក់",
   "lang:az": "អាស៊ែបៃហ្សង់",
-  "lang:bs": "បូស្ន៊ី"
+  "lang:bs": "បូស្ន៊ី",
+  "Show {lang}": "បង្ហាញ៖ {lang}",
+  "{n} more languages": "ភាសាផ្សេងទៀត ({n})",
+  "Do this automatically?": "ធ្វើបែបនេះដោយស្វ័យប្រវត្តិឬ?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "បន្ទាប់មក អក្សររត់នឹងបង្ហាញដោយខ្លួនឯង។ អ្នកអាចបិទវានៅក្នុងកម្មវិធីបន្ថែម។"
 }

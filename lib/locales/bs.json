@@ -200,7 +200,6 @@
   "Drop subtitles here": "Ovdje ispusti titlove",
   "Two sets of subtitles.": "Dva skupa titlova.",
   "Turn the site’s own subtitles off in its player (CC button).": "Isključi titlove stranice u njenom playeru (dugme CC).",
-  "Turn the site’s own subtitles off in its player.": "Isključi titlove stranice u njenom playeru.",
   "Font \"{name}\" could not load": "Font \"{name}\" nije se mogao učitati",
   "Show": "Prikaži",
   "Subtitles from last time:": "Titlovi od prošli put:",
@@ -239,27 +238,7 @@
   "Couldn’t copy": "Nije moguće kopirati",
   "Subtitle files only: {formats}": "Samo datoteke titlova: {formats}",
   "Translating to {lang}…": "Prevodim ({lang})…",
-  "Automatic translation didn’t work: {error}": "Automatski prijevod nije uspio: {error}",
-  "Subtitles found on this page": "Titlovi pronađeni na ovoj stranici",
   "Subtitles found": "Pronađeni titlovi",
-  "Saved to Downloads ({n} lines)": {
-    "one": "Sačuvano u Preuzimanja ({n} red)",
-    "few": "Sačuvano u Preuzimanja ({n} reda)",
-    "other": "Sačuvano u Preuzimanja ({n} redova)"
-  },
-  "Show over video": "Prikaži preko videa",
-  "Showing {n} lines.": {
-    "one": "Prikazan {n} red.",
-    "few": "Prikazana {n} reda.",
-    "other": "Prikazano {n} redova."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Prikazuje ove titlove preko videa, u prijevodu Google Translatea. Jezik mijenjaš u prozoru proširenja.",
-  "Showing {n} lines in {lang}.": {
-    "one": "Prikazan {n} red ({lang}).",
-    "few": "Prikazana {n} reda ({lang}).",
-    "other": "Prikazano {n} redova ({lang})."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "Otvara translate-subtitles.com. Ondje učitaj preuzetu datoteku.",
   "Didn’t work: {error}": "Nije uspjelo: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay isključen je na ovoj stranici.",
   "Empty file": "Prazna datoteka",
@@ -1085,5 +1064,9 @@
   "lang:uz": "uzbečki",
   "lang:kk": "kazaški",
   "lang:az": "azerbejdžanski",
-  "lang:bs": "bosanski"
+  "lang:bs": "bosanski",
+  "Show {lang}": "Prikaži: {lang}",
+  "{n} more languages": "Drugi jezici ({n})",
+  "Do this automatically?": "Raditi ovo automatski?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Titlovi će se onda pojavljivati sami. To možeš isključiti u ekstenziji."
 }

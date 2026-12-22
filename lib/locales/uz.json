@@ -196,7 +196,6 @@
   "Drop subtitles here": "Subtitrlarni shu yerga tashlang",
   "Two sets of subtitles.": "Ikki xil subtitr bor.",
   "Turn the site’s own subtitles off in its player (CC button).": "Saytning oʻz subtitrlarini pleyerida oʻchiring (CC tugmasi).",
-  "Turn the site’s own subtitles off in its player.": "Saytning oʻz subtitrlarini pleyerida oʻchiring.",
   "Font \"{name}\" could not load": "\"{name}\" shrifti yuklanmadi",
   "Show": "Koʻrsatish",
   "Subtitles from last time:": "Oʻtgan safargi subtitrlar:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "Nusxalab boʻlmadi",
   "Subtitle files only: {formats}": "Faqat subtitr fayllari: {formats}",
   "Translating to {lang}…": "Tarjima qilinmoqda: {lang}…",
-  "Automatic translation didn’t work: {error}": "Avtomatik tarjima ishlamadi: {error}",
-  "Subtitles found on this page": "Shu sahifada subtitrlar topildi",
   "Subtitles found": "Subtitrlar topildi",
-  "Saved to Downloads ({n} lines)": {
-    "one": "Yuklanmalarga saqlandi ({n} ta qator)",
-    "other": "Yuklanmalarga saqlandi ({n} ta qator)"
-  },
-  "Show over video": "Video ustida koʻrsatish",
-  "Showing {n} lines.": {
-    "one": "{n} ta qator koʻrsatilmoqda.",
-    "other": "{n} ta qator koʻrsatilmoqda."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Bu subtitrlarni Google Translate tarjimasida video ustida koʻrsatadi. Tilni kengaytma oynasida oʻzgartiring.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} ta qator koʻrsatilmoqda ({lang}).",
-    "other": "{n} ta qator koʻrsatilmoqda ({lang})."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com saytini ochadi. Yuklab olingan faylni oʻsha yerga yuklang.",
   "Didn’t work: {error}": "Ishlamadi: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay bu saytda oʻchirilgan.",
   "Empty file": "Boʻsh fayl",
@@ -1065,5 +1047,9 @@
   "lang:uz": "o‘zbek",
   "lang:kk": "qozoqcha",
   "lang:az": "ozarbayjon",
-  "lang:bs": "bosniy"
+  "lang:bs": "bosniy",
+  "Show {lang}": "Koʻrsatish: {lang}",
+  "{n} more languages": "Boshqa tillar ({n})",
+  "Do this automatically?": "Bu avtomatik qilinsinmi?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Shundan soʻng subtitrlar oʻzi paydo boʻladi. Buni kengaytmada oʻchirishingiz mumkin."
 }

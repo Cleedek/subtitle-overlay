@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"Subtitles found" card: one clear button, refined</title>
+<!-- Follows design 1 of found-card.html. Same dark card, accent and × as .nosubs in content.js. -->
+<style>
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 56px; background: #17151c; color: #f3f1f7; font: 500 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; text-wrap: balance; }
+  h2 { margin: 0 0 8px; font-size: 17px; }
+  .lead, article > p { margin: 0; max-width: 66ch; color: #b5afc2; }
+  article > p { margin-top: 9px; font-size: 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 24px; }
+  .bar button { padding: 7px 13px; border: 1px solid #3a3546; border-radius: 8px; background: none; color: #b5afc2; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .bar button:hover { color: #fff; }
+  .bar button[aria-pressed=true] { background: #f3f1f7; border-color: #f3f1f7; color: #17151c; }
+  button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 32px 28px; align-items: start; }
+  article { max-width: 720px; }
+
+  .film { position: relative; aspect-ratio: 16/9; min-height: 330px; width: 100%; overflow: hidden; border-radius: 10px; color: #fff; font: 500 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .film > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .film button { margin: 0; border: 0; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .ctl { position: absolute; inset: auto 0 0; height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: linear-gradient(transparent, rgba(0,0,0,.7)); font-size: 12px; }
+  .ctl::before { content: ""; position: absolute; inset: 0 12px auto; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #fff 12%, rgba(255,255,255,.35) 12%); }
+  .lines { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); width: max-content; max-width: 88%; display: grid; justify-items: center; gap: 3px; text-align: center; font-weight: 600; font-size: 19px; }
+  .lines span { padding: 1px 10px; border-radius: 4px; background: rgba(0,0,0,.72); }
+  .lines span + span { font-size: 16px; color: #ffe9a8; }
+  .film .again { position: absolute; left: 12px; top: 12px; padding: 5px 11px; border-radius: 7px; background: rgba(0,0,0,.55); font-size: 12.5px; }
+
+  .card { position: absolute; top: 12px; right: 12px; border-radius: 12px; background: rgba(20,20,20,.94); box-shadow: 0 12px 32px -8px rgba(0,0,0,.6); }
+  .full { width: 260px; display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+  .full strong { font-size: 14.5px; font-weight: 700; padding-right: 26px; }
+  .full > .x { position: absolute; top: 9px; right: 9px; }
+  .film .x { flex: none; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 7px; background: none; color: rgba(255,255,255,.65); }
+  .film .x:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .film .go { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border-radius: 8px; background: #7a41e4; }
+  .film .go:hover:enabled { background: #8b5cf6; }
+  .film .go:disabled { cursor: default; }
+  .two { display: flex; justify-content: center; gap: 4px; margin-bottom: -4px; }
+  .film .two button { display: flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 7px; background: none; color: rgba(255,255,255,.72); font-size: 12.5px; font-weight: 500; }
+  .film .two button:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .two svg { transition: transform .15s; }
+  .two [aria-expanded=true] svg { transform: rotate(180deg); }
+  .list { display: flex; flex-direction: column; max-height: 119px; overflow-y: auto; margin: 0 -8px -6px; padding: 6px 4px 0; border-top: 1px solid rgba(255,255,255,.12); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+  .film .list button { flex: none; text-align: start; padding: 6px 8px; border-radius: 7px; background: none; font-weight: 500; }
+  .film .list button:hover { background: rgba(255,255,255,.12); }
+  .bad { color: #fca5a5; font-size: 12.5px; }
+  .soft { color: rgba(255,255,255,.72); font-size: 12.5px; }
+  .pill { display: flex; align-items: center; gap: 2px; padding: 4px; }
+  .pill .go { padding: 6px 12px; white-space: nowrap; }
+  .hover { opacity: 0; transition: opacity .15s; }
+  .film:hover .hover, .film:focus-within .hover { opacity: 1; }
+  @media (hover: none) { .hover { opacity: 1; } }
+  .film .plain { padding: 7px 12px; border-radius: 8px; background: none; }
+  .film .plain:hover { background: rgba(255,255,255,.12); }
+  .spin { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+</style>
+</head>
+<body>
+<h1>One clear button, and it gets quieter each time</h1>
+<p class="lead">Only for people with "Translate automatically" off, or when a translation fails. Everything is clickable. Languages and film are samples.</p>
+<div class="bar"></div>
+<main></main>
+<script>
+{
+const svg = (d, s) => `<svg width="${s}" height="${s}" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const x = (label) => `<button class="x" data-do="close" aria-label="${label}" title="${label}">${svg('M3 3l10 10M13 3 3 13', 10)}</button>`;
+const DOTS = svg('M3 8h.01M8 8h.01M13 8h.01', 16), DOWN = svg('M4 6l4 4 4-4', 11);
+const CS = 'Myslel jsem, že už nepřijdeš.', EN = 'I thought you weren’t coming.';
+const MORE = { German: 'Ich dachte, du kommst nicht mehr.', Spanish: 'Pensé que ya no vendrías.', French: 'Je pensais que tu ne viendrais plus.', Italian: 'Pensavo che non saresti venuto.', Japanese: 'もう来ないと思ってた。', Korean: '안 오는 줄 알았어.', Polish: 'Myślałem, że już nie przyjdziesz.', Portuguese: 'Pensei que não vinhas.' };
+const SETUPS = { one: 'One language set', two: 'Main + second language', many: 'Main + second, 8 more on the site' };
+let setup = 'many';
+const names = () => (setup === 'one' ? 'Czech' : 'Czech + English');
+const mine = () => (setup === 'one' ? [CS] : [CS, EN]);
+const go = (c, text) => `<button class="go" data-do="go" ${c.busy ? 'disabled' : ''}>${c.busy ? '<span class="spin"></span>Translating…' : text}</button>`;
+const full = (c) => `<div class="card full">${x('Close')}<strong>${c.fail ? 'Translation didn’t work' : 'Subtitles found'}</strong>${c.fail ? '<span class="bad">Google Translate didn’t answer.</span>' : ''}${go(c, c.fail ? 'Try again' : 'Show ' + names())}<div class="two">${setup === 'many' ? `<button data-do="more" aria-expanded="${!!c.more}">8 more languages ${DOWN}</button>` : ''}<button data-do="save">Download</button></div>${c.more && setup === 'many' ? `<div class="list">${Object.keys(MORE).map((l) => `<button data-lang="${l}">${l}</button>`).join('')}</div>` : ''}</div>`;
+const pill = (c) => (c.open ? full(c) : `<div class="card pill">${go(c, 'Show ' + names())}<button class="x" data-do="open" aria-label="More" title="More">${DOTS}</button>${x('Don’t show on this site')}</div>`);
+const MOMENTS = [
+  ['First time', 'The full card, once. Your main and second language are one button, because they show together. Other languages the site has stay folded.', full],
+  ['Every time after that', 'Only a small pill, which goes away after a few seconds. The dots open the full card again.', pill],
+  ['After you close the pill', 'Nothing appears by itself on this site any more. Move the mouse over the video and the button is there when you want it.', (c) => `<div class="card pill hover">${c.busy ? go(c, '') : `<button class="plain" data-do="go">Show ${names()}</button>`}</div>`],
+  ['Once, after the third use', 'Someone who keeps clicking probably wants it automatic. One question, never repeated.', () => `<div class="card full">${x('Close')}<strong>Do this automatically?</strong><span class="soft">Subtitles would appear in ${names().replace('+', 'and')} by themselves. You can change it in the extension.</span><button class="go" data-do="auto">Yes, automatically</button><div class="two"><button data-do="close">No, thanks</button></div></div>`, true],
+  ['When a translation fails', 'The same card, also for people with automatic translation on. It says what happened and offers another try.', (c) => full(Object.assign(c, { fail: true }))],
+];
+const SCENE = '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e8b777" d="M0 0h640v230H0z"/><circle cx="215" cy="172" r="44" fill="#fbe3b0"/><path fill="#b9765a" d="M0 190l90-46 80 40 110-62 130 70 90-40 140 58v60H0z"/><path fill="#3f6470" d="M0 222h640v138H0z"/><path fill="#f3cf95" opacity=".55" d="M190 236h50v4h-50zm-14 16h78v4h-78zm20 18h40v4h-40z"/><path fill="#26343c" d="M380 360c20-70 80-104 150-108 50-2 90 6 110 14v94z"/><path fill="#f1e6d3" d="M492 108h36l9 146h-54z"/><path fill="#b5483a" d="M489 152h42l2 32h-46zM486 214h49l2 32h-53z"/><path fill="#26343c" d="M487 88h46v20h-46zM510 66l20 22h-40z"/><path fill="#ffe9a8" d="M497 91h26v14h-26z"/></svg>';
+const main = document.querySelector('main'), barEl = document.querySelector('.bar');
+const cards = MOMENTS.map(([name, why, view, subs]) => {
+  const box = document.createElement('article');
+  box.innerHTML = `<h2>${name}</h2><div class="film"></div><p>${why}</p>`;
+  main.append(box);
+  return { box, view, subs };
+});
+function draw(c) {
+  const lines = c.lines || (c.subs ? mine() : []);
+  c.box.querySelector('.film').innerHTML = SCENE + '<div class="ctl"><span>▶</span><span>5:12 / 43:20</span></div>'
+    + (lines.length ? `<div class="lines">${lines.map((l) => `<span>${l}</span>`).join('')}</div>` : '')
+    + (c.done ? '<button class="again" data-do="again">Start again</button>' : c.view(c));
+}
+function reset() {
+  for (const c of cards) { clearTimeout(c.timer); Object.assign(c, { done: false, busy: false, more: false, open: false, lines: null }); draw(c); }
+  barEl.innerHTML = Object.entries(SETUPS).map(([k, v]) => `<button data-setup="${k}" aria-pressed="${k === setup}">${v}</button>`).join('');
+}
+barEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setup = b.dataset.setup; reset(); } });
+for (const c of cards) c.box.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const act = b.dataset.do;
+  if (act === 'save') { b.textContent = 'Saved ✓'; return; }
+  clearTimeout(c.timer);
+  if (b.dataset.lang) Object.assign(c, { done: true, lines: [MORE[b.dataset.lang]] });
+  else if (act === 'more') c.more = !c.more;
+  else if (act === 'open') c.open = true;
+  else if (act === 'go') { c.busy = true; c.timer = setTimeout(() => { Object.assign(c, { busy: false, done: true, lines: mine() }); draw(c); }, 1100); }
+  else if (act === 'again') Object.assign(c, { done: false, more: false, open: false, lines: null });
+  else c.done = true;
+  draw(c);
+});
+reset();
+}
+</script>
+</body>
+</html>

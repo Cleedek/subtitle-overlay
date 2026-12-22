@@ -196,7 +196,6 @@
   "Drop subtitles here": "சப்டைட்டில்களை இங்கே விடவும்",
   "Two sets of subtitles.": "இரண்டு சப்டைட்டில்கள் தெரிகின்றன.",
   "Turn the site’s own subtitles off in its player (CC button).": "தளத்தின் சொந்த சப்டைட்டில்களை அதன் பிளேயரில் ஆஃப் செய்யவும் (CC பட்டன்).",
-  "Turn the site’s own subtitles off in its player.": "தளத்தின் சொந்த சப்டைட்டில்களை அதன் பிளேயரில் ஆஃப் செய்யவும்.",
   "Font \"{name}\" could not load": "\"{name}\" எழுத்துருவை ஏற்ற முடியவில்லை",
   "Show": "காட்டு",
   "Subtitles from last time:": "கடந்த முறை பயன்படுத்திய சப்டைட்டில்கள்:",
@@ -233,24 +232,7 @@
   "Couldn’t copy": "நகலெடுக்க முடியவில்லை",
   "Subtitle files only: {formats}": "சப்டைட்டில் ஃபைல்கள் மட்டும்: {formats}",
   "Translating to {lang}…": "மொழிபெயர்க்கிறது: {lang}…",
-  "Automatic translation didn’t work: {error}": "தானாக மொழிபெயர்க்க முடியவில்லை: {error}",
-  "Subtitles found on this page": "இந்தப் பக்கத்தில் சப்டைட்டில்கள் உள்ளன",
   "Subtitles found": "சப்டைட்டில்கள் கிடைத்தன",
-  "Saved to Downloads ({n} lines)": {
-    "one": "பதிவிறக்கங்களில் சேமிக்கப்பட்டது ({n} வரி)",
-    "other": "பதிவிறக்கங்களில் சேமிக்கப்பட்டது ({n} வரிகள்)"
-  },
-  "Show over video": "வீடியோ மேல் காட்டு",
-  "Showing {n} lines.": {
-    "one": "{n} வரி காட்டப்படுகிறது.",
-    "other": "{n} வரிகள் காட்டப்படுகின்றன."
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Google Translate மொழிபெயர்த்த இந்த சப்டைட்டில்களை வீடியோவின் மேல் காட்டும். மொழியை நீட்டிப்பின் பாப்-அப்பில் மாற்றலாம்.",
-  "Showing {n} lines in {lang}.": {
-    "one": "{n} வரி காட்டப்படுகிறது: {lang}.",
-    "other": "{n} வரிகள் காட்டப்படுகின்றன: {lang}."
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com திறக்கும். பதிவிறக்கிய ஃபைலை அங்கே பதிவேற்றவும்.",
   "Didn’t work: {error}": "வேலை செய்யவில்லை: {error}",
   "Subtitle Overlay is turned off on this site.": "இந்தத் தளத்தில் Subtitle Overlay ஆஃப் செய்யப்பட்டுள்ளது.",
   "Empty file": "ஃபைல் காலியாக உள்ளது",
@@ -1009,5 +991,9 @@
   "This video already has subtitles in {lang}.": "இந்த வீடியோவில் ஏற்கனவே சப்டைட்டில் உள்ளது ({lang}).",
   "An ad comes before this video. The subtitles will be translated when you open it.": "இந்த வீடியோவுக்கு முன் விளம்பரம் உள்ளது. வீடியோவைத் திறக்கும்போது சப்டைட்டில் மொழிபெயர்க்கப்படும்.",
   "Open the video": "வீடியோவைத் திற",
-  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-இன் ⋮ மெனுவில் புதியது: **சப்டைட்டிலை மொழிபெயர்**. வீடியோவைத் திறக்கும்போது மொழிபெயர்ப்பு தயாராக இருக்கும்"
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-இன் ⋮ மெனுவில் புதியது: **சப்டைட்டிலை மொழிபெயர்**. வீடியோவைத் திறக்கும்போது மொழிபெயர்ப்பு தயாராக இருக்கும்",
+  "Show {lang}": "காட்டு: {lang}",
+  "{n} more languages": "பிற மொழிகள் ({n})",
+  "Do this automatically?": "இதைத் தானாகச் செய்யவா?",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "இனி வசனங்கள் தானாகத் தோன்றும். இதை நீட்டிப்பில் ஆஃப் செய்யலாம்."
 }

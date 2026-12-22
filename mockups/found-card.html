@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"Subtitles found" card: today and five new designs</title>
+<!-- Self-contained. "Today" copies .found and renderFound() in content.js; the new ones use the same dark card, accent and × as .nosubs. -->
+<style>
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 56px; background: #17151c; color: #f3f1f7; font: 500 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; text-wrap: balance; }
+  h2 { margin: 0; font-size: 17px; }
+  .lead { margin: 0; max-width: 66ch; color: #b5afc2; }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 22px; padding: 10px 0; background: #17151c; }
+  .bar div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bar button { padding: 7px 13px; border: 1px solid #3a3546; border-radius: 8px; background: none; color: #b5afc2; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .bar button:hover { color: #fff; }
+  .bar button[aria-pressed=true] { background: #f3f1f7; border-color: #f3f1f7; color: #17151c; }
+  .bar button:focus-visible, .film button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 32px 28px; align-items: start; }
+  article { max-width: 720px; }
+  .top { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .size { margin-inline-start: auto; color: #b5afc2; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pick { padding: 1px 8px; border-radius: 5px; background: #7a41e4; color: #fff; font-size: 12.5px; font-weight: 600; }
+  article > p { margin: 9px 0 0; color: #b5afc2; font-size: 14px; max-width: 66ch; }
+
+  .film { position: relative; aspect-ratio: 16/9; min-height: 250px; width: 100%; overflow: hidden; border-radius: 10px; background: #d9a066; color: #fff; font: 500 13px/1.45 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .small .film { width: 360px; max-width: 100%; min-height: 0; }
+  .film > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ctl { position: absolute; inset: auto 0 0; height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: linear-gradient(transparent, rgba(0,0,0,.7)); font-size: 12px; }
+  .ctl::before { content: ""; position: absolute; inset: 0 12px auto; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #fff 12%, rgba(255,255,255,.35) 12%); }
+  .line { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); width: max-content; max-width: 88%; padding: 2px 10px; border-radius: 4px; background: rgba(0,0,0,.72); font-size: 19px; font-weight: 600; text-align: center; }
+  .small .line { font-size: 15px; }
+  .again { position: absolute; left: 12px; top: 12px; padding: 5px 11px; border: 0; border-radius: 7px; background: rgba(0,0,0,.55); color: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+
+  .film button { font-family: inherit; }
+  .card { position: absolute; top: 12px; right: 12px; background: rgba(20,20,20,.94); color: #fff; }
+  .card:not(.now) { border-radius: 12px; box-shadow: 0 12px 32px -8px rgba(0,0,0,.6); }
+  .card button { margin: 0; border: 0; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .card button:disabled { cursor: default; }
+  .card strong { font-size: 14.5px; font-weight: 700; }
+  .x { flex: none; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 7px; background: none; }
+  .card .x { color: rgba(255,255,255,.65); }
+  .card .x:hover { background: rgba(255,255,255,.14); color: #fff; }
+  .soft { color: rgba(255,255,255,.72); font-size: 12.5px; }
+  .bad { color: #fca5a5; font-size: 12.5px; }
+  .card .go { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; background: #7a41e4; }
+  .card .go:hover:enabled { background: #8b5cf6; }
+  .spin { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .card .chips button { padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 12px; }
+  .card .chips button[aria-pressed=true] { background: #fff; color: #17151c; }
+
+  /* today */
+  .now { display: flex; flex-direction: column; gap: 6px; max-width: min(420px, calc(100% - 24px)); padding: 10px 10px 10px 12px; border-radius: 12px; background: rgba(20,20,20,.92); font-weight: 600; line-height: 1.3; }
+  .now .h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .now .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .now .lang { font-size: 11px; text-transform: uppercase; background: #6d28d9; border-radius: 5px; padding: 1px 6px; }
+  .now .name { flex: 1 1 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; opacity: .85; }
+  .now button { padding: 4px 10px; border-radius: 7px; background: rgba(255,255,255,.16); white-space: nowrap; }
+  .now button.main { background: #7a41e4; }
+  .now .close { padding: 2px 6px; background: none; }
+  .now .msg { font-weight: 500; font-size: 12px; opacity: .85; }
+
+  /* 1 */
+  .sib { width: 260px; display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+  .sib .x { position: absolute; top: 9px; right: 9px; }
+  .sib .go { padding: 9px 12px; }
+  .sib .two { display: flex; justify-content: center; gap: 4px; margin-bottom: -4px; }
+  .sib .two button, .more button { padding: 4px 9px; border-radius: 7px; background: none; color: rgba(255,255,255,.72); font-size: 12.5px; font-weight: 500; }
+  .sib .two button:hover, .more button:hover { background: rgba(255,255,255,.12); color: #fff; }
+  /* 2 */
+  .pill { display: flex; align-items: center; gap: 2px; padding: 4px; }
+  .pill .go { padding: 6px 12px; white-space: nowrap; }
+  .more { position: absolute; top: calc(100% + 6px); right: 0; display: flex; flex-direction: column; width: max-content; padding: 4px; border-radius: 12px; background: rgba(20,20,20,.94); }
+  .more button { text-align: start; padding: 7px 11px; }
+  .pill .bad { padding: 0 4px 0 9px; }
+  /* 3 */
+  .sw { width: 216px; padding: 4px; }
+  .sw .h { display: flex; align-items: center; justify-content: space-between; padding: 3px 3px 3px 10px; }
+  .sw .h span { font-size: 12.5px; color: rgba(255,255,255,.72); }
+  .sw [role=switch] { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 8px 7px 10px; border-radius: 8px; background: none; text-align: start; }
+  .sw [role=switch]:hover { background: rgba(255,255,255,.12); }
+  .sw [role=switch] > span { flex: 1; }
+  .sw i { position: relative; width: 28px; height: 16px; border-radius: 99px; background: rgba(255,255,255,.28); }
+  .sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .sw [aria-checked=true] i { background: #7a41e4; }
+  .sw [aria-checked=true] i::after { transform: translateX(12px); }
+  .sw .foot { width: 100%; margin-top: 3px; padding: 7px; border-top: 1px solid rgba(255,255,255,.12); background: none; color: rgba(255,255,255,.72); font-size: 12px; font-weight: 500; }
+  .sw .foot:hover { color: #fff; }
+  .sw .bad { padding: 4px 10px 6px; }
+  /* 4 */
+  .sub.card { top: auto; right: auto; left: 50%; bottom: 50px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 7px; width: max-content; max-width: calc(100% - 24px); background: none; box-shadow: none; }
+  .sub .say { padding: 2px 10px; border-radius: 4px; background: rgba(0,0,0,.78); font-size: 19px; font-weight: 600; text-align: center; text-wrap: balance; }
+  .small .sub .say { font-size: 15px; }
+  .sub .acts { display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 10px; background: rgba(20,20,20,.94); }
+  .sub .acts > button:not(.x) { padding: 5px 11px; border-radius: 7px; white-space: nowrap; }
+  .sub .acts > button:not(.x, .go) { background: none; }
+  .sub .acts > button:not(.x, .go):hover { background: rgba(255,255,255,.14); }
+  .sub .chips { padding: 5px; border-radius: 99px; background: rgba(20,20,20,.94); }
+  /* 5 */
+  .tiles { width: 236px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .tiles .h { display: flex; align-items: center; justify-content: space-between; padding-left: 4px; }
+  .tiles .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tiles .g button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; height: 62px; padding: 0; border-radius: 9px; background: rgba(255,255,255,.1); font-size: 12px; }
+  .tiles .g button:hover { background: rgba(255,255,255,.2); }
+  .tiles .g button.go { background: #7a41e4; }
+</style>
+</head>
+<body>
+<h1>"Subtitles found": today and five new designs</h1>
+<p class="lead">All at real size. The buttons in the cards work, and the row below switches every card at once. The language (Czech) and the film are samples.</p>
+<div class="bar"><div id="states"></div><div id="sizes"></div></div>
+<main></main>
+<script>
+{
+const svg = (d, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const DOWN = svg('M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10'), DOTS = svg('M3 8h.01M8 8h.01M13 8h.01'), CC = svg('M2 3.5h12v9H2zM4.5 9.7h3M9.5 9.7h2'), TR = svg('M2 4h7M5.5 2v2M8 4c-.6 3-2.7 5-5.5 6M4 6.5c1 1.700 2.400 2.800 4 3.500M8.500 14l2.750-7L14 14M9.500 11.700h3.500');
+const X = `<button class="x" data-do="close" aria-label="Close">${svg('M3 3l10 10M13 3 3 13', 10)}</button>`;
+const SPIN = '<span class="spin"></span>';
+const FILES = [['en', '🇬🇧', 'English'], ['de', '🇩🇪', 'German'], ['ja', '🇯🇵', 'Japanese']];
+const LINES = { cs: 'Myslel jsem, že už nepřijdeš.', en: 'I thought you weren’t coming.', de: 'Ich dachte, du kommst nicht mehr.', ja: 'もう来ないと思ってた。' };
+const ERR = 'Google Translate didn’t answer.';
+const files = (c) => (c.many ? FILES : FILES.slice(0, 1));
+const src = (c) => FILES[c.src][2];
+const chips = (c) => (c.many ? `<div class="chips" role="group" aria-label="Translate from">${FILES.map((f, i) => `<button data-src="${i}" aria-pressed="${i === c.src}">${f[2]}</button>`).join('')}</div>` : '');
+const busy = (c) => c.state === 'work';
+const dis = (c) => (busy(c) ? 'disabled' : '');
+const label = (c, text) => (busy(c) ? SPIN + 'Translating…' : c.state === 'fail' ? 'Try again' : text);
+const STATES = { found: 'One language', many: 'Several languages', work: 'Working', fail: 'Didn’t work', done: 'After the click' };
+
+const DESIGNS = [
+  { name: 'Today', why: 'As wide as its limit allows. Three buttons of nearly the same weight, the purple one is the download, and the title only repeats what you are already watching. Several languages repeat the whole row.',
+    draw: (c) => `<div class="card now"><div class="h"><span>Subtitles found${c.many ? ' on this page' : ''}</span><button class="close" data-do="close" aria-label="Close">×</button></div>${files(c).map(([l, f], i) => `<div class="row"><span class="lang">${f} ${l}</span><span class="name">The Lighthouse Keeper · Episode 3</span><button class="main" data-do="save">Download .srt</button><button data-do="orig" data-i="${i}">Show over video</button><button data-do="go" data-i="${i}" ${dis(c)}>${busy(c) ? '…' : 'Translate to Czech'}</button></div>`).join('')}${c.state === 'fail' ? `<span class="msg">Didn’t work: ${ERR}</span>` : ''}</div>` },
+  { name: '1. One clear button', pick: true, why: 'The sibling of your "This video has no subtitles" card: same corners, same purple button, same small links under it. Best when someone meets it for the first time, which is nearly always, since it is rare.',
+    draw: (c) => `<div class="card sib">${X}<strong>Subtitles found</strong>${chips(c)}${c.state === 'fail' ? `<span class="bad">${ERR}</span>` : ''}<button class="go" data-do="go" ${dis(c)}>${label(c, 'Translate to Czech')}</button><div class="two"><button data-do="orig">Show in ${src(c)}</button><button data-do="save">Download</button></div></div>` },
+  { name: '2. Small pill', why: 'The least it can be: one button, with the rest behind the dots. Covers almost nothing, but the original and the download take one more click.',
+    draw: (c) => `<div class="card pill">${c.state === 'fail' ? '<span class="bad">Didn’t work</span>' : ''}<button class="go" data-do="go" ${dis(c)}>${label(c, 'Subtitles in Czech')}</button><button class="x" data-do="more" aria-label="More" aria-expanded="${!!c.more}">${DOTS}</button>${X}${c.more ? `<div class="more">${files(c).map((f, i) => `<button data-do="orig" data-i="${i}">Show in ${f[2]}</button>`).join('')}<button data-do="save">Download .srt</button></div>` : ''}</div>` },
+  { name: '3. Language switches', why: 'Looks like the switches people already get over the video. Turn on a language and the same panel simply stays, so nothing jumps. It is calmer, but asks a little less clearly than a button.',
+    draw: (c) => `<div class="card sw"><div class="h"><span>Subtitles found</span>${X}</div><button role="switch" aria-checked="${busy(c)}" data-do="go" ${dis(c)}><span>Czech</span>${busy(c) ? SPIN : ''}<i></i></button>${files(c).map((f, i) => `<button role="switch" aria-checked="false" data-do="orig" data-i="${i}"><span>${f[2]}</span><i></i></button>`).join('')}${c.state === 'fail' ? `<div class="bad">${ERR}</div>` : ''}<button class="foot" data-do="save">Download .srt</button></div>` },
+  { name: '4. Asked as a subtitle', why: 'The question sits exactly where the subtitles will be, and looks like one. The most distinctive, and the top of the picture stays clean. It is also the hardest to overlook, right where you are watching.',
+    draw: (c) => `<div class="card sub">${chips(c)}<div class="say">${c.state === 'fail' ? 'That didn’t work. Once more?' : 'Want subtitles in Czech?'}</div><div class="acts"><button class="go" data-do="go" ${dis(c)}>${label(c, 'Yes')}</button><button data-do="orig">In ${src(c)}</button><button class="x" data-do="save" aria-label="Download .srt" title="Download .srt">${DOWN}</button>${X}</div></div>` },
+  { name: '5. Three tiles', why: 'All three choices visible at once, each with its own icon, for people who really use the download. Friendly and compact, but long language names will be tight in some of the interface languages.',
+    draw: (c) => `<div class="card tiles"><div class="h"><strong>Subtitles found</strong>${X}</div>${chips(c)}${c.state === 'fail' ? `<span class="bad">${ERR}</span>` : ''}<div class="g"><button class="go" data-do="go" ${dis(c)}>${busy(c) ? SPIN : TR}Czech</button><button data-do="orig">${CC}${src(c)}</button><button data-do="save">${DOWN}Download</button></div></div>` },
+];
+const SCENE = '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e8b777" d="M0 0h640v230H0z"/><circle cx="215" cy="172" r="44" fill="#fbe3b0"/><path fill="#b9765a" d="M0 190l90-46 80 40 110-62 130 70 90-40 140 58v60H0z"/><path fill="#3f6470" d="M0 222h640v138H0z"/><path fill="#f3cf95" opacity=".55" d="M190 236h50v4h-50zm-14 16h78v4h-78zm20 18h40v4h-40z"/><path fill="#26343c" d="M380 360c20-70 80-104 150-108 50-2 90 6 110 14v94z"/><path fill="#f1e6d3" d="M492 108h36l9 146h-54z"/><path fill="#b5483a" d="M489 152h42l2 32h-46zM486 214h49l2 32h-53z"/><path fill="#26343c" d="M487 88h46v20h-46zM510 66l20 22h-40z"/><path fill="#ffe9a8" d="M497 91h26v14h-26z"/></svg>';
+const main = document.querySelector('main');
+const cards = DESIGNS.map((d) => {
+  const box = document.createElement('article');
+  box.innerHTML = `<div class="top"><h2>${d.name}</h2>${d.pick ? '<span class="pick">My pick</span>' : ''}<span class="size"></span></div><div class="film"></div><p>${d.why}</p>`;
+  main.append(box);
+  return { d, box, src: 0 };
+});
+let current = 'found', small = false;
+function draw(c) {
+  const film = box(c), done = c.state === 'done';
+  film.innerHTML = SCENE + '<div class="ctl"><span>▶</span><span>5:12 / 43:20</span></div>' + (done
+    ? (c.text ? `<div class="line">${c.text}</div>` : '') + '<button class="again" data-do="again">Show the card again</button>' : c.d.draw(c));
+  const el = film.querySelector('.card'), size = c.box.querySelector('.size');
+  if (el) size.textContent = `${Math.round(el.offsetWidth)} × ${Math.round(el.offsetHeight)} px`;
+}
+function box(c) { return c.box.querySelector('.film'); }
+function set(state) {
+  current = state;
+  for (const c of cards) { clearTimeout(c.timer); Object.assign(c, { state, many: state === 'many', src: 0, more: false, text: LINES.cs }); draw(c); }
+  bar();
+}
+function bar() {
+  document.querySelector('#states').innerHTML = Object.entries(STATES).map(([k, v]) => `<button data-state="${k}" aria-pressed="${k === current}">${v}</button>`).join('');
+  document.querySelector('#sizes').innerHTML = `<button data-small aria-pressed="${small}">Small player</button>`;
+}
+document.querySelector('.bar').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.state) set(b.dataset.state);
+  else { small = !small; document.body.classList.toggle('small', small); cards.forEach(draw); bar(); }
+});
+for (const c of cards) c.box.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const act = b.dataset.do;
+  clearTimeout(c.timer);
+  if (b.dataset.src) c.src = +b.dataset.src;
+  else if (act === 'more') c.more = !c.more;
+  else if (act === 'again') c.state = c.many ? 'many' : 'found';
+  else if (act === 'go') { c.state = 'work'; c.more = false; c.timer = setTimeout(() => { c.state = 'done'; c.text = LINES.cs; draw(c); }, 1100); }
+  else if (act === 'orig') { c.state = 'done'; c.text = LINES[FILES[b.dataset.i ?? c.src][0]]; }
+  else if (act === 'close') { c.state = 'done'; c.text = ''; }
+  else if (act === 'save') { b.textContent = b.classList.contains('x') ? '✓' : 'Saved ✓'; return; }
+  draw(c);
+});
+addEventListener('resize', () => cards.forEach(draw));
+set('found');
+}
+</script>
+</body>
+</html>

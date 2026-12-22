@@ -192,7 +192,6 @@
   "Drop subtitles here": "စာတန်းထိုးကို ဤနေရာတွင် ချပါ",
   "Two sets of subtitles.": "စာတန်းထိုး နှစ်ထပ် ပေါ်နေသည်။",
   "Turn the site’s own subtitles off in its player (CC button).": "ဝဘ်ဆိုက်၏ မူလစာတန်းထိုးကို ၎င်း၏ ပလေယာတွင် ပိတ်ပါ (CC ခလုတ်)။",
-  "Turn the site’s own subtitles off in its player.": "ဝဘ်ဆိုက်၏ မူလစာတန်းထိုးကို ၎င်း၏ ပလေယာတွင် ပိတ်ပါ။",
   "Font \"{name}\" could not load": "ဖောင့် \"{name}\" ကို ဖွင့်၍မရပါ",
   "Show": "ပြရန်",
   "Subtitles from last time:": "ပြီးခဲ့သည့်အကြိမ်က စာတန်းထိုး:",
@@ -227,21 +226,7 @@
   "Couldn’t copy": "ကူး၍မရပါ",
   "Subtitle files only: {formats}": "စာတန်းထိုးဖိုင်များသာ: {formats}",
   "Translating to {lang}…": "ဘာသာပြန်နေသည်: {lang}…",
-  "Automatic translation didn’t work: {error}": "အလိုအလျောက် ဘာသာပြန်ခြင်း မအောင်မြင်ပါ: {error}",
-  "Subtitles found on this page": "ဤစာမျက်နှာတွင် စာတန်းထိုး တွေ့ရှိသည်",
   "Subtitles found": "စာတန်းထိုး တွေ့ရှိသည်",
-  "Saved to Downloads ({n} lines)": {
-    "other": "ဒေါင်းလုဒ်များထဲ သိမ်းပြီး ({n} ကြောင်း)"
-  },
-  "Show over video": "ဗီဒီယိုပေါ်တွင် ပြရန်",
-  "Showing {n} lines.": {
-    "other": "{n} ကြောင်း ပြနေသည်။"
-  },
-  "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "ဤစာတန်းထိုးကို Google Translate ဖြင့် ဘာသာပြန်ပြီး ဗီဒီယိုပေါ်တွင် ပြသည်။ ဘာသာစကားကို အိတ်စတန်းရှင်းဝင်းဒိုးတွင် ပြောင်းပါ။",
-  "Showing {n} lines in {lang}.": {
-    "other": "{n} ကြောင်း ပြနေသည် ({lang})။"
-  },
-  "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com ကို ဖွင့်သည်။ ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်ကို ထိုနေရာတွင် တင်ပါ။",
   "Didn’t work: {error}": "အလုပ်မဖြစ်ပါ: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay ကို ဤဝဘ်ဆိုက်တွင် ပိတ်ထားသည်။",
   "Empty file": "ဖိုင်အလွတ်",
@@ -1048,5 +1033,9 @@
   "lang:uz": "ဥဇဘတ်",
   "lang:kk": "ကာဇာချ",
   "lang:az": "အဇာဘိုင်ဂျန်",
-  "lang:bs": "ဘော့စ်နီးယား"
+  "lang:bs": "ဘော့စ်နီးယား",
+  "Show {lang}": "ပြရန်: {lang}",
+  "{n} more languages": "အခြားဘာသာစကားများ ({n})",
+  "Do this automatically?": "ဤသည်ကို အလိုအလျောက် လုပ်မလား။",
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "ထို့နောက် စာတန်းထိုးများ အလိုအလျောက် ပေါ်လာပါမည်။ ၎င်းကို extension တွင် ပိတ်နိုင်သည်။"
 }
