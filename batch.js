@@ -1287,7 +1287,7 @@
   async function renderSaved() {
     const items = await SubSettings.loadSaved().catch(() => []);
     $('savedEmpty').hidden = items.length > 0;
-    const when = new Intl.DateTimeFormat(SubI18n.lang, { dateStyle: 'medium', timeStyle: 'short' });
+    const when = new Intl.DateTimeFormat(SubI18n.dates, { dateStyle: 'medium', timeStyle: 'short' });
     $('savedList').replaceChildren(...items.map((item) => {
       const li = el('li', 'job saved done');
       const head = el('div', 'job-head');
@@ -1307,7 +1307,7 @@
       x.addEventListener('click', () => SubSettings.forgetSaved(item.key));
       head.append(el('span', 'job-check', '✓'), name, ...(item.audio ? [audioChip()] : []), el('span', 'job-lang', (SubSettings.flag(item.lang) + ' ' + SubSettings.languageName(item.lang)).trim()), x);
       const meta = el('div', 'saved-meta');
-      const day = new Intl.DateTimeFormat(SubI18n.lang, { dateStyle: 'medium' });
+      const day = new Intl.DateTimeFormat(SubI18n.dates, { dateStyle: 'medium' });
       const life = item.until ? t('Deleted on {date}', { date: day.format(item.until) }) : t('Kept forever');
       meta.append([when.format(item.t), item.model, life].filter(Boolean).join(' · '));
       const file = el('div', 'saved-meta saved-file', item.name);

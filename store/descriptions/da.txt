@@ -4,7 +4,7 @@ Subtitle Overlay viser undertekster oven på videoafspilleren på enhver hjemmes
 
 ★ HØJDEPUNKTERNE
 ★ Enhver side, enhver video: undertekster over afspilleren, i et vindue eller i fuld skærm, altid synkroniseret
-★ Oversæt til 51 sprog med ét klik, eller helt automatisk, så snart du slår undertekster til i sidens afspiller
+★ Oversæt til 59 sprog med ét klik, eller helt automatisk, så snart du slår undertekster til i sidens afspiller
 ★ Ingen undertekster overhovedet? En gratis talemodel på din computer skriver ned, hvad der bliver sagt, og så oversættes det til dit sprog (beta)
 ★ Delte undertekster: hvis nogen allerede har forbedret de samme undertekster med AI, får du deres version med det samme, og om du deler dine, bestemmer du selv
 ★ Få oversættelsen til at lyde naturlig med AI, gratis på din egen computer (Gemma) eller med din egen Gemini-, Claude- eller OpenAI-nøgle
@@ -16,7 +16,7 @@ Subtitle Overlay viser undertekster oven på videoafspilleren på enhver hjemmes
 
 ━━━━━━━━━━━━━━━━━━━━
 
-OVERSÆT TIL 51 SPROG
+OVERSÆT TIL 59 SPROG
 • Ét klik oversætter de indlæste undertekster med Google Oversæt, direkte i udvidelsen
 • Valgfrit: klik på Forbedr, så omskriver AI (Gemma på din computer, eller Gemini, Claude eller OpenAI) Googles hurtige version, så den lyder naturlig (mere nedenfor). Før musen hen over videoen for at se, hvor langt den er nået
 • Vælg dit sprog én gang; det forbliver din favorit på alle Oversæt-knapper
@@ -104,8 +104,8 @@ Alt + [ / ] synkronisering · Alt + Shift + [ / ] synkronisering i trin på 1 s 
 På Windows og Linux: Alt + Enter fuld skærm med undertekster · Alt + , / Alt + . synkronisering med 1 s
 Alle genveje kan ændres eller slås fra under fanen Styring.
 
-BRUGERFLADE PÅ 51 SPROG
-Amharisk, arabisk, bengali, bulgarsk, catalansk, dansk, engelsk, estisk, filippinsk, finsk, fransk, græsk, gujarati, hebraisk, hindi, indonesisk, italiensk, japansk, forenklet kinesisk, kannada, malayalam, marathi, swahili, tamil, telugu, traditionelt kinesisk, koreansk, kroatisk, lettisk, litauisk, malajisk, mongolsk, nederlandsk, norsk, persisk, polsk, portugisisk, rumænsk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, thai, tjekkisk, tyrkisk, tysk, ukrainsk, ungarsk og vietnamesisk. Den følger din browser, eller du kan vælge et sprog nederst i pop op-vinduet.
+BRUGERFLADE PÅ 59 SPROG
+Amharisk, arabisk, aserbajdsjansk, bengali, bosnisk, bulgarsk, burmesisk, catalansk, dansk, engelsk, estisk, filippinsk, finsk, fransk, græsk, gujarati, hebraisk, hindi, indonesisk, italiensk, japansk, forenklet kinesisk, kannada, kasakhisk, khmer, malayalam, marathi, nepalesisk, swahili, tamil, telugu, traditionelt kinesisk, koreansk, kroatisk, lettisk, litauisk, malajisk, mongolsk, nederlandsk, norsk, persisk, polsk, portugisisk, rumænsk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, thai, tjekkisk, tyrkisk, tysk, ukrainsk, urdu, usbekisk, ungarsk og vietnamesisk. Den følger din browser, eller du kan vælge et sprog nederst i pop op-vinduet.
 
 TIL DE NYSGERRIGE
 En "Subtitles"-fane i DevTools viser alle de undertekstfiler, siden har indlæst, og gemmer dem som .vtt eller .srt.

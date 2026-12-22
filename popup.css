@@ -1165,3 +1165,10 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 .own-list .chev { margin-top: 4px; }
 .own-tip { margin: 8px 0 0; }
 #ownSection .transcribe { margin-top: 14px; }
+
+/* Tall scripts: Urdu's sloping letters and stacked Burmese and Khmer signs would touch the line above. */
+html:lang(ur) body { line-height: 1.8; }
+html:lang(ur) :is(p, small, li, .hint) { line-height: 1.8; }
+html:is(:lang(my), :lang(km)) body { line-height: 1.6; }
+html:is(:lang(my), :lang(km)) h1 { line-height: 1.5; }
+html:lang(ur) h1 { line-height: 1.7; }

@@ -2,6 +2,13 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro 1.4.2: menu na YouTube + dalších osm jazyků (příprava 22. 12. 2026)
+
+Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázerbájdžánština, bosenština. Celkem **59 jazyků** včetně angličtiny. Store tyto jazyky pro stránky rozšíření nenabízí, takže nemají vlastní popis ani screenshoty.
+
+- Hotovo: ve všech 51 popisech a krátkých popisech je 59 a v seznamu jazyků osm nových názvů.
+- **Zbývá:** screenshoty 1 a 3 a bannery mají pořád číslo 51; text o tlačítku "Translate subtitles" do popisu a do údajů o soukromí; zip; changelog a počet jazyků na cleedek.com.
+
 ## Postup pro 1.4.1: osm nových jazyků (příprava 22. 12. 2026, necommitnuto)
 
 Telugština, tamilština, maráthština, svahilština, malajálamština, kannadština, gudžarátština, amharština (kód v commitu 909aa0a, větev `eight-languages`). Celkem **51 jazyků** včetně angličtiny.

@@ -4,7 +4,7 @@ Subtitle Overlay zeigt Untertitel über dem Videoplayer jeder Website an, auch i
 
 ★ DAS WICHTIGSTE
 ★ Jede Seite, jedes Video: Untertitel über dem Player, im Fenster oder im Vollbild, immer synchron
-★ Übersetzung in 51 Sprachen mit einem Klick, oder ganz automatisch, sobald du die Untertitel im Player der Seite einschaltest
+★ Übersetzung in 59 Sprachen mit einem Klick, oder ganz automatisch, sobald du die Untertitel im Player der Seite einschaltest
 ★ Gar keine Untertitel? Ein kostenloses Spracherkennungsmodell auf deinem Computer schreibt auf, was gesagt wird, und dann wird es in deine Sprache übersetzt (Beta)
 ★ Geteilte Untertitel: Hat jemand dieselben Untertitel schon mit KI verbessert, bekommst du sofort seine Version, und ob du deine teilst, entscheidest du
 ★ KI lässt die Übersetzung natürlich klingen, gratis auf deinem eigenen Rechner (Gemma) oder mit deinem eigenen Schlüssel für Gemini, Claude oder OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay zeigt Untertitel über dem Videoplayer jeder Website an, auch i
 
 ━━━━━━━━━━━━━━━━━━━━
 
-ÜBERSETZUNG IN 51 SPRACHEN
+ÜBERSETZUNG IN 59 SPRACHEN
 • Ein Klick übersetzt die geladenen Untertitel mit Google Translate, direkt in der Erweiterung
 • Optional: Klicke auf Verbessern, und KI (Gemma auf deinem Rechner, oder Gemini, Claude oder OpenAI) schreibt Googles schnelle Version neu, damit sie natürlich klingt (mehr dazu unten). Fahr mit der Maus über das Video, um zu sehen, wie weit sie schon ist
 • Wähl deine Sprache einmal aus; sie bleibt dein Favorit für jeden Übersetzen-Button
@@ -104,8 +104,8 @@ Alt + [ / ] synchronisieren · Alt + Shift + [ / ] um 1 s synchronisieren · Alt
 Unter Windows und Linux: Alt + Enter Vollbild mit Untertiteln · Alt + , / Alt + . Synchronisieren um 1 s
 Jedes Tastenkürzel lässt sich im Tab Steuerung ändern oder abschalten.
 
-OBERFLÄCHE IN 51 SPRACHEN
-Amharisch, Arabisch, Bengalisch, Bulgarisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Dänisch, Deutsch, Englisch, Estnisch, Filipino, Finnisch, Französisch, Griechisch, Gujarati, Hebräisch, Hindi, Indonesisch, Italienisch, Japanisch, Kannada, Katalanisch, Koreanisch, Kroatisch, Lettisch, Litauisch, Malaiisch, Malayalam, Marathi, Mongolisch, Niederländisch, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Suaheli, Tamil, Telugu, Thailändisch, Tschechisch, Türkisch, Ukrainisch, Ungarisch und Vietnamesisch. Sie folgt deinem Browser, oder du wählst unten im Popup eine aus.
+OBERFLÄCHE IN 59 SPRACHEN
+Amharisch, Arabisch, Aserbaidschanisch, Bengalisch, Birmanisch, Bosnisch, Bulgarisch, Chinesisch (vereinfacht), Chinesisch (traditionell), Dänisch, Deutsch, Englisch, Estnisch, Filipino, Finnisch, Französisch, Griechisch, Gujarati, Hebräisch, Hindi, Indonesisch, Italienisch, Japanisch, Kannada, Kasachisch, Katalanisch, Khmer, Koreanisch, Kroatisch, Lettisch, Litauisch, Malaiisch, Malayalam, Marathi, Mongolisch, Nepalesisch, Niederländisch, Norwegisch, Persisch, Polnisch, Portugiesisch, Rumänisch, Russisch, Schwedisch, Serbisch, Slowakisch, Slowenisch, Spanisch, Suaheli, Tamil, Telugu, Thailändisch, Tschechisch, Türkisch, Ukrainisch, Urdu, Usbekisch, Ungarisch und Vietnamesisch. Sie folgt deinem Browser, oder du wählst unten im Popup eine aus.
 
 FÜR TÜFTLER
 Ein Tab "Subtitles" in den DevTools listet jede Untertiteldatei auf, die die Seite geladen hat, und speichert sie als .vtt oder .srt.

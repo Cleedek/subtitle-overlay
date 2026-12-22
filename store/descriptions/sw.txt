@@ -4,7 +4,7 @@ Subtitle Overlay huweka manukuu juu ya kichezaji cha video cha tovuti yoyote, ha
 
 ★ MAMBO MUHIMU
 ★ Tovuti yoyote, video yoyote: manukuu juu ya kichezaji, kwenye dirisha au skrini nzima, sambamba kila wakati
-★ Tafsiri kwa lugha 51 kwa mbofyo mmoja, au kiotomatiki kabisa mara tu unapowasha manukuu kwenye kichezaji cha tovuti
+★ Tafsiri kwa lugha 59 kwa mbofyo mmoja, au kiotomatiki kabisa mara tu unapowasha manukuu kwenye kichezaji cha tovuti
 ★ Hakuna manukuu kabisa? Modeli ya matamshi isiyolipishwa kwenye kompyuta yako huandika yanayosemwa, kisha hutafsiriwa kwa lugha yako (beta)
 ★ Manukuu yaliyoshirikiwa: ikiwa mtu tayari ameboresha manukuu yale yale kwa AI, utapata toleo lake papo hapo, na kushiriki yako ni hiari yako
 ★ Fanya tafsiri isikike asilia kwa AI, kwa ufunguo wako mwenyewe wa Gemini (ina kiwango kisicholipishwa), Claude au OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay huweka manukuu juu ya kichezaji cha video cha tovuti yoyote, ha
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TAFSIRI KWA LUGHA 51
+TAFSIRI KWA LUGHA 59
 • Mbofyo mmoja hutafsiri manukuu yaliyopakiwa kwa Google Translate, moja kwa moja kwenye kiendelezi
 • Si lazima: bofya Boresha na AI (Gemini, Claude au OpenAI) itaandika upya toleo la haraka la Google ili lisikike asilia (maelezo zaidi hapa chini). Sogeza kipanya juu ya video ili uone imefika wapi
 • Chagua lugha yako mara moja; itabaki kuwa lugha unayoipendelea kwa kila kitufe cha Tafsiri
@@ -103,8 +103,8 @@ Alt + [ / ] usawazishaji · Alt + Shift + [ / ] usawazishaji kwa sekunde 1 · Al
 Kwenye Windows na Linux: Alt + Enter skrini nzima yenye manukuu · Alt + , / Alt + . usawazishaji kwa sekunde 1
 Kila mkato unaweza kubadilishwa au kuzimwa kwenye kichupo cha Vidhibiti.
 
-KIOLESURA KWA LUGHA 51
-Kiajemi, Kiamhari, Kiarabu, Kibengali, Kibulgaria, Kicheki, Kichina (cha Jadi), Kichina (Kilichorahisishwa), Kideni, Kiebrania, Kiestonia, Kifaransa, Kifilipino, Kifini, Kigiriki, Kigujarati, Kihindi, Kihispania, Kiholanzi, Kihungaria, Kiindonesia, Kiingereza, Kiitaliano, Kijapani, Kijerumani, Kikannada, Kikatalani, Kikorasia, Kikorea, Kilatvia, Kilithuania, Kimalayalam, Kimalei, Kimarathi, Kimongolia, Kinorwe, Kipolandi, Kireno, Kiromania, Kirusi, Kiserbia, Kislovakia, Kislovenia, Kiswahili, Kiswidi, Kitamil, Kitelugu, Kithai, Kituruki, Kiukraine na Kivietinamu. Hufuata kivinjari chako, au uchague moja chini ya dirisha la kiendelezi.
+KIOLESURA KWA LUGHA 59
+Kiajemi, Kiamhari, Kiarabu, Kiazerbaijani, Kibengali, Kibosnia, Kibulgaria, Kiburma, Kicheki, Kichina (cha Jadi), Kichina (Kilichorahisishwa), Kideni, Kiebrania, Kiestonia, Kifaransa, Kifilipino, Kifini, Kigiriki, Kigujarati, Kihindi, Kihispania, Kiholanzi, Kihungaria, Kiindonesia, Kiingereza, Kiitaliano, Kijapani, Kijerumani, Kikannada, Kikatalani, Kikazakh, Kikhmer, Kikorasia, Kikorea, Kilatvia, Kilithuania, Kimalayalam, Kimalei, Kimarathi, Kimongolia, Kinepali, Kinorwe, Kipolandi, Kireno, Kiromania, Kirusi, Kiserbia, Kislovakia, Kislovenia, Kiswahili, Kiswidi, Kitamil, Kitelugu, Kithai, Kituruki, Kiurdu, Kiuzbeki, Kiukraine na Kivietinamu. Hufuata kivinjari chako, au uchague moja chini ya dirisha la kiendelezi.
 
 KWA WAPENDA KUCHUNGUZA
 Kichupo cha "Manukuu" kwenye DevTools huorodhesha kila faili ya manukuu ambayo ukurasa ulipakia na kuihifadhi kama .vtt au .srt.

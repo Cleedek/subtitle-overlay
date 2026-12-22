@@ -2381,7 +2381,7 @@
   }
   // "2 days ago" in the interface language.
   function agoText(ts) {
-    const rtf = new Intl.RelativeTimeFormat(SubI18n.lang, { numeric: 'auto' });
+    const rtf = new Intl.RelativeTimeFormat(SubI18n.dates, { numeric: 'auto' });
     const sec = (ts - Date.now()) / 1000;
     for (const [unit, n] of [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) {
       if (Math.abs(sec) >= n) return rtf.format(Math.round(sec / n), unit);
@@ -4616,7 +4616,7 @@
     const fromQueue = finished && q && q.status === 'done' && queueApplied.has(q.id);
     const note = s.error ? t('Stopped') + ': ' + s.error
       : fromQueue ? t('Done') + ' · ' + t('{n} lines', { n: s.total })
-      : finished && s.kept ? t('Improved on this computer · {date}', { date: new Intl.DateTimeFormat(SubI18n.lang, { day: 'numeric', month: 'numeric' }).format(s.kept) })
+      : finished && s.kept ? t('Improved on this computer · {date}', { date: new Intl.DateTimeFormat(SubI18n.dates, { day: 'numeric', month: 'numeric' }).format(s.kept) })
       : s.running && s.reading ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: s.total })
       : t(s.running ? (s.paused ? 'Paused' : 'Improving') : aiFinished(s) ? 'Improved' : 'Stopped') + ' · ' + done + ' / ' + t('{n} lines', { n: s.total });
     const foot = el('div', 'ai-foot');

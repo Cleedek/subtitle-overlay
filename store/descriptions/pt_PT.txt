@@ -4,7 +4,7 @@ O Subtitle Overlay mostra legendas por cima do leitor de vídeo de qualquer site
 
 ★ O ESSENCIAL
 ★ Qualquer site, qualquer vídeo: legendas por cima do leitor, em janela ou em ecrã inteiro, sempre sincronizadas
-★ Tradução para 51 línguas com um clique, ou totalmente automática assim que ativas as legendas no leitor do site
+★ Tradução para 59 línguas com um clique, ou totalmente automática assim que ativas as legendas no leitor do site
 ★ Vídeo sem legenda nenhuma? Um modelo de fala gratuito no teu computador escreve o que é dito e depois isso é traduzido para a tua língua (beta)
 ★ Legendas partilhadas: se alguém já melhorou as mesmas legendas com IA, recebes a versão dessa pessoa logo, e partilhar as tuas é decisão tua
 ★ Torna a tradução natural com IA, grátis no teu próprio computador (Gemma) ou com a tua própria chave do Gemini, Claude ou OpenAI
@@ -16,7 +16,7 @@ O Subtitle Overlay mostra legendas por cima do leitor de vídeo de qualquer site
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRADUZ PARA 51 LÍNGUAS
+TRADUZ PARA 59 LÍNGUAS
 • Um clique traduz as legendas carregadas com o Google Tradutor, diretamente na extensão
 • Opcional: clica em Melhorar e a IA (Gemma no teu computador, ou Gemini, Claude ou OpenAI) reescreve a versão rápida do Google para soar natural (mais abaixo). Passa o rato por cima do vídeo para veres quanto já está feito
 • Escolhes a tua língua uma vez; fica como favorita em todos os botões Traduzir
@@ -104,8 +104,8 @@ Alt + [ / ] sincronizar · Alt + Shift + [ / ] sincronizar em 1 s · Alt + 0 rep
 No Windows e no Linux: Alt + Enter ecrã inteiro com legendas · Alt + , / Alt + . sincronizar de 1 em 1 s
 Todos os atalhos podem ser alterados ou desativados no separador Controles.
 
-INTERFACE EM 51 LÍNGUAS
-Alemão, amárico, árabe, bengali, búlgaro, canarim, catalão, checo, chinês simplificado, chinês tradicional, coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estónio, filipino, finlandês, francês, grego, guzerate, hebraico, hindi, húngaro, indonésio, inglês, italiano, japonês, letão, lituano, malaiala, malaio, marata, mongol, neerlandês, norueguês, persa, polaco, português, romeno, russo, sérvio, suaíli, sueco, tailandês, tâmil, telugu, turco, ucraniano e vietnamita. Segue a língua do navegador, ou escolhe uma na parte de baixo da janela da extensão.
+INTERFACE EM 59 LÍNGUAS
+Alemão, amárico, árabe, azerbaijano, bengali, birmanês, bósnio, búlgaro, canarim, catalão, cazaque, checo, chinês simplificado, chinês tradicional, coreano, croata, dinamarquês, eslovaco, esloveno, espanhol, estónio, filipino, finlandês, francês, grego, guzerate, hebraico, hindi, húngaro, indonésio, inglês, italiano, japonês, khmer, letão, lituano, malaiala, malaio, marata, mongol, neerlandês, nepalês, norueguês, persa, polaco, português, romeno, russo, sérvio, suaíli, sueco, tailandês, tâmil, telugu, turco, urdu, usbeque, ucraniano e vietnamita. Segue a língua do navegador, ou escolhe uma na parte de baixo da janela da extensão.
 
 PARA OS CURIOSOS
 Um separador "Subtitles" nas DevTools lista todos os ficheiros de legendas que a página carregou e guarda-os como .vtt ou .srt.

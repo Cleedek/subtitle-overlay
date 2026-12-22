@@ -136,11 +136,23 @@
   "Language": "Хэл",
   "Same as browser": "Хөтөчтэй адил",
   "This page can’t be used (browser pages, the Web Store and PDFs are off limits).": "Энэ хуудсыг ашиглах боломжгүй (хөтчийн хуудас, Web Store болон PDF хориотой).",
-  "{n} videos on this page": {"one":"Энэ хуудсанд {n} видео","other":"Энэ хуудсанд {n} видео"},
-  "{n} videos on this page, playing": {"one":"Энэ хуудсанд {n} видео, тоглож байна","other":"Энэ хуудсанд {n} видео, тоглож байна"},
+  "{n} videos on this page": {
+    "one": "Энэ хуудсанд {n} видео",
+    "other": "Энэ хуудсанд {n} видео"
+  },
+  "{n} videos on this page, playing": {
+    "one": "Энэ хуудсанд {n} видео, тоглож байна",
+    "other": "Энэ хуудсанд {n} видео, тоглож байна"
+  },
   "No video found yet. Start playing one, then reopen this.": "Видео олдсонгүй. Нэгийг тоглуулаад энийг дахин нээнэ үү.",
-  "{n} lines": {"one":"{n} мөр","other":"{n} мөр"},
-  "{n} pieces": {"one":"{n} хэсэг","other":"{n} хэсэг"},
+  "{n} lines": {
+    "one": "{n} мөр",
+    "other": "{n} мөр"
+  },
+  "{n} pieces": {
+    "one": "{n} хэсэг",
+    "other": "{n} хэсэг"
+  },
   "The site’s own subtitles are still showing. Turn them off in its player.": "Сайтын өөрийн хадмал харагдсаар байна. Тоглуулагч дээр нь унтраана уу.",
   "Site’s own subtitles hidden: {list}": "Сайтын өөрийн хадмал нуугдсан: {list}",
   "No video found on this page.": "Энэ хуудсанд видео олдсонгүй.",
@@ -189,10 +201,16 @@
   "Show": "Харуулах",
   "Subtitles from last time:": "Өмнөх удаагийн хадмал:",
   "No subtitle lines found in this file.": "Энэ файлд хадмалын мөр олдсонгүй.",
-  "Loaded {n} lines": {"one":"{n} мөр ачааллаа","other":"{n} мөр ачааллаа"},
+  "Loaded {n} lines": {
+    "one": "{n} мөр ачааллаа",
+    "other": "{n} мөр ачааллаа"
+  },
   "Sync: {offset}": "Синхрон: {offset}",
   "Nothing loaded.": "Юу ч ачаалаагүй.",
-  "Translating {n} lines to {lang}…": {"one":"{n} мөрийг {lang} руу орчуулж байна…","other":"{n} мөрийг {lang} руу орчуулж байна…"},
+  "Translating {n} lines to {lang}…": {
+    "one": "{n} мөрийг {lang} руу орчуулж байна…",
+    "other": "{n} мөрийг {lang} руу орчуулж байна…"
+  },
   "Translation didn’t work": "Орчуулга бүтсэнгүй",
   "Other subtitles were loaded meanwhile.": "Энэ хооронд өөр хадмал ачаалагдсан.",
   "Translated to {lang}": "Орчуулсан: {lang}",
@@ -218,11 +236,20 @@
   "Automatic translation didn’t work: {error}": "Автомат орчуулга ажилласангүй: {error}",
   "Subtitles found on this page": "Энэ хуудаснаас олдсон хадмал",
   "Subtitles found": "Олдсон хадмал",
-  "Saved to Downloads ({n} lines)": {"one":"Downloads хавтаст хадгаллаа ({n} мөр)","other":"Downloads хавтаст хадгаллаа ({n} мөр)"},
+  "Saved to Downloads ({n} lines)": {
+    "one": "Downloads хавтаст хадгаллаа ({n} мөр)",
+    "other": "Downloads хавтаст хадгаллаа ({n} мөр)"
+  },
   "Show over video": "Видеон дээр харуулах",
-  "Showing {n} lines.": {"one":"{n} мөр харуулж байна.","other":"{n} мөр харуулж байна."},
+  "Showing {n} lines.": {
+    "one": "{n} мөр харуулж байна.",
+    "other": "{n} мөр харуулж байна."
+  },
   "Shows these subtitles over the video, translated by Google Translate. Change the language in the extension popup.": "Эдгээр хадмалыг Google Translate-ээр орчуулж видеон дээр харуулна. Хэлийг өргөтгөлийн цонхонд солино уу.",
-  "Showing {n} lines in {lang}.": {"one":"{n} мөр харуулж байна ({lang}).","other":"{n} мөр харуулж байна ({lang})."},
+  "Showing {n} lines in {lang}.": {
+    "one": "{n} мөр харуулж байна ({lang}).",
+    "other": "{n} мөр харуулж байна ({lang})."
+  },
   "Opens translate-subtitles.com. Upload the downloaded file there.": "translate-subtitles.com сайтыг нээнэ. Татсан файлаа тэнд байршуулна уу.",
   "Didn’t work: {error}": "Болсонгүй: {error}",
   "Subtitle Overlay is turned off on this site.": "Subtitle Overlay энэ сайтад унтраалттай.",
@@ -411,10 +438,22 @@
   "Paid by use, billed to your OpenAI account. A ChatGPT subscription doesn’t include it.": "Хэрэглээгээрээ төлнө, OpenAI бүртгэлд тань тооцно. ChatGPT захиалгад багтдаггүй.",
   "Rewrites Google’s lines with the whole scene in mind. Needs your OpenAI API key.": "Үзэгдлийг бүхэлд нь харгалзан Google-ийн мөрүүдийг дахин бичнэ. Таны OpenAI API түлхүүр хэрэгтэй.",
   "Google translates at once. Click Improve and OpenAI rewrites it with the whole scene in mind. Needs an API key.": "Google шууд орчуулна. «Сайжруулах» дээр дарвал OpenAI үзэгдлийг бүхэлд нь харгалзан дахин бичнэ. API түлхүүр хэрэгтэй.",
-  "{n} videos translated": {"one":"{n} видео орчуулсан","other":"{n} видео орчуулсан"},
-  "That’s {count} translated lines. Nice!": {"one":"Энэ нь {count} орчуулсан мөр. Гайхалтай!","other":"Энэ нь {count} орчуулсан мөр. Гайхалтай!"},
-  "{n} videos transcribed from the audio": {"one":"{n} видеоны дуунаас хадмал гаргасан","other":"{n} видеоны дуунаас хадмал гаргасан"},
-  "That’s {time} of audio and {count} lines. Nice!": {"one":"Энэ нь {time} дуу, {count} мөр. Гайхалтай!","other":"Энэ нь {time} дуу, {count} мөр. Гайхалтай!"},
+  "{n} videos translated": {
+    "one": "{n} видео орчуулсан",
+    "other": "{n} видео орчуулсан"
+  },
+  "That’s {count} translated lines. Nice!": {
+    "one": "Энэ нь {count} орчуулсан мөр. Гайхалтай!",
+    "other": "Энэ нь {count} орчуулсан мөр. Гайхалтай!"
+  },
+  "{n} videos transcribed from the audio": {
+    "one": "{n} видеоны дуунаас хадмал гаргасан",
+    "other": "{n} видеоны дуунаас хадмал гаргасан"
+  },
+  "That’s {time} of audio and {count} lines. Nice!": {
+    "one": "Энэ нь {time} дуу, {count} мөр. Гайхалтай!",
+    "other": "Энэ нь {time} дуу, {count} мөр. Гайхалтай!"
+  },
   "I make Subtitle Overlay on my own, for free. It writes the subtitles down right on your computer, and if that saved you time, any support helps.": "Би Subtitle Overlay-г ганцаараа, үнэгүй хийдэг. Хадмалыг шууд таны компьютер дээр бичдэг бөгөөд таны цагийг хэмнэсэн бол ямар ч дэмжлэг тус болно.",
   "It runs on your computer and costs you nothing. If it saved you time, a tip would make my day.": "Энэ нь таны компьютер дээр ажилладаг, танд ямар ч зардалгүй. Таны цагийг хэмнэсэн бол өчүүхэн хандив намайг их баярлуулна.",
   "I make Subtitle Overlay on my own, for free. If it helps you, a tip would make my day.": "Би Subtitle Overlay-г ганцаараа, үнэгүй хийдэг. Танд тус болж байвал өчүүхэн хандив намайг их баярлуулна.",
@@ -689,12 +728,18 @@
   "No-subtitles card hidden on": "Хадмалгүй видеоны картыг нуусан сайтууд",
   "Paused. Press Play when you like: transcribing goes on from here, and the subtitles made so far are kept. Just keep this tab open.": "Түр зогссон. Хүссэн үедээ Тоглуулах дарна уу: бичвэрлэлт эндээс үргэлжилж, одоог хүртэл хийсэн хадмал хадгалагдана. Зөвхөн энэ табыг нээлттэй үлдээгээрэй.",
   "The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.": "Сайт өөр видео руу шилжсэн тул зогсоосон. Одоог хүртэл бүтсэн хадмал орчуулгын дараалалд орно.",
-  "Transcribing in the background: {time} · {n} lines": {"one":"Ар талд бичиж байна: {time} · {n} мөр","other":"Ар талд бичиж байна: {time} · {n} мөр"},
+  "Transcribing in the background: {time} · {n} lines": {
+    "one": "Ар талд бичиж байна: {time} · {n} мөр",
+    "other": "Ар талд бичиж байна: {time} · {n} мөр"
+  },
   "Translating the lines so far: {lang}": "Одоог хүртэлх мөрүүдийг орчуулж байна: {lang}",
   "From audio": "Дуунаас",
   "Making subtitles from the audio.\nYou won’t hear this tab. Use other tabs freely, just keep this one open.": "Дуунаас хадмал гаргаж байна.\nЭнэ табын дуу танд сонсогдохгүй. Бусад табыг чөлөөтэй ашиглаарай, зөвхөн энэ табыг нээлттэй байлгана уу.",
   "Live subtitles: listening…": "Шууд хадмал: сонсож байна…",
-  "Done listening: {n} lines went to the translation queue.": {"one":"Сонсож дууслаа: {n} мөр орчуулгын дараалалд орлоо.","other":"Сонсож дууслаа: {n} мөр орчуулгын дараалалд орлоо."},
+  "Done listening: {n} lines went to the translation queue.": {
+    "one": "Сонсож дууслаа: {n} мөр орчуулгын дараалалд орлоо.",
+    "other": "Сонсож дууслаа: {n} мөр орчуулгын дараалалд орлоо."
+  },
   "Live subtitles hear: {lang}": "Шууд хадмалын сонсох хэл: {lang}",
   "Speech model ready. Lines come a few seconds after they are said.": "Ярианы модель бэлэн. Мөрүүд хэлснээс хэдэн секундийн дараа гарна.",
   "Downloading the speech model (once): {pct}% of {mb} MB": "Ярианы моделийг татаж байна (нэг удаа): {mb} MB-ийн {pct}%",
@@ -737,9 +782,15 @@
   "speech {n} %": "яриа {n} %",
   "music · speech {n} %": "хөгжим · яриа {n} %",
   "How much of this line’s time the speech detector heard someone talking.": "Энэ мөрийн хугацааны хэдэн хувьд ярианы илрүүлэгч хүний яриа сонссоныг харуулна.",
-  "AI removed {n} lines as not said": {"one":"AI {n} мөрийг хэлээгүй гэж үзэн хассан","other":"AI {n} мөрийг хэлээгүй гэж үзэн хассан"},
+  "AI removed {n} lines as not said": {
+    "one": "AI {n} мөрийг хэлээгүй гэж үзэн хассан",
+    "other": "AI {n} мөрийг хэлээгүй гэж үзэн хассан"
+  },
   "All removed lines are back": "Хассан бүх мөр буцаж ирлээ",
-  "{n} put back": {"one":"{n} буцааж оруулсан","other":"{n} буцааж оруулсан"},
+  "{n} put back": {
+    "one": "{n} буцааж оруулсан",
+    "other": "{n} буцааж оруулсан"
+  },
   "Put back all with speech ({n})": "Яриатай бүгдийг буцааж оруулах ({n})",
   "Undo": "Буцаах",
   "Takes this line out again.": "Энэ мөрийг дахин хасна.",
@@ -959,5 +1010,64 @@
   "This video already has subtitles in {lang}.": "Энэ видео аль хэдийн хадмалтай байна ({lang}).",
   "An ad comes before this video. Open it to translate the subtitles.": "Энэ видеоны өмнө зар гарна. Хадмалыг орчуулахын тулд видеог нээнэ үү.",
   "Open the video": "Видеог нээх",
-  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-ийн ⋮ цэсэнд шинэ: **Хадмал орчуулах**. Видеог нээхэд орчуулга бэлэн байна"
+  "New in YouTube’s ⋮ menu: **Translate subtitles**. The translation is ready when you open the video": "YouTube-ийн ⋮ цэсэнд шинэ: **Хадмал орчуулах**. Видеог нээхэд орчуулга бэлэн байна",
+  "lang:vi": "вьетнам",
+  "lang:cs": "чех",
+  "lang:en": "англи",
+  "lang:sk": "словак",
+  "lang:de": "герман",
+  "lang:fr": "франц",
+  "lang:es": "испани",
+  "lang:it": "итали",
+  "lang:pt": "португал",
+  "lang:pl": "польш",
+  "lang:hu": "мажар",
+  "lang:uk": "украин",
+  "lang:ru": "орос",
+  "lang:bg": "болгар",
+  "lang:sr": "серб",
+  "lang:mn": "монгол",
+  "lang:sl": "словени",
+  "lang:lt": "литва",
+  "lang:lv": "латви",
+  "lang:et": "эстони",
+  "lang:ca": "каталан",
+  "lang:nl": "нидерланд",
+  "lang:sv": "швед",
+  "lang:da": "дани",
+  "lang:no": "норвег",
+  "lang:fi": "фин",
+  "lang:el": "грек",
+  "lang:tr": "турк",
+  "lang:ro": "румын",
+  "lang:hr": "хорват",
+  "lang:zh-CN": "хялбаршуулсан хятад",
+  "lang:zh-TW": "уламжлалт хятад",
+  "lang:ja": "япон",
+  "lang:ko": "солонгос",
+  "lang:th": "тай",
+  "lang:id": "индонези",
+  "lang:ms": "малай",
+  "lang:tl": "филипино",
+  "lang:hi": "хинди",
+  "lang:bn": "бенгал",
+  "lang:ar": "араб",
+  "lang:fa": "перс",
+  "lang:he": "еврей",
+  "lang:mr": "марати",
+  "lang:gu": "гужарати",
+  "lang:ta": "тамил",
+  "lang:te": "тэлүгү",
+  "lang:kn": "каннада",
+  "lang:ml": "малаялам",
+  "lang:sw": "свахили",
+  "lang:am": "амхар",
+  "lang:ur": "урду",
+  "lang:ne": "балба",
+  "lang:my": "бирм",
+  "lang:km": "кхмер",
+  "lang:uz": "узбек",
+  "lang:kk": "казах",
+  "lang:az": "азербайжан",
+  "lang:bs": "босни"
 }

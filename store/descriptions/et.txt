@@ -4,7 +4,7 @@ Subtitle Overlay joonistab subtiitrid mis tahes veebisaidi videopleieri peale, k
 
 ★ PEAMINE
 ★ Mis tahes sait, mis tahes video: subtiitrid pleieri peal, aknas või täisekraanil, alati sünkroonis
-★ Tõlge 51 keelde ühe klõpsuga või täiesti automaatselt kohe, kui lülitad saidi pleieris subtiitrid sisse
+★ Tõlge 59 keelde ühe klõpsuga või täiesti automaatselt kohe, kui lülitad saidi pleieris subtiitrid sisse
 ★ Subtiitreid pole üldse? Tasuta kõnemudel sinu arvutis paneb öeldu kirja ja see tõlgitakse sinu keelde (beeta)
 ★ Jagatud subtiitrid: kui keegi on samad subtiitrid juba TI-ga täiustanud, saad kohe tema versiooni, ja enda omade jagamine on sinu valik
 ★ Las tõlge kõlab TI abil loomulikult, tasuta sinu arvutis (Gemma) või sinu Gemini, Claude'i või OpenAI võtmega
@@ -16,7 +16,7 @@ Subtitle Overlay joonistab subtiitrid mis tahes veebisaidi videopleieri peale, k
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TÕLGE 51 KEELDE
+TÕLGE 59 KEELDE
 • Üks klõps tõlgib laaditud subtiitrid Google'i tõlkega otse laienduses
 • Soovi korral: klõpsa Täiusta ja TI (Gemma sinu arvutis või Gemini, Claude või OpenAI) kirjutab Google'i kiire versiooni ümber, et see kõlaks loomulikult (lähemalt allpool). Vii hiir video kohale, et näha, kui kaugele see jõudnud on
 • Vali keel üks kord; see jääb lemmikuks kõigile nuppudele Tõlgi
@@ -104,8 +104,8 @@ Alt + [ / ] sünkroonimine · Alt + Shift + [ / ] sünkroonimine 1 s võrra · A
 Windowsis ja Linuxis: Alt + Enter täisekraan subtiitritega · Alt + , / Alt + . sünkroonimine 1 s võrra
 Iga kiirklahvi saab vahekaardil Juhtimine muuta või välja lülitada.
 
-LIIDES 51 KEELES
-Amhara, araabia, bengali, bulgaaria, eesti, filipiini, gudžarati, heebrea, kannada, lihtsustatud hiina, malajalami, marathi, suahiili, tamili, telugu, traditsiooniline hiina, hindi, hispaania, hollandi, horvaadi, indoneesia, inglise, itaalia, jaapani, katalaani, korea, kreeka, leedu, läti, malai, mongoli, norra, poola, portugali, prantsuse, pärsia, rootsi, rumeenia, saksa, serbia, slovaki, sloveeni, soome, taani, tai, tšehhi, türgi, ukraina, ungari, vene ja vietnami. See järgib sinu brauserit, või vali keel laienduse akna allosas.
+LIIDES 59 KEELES
+Amhara, araabia, aserbaidžaani, bengali, birma, bosnia, bulgaaria, eesti, filipiini, gudžarati, heebrea, kannada, kasahhi, khmeeri, lihtsustatud hiina, malajalami, marathi, nepali, suahiili, tamili, telugu, traditsiooniline hiina, hindi, hispaania, hollandi, horvaadi, indoneesia, inglise, itaalia, jaapani, katalaani, korea, kreeka, leedu, läti, malai, mongoli, norra, poola, portugali, prantsuse, pärsia, rootsi, rumeenia, saksa, serbia, slovaki, sloveeni, soome, taani, tai, tšehhi, türgi, ukraina, ungari, urdu, usbeki, vene ja vietnami. See järgib sinu brauserit, või vali keel laienduse akna allosas.
 
 NÄPUTAJATELE
 Vahekaart "Subtitles" DevToolsis loetleb kõik lehe laaditud subtiitrifailid ja salvestab need .vtt- või .srt-failina.

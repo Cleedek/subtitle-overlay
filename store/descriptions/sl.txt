@@ -4,7 +4,7 @@ Subtitle Overlay izriše podnapise čez predvajalnik videa na katerem koli splet
 
 ★ NAJPOMEMBNEJŠE
 ★ Katero koli spletno mesto, kateri koli video: podnapisi čez predvajalnik, v oknu ali na celem zaslonu, vedno usklajeni
-★ Prevod v 51 jezikov z enim klikom ali povsem samodejno, takoj ko vklopiš podnapise v predvajalniku spletnega mesta
+★ Prevod v 59 jezikov z enim klikom ali povsem samodejno, takoj ko vklopiš podnapise v predvajalniku spletnega mesta
 ★ Sploh ni podnapisov? Brezplačen govorni model na tvojem računalniku zapiše, kar je izrečeno, nato se prevede v tvoj jezik (beta)
 ★ Deljeni podnapisi: če je nekdo iste podnapise že izboljšal z UI, takoj dobiš njegovo različico, deljenje svojih pa je tvoja izbira
 ★ Z UI naj prevod zveni naravno, brezplačno na tvojem računalniku (Gemma) ali s tvojim ključem za Gemini, Claude ali OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay izriše podnapise čez predvajalnik videa na katerem koli splet
 
 ━━━━━━━━━━━━━━━━━━━━
 
-PREVOD V 51 JEZIKOV
+PREVOD V 59 JEZIKOV
 • En klik prevede naložene podnapise z Google Prevajalnikom, kar v razširitvi
 • Po želji: klikni Izboljšaj in UI (Gemma na tvojem računalniku ali Gemini, Claude ali OpenAI) prepiše Googlovo hitro različico, da zveni naravno (več spodaj). Z miško pojdi čez video in videl boš, koliko je že narejenega
 • Jezik izbereš enkrat; ostane tvoj priljubljeni za vse gumbe Prevedi
@@ -104,8 +104,8 @@ Alt + [ / ] sinhronizacija · Alt + Shift + [ / ] sinhronizacija za 1 s · Alt +
 V sistemih Windows in Linux: Alt + Enter celoten zaslon s podnapisi · Alt + , / Alt + . sinhronizacija za 1 s
 Vsako bližnjico lahko spremeniš ali izklopiš na zavihku Upravljanje.
 
-VMESNIK V 51 JEZIKIH
-Amharščina, angleščina, arabščina, bengalščina, bolgarščina, češčina, danščina, estonščina, filipinščina, finščina, francoščina, grščina, gudžaratščina, hebrejščina, hindijščina, hrvaščina, indonezijščina, italijanščina, japonščina, kanareščina, katalonščina, malajalamščina, maratščina, poenostavljena kitajščina, svahili, tamilščina, telugijščina, tradicionalna kitajščina, korejščina, latvijščina, litovščina, madžarščina, malajščina, mongolščina, nemščina, nizozemščina, norveščina, perzijščina, poljščina, portugalščina, romunščina, ruščina, slovaščina, slovenščina, srbščina, španščina, švedščina, tajščina, turščina, ukrajinščina in vietnamščina. Sledi tvojemu brskalniku, ali pa ga izberi na dnu okna razširitve.
+VMESNIK V 59 JEZIKIH
+Amharščina, angleščina, arabščina, azerbajdžanščina, bengalščina, bolgarščina, bosanščina, burmanščina, češčina, danščina, estonščina, filipinščina, finščina, francoščina, grščina, gudžaratščina, hebrejščina, hindijščina, hrvaščina, indonezijščina, italijanščina, japonščina, kanareščina, katalonščina, kazaščina, kmerščina, malajalamščina, maratščina, nepalščina, poenostavljena kitajščina, svahili, tamilščina, telugijščina, tradicionalna kitajščina, korejščina, latvijščina, litovščina, madžarščina, malajščina, mongolščina, nemščina, nizozemščina, norveščina, perzijščina, poljščina, portugalščina, romunščina, ruščina, slovaščina, slovenščina, srbščina, španščina, švedščina, tajščina, turščina, urdujščina, uzbeščina, ukrajinščina in vietnamščina. Sledi tvojemu brskalniku, ali pa ga izberi na dnu okna razširitve.
 
 ZA RADOVEDNE
 Zavihek "Subtitles" v orodjih DevTools navede vse datoteke s podnapisi, ki jih je stran naložila, in jih shrani kot .vtt ali .srt.

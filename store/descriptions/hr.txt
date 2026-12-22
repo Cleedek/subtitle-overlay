@@ -4,7 +4,7 @@ Subtitle Overlay prikazuje titlove preko video playera na bilo kojoj web-stranic
 
 ★ NAJVAŽNIJE
 ★ Bilo koja stranica, bilo koji video: titlovi preko playera, u prozoru ili na cijelom zaslonu, uvijek usklađeni
-★ Prijevod na 51 jezik jednim klikom ili potpuno automatski, čim uključiš titlove u playeru stranice
+★ Prijevod na 59 jezika jednim klikom ili potpuno automatski, čim uključiš titlove u playeru stranice
 ★ Video bez ikakvih titlova? Besplatni model govora na tvom računalu zapisuje što je rečeno, a zatim se to prevodi na tvoj jezik (beta)
 ★ Dijeljeni titlovi: ako je netko već poboljšao iste titlove pomoću AI-ja, odmah dobivaš njegovu verziju, a hoćeš li dijeliti svoje, odlučuješ ti
 ★ Uz AI prijevod zvuči prirodno, besplatno na tvom računalu (Gemma) ili s tvojim vlastitim ključem za Gemini, Claude ili OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay prikazuje titlove preko video playera na bilo kojoj web-stranic
 
 ━━━━━━━━━━━━━━━━━━━━
 
-PRIJEVOD NA 51 JEZIK
+PRIJEVOD NA 59 JEZIKA
 • Jednim klikom prevodiš učitane titlove pomoću Google Prevoditelja, izravno u proširenju
 • Po želji: klikni Poboljšaj i AI (Gemma na tvom računalu ili Gemini, Claude ili OpenAI) prepisat će Googleovu brzu verziju da zvuči prirodno (više u nastavku). Pomakni miš preko videa i vidjet ćeš dokle je stigao
 • Jezik odabereš jednom i ostaje tvoj favorit za svaki gumb Prevedi
@@ -104,8 +104,8 @@ Alt + [ / ] usklađivanje · Alt + Shift + [ / ] usklađivanje za 1 s · Alt + 0
 Na Windowsu i Linuxu: Alt + Enter cijeli zaslon s titlovima · Alt + , / Alt + . pomak za 1 s
 Svaki prečac možeš promijeniti ili isključiti na kartici Upravljanje.
 
-SUČELJE NA 51 JEZIKU
-Amharski, arapski, bengalski, bugarski, češki, danski, engleski, estonski, filipinski, finski, francuski, grčki, gudžaratski, hebrejski, hindski, hrvatski, indonezijski, japanski, karnatački, katalonski, malajalamski, marathski, pojednostavljeni kineski, svahili, tamilski, teluški, tradicionalni kineski, korejski, latvijski, litavski, mađarski, malajski, mongolski, nizozemski, norveški, njemački, perzijski, poljski, portugalski, rumunjski, ruski, slovački, slovenski, srpski, španjolski, švedski, tajlandski, talijanski, turski, ukrajinski i vijetnamski. Prati jezik tvog preglednika, a možeš ga odabrati i na dnu prozora proširenja.
+SUČELJE NA 59 JEZIKA
+Amharski, arapski, azerbajdžanski, bengalski, bosanski, bugarski, burmanski, češki, danski, engleski, estonski, filipinski, finski, francuski, grčki, gudžaratski, hebrejski, hindski, hrvatski, indonezijski, japanski, karnatački, katalonski, kazaški, kmerski, malajalamski, marathski, nepalski, pojednostavljeni kineski, svahili, tamilski, teluški, tradicionalni kineski, korejski, latvijski, litavski, mađarski, malajski, mongolski, nizozemski, norveški, njemački, perzijski, poljski, portugalski, rumunjski, ruski, slovački, slovenski, srpski, španjolski, švedski, tajlandski, talijanski, turski, urdski, uzbečki, ukrajinski i vijetnamski. Prati jezik tvog preglednika, a možeš ga odabrati i na dnu prozora proširenja.
 
 ZA ZNATIŽELJNE
 Kartica "Subtitles" u DevToolsu prikazuje svaku datoteku titlova koju je stranica učitala i sprema je kao .vtt ili .srt.

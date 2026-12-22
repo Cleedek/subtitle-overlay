@@ -4,7 +4,7 @@ Subtitle Overlay, altyazıları her sitenin video oynatıcısının üzerinde, t
 
 ★ ÖNE ÇIKANLAR
 ★ Her site, her video: oynatıcının üzerinde altyazı, pencerede veya tam ekranda, her zaman senkronize
-★ Tek tıkla 51 dile çeviri ya da sitenin oynatıcısında altyazıyı açtığın anda tamamen otomatik
+★ Tek tıkla 59 dile çeviri ya da sitenin oynatıcısında altyazıyı açtığın anda tamamen otomatik
 ★ Hiç altyazı yok mu? Bilgisayarındaki ücretsiz bir konuşma modeli söyleneni yazar, sonra bu senin diline çevrilir (beta)
 ★ Paylaşılan altyazılar: aynı altyazıları biri yapay zekâ ile zaten iyileştirdiyse onun sürümünü hemen alırsın, kendi altyazılarını paylaşıp paylaşmamak da sana kalmış
 ★ Yapay zekâ ile çeviri doğal dursun, kendi bilgisayarında ücretsiz (Gemma) ya da kendi Gemini, Claude veya OpenAI anahtarınla
@@ -16,7 +16,7 @@ Subtitle Overlay, altyazıları her sitenin video oynatıcısının üzerinde, t
 
 ━━━━━━━━━━━━━━━━━━━━
 
-51 DİLE ÇEVİRİ
+59 DİLE ÇEVİRİ
 • Tek tıkla yüklenen altyazıları Google Translate ile, doğrudan uzantının içinde çevir
 • İsteğe bağlı: İyileştir'e tıkla, yapay zekâ (bilgisayarındaki Gemma ya da Gemini, Claude veya OpenAI) Google'ın hızlı çevirisini doğal duyulacak şekilde yeniden yazsın (ayrıntılar aşağıda). Ne kadar ilerlediğini görmek için fareyi videonun üzerine getir
 • Dilini bir kez seç; her Çevir düğmesi için favorin olarak kalır
@@ -104,8 +104,8 @@ Alt + [ / ] senkron · Alt + Shift + [ / ] 1 sn senkron · Alt + 0 senkronu sıf
 Windows ve Linux’ta: Alt + Enter altyazılı tam ekran · Alt + , / Alt + . 1 sn senkron
 Her kısayol Kontroller sekmesinde değiştirilebilir veya kapatılabilir.
 
-51 DİLDE ARAYÜZ
-Almanca, Amharca, Arapça, Bengalce, Bulgarca, Çekçe, Basitleştirilmiş Çince, Geleneksel Çince, Danca, Endonezce, Estonca, Farsça, Felemenkçe, Filipince, Fince, Fransızca, Güceratça, Hırvatça, Hintçe, İbranice, İngilizce, İspanyolca, İsveççe, İtalyanca, Japonca, Kannada dili, Katalanca, Korece, Lehçe, Letonca, Litvanca, Macarca, Malayalam dili, Malayca, Marathi dili, Moğolca, Norveççe, Portekizce, Rumence, Rusça, Sırpça, Slovakça, Slovence, Svahili dili, Tamilce, Tayca, Telugu dili, Türkçe, Ukraynaca, Vietnamca ve Yunanca. Tarayıcının dilini izler ya da uzantı penceresinin altından bir dil seçebilirsin.
+59 DİLDE ARAYÜZ
+Almanca, Amharca, Arapça, Azerbaycanca, Bengalce, Birmanca, Boşnakça, Bulgarca, Çekçe, Basitleştirilmiş Çince, Geleneksel Çince, Danca, Endonezce, Estonca, Farsça, Felemenkçe, Filipince, Fince, Fransızca, Güceratça, Hırvatça, Hintçe, İbranice, İngilizce, İspanyolca, İsveççe, İtalyanca, Japonca, Kannada dili, Katalanca, Kazakça, Khmerce, Korece, Lehçe, Letonca, Litvanca, Macarca, Malayalam dili, Malayca, Marathi dili, Moğolca, Nepalce, Norveççe, Özbekçe, Portekizce, Rumence, Rusça, Sırpça, Slovakça, Slovence, Svahili dili, Tamilce, Tayca, Telugu dili, Türkçe, Ukraynaca, Urduca, Vietnamca ve Yunanca. Tarayıcının dilini izler ya da uzantı penceresinin altından bir dil seçebilirsin.
 
 MERAKLISINA
 DevTools'taki "Subtitles" sekmesi, sayfanın yüklediği her altyazı dosyasını listeler ve .vtt veya .srt olarak kaydeder.

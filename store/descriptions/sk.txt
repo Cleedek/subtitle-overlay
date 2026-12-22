@@ -4,7 +4,7 @@ Subtitle Overlay zobrazí titulky cez prehrávač na akomkoľvek webe, aj na cel
 
 ★ TO HLAVNÉ
 ★ Akýkoľvek web, akékoľvek video: titulky cez prehrávač, v okne aj na celej obrazovke, vždy synchrónne
-★ Preklad do 51 jazykov jedným klikom, alebo úplne automaticky, hneď ako zapneš titulky v prehrávači webu
+★ Preklad do 59 jazykov jedným klikom, alebo úplne automaticky, hneď ako zapneš titulky v prehrávači webu
 ★ Video úplne bez titulkov? Bezplatný model reči v tvojom počítači zapíše, čo zaznelo, a potom sa to preloží do tvojho jazyka (beta)
 ★ Zdieľané titulky: keď rovnaké titulky už niekto vylepšil pomocou AI, dostaneš jeho verziu hneď, a či budeš zdieľať tie svoje, rozhodneš sám
 ★ S AI znie preklad prirodzene, zadarmo priamo v tvojom počítači (Gemma) alebo s vlastným kľúčom Gemini, Claude či OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay zobrazí titulky cez prehrávač na akomkoľvek webe, aj na cel
 
 ━━━━━━━━━━━━━━━━━━━━
 
-PREKLAD DO 51 JAZYKOV
+PREKLAD DO 59 JAZYKOV
 • Jedným klikom preložíš načítané titulky cez Google Translate, priamo v rozšírení
 • Voliteľne: klikni na Vylepšiť a AI (Gemma v tvojom počítači, alebo Gemini, Claude či OpenAI) prepíše rýchly preklad od Googlu, aby znel prirodzene (viac nižšie). Keď pohneš myšou nad videom, uvidíš, koľko už je hotové
 • Jazyk si vyberieš raz a zostane tvojím obľúbeným pre všetky tlačidlá Preložiť
@@ -104,8 +104,8 @@ Alt + [ / ] načasovanie · Alt + Shift + [ / ] načasovanie po 1 s · Alt + 0 v
 Na Windows a Linuxe: Alt + Enter celá obrazovka s titulkami · Alt + , / Alt + . načasovanie po 1 s
 Každú skratku si na karte Ovládanie zmeníš alebo vypneš.
 
-ROZHRANIE V 51 JAZYKOCH
-Amharčina, angličtina, arabčina, bengálčina, bulharčina, čeština, čínština (zjednodušená), čínština (tradičná), dánčina, estónčina, filipínčina, fínčina, francúzština, gréčtina, gudžarátčina, hebrejčina, hindčina, holandčina, chorvátčina, indonézština, japončina, kannadčina, katalánčina, kórejčina, litovčina, lotyština, maďarčina, malajálamčina, malajčina, maráthčina, mongolčina, nemčina, nórčina, perzština, poľština, portugalčina, rumunčina, ruština, slovenčina, slovinčina, srbčina, swahilčina, španielčina, švédčina, taliančina, tamilčina, telugčina, thajčina, turečtina, ukrajinčina a vietnamčina. Riadi sa prehliadačom, alebo si jazyk vyberieš dole v okne rozšírenia.
+ROZHRANIE V 59 JAZYKOCH
+Amharčina, angličtina, arabčina, azerbajdžančina, barmčina, bengálčina, bosniačtina, bulharčina, čeština, čínština (zjednodušená), čínština (tradičná), dánčina, estónčina, filipínčina, fínčina, francúzština, gréčtina, gudžarátčina, hebrejčina, hindčina, holandčina, chorvátčina, indonézština, japončina, kannadčina, katalánčina, kazaština, khmérčina, kórejčina, litovčina, lotyština, maďarčina, malajálamčina, malajčina, maráthčina, mongolčina, nemčina, nepálčina, nórčina, perzština, poľština, portugalčina, rumunčina, ruština, slovenčina, slovinčina, srbčina, swahilčina, španielčina, švédčina, taliančina, tamilčina, telugčina, thajčina, turečtina, urdčina, uzbečtina, ukrajinčina a vietnamčina. Riadi sa prehliadačom, alebo si jazyk vyberieš dole v okne rozšírenia.
 
 PRE ZVEDAVCOV
 Karta "Subtitles" v DevTools ukáže všetky súbory titulkov, ktoré stránka načítala, a uloží ich ako .vtt alebo .srt.

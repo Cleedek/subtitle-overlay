@@ -4,7 +4,7 @@ Subtitle Overlay dibuixa subtítols sobre el reproductor de vídeo de qualsevol 
 
 ★ EL MÉS IMPORTANT
 ★ Qualsevol lloc, qualsevol vídeo: subtítols sobre el reproductor, en finestra o a pantalla completa, sempre sincronitzats
-★ Traducció a 51 idiomes amb un clic, o del tot automàtica tan bon punt actives els subtítols al reproductor del lloc
+★ Traducció a 59 idiomes amb un clic, o del tot automàtica tan bon punt actives els subtítols al reproductor del lloc
 ★ No hi ha cap subtítol? Un model de veu gratuït al teu ordinador escriu el que es diu i després es tradueix al teu idioma (beta)
 ★ Subtítols compartits: si algú ja ha millorat els mateixos subtítols amb IA, reps la seva versió de seguida, i compartir els teus és decisió teva
 ★ Fes que la traducció soni natural amb IA, gratis al teu ordinador (Gemma) o amb la teva clau de Gemini, Claude o OpenAI
@@ -16,7 +16,7 @@ Subtitle Overlay dibuixa subtítols sobre el reproductor de vídeo de qualsevol 
 
 ━━━━━━━━━━━━━━━━━━━━
 
-TRADUCCIÓ A 51 IDIOMES
+TRADUCCIÓ A 59 IDIOMES
 • Un clic tradueix els subtítols carregats amb Google Translate, des de la mateixa extensió
 • Opcional: fes clic a Millora i la IA (Gemma al teu ordinador, o Gemini, Claude o OpenAI) reescriu la versió ràpida de Google perquè soni natural (més a sota). Passa el ratolí per sobre del vídeo per veure fins on ha arribat
 • Tria l'idioma una vegada; queda com a preferit per a tots els botons Tradueix
@@ -104,8 +104,8 @@ Alt + [ / ] sincronització · Alt + Maj + [ / ] sincronització d'1 s · Alt + 
 A Windows i Linux: Alt + Retorn pantalla completa amb subtítols · Alt + , / Alt + . sincronització d'1 s
 Totes les dreceres es poden canviar o desactivar a la pestanya Controls.
 
-INTERFÍCIE EN 51 IDIOMES
-Alemany, amhàric, anglès, àrab, bengalí, búlgar, català, coreà, croat, danès, eslovac, eslovè, espanyol, estonià, filipí, finès, francès, grec, gujarati, hebreu, hindi, hongarès, indonesi, italià, japonès, kannada, letó, lituà, malai, malaiàlam, marathi, mongol, neerlandès, noruec, persa, polonès, portuguès, romanès, rus, serbi, suahili, suec, tai, tàmil, telugu, turc, txec, ucraïnès, vietnamita, xinès simplificat i xinès tradicional. Segueix el teu navegador, o tria'n un a la part inferior de la finestra de l'extensió.
+INTERFÍCIE EN 59 IDIOMES
+Alemany, amhàric, anglès, àrab, azerbaidjanès, bengalí, birmà, bosnià, búlgar, català, coreà, croat, danès, eslovac, eslovè, espanyol, estonià, filipí, finès, francès, grec, gujarati, hebreu, hindi, hongarès, indonesi, italià, japonès, kannada, kazakh, khmer, letó, lituà, malai, malaiàlam, marathi, mongol, neerlandès, nepalès, noruec, persa, polonès, portuguès, romanès, rus, serbi, suahili, suec, tai, tàmil, telugu, turc, txec, ucraïnès, urdú, uzbek, vietnamita, xinès simplificat i xinès tradicional. Segueix el teu navegador, o tria'n un a la part inferior de la finestra de l'extensió.
 
 PER ALS CURIOSOS
 Una pestanya "Subtitles" a les DevTools mostra tots els fitxers de subtítols que ha carregat la pàgina i els desa com a .vtt o .srt.
