@@ -34,7 +34,7 @@ h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 8px
 .demo .hint.error { color: var(--danger); }
 
 /* ---------- the three steps ---------- */
-.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
 .steps li { display: flex; gap: 12px; align-items: flex-start; }
 .steps .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12.5px; background: var(--panel); border: 1px solid var(--line-strong); color: var(--muted); transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease); }
 .steps li.now .n { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
