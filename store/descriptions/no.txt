@@ -51,6 +51,7 @@ TO SPRÅK SAMTIDIG
 FINNER UNDERTEKSTENE SIDEN LASTER INN
 • Når en side laster inn undertekster (VTT-filer eller spillelister for strømmede undertekster), tilbyr et lite kort dem, med tittelen på filmen eller episoden når siden deler den
 • YouTube: slå på CC og les tekstingen på ditt språk; YouTubes egen CC-knapp slår dem av og på, og linjene flytter seg opp når spillerkontrollene vises
+• NYTT på YouTube: velg "Oversett undertekster" i ⋮-menyen til en video uten å åpne den. Har den undertekster, havner de i oversettelseskøen, og oversettelsen vises når du åpner videoen. Starter den med reklame, må du åpne videoen for å oversette dem
 • Vis, oversett eller lagre dem som .srt med ett klikk
 • Flere videoer på én side? Velg hvilken undertekstene hører til
 

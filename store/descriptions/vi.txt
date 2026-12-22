@@ -51,6 +51,7 @@ HAI NGÔN NGỮ CÙNG LÚC
 TỰ TÌM PHỤ ĐỀ MÀ TRANG WEB TẢI
 • Khi trang tải phụ đề (tệp VTT hoặc danh sách phát phụ đề dạng streaming), một thẻ nhỏ sẽ gợi ý chúng cho bạn, kèm tên phim hoặc tên tập nếu trang có cung cấp
 • YouTube: bật CC và đọc phụ đề bằng ngôn ngữ của bạn; chính nút CC của YouTube sẽ bật tắt chúng, và các dòng chữ tự nhích lên khi thanh điều khiển của trình phát hiện ra
+• MỚI trên YouTube: chọn "Dịch phụ đề" trong menu ⋮ của video mà không cần mở video. Nếu video có phụ đề, phụ đề sẽ vào hàng đợi dịch, và bản dịch hiện ra khi bạn mở video. Nếu video bắt đầu bằng quảng cáo, hãy mở video để dịch
 • Hiển thị, dịch hoặc lưu thành .srt chỉ với một cú nhấp
 • Trang có nhiều video? Bạn chọn video nào là của bộ phụ đề đó
 

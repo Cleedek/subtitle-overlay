@@ -17,6 +17,7 @@ The code is public so anyone can check what the extension does. It is plain Java
 
 - **Your own file:** load an `.srt`, `.vtt`, `.ass`, `.ssa`, `.ttml` or `.dfxp` file (or drop it on the video). From ASS/SSA the text, timing and bold/italic come through; colours, fonts and positions don't. Old encodings (Windows-1250, Windows-1258, Shift_JIS, GBK, Big5, EUC-KR and more) are detected automatically.
 - **Subtitles found on the page:** when you turn on subtitles in a site's own player, the extension notices the subtitle file the player downloads (WebVTT, SRT, TTML, HLS and DASH playlists, YouTube, Netflix and Prime Video captions) and offers it: show it your way, translate it, or save it as `.srt`.
+- **YouTube's ⋮ menu:** "Translate subtitles" in the ⋮ menu of a video sends its subtitles to the translation queue without opening the video; the translation shows when you open it.
 - **Translation:** automatic after a new install, into your browser's language (switch it off or pick another of the 59 languages in the popup), or one click, through Google Translate. Optionally Gemini (your own free API key), Claude or OpenAI (your own paid API key) or a local model (Ollama, LM Studio) rewrites Google's quick version with the whole scene in mind, a chunk at a time from where you are watching. It only starts when you click **Improve** (over the video or in the popup), never by itself, since a key costs money and a local model keeps the computer busy.
 - **Translation queue:** drop in several subtitle files (any of the formats above), or click **Add to queue** on subtitles a site loads, and they're translated one after another in the queue tab. **Improve** clicked over a video goes first: the queue waits and shows that pass in its list, where the arrows can put a file above it. Improved subtitles are kept under **Saved subtitles** for as long as you choose (a day to forever, or not at all) and come back when you return to the video; **Play** opens the page a file came from.
 - **Two languages at once:** a second set at the other edge of the video.
@@ -77,6 +78,7 @@ For local video files (`file://`), open the extension's **Details** and turn on 
 | `background.js` | Service worker: notices subtitle downloads, translation requests, font loading |
 | `content.js` | Runs on each page: finds videos, draws subtitles, shortcuts, fullscreen, on-video cards |
 | `youtube-hook.js` | YouTube only: copies the captions the YouTube player downloads |
+| `youtube-menu.js` | YouTube only: "Translate subtitles" in the ⋮ menu of a video |
 | `popup.html` / `.css` / `.js` | The popup with the Subtitles, Style and Controls tabs |
 | `panel.*`, `devtools.*` | Optional "Subtitles" panel in DevTools |
 | `netflix-hook.js` | Netflix only: copies the subtitles the Netflix player downloads, recognised by their content (not in the store version yet) |

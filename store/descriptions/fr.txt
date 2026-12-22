@@ -51,6 +51,7 @@ DEUX LANGUES À LA FOIS
 TROUVE LES SOUS-TITRES QU’UN SITE CHARGE
 • Quand une page charge des sous-titres (fichiers VTT ou playlists de sous-titres en streaming), une petite carte te les propose, avec le titre du film ou de l’épisode quand la page le fournit
 • YouTube : active les sous-titres (CC) et lis-les dans ta langue ; le bouton CC de YouTube les active et les désactive, et les lignes remontent quand les commandes du lecteur apparaissent
+• NOUVEAU sur YouTube : choisis "Traduire les sous-titres" dans le menu ⋮ d’une vidéo, sans l’ouvrir. Si elle a des sous-titres, ils rejoignent la file de traduction, et la traduction s’affiche quand tu ouvres la vidéo. Si elle commence par une pub, ouvre la vidéo pour les traduire
 • Affiche-les, traduis-les ou enregistre-les en .srt en un clic
 • Plusieurs vidéos sur une page ? Choisis celle à laquelle appartiennent les sous-titres
 

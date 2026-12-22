@@ -36,6 +36,8 @@ Když se změní soubory ve složce, otevři znovu `arc://extensions` (nebo `chr
 
 **YouTube:** zapni v přehrávači YouTube titulky (tlačítko CC). Rozšíření si je vezme ve chvíli, kdy je stáhne přehrávač, a nabídne je stejně jako jinde: karta s Download .srt / Show over video / Translate, v automatickém režimu rovnou přeložené. Funguje i s automaticky generovanými titulky (překlad je u nich slabší, protože YouTube je dělí na kousky vět). YouTube nechává starý řádek na obrazovce, i když už naskočil nový; rozšíření proto vždy ukáže jen ten aktuální, takže se nikdy nesejdou 4 řádky. Titulky YouTube se při zobrazení našich schovají.
 
+**Nabídka ⋮ na YouTube:** "Přeložit titulky" v nabídce ⋮ u videa pošle jeho titulky do fronty překladů, aniž bys video otevíral. Překlad se ukáže, až video otevřeš. Když video titulky nemá, nabídne vytvoření ze zvuku; když začíná reklamou, nabídne otevření videa.
+
 **Zvukové popisky:** na záložce Controls je přepínač **Hide sound labels** (zapnutý). Schová [Music] / [hudba], popisky velkými písmeny jako (LAUGHS), řádky jen s notami ♪ a značky >>, kterými YouTube označuje změnu mluvčího. Neslyšícím ty popisky pomáhají, proto jdou vypnout. Stahované .srt zůstávají celé.
 
 **Tlačítko CC na YouTube:** když běží titulky z YouTube a v přehrávači YouTube vypneš CC, naše titulky zmizí; zapnutím se vrátí. U vlastního souboru tlačítko nic nedělá.

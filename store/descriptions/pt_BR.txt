@@ -51,6 +51,7 @@ DOIS IDIOMAS AO MESMO TEMPO
 ENCONTRA AS LEGENDAS QUE O SITE CARREGA
 • Quando uma página carrega legendas (arquivos VTT ou playlists de legendas em streaming), um pequeno cartão as oferece, com o título do filme ou episódio quando a página informa
 • YouTube: ative o CC e leia as legendas no seu idioma; o próprio botão CC do YouTube liga e desliga, e as linhas sobem quando os controles do player aparecem
+• NOVO no YouTube: escolha "Traduzir legendas" no menu ⋮ de um vídeo sem abri-lo. Se ele tiver legendas, elas vão para a fila de tradução, e a tradução aparece quando você abre o vídeo. Se ele começar com um anúncio, abra o vídeo para traduzi-las
 • Mostre, traduza ou salve como .srt com um clique
 • Vários vídeos na mesma página? Escolha a qual deles as legendas pertencem
 

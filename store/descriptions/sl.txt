@@ -51,6 +51,7 @@ DVA JEZIKA HKRATI
 NAJDE PODNAPISE, KI JIH SPLETNO MESTO NALOŽI
 • Ko stran naloži podnapise (datoteke VTT ali sezname predvajanja pretočnih podnapisov), jih ponudi majhna kartica, z naslovom filma ali epizode, če ga stran deli
 • YouTube: vklopi CC in beri podnapise v svojem jeziku; YouTubov gumb CC jih vklaplja in izklaplja, vrstice pa se dvignejo, ko se pokažejo kontrolniki predvajalnika
+• NOVO na YouTubu: v meniju ⋮ pri videu izberi "Prevedi podnapise", brez odpiranja videa. Če ima podnapise, gredo v čakalno vrsto prevodov, prevod pa se pokaže, ko odpreš video. Če se začne z oglasom, za prevod odpri video
 • Prikaži, prevedi ali shrani jih kot .srt z enim klikom
 • Več videov na eni strani? Izberi, h kateremu podnapisi spadajo
 

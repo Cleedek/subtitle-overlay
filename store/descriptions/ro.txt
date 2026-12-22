@@ -51,6 +51,7 @@ DOUĂ LIMBI DEODATĂ
 GĂSEȘTE SUBTITRĂRILE PE CARE LE ÎNCARCĂ UN SITE
 • Când o pagină încarcă subtitrări (fișiere VTT sau playlisturi de subtitrări în streaming), un mic card ți le oferă, cu titlul filmului sau al episodului atunci când pagina îl face cunoscut
 • YouTube: pornește CC și citește subtitrările în limba ta; chiar butonul CC al YouTube le pornește și le oprește, iar rândurile urcă atunci când apar comenzile playerului
+• NOU pe YouTube: alege "Tradu subtitrările" în meniul ⋮ al unui videoclip, fără să-l deschizi. Dacă are subtitrări, ele intră în coada de traducere, iar traducerea apare când deschizi videoclipul. Dacă începe cu o reclamă, deschide videoclipul ca să le traduci
 • Afișează, tradu sau salvează ca .srt dintr-un clic
 • Mai multe videoclipuri pe aceeași pagină? Alege căruia îi aparțin subtitrările
 

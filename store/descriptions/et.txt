@@ -51,6 +51,7 @@ KAKS KEELT KORRAGA
 LEIAB SUBTIITRID, MIDA SAIT LAADIB
 • Kui leht laadib subtiitreid (VTT-faile või voogedastatud subtiitrite esitusloendeid), pakub neid väike kaart, filmi või osa pealkirjaga, kui leht seda jagab
 • YouTube: lülita CC sisse ja loe subtiitreid oma keeles; YouTube'i enda nupp CC lülitab need sisse ja välja ning read liiguvad üles, kui pleieri juhtnupud ilmuvad
+• UUS YouTube'is: vali video ⋮-menüüst "Tõlgi subtiitrid" ilma videot avamata. Kui videol on subtiitrid, lähevad need tõlkejärjekorda ja tõlge ilmub, kui video avad. Kui video algab reklaamiga, ava see tõlkimiseks
 • Näita, tõlgi või salvesta need ühe klõpsuga .srt-failina
 • Mitu videot ühel lehel? Vali, millisele subtiitrid kuuluvad
 

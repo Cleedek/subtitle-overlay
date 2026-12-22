@@ -51,6 +51,7 @@ DVA JEZIKA ODJEDNOM
 PRONALAZI TITLOVE KOJE STRANICA UČITA
 • Kad stranica učita titlove (VTT datoteke ili streaming popise titlova), mala kartica ti ih ponudi, s naslovom filma ili epizode kad ga stranica otkrije
 • YouTube: uključi CC i čitaj titlove na svom jeziku; YouTubeov gumb CC ih uključuje i isključuje, a reci se pomaknu prema gore kad se pojave kontrole playera
+• NOVO na YouTubeu: odaberi "Prevedi titlove" u izborniku ⋮ videa, bez otvaranja. Ako video ima titlove, idu u red prijevoda, a prijevod se prikaže kad otvoriš video. Ako počinje oglasom, otvori video da ih prevedeš
 • Prikaži, prevedi ili spremi kao .srt jednim klikom
 • Više videa na jednoj stranici? Odaberi kojem titlovi pripadaju
 

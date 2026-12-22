@@ -8,7 +8,18 @@ Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázer
 
 - Hotovo: ve všech 51 popisech a krátkých popisech je 59 a v seznamu jazyků osm nových názvů.
 - Hotovo: screenshoty 1 a 3 ve všech 51 sadách (102 obrázků) a bannery EN + CS: 51 -> 59. Do Dashboardu zatím nenahráno (v konceptu 1.4.1 je správně 51). Skript na banner: `promo-video/screens/marquee.cjs`.
-- **Zbývá:** nahrát nové obrázky; text o tlačítku "Translate subtitles" do popisu a do údajů o soukromí; zip; changelog a počet jazyků na cleedek.com.
+- Hotovo: ve všech 51 popisech je za řádkem o CC na YouTube nový řádek o tlačítku "Translate subtitles" (název tlačítka je v každém jazyce stejný jako v rozšíření).
+- Hotovo: `store/privacy-policy.html` má bod o skryté stránce videa (datum 22. 12.). Web: stejný text EN + CS je v repu cleedek-portfolio na místní větvi `subtitle-overlay-1.4.2`, nenasazeno. Nasadit před odesláním 1.4.2.
+- Hotovo: balíček `dist/subtitle-overlay-1.4.2.zip`. 172 souborů (163 z 1.4.1 + 8 jazyků + youtube-menu.js), stejné jako testovací kopie. Ověřeno v čistém Chromu: karta Co je nového (en, cs), tlačítko, zařazení a překlad videa NASA. **Reklamy:** nepřihlášený test bez Premium: 6 ze 7 videí se nezařadilo (4 Veritasium, 2 z hledání); u jednoho Veritasia ověřeno, že za to mohla reklama, u ostatních jen předpoklad. Rozšíření pak nabídne otevření videa. Proto to popisy říkají. Recenzent bez Premium to může potkat.
+
+**Privacy practices v Dashboardu:** nahradit jen Host permission (limit 1 000 znaků, má 976). Ostatní beze změny, nová oprávnění nejsou.
+
+- **Host permission (1.4.2):** Videos with subtitles can be on any website, so the overlay must run on any page, hide the site's own subtitles while showing its own, and read subtitle files the page loaded. Before translating, it checks whether the site offers subtitles in the user's language and uses those: YouTube's caption address with only the language changed, the list Netflix's or Prime Video's player receives, or the HLS/DASH manifest. On netflix.com it adds the user's language to the player's subtitle list request; video data is never read. On youtube.com it adds "Translate subtitles" to a video's menu: only on that click, it loads that one video's page in a hidden frame, without playing it, reads its subtitles and removes the frame. Subtitle text goes only to the translator the user picked. To find subtitles others improved, 5 characters of a one-way fingerprint and the language go to subs.cleedek.com (developer's server); improved subtitles go there only if the user agrees to share.
+
+**Zbývá, až bude 1.4.1 schválená:**
+1. Nasadit zásady ochrany soukromí na cleedek.com (větev výše, případně upravit datum).
+2. Dashboard: balíček 1.4.2, 51 popisů, screenshoty 1 a 3 v 51 sadách, banner, Host permission. Pak Submit (Filip).
+3. Push na GitHub; changelog a počet jazyků na cleedek.com.
 
 ## Postup pro 1.4.1: osm nových jazyků (příprava 22. 12. 2026, necommitnuto)
 

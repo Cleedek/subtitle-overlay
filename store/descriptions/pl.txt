@@ -51,6 +51,7 @@ DWA JĘZYKI NARAZ
 ZNAJDUJE NAPISY, KTÓRE WCZYTUJE STRONA
 • Gdy strona wczytuje napisy (pliki VTT lub strumieniowe playlisty napisów), mała karta ci je proponuje, razem z tytułem filmu lub odcinka, jeśli strona go udostępnia
 • YouTube: włącz CC i czytaj napisy w swoim języku; przycisk CC na YouTube je włącza i wyłącza, a wiersze przesuwają się w górę, gdy pojawiają się przyciski odtwarzacza
+• NOWOŚĆ na YouTube: wybierz "Przetłumacz napisy" w menu ⋮ filmu, bez otwierania go. Jeśli ma napisy, trafią do kolejki tłumaczeń, a tłumaczenie pojawi się, gdy otworzysz film. Jeśli zaczyna się od reklamy, otwórz film, żeby je przetłumaczyć
 • Pokaż, przetłumacz albo zapisz jako .srt jednym kliknięciem
 • Kilka filmów na jednej stronie? Wybierz, do którego należą napisy
 

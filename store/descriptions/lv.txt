@@ -51,6 +51,7 @@ DIVAS VALODAS VIENLAIKUS
 ATROD SUBTITRUS, KO VIETNE IELĀDĒ
 • Kad lapa ielādē subtitrus (VTT failus vai straumēto subtitru atskaņošanas sarakstus), neliela kartīte tos piedāvā, ar filmas vai sērijas nosaukumu, ja lapa to sniedz
 • YouTube: ieslēdz CC un lasi subtitrus savā valodā; YouTube poga CC tos ieslēdz un izslēdz, un rindas paceļas, kad parādās atskaņotāja vadīklas
+• JAUNUMS YouTube: izvēlies "Tulkot subtitrus" video ⋮ izvēlnē, neatverot pašu video. Ja tam ir subtitri, tie nonāk tulkošanas rindā, un tulkojums parādās, kad atver video. Ja tas sākas ar reklāmu, atver video, lai tos iztulkotu
 • Rādi, tulko vai saglabā tos kā .srt ar vienu klikšķi
 • Vairāki video vienā lapā? Izvēlies, kuram pieder subtitri
 
