@@ -241,6 +241,7 @@
   "The subtitle playlist is empty.": "Subtitr pleylisti boşdur.",
   "The pieces are not plain WebVTT text.": "Hissələr adi WebVTT mətni deyil.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate \"həddən çox sorğu\" deyir. Bir neçə dəqiqə gözlə və yenidən cəhd et.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate-də hazırda problem var. Bir azdan yenidən cəhd et.",
   "Google Translate answered HTTP {status}.": "Google Translate HTTP {status} cavabı verdi.",
   "Google Translate sent back something unexpected.": "Google Translate gözlənilməz cavab qaytardı.",
   "Unknown font: {name}": "Naməlum şrift: {name}",

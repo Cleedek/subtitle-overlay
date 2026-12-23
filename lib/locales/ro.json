@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Playlistul de subtitrări este gol.",
   "The pieces are not plain WebVTT text.": "Fragmentele nu sunt text WebVTT simplu.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate spune \"prea multe solicitări\". Așteaptă câteva minute și încearcă din nou.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate are o problemă acum. Încearcă din nou peste puțin timp.",
   "Google Translate answered HTTP {status}.": "Google Translate a răspuns HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate a trimis ceva neașteptat.",
   "Unknown font: {name}": "Font necunoscut: {name}",

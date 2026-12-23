@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "자막 재생목록이 비어 있어요.",
   "The pieces are not plain WebVTT text.": "조각이 일반 WebVTT 텍스트가 아니에요.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate에서 \"요청이 너무 많습니다\"라고 해요. 몇 분 기다린 뒤 다시 시도해 주세요.",
+  "Google Translate has a problem right now. Try again in a moment.": "지금 Google Translate에 문제가 있어요. 잠시 후 다시 시도해 주세요.",
   "Google Translate answered HTTP {status}.": "Google Translate 응답: HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate에서 예상치 못한 응답이 왔어요.",
   "Unknown font: {name}": "알 수 없는 글꼴: {name}",

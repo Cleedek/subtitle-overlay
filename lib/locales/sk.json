@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Playlist titulkov je prázdny.",
   "The pieces are not plain WebVTT text.": "Kúsky nie sú obyčajný text WebVTT.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate hlási \"príliš veľa požiadaviek\". Počkaj pár minút a skús to znova.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate má teraz výpadok. Skús to o chvíľu znova.",
   "Google Translate answered HTTP {status}.": "Google Translate odpovedal HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate vrátil niečo nečakané.",
   "Unknown font: {name}": "Neznáme písmo: {name}",

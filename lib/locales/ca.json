@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "La llista de reproducció de subtítols és buida.",
   "The pieces are not plain WebVTT text.": "Els fragments no són text WebVTT pla.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate diu \"massa sol·licituds\". Espera uns minuts i torna-ho a provar.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate té un problema ara mateix. Torna-ho a provar d'aquí a un moment.",
   "Google Translate answered HTTP {status}.": "Google Translate ha respost HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate ha retornat una cosa inesperada.",
   "Unknown font: {name}": "Tipus de lletra desconegut: {name}",

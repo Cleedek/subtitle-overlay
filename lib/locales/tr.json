@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Altyazı oynatma listesi boş.",
   "The pieces are not plain WebVTT text.": "Parçalar düz WebVTT metni değil.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate \"çok fazla istek\" diyor. Birkaç dakika bekleyip tekrar dene.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate'te şu anda bir sorun var. Birazdan tekrar dene.",
   "Google Translate answered HTTP {status}.": "Google Translate HTTP {status} yanıtı verdi.",
   "Google Translate sent back something unexpected.": "Google Translate beklenmedik bir şey döndürdü.",
   "Unknown font: {name}": "Bilinmeyen yazı tipi: {name}",

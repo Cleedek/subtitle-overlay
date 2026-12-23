@@ -241,6 +241,7 @@
   "The subtitle playlist is empty.": "Хадмалын тоглуулах жагсаалт хоосон байна.",
   "The pieces are not plain WebVTT text.": "Хэсгүүд нь энгийн WebVTT текст биш байна.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate \"хэт олон хүсэлт\" гэж байна. Хэдэн минут хүлээгээд дахин оролдоно уу.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate-д яг одоо асуудал гарлаа. Түр хүлээгээд дахин оролдоно уу.",
   "Google Translate answered HTTP {status}.": "Google Translate HTTP {status} хариу өглөө.",
   "Google Translate sent back something unexpected.": "Google Translate гэнэтийн хариу буцаалаа.",
   "Unknown font: {name}": "Үл мэдэх фонт: {name}",

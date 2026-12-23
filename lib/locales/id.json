@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Playlist subtitle kosong.",
   "The pieces are not plain WebVTT text.": "Potongan ini bukan teks WebVTT biasa.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate menyatakan \"terlalu banyak permintaan\". Tunggu beberapa menit dan coba lagi.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate sedang bermasalah. Coba lagi sebentar lagi.",
   "Google Translate answered HTTP {status}.": "Google Translate menjawab HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate mengirim sesuatu yang tidak terduga.",
   "Unknown font: {name}": "Font tidak dikenal: {name}",

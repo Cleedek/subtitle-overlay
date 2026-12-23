@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "De ondertitelafspeellijst is leeg.",
   "The pieces are not plain WebVTT text.": "De stukjes zijn geen gewone WebVTT-tekst.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate meldt \"te veel verzoeken\". Wacht een paar minuten en probeer het opnieuw.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate heeft nu een storing. Probeer het zo opnieuw.",
   "Google Translate answered HTTP {status}.": "Google Translate antwoordde HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate stuurde iets onverwachts terug.",
   "Unknown font: {name}": "Onbekend lettertype: {name}",

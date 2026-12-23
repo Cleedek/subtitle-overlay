@@ -25,6 +25,8 @@ Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázer
 2. Dashboard: balíček 1.4.2, 51 popisů, screenshoty 1 a 3 v 51 sadách, banner, Host permission. Pak Submit (Filip).
 3. Push na GitHub; changelog a počet jazyků na cleedek.com.
 
+**Nová ikona (23. 12., vybral Filip: tichý fialový přechod, stejná ve všech rozšířeních):** `icons/` už ji má, zdroj a skript jsou ve `store/icon/`. **`dist/subtitle-overlay-1.4.2.zip` má ještě starou ikonu, před nahráním ho znovu sestavit.** Store icon v konceptu v Dashboardu už je nová (u Edge Trimu taky). Snap Translate čeká na schválení: Store icon tam vyměnit až potom. Portfolio: ikony vyměněné lokálně, nenasazeno.
+
 ## Postup pro 1.4.1: osm nových jazyků (příprava 22. 12. 2026, necommitnuto)
 
 Telugština, tamilština, maráthština, svahilština, malajálamština, kannadština, gudžarátština, amharština (kód v commitu 909aa0a, větev `eight-languages`). Celkem **51 jazyků** včetně angličtiny.

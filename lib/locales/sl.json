@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Seznam predvajanja podnapisov je prazen.",
   "The pieces are not plain WebVTT text.": "Deli niso navadno besedilo WebVTT.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Prevajalnik sporoča \"preveč zahtev\". Počakaj nekaj minut in poskusi znova.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Prevajalnik ima trenutno težave. Čez trenutek poskusi znova.",
   "Google Translate answered HTTP {status}.": "Google Prevajalnik je odgovoril HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Prevajalnik je vrnil nekaj nepričakovanega.",
   "Unknown font: {name}": "Neznana pisava: {name}",

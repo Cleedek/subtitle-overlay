@@ -241,6 +241,7 @@
   "The subtitle playlist is empty.": "የሰብታይትሉ አጫዋች ዝርዝር ባዶ ነው።",
   "The pieces are not plain WebVTT text.": "ክፍሎቹ ተራ የWebVTT ጽሑፍ አይደሉም።",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate \"በጣም ብዙ ጥያቄዎች\" ይላል። ጥቂት ደቂቃዎች ይጠብቁና እንደገና ይሞክሩ።",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate አሁን ችግር አለበት። ከጥቂት ጊዜ በኋላ እንደገና ይሞክሩ።",
   "Google Translate answered HTTP {status}.": "Google Translate HTTP {status} ብሎ መልሷል።",
   "Google Translate sent back something unexpected.": "Google Translate ያልተጠበቀ ምላሽ ልኳል።",
   "Unknown font: {name}": "ያልታወቀ ፎንት፦ {name}",

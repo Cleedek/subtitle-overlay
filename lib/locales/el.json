@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Η λίστα υποτίτλων είναι κενή.",
   "The pieces are not plain WebVTT text.": "Τα τμήματα δεν είναι απλό κείμενο WebVTT.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Το Google Translate αναφέρει \"πάρα πολλά αιτήματα\". Περίμενε λίγα λεπτά και δοκίμασε ξανά.",
+  "Google Translate has a problem right now. Try again in a moment.": "Το Google Translate έχει πρόβλημα αυτή τη στιγμή. Δοκίμασε ξανά σε λίγο.",
   "Google Translate answered HTTP {status}.": "Το Google Translate απάντησε HTTP {status}.",
   "Google Translate sent back something unexpected.": "Το Google Translate επέστρεψε κάτι απροσδόκητο.",
   "Unknown font: {name}": "Άγνωστη γραμματοσειρά: {name}",

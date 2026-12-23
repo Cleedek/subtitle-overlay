@@ -241,6 +241,7 @@
   "The subtitle playlist is empty.": "सबटायटल्सची प्लेलिस्ट रिकामी आहे.",
   "The pieces are not plain WebVTT text.": "हे भाग साध्या WebVTT मजकुरात नाहीत.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate म्हणते \"खूप जास्त विनंत्या\". काही मिनिटे थांबा आणि पुन्हा प्रयत्न करा.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate मध्ये सध्या अडचण आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.",
   "Google Translate answered HTTP {status}.": "Google Translate कडून HTTP {status} असे उत्तर आले.",
   "Google Translate sent back something unexpected.": "Google Translate कडून अनपेक्षित उत्तर आले.",
   "Unknown font: {name}": "अनोळखी फॉंट: {name}",

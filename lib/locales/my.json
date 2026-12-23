@@ -235,6 +235,7 @@
   "The subtitle playlist is empty.": "စာတန်းထိုး ဖွင့်စာရင်း လွတ်နေသည်။",
   "The pieces are not plain WebVTT text.": "အပိုင်းများသည် ရိုးရိုး WebVTT စာသား မဟုတ်ပါ။",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate က \"တောင်းဆိုမှု များလွန်းသည်\" ဟု ဆိုသည်။ မိနစ်အနည်းငယ် စောင့်ပြီး ထပ်ကြိုးစားပါ။",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate တွင် ယခု ပြဿနာရှိနေသည်။ ခဏစောင့်ပြီး ထပ်ကြိုးစားပါ။",
   "Google Translate answered HTTP {status}.": "Google Translate က HTTP {status} ဟု ပြန်ဖြေသည်။",
   "Google Translate sent back something unexpected.": "Google Translate က မျှော်လင့်မထားသော အဖြေ ပြန်ပေးသည်။",
   "Unknown font: {name}": "မသိသော ဖောင့်: {name}",

@@ -241,6 +241,7 @@
   "The subtitle playlist is empty.": "சப்டைட்டில் பிளேலிஸ்ட் காலியாக உள்ளது.",
   "The pieces are not plain WebVTT text.": "இந்தப் பகுதிகள் சாதாரண WebVTT உரை அல்ல.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate \"அதிகப்படியான கோரிக்கைகள்\" என்கிறது. சில நிமிடங்கள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate இல் இப்போது சிக்கல் உள்ளது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.",
   "Google Translate answered HTTP {status}.": "Google Translate அளித்த பதில்: HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate எதிர்பாராத ஒன்றைத் திருப்பி அனுப்பியது.",
   "Unknown font: {name}": "தெரியாத எழுத்துரு: {name}",

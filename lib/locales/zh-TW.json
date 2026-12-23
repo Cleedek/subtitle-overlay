@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "字幕播放清單是空的。",
   "The pieces are not plain WebVTT text.": "這些片段不是純 WebVTT 文字。",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate 回報 \"要求過多\"。請等幾分鐘後再試一次。",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate 目前發生問題。請稍後再試一次。",
   "Google Translate answered HTTP {status}.": "Google Translate 回應 HTTP {status}。",
   "Google Translate sent back something unexpected.": "Google Translate 傳回了非預期的內容。",
   "Unknown font: {name}": "不明字型：{name}",

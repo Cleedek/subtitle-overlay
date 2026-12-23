@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "字幕のプレイリストが空です。",
   "The pieces are not plain WebVTT text.": "断片がプレーンな WebVTT テキストではありません。",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate から \"リクエストが多すぎます\" と返されました。数分待ってからもう一度お試しください。",
+  "Google Translate has a problem right now. Try again in a moment.": "現在、Google Translate で問題が発生しています。少し待ってからもう一度お試しください。",
   "Google Translate answered HTTP {status}.": "Google Translate の応答：HTTP {status}。",
   "Google Translate sent back something unexpected.": "Google Translate から予期しない応答がありました。",
   "Unknown font: {name}": "不明なフォント：{name}",

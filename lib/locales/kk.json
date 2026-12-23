@@ -241,6 +241,7 @@
   "The subtitle playlist is empty.": "Субтитрлердің ойнату тізімі бос.",
   "The pieces are not plain WebVTT text.": "Бөліктер кәдімгі WebVTT мәтіні емес.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate \"сұраулар тым көп\" дейді. Бірнеше минут күтіп, қайталап көріңіз.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate қызметінде қазір ақау бар. Сәлден кейін қайталап көріңіз.",
   "Google Translate answered HTTP {status}.": "Google Translate HTTP {status} деп жауап берді.",
   "Google Translate sent back something unexpected.": "Google Translate күтпеген жауап қайтарды.",
   "Unknown font: {name}": "Белгісіз қаріп: {name}",

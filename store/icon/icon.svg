@@ -1,0 +1,6 @@
+<!-- Source of icon128.png. icon48 and icon32 are the same with the bars on whole pixels. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f52f7"/><stop offset="1" stop-color="#6a28dc"/></linearGradient></defs>
+  <rect width="128" height="128" rx="27" fill="url(#g)"/>
+  <path fill="#fff" d="M26 67h76v15H26zM38 92h52v16H38z"/>
+</svg>

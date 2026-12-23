@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "La playlist de sous-titres est vide.",
   "The pieces are not plain WebVTT text.": "Les morceaux ne sont pas du texte WebVTT simple.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate signale \"trop de requêtes\". Attendez quelques minutes et réessayez.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate rencontre un problème en ce moment. Réessayez dans un instant.",
   "Google Translate answered HTTP {status}.": "Google Translate a répondu HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate a renvoyé une réponse inattendue.",
   "Unknown font: {name}": "Police inconnue : {name}",

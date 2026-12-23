@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Subtiitrite esitusloend on tühi.",
   "The pieces are not plain WebVTT text.": "Osad pole lihtne WebVTT-tekst.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google'i tõlge ütleb \"liiga palju päringuid\". Oota mõni minut ja proovi uuesti.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google'i tõlkel on praegu probleem. Proovi hetke pärast uuesti.",
   "Google Translate answered HTTP {status}.": "Google'i tõlge vastas HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google'i tõlge saatis tagasi midagi ootamatut.",
   "Unknown font: {name}": "Tundmatu font: {name}",

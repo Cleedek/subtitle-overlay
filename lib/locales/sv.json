@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Spellistan för undertexter är tom.",
   "The pieces are not plain WebVTT text.": "Delarna är inte vanlig WebVTT-text.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate säger \"för många förfrågningar\". Vänta några minuter och försök igen.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate har problem just nu. Försök igen om en stund.",
   "Google Translate answered HTTP {status}.": "Google Translate svarade HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google Translate skickade tillbaka något oväntat.",
   "Unknown font: {name}": "Okänt typsnitt: {name}",

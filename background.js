@@ -706,10 +706,19 @@ async function translateBatch(lines, to, from = 'auto') {
   const body = new URLSearchParams();
   for (const l of lines) body.append('q', SubLib.unshout(l));
   let r;
-  // A request that never answers would leave the translation waiting forever.
-  try { r = await fetch(GOOGLE_URL + '&sl=' + encodeURIComponent(from) + '&tl=' + encodeURIComponent(to), { method: 'POST', body, signal: AbortSignal.timeout(30000) }); }
-  catch (e) { throw new Error(tr('Can’t reach Google Translate. Check your internet connection.')); }
+  // Google now and then answers one request with a 502 or drops it, and the same text goes
+  // through a moment later: asked up to three times, so one bad answer doesn't lose the whole video.
+  for (const wait of [1000, 3000, 0]) {
+    let err = null;
+    // A request that never answers would leave the translation waiting forever.
+    try { r = await fetch(GOOGLE_URL + '&sl=' + encodeURIComponent(from) + '&tl=' + encodeURIComponent(to), { method: 'POST', body, signal: AbortSignal.timeout(30000) }); }
+    catch (e) { err = e; }
+    if (wait && (err ? err.name !== 'TimeoutError' : r.status >= 500)) { await sleep(wait); continue; }
+    if (err) throw new Error(tr('Can’t reach Google Translate. Check your internet connection.'));
+    break;
+  }
   if (r.status === 429) throw new Error(tr('Google Translate says "too many requests". Wait a few minutes and try again.'));
+  if (r.status >= 500) throw new Error(tr('Google Translate has a problem right now. Try again in a moment.'));
   if (!r.ok) throw new Error(tr('Google Translate answered HTTP {status}.', { status: r.status }));
   const data = await r.json();
   if (!Array.isArray(data) || data.length !== lines.length) throw new Error(tr('Google Translate sent back something unexpected.'));
@@ -961,6 +970,9 @@ function pullModel(model) {
           await save({ state: 'running', total: all.reduce((s, x) => s + x.total, 0), completed: all.reduce((s, x) => s + x.completed, 0) });
         }
       }
+      // No model chosen (the old one was deleted first): this one is used from now on, also when the popup
+      // was closed meanwhile. Otherwise the card over the video would have nothing to improve with.
+      if (!(await SubSettings.loadTranslation()).localModel) await SubSettings.saveTranslation({ localModel: model });
       await save({ state: 'done' });
     } catch (e) {
       await save({ state: 'error', error: e.message });
@@ -1003,8 +1015,11 @@ async function deleteLocalModel(model) {
     r = await fetch(root + '/api/delete', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, name: model }), signal: AbortSignal.timeout(15000) });
   } catch (e) { throw new Error(tr('Can’t reach the local model at {url}. Is Ollama or LM Studio running?', { url: root })); }
   if (!r.ok && r.status !== 404) throw new Error(serverSays(await r.text()) || tr('The model server answered HTTP {status}.', { status: r.status }));
-  // The popup picks another model, or shows the guide again if none is left.
-  if (p.localModel === model) await SubSettings.saveTranslation({ localModel: '' });
+  // Another of our models takes over if there is one, else the popup shows the guide again.
+  if (p.localModel === model) {
+    const left = Object.keys((await localModelInfo()).models);
+    await SubSettings.saveTranslation({ localModel: SubSettings.pickModel('local', left, '', p.translateTo, p.localSize) || '' });
+  }
   await chrome.storage.session.remove('localPull');
 }
 // When the local model was last asked to translate: after a month without it,

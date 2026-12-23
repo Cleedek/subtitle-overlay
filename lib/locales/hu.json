@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "A feliratok lejátszási listája üres.",
   "The pieces are not plain WebVTT text.": "A darabok nem egyszerű WebVTT-szövegek.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "A Google Translate szerint \"túl sok a kérés\". Várj néhány percet, és próbáld újra.",
+  "Google Translate has a problem right now. Try again in a moment.": "A Google Translate szolgáltatásban most hiba van. Próbáld újra egy kicsit később.",
   "Google Translate answered HTTP {status}.": "A Google Translate válasza: HTTP {status}.",
   "Google Translate sent back something unexpected.": "A Google Translate váratlan választ küldött.",
   "Unknown font: {name}": "Ismeretlen betűtípus: {name}",

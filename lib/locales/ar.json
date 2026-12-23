@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "قائمة تشغيل الترجمة المصاحبة فارغة.",
   "The pieces are not plain WebVTT text.": "الأجزاء ليست نص WebVTT عاديًا.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "يفيد Google Translate بوجود \"طلبات كثيرة جدًا\". انتظر بضع دقائق وحاول مرة أخرى.",
+  "Google Translate has a problem right now. Try again in a moment.": "يواجه Google Translate مشكلة الآن. حاول مرة أخرى بعد قليل.",
   "Google Translate answered HTTP {status}.": "ردّ Google Translate بالرمز HTTP {status}.",
   "Google Translate sent back something unexpected.": "أرسل Google Translate ردًا غير متوقع.",
   "Unknown font: {name}": "خط غير معروف: {name}",

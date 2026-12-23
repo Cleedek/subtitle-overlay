@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "Листа за репродукцију титлова је празна.",
   "The pieces are not plain WebVTT text.": "Делови нису обичан WebVTT текст.",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google преводилац каже \"превише захтева\". Сачекај неколико минута и покушај поново.",
+  "Google Translate has a problem right now. Try again in a moment.": "Google преводилац тренутно има проблем. Покушај поново за који тренутак.",
   "Google Translate answered HTTP {status}.": "Google преводилац је одговорио HTTP {status}.",
   "Google Translate sent back something unexpected.": "Google преводилац је вратио нешто неочекивано.",
   "Unknown font: {name}": "Непознат фонт: {name}",

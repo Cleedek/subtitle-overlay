@@ -223,6 +223,7 @@
   "The subtitle playlist is empty.": "সাবটাইটেল প্লেলিস্ট খালি।",
   "The pieces are not plain WebVTT text.": "অংশগুলো সাধারণ WebVTT লেখা নয়।",
   "Google Translate says \"too many requests\". Wait a few minutes and try again.": "Google Translate বলছে \"অনেক বেশি অনুরোধ\"। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
+  "Google Translate has a problem right now. Try again in a moment.": "Google Translate-এ এখন সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা করুন।",
   "Google Translate answered HTTP {status}.": "Google Translate HTTP {status} উত্তর দিয়েছে।",
   "Google Translate sent back something unexpected.": "Google Translate অপ্রত্যাশিত কিছু পাঠিয়েছে।",
   "Unknown font: {name}": "অজানা ফন্ট: {name}",

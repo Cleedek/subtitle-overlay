@@ -4617,7 +4617,8 @@
     // In the translation queue (and not being improved here, nor already its finished copy): how far it got.
     const q = queueJobFor(lang);
     if (q && q.status === 'done' && !queueApplied.has(q.id) && showsQueued(list, q)) queueApplied.add(q.id);
-    if (q && !(s && s.running) && !(q.status === 'done' && queueApplied.has(q.id) && s)) return queueRow(lang, list, q);
+    // A job that stopped with an error doesn't stand in the way of a pass from here (its model may be deleted by now).
+    if (q && !(s && (s.running || q.status === 'error')) && !(q.status === 'done' && queueApplied.has(q.id) && s)) return queueRow(lang, list, q);
     if (s && s.shared && !s.running) return sharedRow(lang, list, s, null);
     if (!s && sharedOffer.has(list)) return sharedRow(lang, list, null, sharedOffer.get(list));
     if (!s || (aiReady() && s.model !== aiModel() && !s.running)) return offerRow(lang, list, s);
@@ -4693,6 +4694,8 @@
       foot.append(b);
     }
     row.append(head, bar, foot);
+    // The local model was deleted and no other is chosen yet: say why there's no button.
+    if (!finished && !s.running && aiOf() && !aiModel()) row.append(el('div', 'ai-eta', t('Choose a model in the extension popup.')));
     // How long it still takes (a pass in two steps says it at the top): the chunks left at the measured pace, plus the reading if it's still on.
     if (s.running && !s.paused && !steps) {
       const eta = SubSettings.etaText({ startsIn: null, left: s.msPer ? chunksLeft * s.msPer + readLeft : null }, t);
@@ -4877,6 +4880,12 @@
         showLangs();
       });
       acts.append(show);
+    }
+    if (j.status === 'error' && aiReady()) {
+      const b = el('button', 'ai-act', t('Improve'));
+      b.title = t('Rewrites the lines with {model}, starting where the video is now.', { model: aiModel() });
+      b.addEventListener('click', (e) => { e.stopPropagation(); improve(lang, baseOf(), list, false); showLangs(); });
+      acts.append(b);
     }
     if (!done || !queueApplied.has(j.id)) {
       const open = el('button', 'ai-act', t('Open the queue') + ' ↗');
@@ -5544,7 +5553,10 @@
       const links = el('div', 'found-links');
       if (c.look === 'ask') links.append(button('', t('No'), hideFound));
       else {
-        if (c.others.length) {
+        const [only] = c.others;
+        if (c.others.length === 1) { // one language: its own button, nothing to unfold
+          links.append(button('', only.lang ? t('Show {lang}', { lang: SubSettings.languageName(only.lang) }) : t('Original'), () => showOther(only)));
+        } else if (c.others.length) {
           const more = button('', t('{n} more languages', { n: c.others.length }), () => { c.open = !c.open; drawFound(); keepFound(20000); });
           more.setAttribute('aria-expanded', String(!!c.open));
           more.insertAdjacentHTML('beforeend', '<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
@@ -5553,7 +5565,7 @@
         links.append(button('', c.saved ? t('Saved to Downloads') : t('Download'), saveFound));
       }
       nodes.push(main, links);
-      if (c.open && c.look !== 'ask') {
+      if (c.open && c.others.length > 1 && c.look !== 'ask') {
         const list = el('div', 'found-list');
         for (const o of c.others) list.append(button('', o.lang ? cap(SubSettings.languageName(o.lang)) : t('Original'), () => showOther(o)));
         nodes.push(list);
