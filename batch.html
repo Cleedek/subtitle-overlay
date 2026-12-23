@@ -93,6 +93,11 @@
     <ul id="jobs" class="jobs"></ul>
   </section>
 
+  <section id="sent" hidden>
+    <div class="queue-head"><h2>Sent links</h2></div>
+    <ul id="sentList" class="jobs"></ul>
+  </section>
+
   <section id="saved">
     <div class="queue-head"><h2>Saved subtitles</h2></div>
     <p id="savedEmpty" class="hint">Improved subtitles you keep show up here.</p>
@@ -103,6 +108,29 @@
   <script src="lib/subtitles.js"></script>
   <script src="lib/settings.js"></script>
   <script src="lib/flags.js"></script>
+  <dialog id="sendBox" class="send-box" aria-labelledby="sendTitle">
+    <form method="dialog">
+      <h2 id="sendTitle">Send as a link</h2>
+      <p id="sendVideo" class="hint"></p>
+      <fieldset id="sendWho">
+        <legend>For</legend>
+        <div id="sendPeople" class="people"></div>
+        <div id="sendNew" class="send-new">
+          <label>Name<input id="sendName" type="text" maxlength="40" autocomplete="off"></label>
+          <label>Language<select id="sendLang"></select></label>
+        </div>
+        <button type="button" id="sendForget" class="ghost" hidden>Remove from the list</button>
+      </fieldset>
+      <label>Your name<input id="sendFrom" type="text" maxlength="40" autocomplete="name"></label>
+      <label>Note<textarea id="sendNote" maxlength="240" rows="3"></textarea></label>
+      <label>Keep the link<select id="sendKeep"></select></label>
+      <p id="sendHint" class="hint"></p>
+      <p id="sendError" class="hint error" role="alert" hidden></p>
+      <div class="send-foot"><button type="button" id="sendCancel" class="ghost">Cancel</button><button id="sendGo" class="primary">Copy link</button></div>
+    </form>
+  </dialog>
+
+  <script src="links.js"></script>
   <script src="batch.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 // Background worker: watches network traffic for subtitle files the page
 // loads (VTT, SRT, TTML, HLS subtitle playlists), counts them on the icon badge,
 // and downloads/stitches them when the popup asks.
-importScripts('lib/i18n.js', 'lib/subtitles.js', 'lib/settings.js', 'lib/goodbye.js', 'lib/whats-new.js');
+importScripts('lib/i18n.js', 'lib/subtitles.js', 'lib/settings.js', 'lib/links.js', 'lib/goodbye.js', 'lib/whats-new.js');
 
 // The "why did you leave?" page Chrome opens after the extension is removed (lib/goodbye.js).
 setupGoodbye({ ext: 'subtitle-overlay', i18n: SubI18n });
@@ -366,15 +366,16 @@ async function addToQueue({ lines, lang, title, fileName, notify, spoken, audio,
   await chrome.storage.local.set({ ['queue:' + id]: { id, name, source: fileName || '', lang, lines, out: [], chunks: [],
     status: 'waiting', error: '', model: '', added: Date.now(), page: page || tab.url, title, ...(notify ? { notify: true } : {}), ...(spoken ? { spoken } : {}), ...(audio ? { audio: true } : {}), ...(dur > 0 ? { dur } : {}), ...(show ? { show: true } : {}) } });
   if (!(await queueTab())) await chrome.tabs.create({ url: chrome.runtime.getURL('batch.html'), active: false });
+  return id;
 }
 
-// review: a saved transcript's key, whose removed lines the page opens and scrolls to.
-async function openQueue(review) {
+// part: '#review=<a saved transcript's key>' opens its removed lines, '#send=<job id>' the "Send as a link" window.
+async function openQueue(part) {
   const c = await queueTab();
-  const url = chrome.runtime.getURL('batch.html') + (review ? '#review=' + encodeURIComponent(review) : '');
+  const url = chrome.runtime.getURL('batch.html') + (part || '');
   if (!c) return chrome.tabs.create({ url });
   // Only the address's #part changes: the page stays (and keeps running the queue).
-  await chrome.tabs.update(c.tabId, review ? { active: true, url } : { active: true });
+  await chrome.tabs.update(c.tabId, part ? { active: true, url } : { active: true });
   await chrome.windows.update(c.windowId, { focused: true });
 }
 
@@ -674,6 +675,25 @@ async function shareCall(path, body) {
     body: JSON.stringify(Object.assign({ owner }, body)), signal: AbortSignal.timeout(15000) });
   const data = await res.json().catch(() => ({}));
   return res.ok ? data : Object.assign({ ok: false }, data);
+}
+// "Open on YouTube" on a sent link's page (link-page.js): the video opens with those subtitles
+// over it, kept where content.js looks for a page's last subtitles (as Play in the queue does).
+async function openLink(url) {
+  const base = await shareBase();
+  const id = url && url.startsWith(base + '/v/') && (/^\/v\/([A-Za-z0-9]{22})$/.exec(new URL(url).pathname) || [])[1];
+  if (!id) return;
+  const d = await fetch(base + '/v/' + id + '.json', { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.json() : null));
+  if (!d || !/^[\w-]{11}$/.test(d.video || '')) return;
+  const page = 'https://www.youtube.com/watch?v=' + d.video;
+  if (typeof d.srt === 'string' && d.srt.length < 500000 && SubLib.parse(d.srt).length) {
+    const key = 'mem:' + SubSettings.pageOf(page), t = Date.now();
+    const lang = /^[a-zA-Z-]{2,8}$/.test(d.lang) ? d.lang : 'en';
+    const before = (await chrome.storage.local.get(key))[key];
+    await chrome.storage.local.set({ [key]: Object.assign({ t, name: 'youtube-' + d.video + '.' + lang + '.srt', b64: SubLib.bytesToBase64(new TextEncoder().encode(d.srt)),
+      encoding: 'utf-8', usedEncoding: 'utf-8' }, before && typeof before.offset === 'number' ? { offset: before.offset } : {}) });
+    await chrome.storage.session.set({ ['page:' + SubSettings.pageOf(page)]: { t } });
+  }
+  await chrome.tabs.create({ url: page });
 }
 // The newest shared copy of these original lines in `lang`, with its .srt, or
 // null. Only the first 5 characters of the fingerprint leave the computer:
@@ -2143,16 +2163,38 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       shareCall('/report', { id: msg.id }).then(reply, () => reply({ ok: false }));
       return true;
     case 'share-delete':
-      shareCall('/delete', {}).then(async (r) => { if (r && r.ok) await chrome.storage.local.set({ shareCount: 0 }); reply(r); }, (e) => reply({ ok: false, error: e.message }));
+      shareCall('/delete', {}).then(async (r) => {
+        if (r && r.ok) await chrome.storage.local.set({ shareCount: 0 });
+        reply(r);
+      }, (e) => reply({ ok: false, error: e.message }));
       return true;
 
     case 'add-to-queue':
       // "Add to queue" in the popup or in the card over the video.
-      addToQueue(msg, tabId).then(() => reply({ ok: true }), (e) => reply({ ok: false, error: e.message }));
+      addToQueue(msg, tabId).then((id) => reply({ ok: true, id }), (e) => reply({ ok: false, error: e.message }));
       return true;
 
     case 'open-queue':
-      openQueue(typeof msg.review === 'string' && msg.review.startsWith('lib:') ? msg.review : '').catch(() => {});
+      openQueue(typeof msg.review === 'string' && msg.review.startsWith('lib:') ? '#review=' + encodeURIComponent(msg.review)
+        : typeof msg.send === 'string' ? '#send=' + encodeURIComponent(msg.send) : '').catch(() => {});
+      return;
+
+    // A queued video sent to someone as a link (lib/links.js, links.js).
+    case 'link-send':
+      shareBase().then((base) => SubLinks.send(msg, shareCall, base, tr, async () => !!(await queueTab()))).then(async (link) => {
+        // The queue page uploads the subtitles, also of a file that is done already.
+        if (!(await queueTab())) await chrome.tabs.create({ url: chrome.runtime.getURL('batch.html'), active: false });
+        reply({ ok: true, link });
+      }).catch((e) => reply({ ok: false, error: e.message }));
+      return true;
+    case 'link-save':
+      shareCall('/link', msg.link).then(reply, (e) => reply({ ok: false, error: e.message, offline: true }));
+      return true;
+    case 'link-delete':
+      shareCall('/link-delete', { id: msg.id }).then(async (r) => { if (r && r.ok) await chrome.storage.local.remove('link:' + msg.id); reply(r); }, (e) => reply({ ok: false, error: e.message }));
+      return true;
+    case 'link-open':
+      if (sender.tab && sender.frameId === 0) openLink(sender.url).catch(() => {});
       return;
 
     case 'translate':

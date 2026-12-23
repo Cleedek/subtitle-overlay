@@ -11,6 +11,7 @@
   const t = SubI18n.t;
   await SubI18n.load();
   SubI18n.translatePage(document.body);
+  await SubLinks.start();
 
   const CHUNK = 30; // as in content.js
   // The model's mark for a transcript line that was never said ("###", sometimes as "tr: ###").
@@ -198,6 +199,7 @@
     if (changes.aiSaveFile) $('aiSaveFile').checked = prefs.aiSaveFile;
     if (changes.keepFor) $('keepFor').value = prefs.keepFor;
     if (Object.keys(changes).some((k) => k.startsWith('lib:'))) renderSaved();
+    if (Object.keys(changes).some((k) => k.startsWith('link:') && !(changes[k].oldValue && changes[k].newValue))) SubLinks.refresh().then(render); // who a file goes to
     showTranslator();
     // Another open copy of this page runs the queue: show what it does.
     if (changes[KEY] && !mine) {
@@ -208,7 +210,8 @@
     }
     const added = Object.keys(changes).filter((k) => k.startsWith(INBOX) && changes[k].newValue);
     if (added.length) { if (mine) takeInbox(added); else run(); }
-    if (changes[EDIT] && changes[EDIT].newValue && mine) edit(changes[EDIT].newValue);
+    // Not running (paused, or all done): the change comes from the background (lib/links.js), and any copy may make it.
+    if (changes[EDIT] && changes[EDIT].newValue) { const c = changes[EDIT].newValue; if (mine) edit(c); else queueRunsElsewhere().then((other) => { if (!other) edit(c); }); }
   });
 
   // The popup's files join the end of the queue. Only the copy that runs the
@@ -1082,6 +1085,9 @@
       from.title = job.page;
       li.insertBefore(from, steps || bar);
     }
+    // A YouTube video can go to someone as a link, finished or not (links.js).
+    const send = SubLinks.row(job);
+    if (send) li.append(send);
     return li;
   }
 

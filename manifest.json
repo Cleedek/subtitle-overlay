@@ -81,6 +81,15 @@
     },
     {
       "matches": [
+        "https://subs.cleedek.com/v/*"
+      ],
+      "js": [
+        "link-page.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
         "https://www.netflix.com/*"
       ],
       "js": [

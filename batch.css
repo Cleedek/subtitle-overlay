@@ -189,3 +189,28 @@ a.job-name:hover { text-decoration: underline; }
 .step-eta { margin-left: auto; min-width: 0; color: var(--muted); text-align: right; }
 .step-eta > span { white-space: nowrap; }
 .step-eta.alone { margin-left: 0; text-align: left; }
+
+/* A YouTube video sent to someone as a link (links.js). */
+.send-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.send-row button { flex: none; padding: 4px 12px; font-size: 12.5px; }
+#sentList .job-foot { margin-top: 6px; flex-wrap: wrap; }
+#sentList .job-note { flex-basis: 100%; }
+.send-box { width: min(440px, calc(100vw - 24px)); padding: 20px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg); color: var(--text); box-shadow: 0 16px 36px -10px var(--shadow); }
+.send-box::backdrop { background: oklch(0 0 0 / .5); }
+.send-box form { display: flex; flex-direction: column; gap: 14px; }
+.send-box h2 { margin: 0; font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--text); }
+#sendVideo { margin-top: -10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.send-box fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.send-box legend { padding: 0; }
+.send-box label, .send-box legend { font-size: 13px; font-weight: 550; }
+.send-box input, .send-box select, .send-box textarea { display: block; width: 100%; max-width: none; margin-top: 5px; font-size: 14px; font-weight: 400; }
+.send-box textarea { font-family: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; resize: vertical; }
+.send-box textarea:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px var(--accent-soft); }
+.people { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.people button { max-width: 100%; padding: 5px 12px; border-radius: 999px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.people button[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent-text); }
+.people[hidden], .send-new[hidden] { display: none; }
+.send-new { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+#sendForget { margin: 8px 0 0 -8px; padding: 3px 8px; font-size: 12.5px; color: var(--muted); }
+#sendError { color: var(--danger); }
+.send-foot { display: flex; justify-content: flex-end; gap: 8px; }

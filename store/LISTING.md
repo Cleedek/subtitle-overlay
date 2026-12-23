@@ -2,6 +2,56 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro video jako odkaz (návrh 1.5.0, příprava 23. 12. 2026)
+
+Větev `gift-link` (z `release/1.4.2`), nic není commitnuté; nasazený je jen server. Jde až po 1.4.2, aby nezdržela balíček, který je už sestavený. Číslo 1.5.0 je návrh.
+
+**Pořadí spuštění (každý krok až po Filipově "ano"):**
+1. **Server: hotovo 23. 12. 2026**, verze a19e542f, ověřeno na ostrém serveru (`~/subtitle-share`; mohl jít první, protože žádná vydaná verze odkazy vytvořit neumí): `npm test`, pak nejdřív databáze, potom server:
+   - `npx wrangler d1 migrations apply subtitle-share --remote` (čeká jen `0002_links.sql`, ověřeno 23. 12.; přidá tabulku `links`, stávajících dat se nedotkne)
+   - `npx wrangler deploy`
+   - Nasazením se pustila i přísnější kontrola sdílených titulků z 23. 12. Všech 82 sdílených kopií jí předem prošlo.
+   - Ověřit: `curl "https://subs.cleedek.com/find?p=00000&lang=cs"` vrátí `{"items":[]}`, smyšlený odkaz `/v/...` vrátí stránku "už neplatí" s kódem 404.
+   - Zpět: `npx wrangler rollback 65f2de3e-4ef5-4cc6-8feb-13915201dd3b` (verze z 12. 11.). Tabulka `links` může zůstat, starý server o ní neví.
+   - **Hotovo 23. 12. 2026:** volba, jak dlouho odkaz vydrží (`0003_links_expire.sql` + noční mazání), verze 8d98d0f6, ověřeno na ostrém serveru. První noční běh ještě zkontrolovat.
+2. **Zkouška proti ostrému serveru:** poslat jeden odkaz, otevřít na skutečném iPhonu a Androidu (i na šířku), náhled v chatu, video s vypnutým vkládáním, reklama, jedna celá noc se skutečným AI modelem. Pak odkaz smazat.
+3. **Zásady ochrany soukromí** na cleedek.com, EN + CS. Připravené v `~/cleedek-portfolio-video-links`, větev `subtitle-overlay-video-links` (navazuje na `subtitle-overlay-1.4.2`), a stejný EN text ve `store/privacy-policy.html`. Při nasazení upravit datum. Push = nasazení. Musí být venku dřív než verze s odkazy. Větev obsahuje i texty pro 1.4.2, proto nejdřív po vydání 1.4.2.
+4. **Až bude text schválený:** 30 nových textů rozhraní do zbylých 57 jazyků (hotová je čeština), 51 popisů, karta Co je nového. Stránka příjemce umí en, cs, sk, vi, jinak je anglicky.
+5. **Verze a balíček:** po vydání 1.4.2 zvednout číslo, sestavit zip, Dashboard (níže), Submit (Filip).
+
+**Karta Co je nového (EN):** Send a YouTube video **as a link** from the queue: it opens with your subtitles, nothing to install
+**CS:** Pošli video z YouTube **jako odkaz** přímo z fronty: otevře se s tvými titulky a nic se neinstaluje
+
+**Popis, nový řádek v HIGHLIGHTS (EN):** ★ NEW: send a YouTube video as a link. It opens with your translated subtitles on a phone or computer, with nothing to install
+**CS:** ★ NOVÉ: pošli video z YouTube jako odkaz. Otevře se s tvými přeloženými titulky na mobilu i počítači a nic se neinstaluje
+
+**Popis, nový odstavec za TRANSLATION QUEUE (EN):**
+SEND A VIDEO AS A LINK
+• Queue a YouTube video, pick who it's for and their language, and the link is copied. You can send it right away: a quick translation is there within moments, and the improved lines follow as your queue goes on
+• They see your note, tap Play and watch with subtitles under the video. No extension, no account
+• You decide how long it lasts: forever, 1 year or 3 months. Change that or the note, or delete the link, any time under "Sent links"
+• Works for YouTube videos whose author allows playing them on other websites
+
+**CS:**
+POŠLI VIDEO JAKO ODKAZ
+• Přidej video z YouTube do fronty, vyber, pro koho je a jakým jazykem mluví, a odkaz se zkopíruje. Poslat ho můžeš hned: rychlý překlad je tam za chvilku a vylepšené řádky přibývají, jak tvoje fronta pokračuje
+• Druhý člověk uvidí tvoje věnování, klepne na Pustit a dívá se s titulky pod videem. Bez rozšíření a bez účtu
+• Ty určíš, jak dlouho vydrží: navždy, 1 rok, nebo 3 měsíce. V "Poslané odkazy" to i věnování kdykoli změníš nebo odkaz smažeš
+• Funguje u videí z YouTube, která autor dovolil přehrávat i na jiných webech
+
+**Popis, odstavec PRIVACY, nová věta (EN):** Only when you send a video as a link, its address, title, subtitles, your name and your note are stored on my server so the link can show them, until you delete it or the time you chose runs out.
+**CS:** Jen když pošleš video jako odkaz, uloží se na můj server jeho adresa, název, titulky, tvoje jméno a věnování, aby je odkaz mohl ukázat, dokud ho nesmažeš nebo nevyprší čas, který vybereš.
+
+**Privacy practices v Dashboardu** (limit 1 000 znaků; 877 a 985):
+- **storage (1.5.0):** Saves, on the device only: style settings and presets, timing offset, languages, translator choice (with the user's own Gemini, Claude or OpenAI key or local model address, if entered), look, sites where the extension is off, keyboard layout; subtitles loaded on a page (last 30 pages); queued subtitle files, subtitles made from a tab's audio and improved subtitles the user keeps; who-is-who notes for a show's next episode; counters for the rating, support and "What's new" cards; an unsent "Write to me" draft; hint and report codes; up to three recent video site names for the uninstall page; for shared subtitles, a random install code, the share count and the sharing answer; for videos sent as links, the people picked, the sender's name and the sent links. The chosen speech model is in the browser's cache. Data leaves the device only as the privacy policy describes.
+- **Host permission (1.5.0):** Videos with subtitles can be on any website, so the overlay must run on any page, hide the site's own subtitles and read subtitle files the page loaded. It first checks whether the site offers subtitles in the user's language: YouTube's caption address with only the language changed, the list Netflix's or Prime Video's player receives, or the HLS/DASH manifest. On netflix.com it adds the user's language to the player's subtitle list request; video data is never read. On youtube.com "Translate subtitles" in a video's menu loads that one page in a hidden frame, reads its subtitles and removes it. Subtitle text goes only to the translator the user picked. subs.cleedek.com (developer's server) gets 5 characters of a one-way fingerprint and the language to find shared subtitles; improved subtitles only if the user agrees to share; and, only when the user clicks "Send as a link", that YouTube video's ID, title, subtitles and the user's name and note, so the link can show them.
+- **Data usage:** zaškrtnuté zůstává to samé, ale ověřit, že je tam **Personally identifiable information** (teď i jméno odesílatele), **Personal communications** (teď i věnování), **Web history** (teď i ID poslaného videa) a **Website content**. Zařazení je můj odhad podle příkladů v FAQ obchodu.
+
+**Rizika:**
+- Odesílatel vybere, jak dlouho odkaz vydrží (navždy / 1 rok / 3 měsíce, přednastaveno navždy). Kdo rozšíření odebere, odkaz "navždy" už sám nesmaže, jen přes e-mail.
+- Titulky cizího videa na veřejně dostupné stránce můžou být autorskoprávně citlivé. Stažení na žádost: příkazy v `~/subtitle-share/DEPLOY.md`.
+- Pravidla YouTube chtějí u přehrávače odkaz na podmínky YouTube a na zásady; na stránce jsou (https://developers.google.com/youtube/terms/developer-policies, III.A). Celá pravidla nečetl právník.
+
 ## Postup pro 1.4.2: menu na YouTube + dalších osm jazyků (příprava 22. 12. 2026)
 
 Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázerbájdžánština, bosenština. Celkem **59 jazyků** včetně angličtiny. Store tyto jazyky pro stránky rozšíření nenabízí, takže nemají vlastní popis ani screenshoty.

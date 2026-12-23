@@ -61,6 +61,9 @@
   const topUrl = window === window.top ? location.href
     : (location.ancestorOrigins && location.ancestorOrigins.length ? location.ancestorOrigins[location.ancestorOrigins.length - 1] : location.href);
   const site = SubSettings.siteOf(topUrl);
+  // The page of a video sent as a link shows its own subtitles under YouTube's player. Ours over that
+  // player would be a second set, and would replace the sent ones when the video opens on YouTube.
+  if (site === SubSettings.siteOf(SubSettings.SHARE_URL)) return;
 
   // ---------- storage ----------
 
@@ -511,6 +514,10 @@
       /* A problem gets the whole width, its button goes under it. */
       .ai.error .ai-foot, .ai-foot.stack { flex-direction: column; align-items: flex-start; gap: 7px; }
       .ai-acts { display: flex; gap: 6px; }
+      .ai-send { display: flex; flex-direction: column; gap: 6px; margin-top: 3px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12); }
+      .ai-send .ai-acts { flex-wrap: wrap; }
+      .ai-send .ai-act { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .ai-send .ai-act:disabled { opacity: .5; }
       .langs .ai.error .ai-acts .ai-act:first-child { background: var(--so-acc); }
       .langs .ai.error .ai-acts .ai-act:first-child:hover { background: #8b55f0; }
       /* The one-time "support the creator" card, under the language switches (same dark card). */
@@ -4746,11 +4753,15 @@
   const queueApplied = new Set(); // job ids already put on screen here
   const queueSeen = new Map();  // job id -> status at the last look (to notice it finishing)
   let queuePaused = false;
+  let links = [];               // queued videos sent to someone as a link (lib/links.js)
+  let linkPeople = [];
   function readQueue(all) {
     const q = all.batchQueue || {};
     queuePaused = !!q.paused;
     const inbox = Object.keys(all).filter((k) => k.startsWith('queue:') && all[k]).map((k) => all[k]);
     queueJobs = (Array.isArray(q.jobs) ? q.jobs : []).concat(inbox);
+    links = Object.keys(all).filter((k) => k.startsWith('link:')).map((k) => all[k]).filter((l) => !l.expires || l.expires > Date.now()).sort((a, b) => a.t - b.t);
+    linkPeople = Array.isArray(all.linkPeople) ? all.linkPeople : [];
   }
   chrome.storage.local.get(null).then((all) => {
     readQueue(all);
@@ -4758,7 +4769,7 @@
     refreshLangs();
   }).catch(() => {});
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local' || !Object.keys(changes).some((k) => k === 'batchQueue' || k.startsWith('queue:'))) return;
+    if (area !== 'local' || !Object.keys(changes).some((k) => k === 'batchQueue' || k === 'linkPeople' || k.startsWith('queue:') || k.startsWith('link:'))) return;
     chrome.storage.local.get(null).then((all) => {
       readQueue(all);
       queueFinished();
@@ -4876,7 +4887,43 @@
     row.append(head, bar, foot);
     const eta = !steps && SubSettings.etaText(prog, t);
     if (eta) row.append(el('div', 'ai-eta', eta));
+    const send = sendRow(j, list);
+    if (send) row.append(send);
     return row;
+  }
+  // A YouTube video in the queue can go to someone as a link: the people you sent something to
+  // before (one click copies their link), or someone else, in the queue's own window
+  // (typing here would reach YouTube's shortcuts).
+  function sendRow(j, list) {
+    if (!SubSettings.youTubeId(j.page)) return null;
+    const box = el('div', 'ai-send');
+    const chips = el('div', 'ai-acts');
+    const sent = links.filter((l) => l.jobId === j.id);
+    const copy = async (link) => toast((await copyText(link.url)) ? t('Link for {name} copied', { name: link.name }) : t('Couldn’t copy. The link is in the translation queue.'), 4000);
+    for (const p of linkPeople) {
+      const had = sent.find((l) => l.name === p.name && l.lang === p.lang);
+      const b = el('button', 'ai-act', (had ? '✓ ' : '') + (SubSettings.flag(p.lang) + ' ' + p.name).trim());
+      b.title = had ? t('Copy link') : t('Makes a link with subtitles in {language} and copies it.', { language: SubSettings.languageName(p.lang) });
+      b.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if (had) return copy(had);
+        for (const x of chips.children) x.disabled = true;
+        const res = await send({ type: 'link-send', jobId: j.id, name: p.name, lang: p.lang });
+        for (const x of chips.children) x.disabled = false;
+        if (!res || !res.ok) return toast(t('Didn’t work: {error}', { error: res ? res.error : t('Failed.') }), 5000);
+        // In another language the file may have left the queue for theirs: it can be added again for you.
+        if (p.lang !== j.lang && list) queued.delete(list);
+        await copy(res.link);
+        showLangs();
+      });
+      chips.append(b);
+    }
+    const other = el('button', 'ai-act', t(linkPeople.length ? 'Someone else' : 'Send as a link') + ' ↗');
+    other.addEventListener('click', (e) => { e.stopPropagation(); send({ type: 'open-queue', send: j.id }); });
+    chips.append(other);
+    if (linkPeople.length) box.append(el('div', 'ai-note', t('Send as a link')));
+    box.append(chips);
+    return box;
   }
   // A model pass's steps over the video (queue job or Improve): how wide each part of the bar is (not their
   // real length: reading would be a sliver), its name, and why it's there.
