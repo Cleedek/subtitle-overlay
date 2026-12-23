@@ -890,10 +890,12 @@
   // controls out (or takes them away) when the mouse rests.
   var onNetflix = location.hostname === 'www.netflix.com'; // var: position() may run before this line
   var onBilibili = /(^|\.)bilibili\.tv$/.test(location.hostname);
+  var onOneplay = /(^|\.)oneplay\.cz$/.test(location.hostname);
   function controlBar() {
     const player = video && video.closest && video.closest('.html5-video-player');
     if (player) return !player.classList.contains('ytp-autohide') && player.querySelector('.ytp-chrome-bottom');
     if (onBilibili) return bilibiliBar();
+    if (onOneplay) return oneplayBar();
     if (!onNetflix) return null;
     const bar = document.querySelector('.watch-video--bottom-controls-container');
     if (!bar) return null;
@@ -918,6 +920,15 @@
     const slide = tf && tf !== 'none' ? new DOMMatrixReadOnly(tf).m42 : 0;
     const r = line.getBoundingClientRect(), b = bar.getBoundingClientRect();
     return { getBoundingClientRect: () => ({ top: r.top - slide, bottom: b.bottom - slide, height: b.bottom - r.top }) };
+  }
+
+  // Oneplay marks its player with .player-controls-visible. Its footer holds the
+  // show's title above the progress line, and long subtitles would run into it:
+  // they go above both. The footer itself doesn't slide (only what is in it does),
+  // so the subtitles rise together with the bar.
+  function oneplayBar() {
+    const player = video && video.closest && video.closest('.ef-player');
+    return player && player.classList.contains('player-controls-visible') ? player.querySelector('.e-player-footer') : null;
   }
 
   function refreshStyle() {
@@ -5159,8 +5170,19 @@
 
   // With sound, or muted when you said you're deaf or hard of hearing: many
   // watch with the sound off, and their subtitles must not wait for it.
+  // Anyone else's muted video counts only when it's the main thing on the page (mainMuted).
   const audible = (v) => (!v.muted && v.volume > 0) || !!settings.forDeaf;
-  const watched = () => findVideos().find((v) => isPlaying(v) && audible(v) && area(v) > 0);
+  // Muted, but clearly what you're watching: a long video over at least half of
+  // the page (a film on Oneplay, which remembers that you muted it). Videos that
+  // start muted by themselves in feeds, previews and trailers are small, short or
+  // looped. Not in frames: a small player fills its whole frame too.
+  const MUTED_MIN = 300; // seconds long at least
+  const mainMuted = (v) => window === window.top && !v.loop && Number.isFinite(v.duration) && v.duration >= MUTED_MIN
+    && !smallPlayer(v) && area(v) >= window.innerWidth * window.innerHeight / 2;
+  const watched = () => {
+    const playing = findVideos().filter((v) => isPlaying(v) && area(v) > 0);
+    return playing.find(audible) || playing.find(mainMuted);
+  };
 
   const shownIds = new Set(); // found files already offered or used here, so retries don't repeat them
   let offered = null; // the newest of them: its button stays over the video (fillLangs)
@@ -6016,12 +6038,13 @@
     }, 1000);
   }
 
-  // Bilibili.tv: the bar shows and hides by a class on the player's display (see bilibiliBar).
-  if (onBilibili) {
+  // Bilibili.tv and Oneplay: the bar shows and hides by a class on the player (see bilibiliBar, oneplayBar).
+  if (onBilibili || onOneplay) {
     let display = null;
     const barWatch = new MutationObserver(liftForControls);
     setInterval(() => {
-      const d = video && video.closest && video.closest('.player-mobile-box')?.querySelector('.player-mobile-display');
+      const d = video && video.closest && (onOneplay ? video.closest('.ef-player')
+        : video.closest('.player-mobile-box')?.querySelector('.player-mobile-display'));
       if (d && d !== display) {
         barWatch.disconnect();
         display = d;
