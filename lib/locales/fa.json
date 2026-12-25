@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac با در بسته به خواب می‌رود. {a} یا {b} می‌تواند آن را روشن نگه دارد؛ گزینهٔ در بسته را در برنامه فعال کنید.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "در تنظیمات برق Windows، کاری را که با بستن در انجام می‌شود تغییر دهید تا لپ‌تاپ به کار ادامه دهد.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "پیش از بستن، روشنایی را تا آخر کم کنید و شارژر را وصل کنید. هرگز لپ‌تاپ روشن را در کیف یا روی تخت نگذارید.",
-  "Move to the top": "انتقال به ابتدا"
+  "Move to the top": "انتقال به ابتدا",
+  "Turn off the timer": "خاموش کردن زمان‌سنج"
 }

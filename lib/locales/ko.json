@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac은 덮개를 닫으면 잠자기 상태가 돼요. {a} 또는 {b} 앱으로 계속 켜 둘 수 있어요. 앱에서 덮개를 닫았을 때의 옵션을 켜세요.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows 전원 설정에서 덮개를 닫을 때의 동작을 바꾸면 노트북이 계속 작동해요.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "닫기 전에 화면 밝기를 최저로 낮추고 충전기를 연결하세요. 작동 중인 노트북을 가방 안이나 침대 위에 두지 마세요.",
-  "Move to the top": "맨 위로 이동"
+  "Move to the top": "맨 위로 이동",
+  "Turn off the timer": "타이머 끄기"
 }

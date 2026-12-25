@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "En Mac går i dvale når lokket er lukket. {a} eller {b} kan holde den i gang; slå på valget for lukket lokk i appen.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Endre i strøminnstillingene i Windows hva som skjer når lokket lukkes, så PC-en fortsetter å gå.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Skru lysstyrken helt ned og koble til laderen før du lukker den. Legg aldri en bærbar PC som er i gang, i en veske eller på en seng.",
-  "Move to the top": "Flytt øverst"
+  "Move to the top": "Flytt øverst",
+  "Turn off the timer": "Slå av timeren"
 }

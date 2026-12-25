@@ -767,7 +767,10 @@
   $('later').addEventListener('click', (e) => {
     e.preventDefault();
     if (laterMenu.matches(':popover-open')) return laterMenu.hidePopover();
-    laterMenu.replaceChildren(el('div', 'tab-menu-title', t('Start later')), ...[1, 2, 3, 5, 8].map((h) => {
+    // With a time set, the way back to a queue that starts files as they come.
+    const off = el('button', 'sort-row later-off', t('Turn off the timer'));
+    off.addEventListener('click', () => { laterMenu.hidePopover(); edit({ pause: false }); });
+    laterMenu.replaceChildren(el('div', 'tab-menu-title', t('Start later')), ...(startAt ? [off] : []), ...[1, 2, 3, 5, 8].map((h) => {
       const b = el('button', 'sort-row later-row');
       const at = Date.now() + h * 3600000;
       b.append(el('span', '', cap(inHours(h))), el('span', 'sort-sub', dayTime(at)));
@@ -1040,14 +1043,18 @@
     $('sort').hidden = jobs.filter((j) => j.status === 'waiting').length < 2;
     // Running: an icon alone (its name for screen readers and on hover). Paused: icon and word, filled.
     const pause = $('pause');
-    pause.classList.toggle('primary', paused);
-    pause.classList.toggle('ghost', !paused);
+    // A start time with no files yet: there's nothing to start, so the button turns the timer off.
+    const timerOnly = startAt > 0 && !waiting;
+    const resume = timerOnly ? 'Turn off the timer' : startAt ? 'Start now' : 'Resume';
+    pause.classList.toggle('primary', paused && !timerOnly);
+    pause.classList.toggle('ghost', !paused || timerOnly);
     pause.classList.toggle('paused', paused);
+    pause.classList.toggle('timer-only', timerOnly);
     // Paused: the running job's bar stands still too (no sweep).
     $('jobs').classList.toggle('paused', paused);
-    pause.querySelector('span').textContent = paused ? t(startAt ? 'Start now' : 'Resume') : '';
+    pause.querySelector('span').textContent = paused ? t(resume) : '';
     pause.title = paused ? '' : t('Pause');
-    pause.setAttribute('aria-label', t(startAt ? 'Start now' : paused ? 'Resume' : 'Pause'));
+    pause.setAttribute('aria-label', t(paused ? resume : 'Pause'));
     $('later').querySelector('span').textContent = startAt ? t('Starts at {time}', { time: dayTime(startAt) }) : t('Start later');
     $('laterNote').hidden = !startAt;
     showLid();

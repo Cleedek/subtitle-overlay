@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Un Mac se met en veille quand on le ferme. {a} ou {b} peuvent le garder actif ; active l’option pour l’écran fermé dans l’application.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Dans les paramètres d’alimentation de Windows, change ce qui se passe à la fermeture du capot pour que le portable continue de tourner.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Avant de le fermer, baisse la luminosité au minimum et branche-le. Ne mets jamais un portable allumé dans un sac ou sur un lit.",
-  "Move to the top": "Placer en premier"
+  "Move to the top": "Placer en premier",
+  "Turn off the timer": "Désactiver le minuteur"
 }

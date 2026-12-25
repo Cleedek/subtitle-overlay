@@ -1052,5 +1052,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac သည် အဖုံးပိတ်လျှင် အိပ်စက်မုဒ်သို့ ဝင်သည်။ {a} သို့မဟုတ် {b} က ဆက်လည်ပတ်စေနိုင်သည်။ အက်ပ်ထဲတွင် အဖုံးပိတ်ထားချိန် ရွေးချယ်စရာကို ဖွင့်ပါ။",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "လက်ပ်တော့ ဆက်လည်ပတ်စေရန် Windows ပါဝါဆက်တင်တွင် အဖုံးပိတ်လျှင် ဖြစ်မည့်အရာကို ပြောင်းပါ။",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "မပိတ်မီ အလင်းကို အနိမ့်ဆုံးထိ လျှော့ပြီး အားသွင်းကြိုး တပ်ပါ။ လည်ပတ်နေသော လက်ပ်တော့ကို အိတ်ထဲ သို့မဟုတ် အိပ်ရာပေါ်တွင် ဘယ်တော့မှ မထားပါနှင့်။",
-  "Move to the top": "ထိပ်ဆုံးသို့ ရွှေ့ရန်"
+  "Move to the top": "ထိပ်ဆုံးသို့ ရွှေ့ရန်",
+  "Turn off the timer": "တိုင်မာ ပိတ်ရန်"
 }

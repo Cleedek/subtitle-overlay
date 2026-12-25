@@ -1066,5 +1066,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac qopqogʻi yopilganda uyqu rejimiga oʻtadi. {a} yoki {b} uni ishlab turishini taʼminlay oladi; ilovada yopiq qopqoq parametrini yoqing.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Noutbuk ishlashda davom etishi uchun Windows quvvat sozlamalarida qopqoq yopilganda nima boʻlishini oʻzgartiring.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Yopishdan oldin yorqinlikni oxirigacha pasaytiring va quvvatlagichga ulang. Ishlab turgan noutbukni hech qachon sumkaga yoki karavotga qoʻymang.",
-  "Move to the top": "Eng yuqoriga surish"
+  "Move to the top": "Eng yuqoriga surish",
+  "Turn off the timer": "Taymerni oʻchirish"
 }

@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "ঢাকনা বন্ধ করলে Mac স্লিপ মোডে যায়। {a} বা {b} এটিকে চালু রাখতে পারে; অ্যাপে বন্ধ ঢাকনার অপশনটি চালু করুন।",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows-এর পাওয়ার সেটিংসে ঢাকনা বন্ধ করলে কী হবে তা বদলে দিন, যাতে ল্যাপটপ চলতে থাকে।",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "বন্ধ করার আগে উজ্জ্বলতা একদম কমিয়ে দিন এবং চার্জারে লাগান। চালু ল্যাপটপ কখনও ব্যাগে বা বিছানায় রাখবেন না।",
-  "Move to the top": "সবার ওপরে সরান"
+  "Move to the top": "সবার ওপরে সরান",
+  "Turn off the timer": "টাইমার বন্ধ করুন"
 }

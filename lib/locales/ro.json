@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Un Mac intră în repaus cu capacul închis. {a} sau {b} îl pot ține pornit; activează în aplicație opțiunea pentru capac închis.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "În setările de alimentare din Windows, schimbă ce se întâmplă la închiderea capacului, ca laptopul să meargă mai departe.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Înainte să-l închizi, redu luminozitatea la minimum și conectează încărcătorul. Nu pune niciodată un laptop pornit în geantă sau pe pat.",
-  "Move to the top": "Mută la început"
+  "Move to the top": "Mută la început",
+  "Turn off the timer": "Oprește temporizatorul"
 }

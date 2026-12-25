@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Un Mac se suspende con la tapa cerrada. {a} o {b} pueden mantenerlo en marcha; activa la opción de tapa cerrada en la aplicación.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "En los ajustes de energía de Windows, cambia lo que ocurre al cerrar la tapa para que el portátil siga funcionando.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Antes de cerrarlo, baja el brillo al mínimo y enchúfalo. Nunca metas un portátil encendido en una bolsa ni lo dejes sobre la cama.",
-  "Move to the top": "Mover al principio"
+  "Move to the top": "Mover al principio",
+  "Turn off the timer": "Desactivar el temporizador"
 }

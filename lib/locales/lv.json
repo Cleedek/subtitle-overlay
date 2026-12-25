@@ -967,5 +967,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac ar aizvērtu vāku pāriet miega režīmā. {a} vai {b} var uzturēt to ieslēgtu; ieslēdz lietotnē aizvērta vāka opciju.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows barošanas iestatījumos maini, kas notiek, aizverot vāku, lai klēpjdators turpinātu darboties.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Pirms aizvēršanas samazini spilgtumu līdz minimumam un pievieno lādētāju. Nekad neliec ieslēgtu klēpjdatoru somā vai uz gultas.",
-  "Move to the top": "Pārvietot uz sākumu"
+  "Move to the top": "Pārvietot uz sākumu",
+  "Turn off the timer": "Izslēgt taimeri"
 }

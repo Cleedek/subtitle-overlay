@@ -1009,5 +1009,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "மூடியை மூடினால் Mac உறக்க நிலைக்குச் செல்லும். {a} அல்லது {b} அதைத் தொடர்ந்து இயங்க வைக்கும்; செயலியில் மூடிய நிலைக்கான விருப்பத்தை இயக்கவும்.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "மடிக்கணினி தொடர்ந்து இயங்க, Windows மின்சக்தி அமைப்புகளில் மூடியை மூடும்போது நடப்பதை மாற்றவும்.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "மூடும் முன் ஒளிர்வை முழுவதும் குறைத்து, சார்ஜரை இணைக்கவும். இயங்கும் மடிக்கணினியை ஒருபோதும் பையிலோ படுக்கையிலோ வைக்க வேண்டாம்.",
-  "Move to the top": "முதலிடத்திற்கு நகர்த்து"
+  "Move to the top": "முதலிடத்திற்கு நகர்த்து",
+  "Turn off the timer": "டைமரை அணை"
 }

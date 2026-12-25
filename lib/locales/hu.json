@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "A Mac lehajtott fedéllel elalszik. A(z) {a} vagy a(z) {b} ébren tudja tartani; kapcsold be az alkalmazásban a lehajtott fedélre vonatkozó beállítást.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "A Windows energiagazdálkodási beállításaiban módosítsd, mi történjen a fedél lehajtásakor, hogy a laptop tovább működjön.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Mielőtt lehajtod, vedd a fényerőt a legkisebbre, és csatlakoztasd a töltőt. Működő laptopot soha ne tegyél táskába vagy ágyra.",
-  "Move to the top": "Mozgatás az elejére"
+  "Move to the top": "Mozgatás az elejére",
+  "Turn off the timer": "Időzítő kikapcsolása"
 }

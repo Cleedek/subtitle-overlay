@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac จะเข้าสู่โหมดสลีปเมื่อพับหน้าจอ {a} หรือ {b} ช่วยให้เครื่องทำงานต่อได้ เปิดตัวเลือกสำหรับการพับหน้าจอในแอป",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ในการตั้งค่าพลังงานของ Windows ให้เปลี่ยนสิ่งที่เกิดขึ้นเมื่อพับหน้าจอ เพื่อให้แล็ปท็อปทำงานต่อ",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "ก่อนพับ ให้ลดความสว่างหน้าจอให้ต่ำสุดและเสียบสายชาร์จ อย่าใส่แล็ปท็อปที่กำลังทำงานไว้ในกระเป๋าหรือวางบนเตียงเด็ดขาด",
-  "Move to the top": "ย้ายขึ้นบนสุด"
+  "Move to the top": "ย้ายขึ้นบนสุด",
+  "Turn off the timer": "ปิดตัวตั้งเวลา"
 }

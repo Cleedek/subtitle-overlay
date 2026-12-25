@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac sẽ ngủ khi gập lại. {a} hoặc {b} có thể giữ cho máy tiếp tục chạy; hãy bật tùy chọn khi gập máy trong ứng dụng.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Trong cài đặt nguồn của Windows, hãy đổi hành động khi gập máy để máy tiếp tục chạy.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Trước khi gập, hãy giảm độ sáng xuống mức thấp nhất và cắm sạc. Đừng bao giờ để máy đang chạy trong túi hoặc trên giường.",
-  "Move to the top": "Di chuyển lên đầu"
+  "Move to the top": "Di chuyển lên đầu",
+  "Turn off the timer": "Tắt hẹn giờ"
 }

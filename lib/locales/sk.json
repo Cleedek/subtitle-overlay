@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac so zatvoreným vekom zaspí. Hore ho udrží napríklad {a} alebo {b}, v aplikácii zapni voľbu pre zatvorené veko.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "V nastaveniach napájania vo Windows zmeň, čo sa stane po zatvorení veka, aby notebook bežal ďalej.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Skôr než ho zatvoríš, stiahni jas úplne na minimum a pripoj nabíjačku. Bežiaci notebook nikdy nedávaj do tašky ani na posteľ.",
-  "Move to the top": "Posunúť na začiatok"
+  "Move to the top": "Posunúť na začiatok",
+  "Turn off the timer": "Vypnúť časovač"
 }

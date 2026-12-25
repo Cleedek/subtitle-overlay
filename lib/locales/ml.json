@@ -1009,5 +1009,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "മൂടി അടച്ചാൽ Mac സ്ലീപ്പ് മോഡിലേക്ക് പോകും. {a} അല്ലെങ്കിൽ {b} അതിനെ പ്രവർത്തിപ്പിച്ചു നിർത്തും; ആപ്പിൽ അടഞ്ഞ മൂടിക്കുള്ള ഓപ്ഷൻ ഓണാക്കുക.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ലാപ്ടോപ്പ് പ്രവർത്തനം തുടരാൻ Windows പവർ ക്രമീകരണങ്ങളിൽ മൂടി അടയ്ക്കുമ്പോൾ എന്തു സംഭവിക്കണമെന്ന് മാറ്റുക.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "അടയ്ക്കുന്നതിനു മുമ്പ് തെളിച്ചം പൂർണ്ണമായി കുറച്ച് ചാർജർ ഘടിപ്പിക്കുക. പ്രവർത്തിക്കുന്ന ലാപ്ടോപ്പ് ഒരിക്കലും ബാഗിലോ കിടക്കയിലോ വയ്ക്കരുത്.",
-  "Move to the top": "ഏറ്റവും മുകളിലേക്ക് നീക്കുക"
+  "Move to the top": "ഏറ്റവും മുകളിലേക്ക് നീക്കുക",
+  "Turn off the timer": "ടൈമർ ഓഫാക്കുക"
 }

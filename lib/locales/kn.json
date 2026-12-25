@@ -1009,5 +1009,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "ಮುಚ್ಚಳ ಮುಚ್ಚಿದರೆ Mac ಸ್ಲೀಪ್ ಮೋಡ್‌ಗೆ ಹೋಗುತ್ತದೆ. {a} ಅಥವಾ {b} ಅದನ್ನು ಚಾಲನೆಯಲ್ಲಿಡಬಹುದು; ಆ್ಯಪ್‌ನಲ್ಲಿ ಮುಚ್ಚಿದ ಮುಚ್ಚಳದ ಆಯ್ಕೆಯನ್ನು ಆನ್ ಮಾಡಿ.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ಲ್ಯಾಪ್‌ಟಾಪ್ ಚಾಲನೆಯಲ್ಲಿರಲು Windows ಪವರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಮುಚ್ಚಳ ಮುಚ್ಚಿದಾಗ ಏನಾಗಬೇಕು ಎಂಬುದನ್ನು ಬದಲಿಸಿ.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "ಮುಚ್ಚುವ ಮೊದಲು ಹೊಳಪನ್ನು ಪೂರ್ತಿ ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಚಾರ್ಜರ್ ಜೋಡಿಸಿ. ಚಾಲನೆಯಲ್ಲಿರುವ ಲ್ಯಾಪ್‌ಟಾಪ್ ಅನ್ನು ಎಂದಿಗೂ ಬ್ಯಾಗ್‌ನಲ್ಲಿ ಅಥವಾ ಹಾಸಿಗೆಯ ಮೇಲೆ ಇಡಬೇಡಿ.",
-  "Move to the top": "ಮೇಲ್ತುದಿಗೆ ಸರಿಸಿ"
+  "Move to the top": "ಮೇಲ್ತುದಿಗೆ ಸರಿಸಿ",
+  "Turn off the timer": "ಟೈಮರ್ ಆಫ್ ಮಾಡಿ"
 }

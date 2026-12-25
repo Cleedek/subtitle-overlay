@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac z zamkniętą pokrywą się usypia. {a} lub {b} może utrzymać go w działaniu; włącz w aplikacji opcję dla zamkniętej pokrywy.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "W ustawieniach zasilania Windows zmień to, co dzieje się po zamknięciu pokrywy, aby laptop działał dalej.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Przed zamknięciem zmniejsz jasność do minimum i podłącz ładowarkę. Nigdy nie wkładaj działającego laptopa do torby ani nie kładź go na łóżku.",
-  "Move to the top": "Przesuń na początek"
+  "Move to the top": "Przesuń na początek",
+  "Turn off the timer": "Wyłącz minutnik"
 }

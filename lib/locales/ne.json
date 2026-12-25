@@ -1066,5 +1066,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "ढक्कन बन्द गर्दा Mac स्लिप मोडमा जान्छ। {a} वा {b} ले यसलाई चालु राख्न सक्छ; एपमा बन्द ढक्कनको विकल्प खोल्नुहोस्।",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ल्यापटप चलिरहोस् भन्नका लागि Windows को पावर सेटिङमा ढक्कन बन्द गर्दा के हुन्छ त्यो बदल्नुहोस्।",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "बन्द गर्नुअघि ब्राइटनेस पूरै घटाउनुहोस् र चार्जर जोड्नुहोस्। चलिरहेको ल्यापटप कहिल्यै झोलामा वा ओछ्यानमा नराख्नुहोस्।",
-  "Move to the top": "सबैभन्दा माथि सार्नुहोस्"
+  "Move to the top": "सबैभन्दा माथि सार्नुहोस्",
+  "Turn off the timer": "टाइमर बन्द गर्नुहोस्"
 }

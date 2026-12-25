@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac menee lepotilaan, kun kansi on kiinni. {a} tai {b} voi pitää sen käynnissä; ota sovelluksessa käyttöön suljetun kannen valinta.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Muuta Windowsin virta-asetuksista, mitä kannen sulkeminen tekee, jotta kannettava jatkaa toimintaansa.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Säädä ennen sulkemista kirkkaus aivan pienimmälle ja kytke laturi. Älä koskaan laita käynnissä olevaa kannettavaa laukkuun tai sängylle.",
-  "Move to the top": "Siirrä ensimmäiseksi"
+  "Move to the top": "Siirrä ensimmäiseksi",
+  "Turn off the timer": "Poista ajastin käytöstä"
 }

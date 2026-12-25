@@ -968,5 +968,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac 合上后会进入睡眠。{a} 或 {b} 可以让它继续运行；请在应用中打开合盖选项。",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "在 Windows 的电源设置中更改合上盖子时的操作，让电脑继续运行。",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "合上之前，请将屏幕亮度调到最低并接上电源。切勿把运行中的笔记本电脑放进包里或放在床上。",
-  "Move to the top": "移到最前"
+  "Move to the top": "移到最前",
+  "Turn off the timer": "关闭定时"
 }

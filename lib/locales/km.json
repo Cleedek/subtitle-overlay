@@ -1052,5 +1052,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac ចូលរបៀបដេកពេលបិទគម្រប។ {a} ឬ {b} អាចឱ្យវាដំណើរការបន្ត។ សូមបើកជម្រើសសម្រាប់គម្របបិទក្នុងកម្មវិធី។",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ក្នុងការកំណត់ថាមពលរបស់ Windows សូមប្ដូរអ្វីដែលកើតឡើងពេលបិទគម្រប ដើម្បីឱ្យកុំព្យូទ័រដំណើរការបន្ត។",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "មុនពេលបិទ សូមបន្ថយពន្លឺឱ្យដល់កម្រិតទាបបំផុត ហើយដោតឆ្នាំងសាក។ កុំដាក់កុំព្យូទ័រដែលកំពុងដំណើរការក្នុងកាបូប ឬលើគ្រែឱ្យសោះ។",
-  "Move to the top": "រំកិលទៅលើគេ"
+  "Move to the top": "រំកិលទៅលើគេ",
+  "Turn off the timer": "បិទកម្មវិធីកំណត់ម៉ោង"
 }

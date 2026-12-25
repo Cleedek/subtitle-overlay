@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Ένα Mac μπαίνει σε αναστολή με κλειστό καπάκι. Το {a} ή το {b} μπορεί να το κρατήσει σε λειτουργία· ενεργοποίησε στην εφαρμογή την επιλογή για κλειστό καπάκι.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Στις ρυθμίσεις ενέργειας των Windows άλλαξε τι γίνεται όταν κλείνει το καπάκι, ώστε το λάπτοπ να συνεχίσει να δουλεύει.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Πριν το κλείσεις, χαμήλωσε τελείως τη φωτεινότητα και σύνδεσε τον φορτιστή. Μη βάζεις ποτέ λάπτοπ που δουλεύει σε τσάντα ή στο κρεβάτι.",
-  "Move to the top": "Μετακίνηση στην κορυφή"
+  "Move to the top": "Μετακίνηση στην κορυφή",
+  "Turn off the timer": "Απενεργοποίηση χρονοδιακόπτη"
 }

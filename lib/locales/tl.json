@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Natutulog ang Mac kapag isinara. Mapapanatili itong tumatakbo ng {a} o {b}; i-on sa app ang opsyon para sa nakasarang laptop.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Sa power settings ng Windows, baguhin ang nangyayari kapag isinara ang laptop para tuloy itong tumakbo.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Bago ito isara, ibaba nang todo ang brightness at isaksak ang charger. Huwag kailanman ilagay ang tumatakbong laptop sa bag o sa kama.",
-  "Move to the top": "Ilipat sa pinakataas"
+  "Move to the top": "Ilipat sa pinakataas",
+  "Turn off the timer": "I-off ang timer"
 }

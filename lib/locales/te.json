@@ -1009,5 +1009,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "మూత మూస్తే Mac స్లీప్ మోడ్‌లోకి వెళ్తుంది. {a} లేదా {b} దాన్ని నడుస్తూ ఉంచగలవు; యాప్‌లో మూసిన మూత ఎంపికను ఆన్ చేయండి.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ల్యాప్‌టాప్ నడుస్తూ ఉండేందుకు Windows పవర్ సెట్టింగ్‌లలో మూత మూసినప్పుడు ఏమి జరగాలో మార్చండి.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "మూసే ముందు బ్రైట్‌నెస్‌ను పూర్తిగా తగ్గించి, ఛార్జర్ కనెక్ట్ చేయండి. నడుస్తున్న ల్యాప్‌టాప్‌ను ఎప్పుడూ బ్యాగ్‌లో లేదా మంచంపై పెట్టవద్దు.",
-  "Move to the top": "అన్నిటికంటే పైకి జరపండి"
+  "Move to the top": "అన్నిటికంటే పైకి జరపండి",
+  "Turn off the timer": "టైమర్‌ను ఆఫ్ చేయండి"
 }

@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac заспива при затворен капак. {a} или {b} могат да го държат включен; включи опцията за затворен капак в приложението.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "В настройките за захранване на Windows промени какво става при затваряне на капака, за да продължи лаптопът да работи.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Преди да го затвориш, намали яркостта докрай и го включи в зарядното. Никога не слагай работещ лаптоп в чанта или на легло.",
-  "Move to the top": "Премести най-горе"
+  "Move to the top": "Премести най-горе",
+  "Turn off the timer": "Изключи таймера"
 }

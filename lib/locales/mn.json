@@ -1070,5 +1070,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac таг нь хаагдахад унтах горимд ордог. {a} эсвэл {b} түүнийг ажиллуулсаар байлгаж чадна; апп дотор хаалттай тагны сонголтыг асаагаарай.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Компьютер ажилласаар байхын тулд Windows-ийн тэжээлийн тохиргоонд таг хаахад юу болохыг өөрчлөөрэй.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Хаахын өмнө гэрэлтүүлгийг хамгийн бага болгож, цэнэглэгчид залгаарай. Ажиллаж буй компьютерийг хэзээ ч цүнхэнд эсвэл орон дээр бүү тавиарай.",
-  "Move to the top": "Хамгийн дээр зөөх"
+  "Move to the top": "Хамгийн дээр зөөх",
+  "Turn off the timer": "Таймерыг унтраах"
 }

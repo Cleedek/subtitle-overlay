@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac はふたを閉じるとスリープします。{a} や {b} を使うと動かし続けられます。アプリで、ふたを閉じたときの設定をオンにしてください。",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows の電源設定で、ふたを閉じたときの動作を変更すると、そのまま動き続けます。",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "閉じる前に、画面の明るさを最小にして充電器につないでください。動作中のノートパソコンをバッグの中やベッドの上に置かないでください。",
-  "Move to the top": "先頭に移動"
+  "Move to the top": "先頭に移動",
+  "Turn off the timer": "タイマーをオフにする"
 }

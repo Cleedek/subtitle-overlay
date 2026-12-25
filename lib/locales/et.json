@@ -967,5 +967,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac läheb suletud kaanega unerežiimi. {a} või {b} saab selle töös hoida; lülita rakenduses sisse suletud kaane valik.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Muuda Windowsi toitesätetes, mis juhtub kaane sulgemisel, et sülearvuti edasi töötaks.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Enne sulgemist keera heledus päris maha ja ühenda laadija. Ära kunagi pane töötavat sülearvutit kotti ega voodile.",
-  "Move to the top": "Liiguta esimeseks"
+  "Move to the top": "Liiguta esimeseks",
+  "Turn off the timer": "Lülita taimer välja"
 }

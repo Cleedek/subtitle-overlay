@@ -967,5 +967,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac uždarius dangtį užmiega. {a} arba {b} gali jį išlaikyti veikiantį; programoje įjunk uždaryto dangčio parinktį.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows maitinimo nustatymuose pakeisk, kas vyksta uždarius dangtį, kad kompiuteris veiktų toliau.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Prieš uždarydamas sumažink ryškumą iki minimumo ir prijunk įkroviklį. Niekada nedėk veikiančio nešiojamojo kompiuterio į krepšį ar ant lovos.",
-  "Move to the top": "Perkelti į pradžią"
+  "Move to the top": "Perkelti į pradžią",
+  "Turn off the timer": "Išjungti laikmatį"
 }

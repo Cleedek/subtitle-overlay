@@ -966,5 +966,6 @@
   "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "يدخل Mac في وضع السكون عند إغلاق الغطاء. يمكن أن يبقيه {a} أو {b} قيد التشغيل؛ فعّل خيار الغطاء المغلق في التطبيق.",
   "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "في إعدادات الطاقة في Windows، غيّر ما يحدث عند إغلاق الغطاء ليستمر الحاسوب في العمل.",
   "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "قبل إغلاقه، اخفض السطوع إلى أدنى حد ووصّله بالشاحن. لا تضع أبدًا حاسوبًا قيد التشغيل في حقيبة أو على سرير.",
-  "Move to the top": "نقل إلى البداية"
+  "Move to the top": "نقل إلى البداية",
+  "Turn off the timer": "إيقاف المؤقت"
 }

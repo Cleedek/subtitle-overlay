@@ -42,6 +42,8 @@ select.compact { min-width: 180px; max-width: 260px; }
 #pause.paused { padding: 0 12px 0 10px; }
 #pause .i-play, #pause.paused .i-pause { display: none; }
 #pause.paused .i-play { display: block; }
+#pause.timer-only { padding: 0 12px; }
+#pause.timer-only .i-play { display: none; }
 #pause span:empty { display: none; }
 
 .jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -135,6 +137,7 @@ a.job-name:hover { text-decoration: underline; }
 .later-menu { width: min(310px, calc(100vw - 24px)); }
 .later-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
 .later-row .sort-sub { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.later-off { color: var(--accent-text); }
 .later-time { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; padding: 7px 8px; }
 .later-time label { flex: 1; font-weight: 500; }
 .later-time button { padding: 4px 12px; font-size: 12.5px; }
