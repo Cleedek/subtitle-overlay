@@ -28,23 +28,20 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
     if (!installedAt) chrome.storage.local.set({ installedAt: Date.now() });
   }).catch(() => {});
 });
-// Browsers add content scripts only to pages opened from now on. A new install gets
-// them in the tabs already open too (often the very video it was installed for).
-// After an update the old copies still run there: only YouTube's ⋮ menu gets its item.
+// Browsers add content scripts only to pages opened from now on. The tabs already open
+// get them here: after an install often the very video it was installed for, after an
+// update the ones whose old copy just stopped (content.js: retired).
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason !== 'install' && reason !== 'update') return;
   if (reason === 'install') {
     for (const tab of await chrome.tabs.query({ url: 'https://www.youtube.com/*', discarded: false })) {
       chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => { window.__subOverlayLate = true; } }).catch(() => {});
     }
-    for (const c of chrome.runtime.getManifest().content_scripts) {
-      for (const tab of await chrome.tabs.query({ url: c.matches, discarded: false })) {
-        chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: !!c.all_frames }, files: c.js, world: c.world || 'ISOLATED' }).catch(() => {});
-      }
-    }
-    return;
   }
-  for (const tab of await chrome.tabs.query({ url: 'https://www.youtube.com/*' })) {
-    chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['lib/i18n.js', 'lib/subtitles.js', 'lib/settings.js', 'youtube-menu.js'] }).catch(() => {});
+  for (const c of chrome.runtime.getManifest().content_scripts) {
+    for (const tab of await chrome.tabs.query({ url: c.matches, discarded: false })) {
+      chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: !!c.all_frames }, files: c.js, world: c.world || 'ISOLATED' }).catch(() => {});
+    }
   }
 });
 const tr = SubI18n.t; // "t" is taken: it names a tab's captured state below
@@ -87,9 +84,11 @@ function clearTab(tabId) {
 // and every episode's file has the same name: a new address in the tab starts
 // a fresh list too, or the popup and the card would offer the previous
 // episode's file under the new episode's title. Only the path counts, so a
-// site that notes the playing time in the address (?t=) keeps its files.
+// site that notes the playing time in the address (?t=) keeps its files. And
+// YouTube's video, or going back to one after another without captions would
+// find its file already offered, and nothing would show.
 async function checkPage(tabId, url) {
-  const page = stripQuery(url || '');
+  const page = SubSettings.youTubeId(url) ? SubSettings.pageOf(url) : stripQuery(url || '');
   const t = await getTab(tabId);
   if (!page || t.page === page) return t;
   const moved = !!t.page;

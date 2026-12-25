@@ -216,16 +216,22 @@
     if (!video) { const v = liveVideo(); if (v) attach(v); }
     if (video) toast(t('Subtitle Overlay stopped working. Click its icon, press Restart, then reload this page.'), 12000);
   }
-  // Reloading the extension leaves this copy running on pages already open,
-  // next to nothing it can reach any more, while a reload of the page brings the
-  // new one. Its subtitles, cards and messages would sit over the new copy's, so
-  // it takes them off the page and stays quiet (it keeps nothing it remembered).
+  // Updating or reloading the extension leaves this copy running on pages already
+  // open, next to nothing it can reach any more, and starts a new one beside it
+  // (background.js). Its subtitles, cards and messages would sit over the new copy's,
+  // so it takes them off the page for good: placeHost once put them back on going
+  // fullscreen, over YouTube's own captions, and the CC button didn't hide them.
+  let retired = false;
   const orphaned = () => { try { return !chrome.runtime || !chrome.runtime.id; } catch (e) { return true; } };
   const orphanTimer = setInterval(() => {
     if (!orphaned()) return;
     clearInterval(orphanTimer);
-    off = true;
+    retired = off = true;
     if (host) host.remove();
+    restorePending = null;
+    waiting.length = 0;
+    clearSubs();
+    detachVideo();
   }, 2000);
   function sendOrWarn(msg) {
     try {
@@ -716,10 +722,16 @@
     return n;
   }
 
+  // Before 1.4.2 a stopped copy (retired) put its overlay back on going fullscreen: it goes again.
+  function dropOldHosts() {
+    if (!retired) for (const other of document.querySelectorAll('subtitle-overlay-root')) if (other !== host) other.remove();
+  }
+
   // Puts the overlay where it can be seen: inside the fullscreen element when
   // the site's player container is fullscreen, otherwise at the page root.
   function placeHost() {
-    if (!host) return;
+    if (!host || retired) return;
+    dropOldHosts();
     const fe = document.fullscreenElement;
     let parent = document.documentElement;
     if (fe && video && fe !== video && containsDeep(fe, video)) {
@@ -832,6 +844,7 @@
     }
     const small = smallPlayer(video) || box.width < 40 || box.height < 40;
     host.style.setProperty('display', small ? 'none' : 'block', 'important');
+    syncSiteSubs(); // also while paused
     if (small) { lastGeom = ''; fsBtn.classList.remove('on'); langsEl.classList.remove('on'); return; }
     const s = visibleBox(box);
     const r = pictureRect(video);
@@ -1108,6 +1121,7 @@
   function render(force) {
     if (!subsEl || !video) return;
     closeFixIfStale();
+    if (mainOffHabit && !visible && dualVisible && cues.length && !autoBusy && !secondLanguage()) { visible = true; refreshLangs(); }
     syncSiteSubs();
     let idx = [], idxDual = [];
     const hide = !cues.length || inAd() || (video.paused && settings.onPause === 'hide');
@@ -1295,6 +1309,8 @@
       if ((video.currentSrc || video.src || '') !== lastSrc) onSourceChange();
       // Disney+'s next episode: its source may have come before its address.
       if (onDisney && cues.length && disneyId(location.href) && disneyId(pageOfSubs()) !== disneyId(location.href)) newVideo();
+      // YouTube's next video may play in another player (Shorts): its source is new there anyway.
+      if (cues.length && addressVideo() && otherYouTube()) newVideo();
       inAd();
       checkCoveredSoon(); // also while paused, when the playing loop doesn't check
     }, 1000);
@@ -1305,6 +1321,16 @@
     watchTimer = 0;
   }
 
+  // The video YouTube's address names for sure. In its player on other sites the address stays
+  // the same through a whole playlist ("/embed/videoseries", or the first video's).
+  const addressVideo = () => (location.pathname.startsWith('/embed/') ? '' : SubSettings.youTubeId(location.href));
+  // YouTube already shows another video than the one the subtitles belong to.
+  // Not those you put on this one yourself, whichever video their file names.
+  let putOn = ''; // the page you did that on
+  const otherYouTube = () => {
+    const page = SubSettings.pageOf(location.href);
+    return !!SubSettings.youTubeId(location.href) && putOn !== page && pageOfSubs() !== page;
+  };
   function onSourceChange() {
     if (!video) return;
     const src = video.currentSrc || video.src || '';
@@ -1315,7 +1341,10 @@
     if (onDisney && disneyId(pageOfSubs()) === disneyId(location.href)) return;
     // Ads in the same element change the source too; don't drop subtitles for
     // them. Unless YouTube already shows another video: then the ad comes before that one.
-    const otherVideo = !!SubSettings.youTubeId(location.href) && pageOfSubs() !== SubSettings.pageOf(location.href);
+    const otherVideo = otherYouTube();
+    // YouTube's address names the video: these are its subtitles, whatever the player loads.
+    // (They may even come before its picture, while the previous video is still in the player.)
+    if (!otherVideo && addressVideo()) return;
     // On a slow connection the video can come long after its ad (afterAd, read before inAd changes it).
     if ((afterAd || inAd() || Date.now() - lastAdAt < 5000) && !otherVideo) return;
     if (!cues.length) return;
@@ -1378,6 +1407,7 @@
     cues = stashed.cues;
     file = stashed.file;
     stashed = null;
+    putOn = SubSettings.pageOf(location.href);
     hintEl.classList.remove('on');
     afterLoad();
   }
@@ -1434,6 +1464,7 @@
     if (asr) file.asr = true;
     if (made && made.model && made.lang) file.made = { lang: made.lang, model: made.model, from: made.from === 'saved' ? 'saved' : 'queue', audio: !!made.audio };
     loadedOn = location.href;
+    putOn = SubSettings.pageOf(loadedOn);
     autoLoaded = false;
     siteFile = false;
     siteDismissed = false;
@@ -1806,6 +1837,8 @@
   // Hiding everything at once (Alt + S, YouTube's CC button) remembers which
   // languages were on, so showing again brings back exactly those. A language
   // switched off in the panel over the video stays off.
+  // Is any of ours switched on? The second ones only count while dual subtitles are on.
+  const anyOn = () => visible || (dualVisible && !!secondLanguage());
   function hideAll() {
     if (visible || dualVisible) shownBefore = { visible, dualVisible };
     visible = dualVisible = false;
@@ -1815,6 +1848,7 @@
     shownBefore = null;
     if (was && (was.visible || was.dualVisible)) ({ visible, dualVisible } = was);
     else visible = dualVisible = true;
+    if (!anyOn()) visible = true; // only the second ones were on, and there are none now
     ensureSecond(); // not translated while it was off
   }
 
@@ -1839,7 +1873,11 @@
     chrome.storage.local.set({ langsOff }).catch(() => {});
   }
 
+  // The main ones are off because of that, on a video you haven't touched: they show
+  // after all when it turns out to have no second ones (render).
+  let mainOffHabit = false;
   function afterLoad() {
+    mainOffHabit = !offAfterLoad;
     const off = offAfterLoad || (cues.length && !shownBefore && langsOff && (langsOff.main || langsOff.second) && settings.dual ? langsOff : null);
     offAfterLoad = null;
     if (off) {
@@ -2092,7 +2130,9 @@
   // even with both of our languages switched off (Alt + S): you see the
   // site's own ones only with the extension turned off on that site.
   function syncSiteSubs() {
-    const want = !off && cues.length > 0;
+    // Ours don't show on YouTube's small players (position), so its own ones may.
+    const want = !off && cues.length > 0 && !smallPlayer(video);
+    if (siteStyle && !siteStyle.isConnected) siteStyle = null; // the page took it out
     if (want === !!siteStyle) return;
     hideSiteSubs(want);
     if (onDisney) hideDisneySubs();
@@ -3181,6 +3221,7 @@
   // ---------- fullscreen ----------
 
   document.addEventListener('fullscreenchange', () => {
+    dropOldHosts();
     const fe = document.fullscreenElement;
     // Leaving all of it: each exitFullscreen only steps one level back.
     if (leavingFullscreen) {
@@ -4529,10 +4570,11 @@
   // page remembers it, so a reload keeps it off; one switched on is translated
   // now if it wasn't yet. True when it is on now.
   function flipLang(second) {
+    mainOffHabit = false;
     const on = second ? (dualVisible = !dualVisible) : (visible = !visible);
     // The last one switched off: everything is off now, like after Alt + S or
     // YouTube's CC button, and switching back on with those brings back this one.
-    shownBefore = visible || dualVisible ? null : { visible: !second, dualVisible: second };
+    shownBefore = anyOn() ? null : { visible: visible || !second, dualVisible: dualVisible || second };
     saveLangsOff();
     lastKey = '';
     position(true);
@@ -5518,6 +5560,7 @@
       if (!r.ok) throw new Error(r.error);
       mine = file;
       autoLoaded = siteFile = true;
+      putOn = '';
       if (sdhSite && sameLang) {
         countOwn();
         notice(t('Subtitles for the deaf (SDH) from {site}: {lang}', { site: sdhSite, lang }), 4000);
@@ -5970,10 +6013,10 @@
     }
   });
 
-  // YouTube's CC button also switches our subtitles, when they are YouTube's
-  // captions (or came by themselves in automatic mode): off hides them, on
-  // shows them again (like Alt + S). With none of ours on screen, turning it
-  // on asks for subtitles.
+  // YouTube's CC button also switches our subtitles: off hides them, on shows
+  // them again (like Alt + S). With none of ours on screen, turning it on asks
+  // for subtitles. The button itself is only pressed for you when they are
+  // YouTube's captions (or came by themselves in automatic mode).
   const fromYouTube = () => { const f = original ? original.file : file; return !!f && (/^youtube-/.test(f.name || '') || autoLoaded); };
   let ccAskedAt = 0;
   let ccPressedAt = 0; // when we last pressed YouTube's button for you (syncCcButton)
@@ -6001,15 +6044,32 @@
     // YouTube also flips the button by itself now and then (seen while
     // nothing was touched, around ads, and going fullscreen), so only your
     // own use of it switches ours: a press on it or on its settings menu, or
-    // the C key. The press, not the click: the button may switch first.
+    // the C key. The press, not only the click: the button may switch first.
     let ccTouchedAt = 0;
-    let ccHid = null; // shownBefore when the button hid ours: switching back on by itself brings them back
-    document.addEventListener('pointerdown', (e) => {
-      if (e.isTrusted && e.composedPath().some((n) => n.matches && n.matches(CC_PLACES))) ccTouchedAt = Date.now();
-    }, true);
+    let ccPress = false; // that was a press on the button itself (or C), and it hasn't switched yet
+    let ccHid = null; // shownBefore when the button hid ours: switching back on by itself soon after brings them back
+    let ccHidAt = 0;
+    const onCcTouch = (e) => {
+      if (!e.isTrusted) return;
+      const at = e.composedPath().filter((n) => n.matches && n.matches(CC_PLACES));
+      if (!at.length) return;
+      ccTouchedAt = Date.now();
+      ccPress = at.some((n) => n.matches(CC_BUTTON));
+    };
+    document.addEventListener('pointerdown', onCcTouch, true);
+    document.addEventListener('click', onCcTouch, true);
     document.addEventListener('keydown', (e) => {
-      if (e.isTrusted && (e.code === 'KeyC' || /^c$/i.test(e.key)) && !e.altKey && !e.ctrlKey && !e.metaKey && !isTyping(e)) ccTouchedAt = Date.now();
+      if (e.key === 'Enter' || e.key === ' ') onCcTouch(e);
+      if (e.isTrusted && (e.code === 'KeyC' || /^c$/i.test(e.key)) && !e.altKey && !e.ctrlKey && !e.metaKey && !isTyping(e)) { ccTouchedAt = Date.now(); ccPress = true; }
     }, true);
+    // YouTube keeps players it no longer shows in the page (a channel's trailer, before the
+    // video you opened from there): the button is the one on the video, never just the first.
+    function findCcButton() {
+      const all = [...document.querySelectorAll(CC_BUTTON)];
+      const p = all.length > 1 && video && area(video) && video.closest('.html5-video-player');
+      return (p && all.find((b) => p.contains(b))) || all.find((b) => b.offsetParent && !smallPlayer(b)) || all[0];
+    }
+    const adPlays = () => { const p = ccButton.closest('.html5-video-player'); return !!p && p.classList.contains('ad-showing'); };
     let ccBefore = null; // the button's state before our press, while that press stands (null: it's your own)
     // You switched the button off while ours were still on their way (the player had
     // the captions, we hadn't shown them yet): the video id, so they arrive hidden.
@@ -6024,16 +6084,13 @@
     // YouTube if it refuses or flips it back.
     function syncCcButton() {
       if (!ccButton || !ccButton.isConnected || ccButton.getAttribute('aria-disabled') === 'true' || !ccButton.offsetParent) return;
-      const now = Date.now();
-      if (now - ccTouchedAt < 1500 || now - ccPressedAt < 5000) return;
-      if (document.querySelector('.html5-video-player.ad-showing')) return;
       const on = ccButton.getAttribute('aria-pressed') === 'true';
       if (ccOffEarly && ccOffEarly !== SubSettings.youTubeId(location.href)) ccOffEarly = '';
       if (ccOffEarly && cues.length && !on && fromYouTube()) {
         // They came after you switched the button off: hidden, and the button stays off.
         // Switching it on shows them, translated meanwhile.
         ccOffEarly = '';
-        if (visible || dualVisible) {
+        if (anyOn()) {
           hideAll();
           ccHid = shownBefore;
           lastKey = '';
@@ -6043,11 +6100,13 @@
         }
         return;
       }
+      const now = Date.now();
+      if (now - ccTouchedAt < 1500 || now - ccPressedAt < 5000 || adPlays()) return;
       let want = on;
       if (off || !cues.length) want = ccBefore === null ? on : ccBefore;
       // The button follows ours: all of ours switched off over the video turns
       // it off too, or YouTube's own captions would show in their place.
-      else if (fromYouTube()) want = visible || dualVisible;
+      else if (fromYouTube()) want = anyOn();
       if (want === on) return;
       if (ccBefore === null) { ccBefore = on; readCcMemory(); }
       ccPressedAt = now;
@@ -6120,8 +6179,11 @@
     }
     // Leaving right after our press, before the next round below.
     window.addEventListener('pagehide', () => { if (ccBefore !== null) keepCcMemory(); });
-    const ccWatch = new MutationObserver(() => {
+    const ccWatch = new MutationObserver((changes) => {
+      if (changes[0].oldValue === ccButton.getAttribute('aria-pressed')) return; // written again, not switched
       const yours = Date.now() - ccTouchedAt < 1500;
+      const press = yours && ccPress;
+      ccPress = false;
       if (yours) ccBefore = null;
       if (off) return;
       const on = ccButton.getAttribute('aria-pressed') === 'true';
@@ -6129,10 +6191,12 @@
         if (on) { ccOffEarly = ''; askForCaptions(); } else if (yours) ccOffEarly = SubSettings.youTubeId(location.href) || '';
         return;
       }
-      if (!fromYouTube() || on === (visible || dualVisible)) return;
-      // Off and on again by itself: back as they were, unless you switched something meanwhile.
-      if (on && (yours || (ccHid && ccHid === shownBefore))) showAll();
-      else if (!on && yours) { hideAll(); ccHid = shownBefore; }
+      // Your press always switches ours, also while the button said something else than what
+      // shows (just after Alt + S, or with your own file): syncCcButton sets it right after.
+      if (press ? !anyOn() : on && !anyOn() && fromYouTube()
+        // Off and on again by itself: back as they were, unless you switched something meanwhile.
+        && (yours || (ccHid && ccHid === shownBefore && Date.now() - ccHidAt < 3000))) showAll();
+      else if (press || (!on && yours && anyOn() && fromYouTube())) { hideAll(); ccHid = shownBefore; ccHidAt = press ? Date.now() : Infinity; }
       else return;
       position(true);
       render(true);
@@ -6147,11 +6211,18 @@
         barWatch.observe(p, { attributes: true, attributeFilter: ['class'] });
         liftForControls();
       }
-      const b = document.querySelector(CC_BUTTON);
+      const b = findCcButton();
       if (b && b !== ccButton) {
         ccWatch.disconnect();
+        // Another player's button: our press on the old one is nothing to take back here.
+        if (ccButton && ccButton.closest('.html5-video-player') !== b.closest('.html5-video-player')) ccBefore = null;
         ccButton = b;
-        ccWatch.observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
+        ccWatch.observe(b, { attributes: true, attributeOldValue: true, attributeFilter: ['aria-pressed'] });
+      }
+      const early = ytEarly.length && ytEarly.find((x) => x.v === addressVideo());
+      if (early && !off && !(ccButton && ccButton.offsetParent && ccButton.getAttribute('aria-pressed') !== 'true')) {
+        ytEarly = [];
+        takeYtFile(early.detail);
       }
       autoCaptions();
       syncCcButton();
@@ -6177,15 +6248,26 @@
 
   // YouTube: caption files copied from the player by youtube-hook.js.
   document.addEventListener('subtitle-overlay-yt', (e) => {
-    if (off || typeof e.detail !== 'string') return;
+    if (!off && typeof e.detail === 'string') takeYtFile(e.detail);
+  });
+  // The last few of another video. The next video's can come before its address: taken once it shows
+  // (the 1 s round above), unless the CC button is there and off (Shorts have none).
+  var ytEarly = []; // var: that round may start before this line runs
+  function takeYtFile(detail) {
     try {
-      const { url, text, tracks } = JSON.parse(e.detail);
-      // An ad before the video is another video with its own captions: not the ones you came for.
-      const page = SubSettings.youTubeId(location.href);
-      if (page && new URL(url).searchParams.get('v') !== page && document.querySelector('.html5-video-player.ad-showing')) return;
+      const { url, text, tracks } = JSON.parse(detail);
+      // Captions of another video: an ad before this one, or a preview playing in a list of
+      // videos (also while yours plays on in the miniplayer, where the address names none).
+      const embed = location.pathname.startsWith('/embed/');
+      const page = SubSettings.youTubeId(location.href) || (!embed && cues.length && SubSettings.youTubeId(pageOfSubs()));
+      const v = new URL(url).searchParams.get('v');
+      if (page && v !== page && (!embed || document.querySelector('.html5-video-player.ad-showing'))) {
+        ytEarly = [...ytEarly, { v, detail }].slice(-3);
+        return;
+      }
       sendOrWarn({ type: 'yt-captions', url, text, tracks });
     } catch (err) { /* ignore */ }
-  });
+  }
   document.dispatchEvent(new CustomEvent('subtitle-overlay-yt-ask'));
 
   // Netflix and Disney+: the controls come and go with the mouse: lift the subtitles above
