@@ -5563,7 +5563,9 @@
         if (!sameLang) notice(t('Translating to {lang}…', { lang }), 15000);
       }
       sdhFile = sdhSite ? name : '';
-      const r = loadBytes(name, b64, 'auto', liveVideo(), autoCaps);
+      // Some players (TED) hide the video for a moment while it starts: still the one these are for.
+      const on = liveVideo() || (video && video.isConnected ? video : null);
+      const r = loadBytes(name, b64, 'auto', on, autoCaps);
       if (!r.ok) throw new Error(r.error);
       mine = file;
       autoLoaded = siteFile = true;
