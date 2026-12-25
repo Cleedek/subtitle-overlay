@@ -156,7 +156,7 @@
     const page = pageOfSubs();
     const record = Object.assign({ t: Date.now(), offset: settings.offset }, file);
     // The video's length: on a later visit they come back by themselves only on one as long (checkRestore).
-    if (video && Number.isFinite(video.duration) && video.duration > 0) record.dur = Math.round(video.duration);
+    if (video && Number.isFinite(lengthOf(video)) && lengthOf(video) > 0) record.dur = Math.round(lengthOf(video));
     // The second language of dual subtitles comes along once you asked the AI
     // to improve it, for a day after it was last saved (a reload carries on and
     // shouldn't redo that work).
@@ -265,6 +265,20 @@
     if (st.visibility === 'hidden' || st.display === 'none' || +st.opacity === 0) return 0;
     return r.width * r.height;
   }
+
+  // Disney+: how far the film's clock is from the video's own, the film's length
+  // (seconds) and whether something else plays inside it (disney-hook.js). Null elsewhere.
+  var onDisney = /(^|\.)disneyplus\.com$/.test(location.hostname);
+  let disneyClock = null;
+  // Where the film is, and how long, in seconds. Everything about lines asks here, not the video.
+  const timeOf = (v) => v.currentTime + (disneyClock ? disneyClock.shift : 0);
+  const lengthOf = (v) => (disneyClock && disneyClock.length) || v.duration;
+  function jumpTo(v, seconds) {
+    if (disneyClock) document.dispatchEvent(new CustomEvent('subtitle-overlay-disney-seek', { detail: seconds }));
+    else v.currentTime = seconds;
+  }
+  // The film or episode an address of Disney+ plays ("/en-gb/play/<id>"), or ''.
+  const disneyId = (url) => (/^https:\/\/[^/]+\/(?:[^/?#]+\/)?(?:play|video)\/([^/?#]+)/.exec(url) || [])[1] || '';
 
   // The video the subtitles are on, unless it went away or hides (an ad that ended).
   const liveVideo = () => (video && video.isConnected && area(video) ? video : pickVideo());
@@ -897,8 +911,7 @@
     if (player) return !player.classList.contains('ytp-autohide') && player.querySelector('.ytp-chrome-bottom');
     if (onBilibili) return bilibiliBar();
     if (onOneplay) return oneplayBar();
-    if (!onNetflix) return null;
-    const bar = document.querySelector('.watch-video--bottom-controls-container');
+    const bar = onNetflix ? document.querySelector('.watch-video--bottom-controls-container') : onDisney ? disneyBar() : null;
     if (!bar) return null;
     for (let n = bar; n && n !== document.body; n = n.parentElement) {
       const cs = getComputedStyle(n);
@@ -930,6 +943,42 @@
   function oneplayBar() {
     const player = video && video.closest && video.closest('.ef-player');
     return player && player.classList.contains('player-controls-visible') ? player.querySelector('.e-player-footer') : null;
+  }
+
+  // Disney+ draws its controls and its own subtitles in web components, on a layer of
+  // their own next to the video's. The controls (the footer holds the progress line and
+  // the buttons) are in the page only while they show.
+  function disneyBar() {
+    const o = disneyPart('main-app-controls-overlay, controls-overlay');
+    return o && o.shadowRoot.querySelector('.controls-container:not(.hide-controls) .controls-footer');
+  }
+  // One of those components, looked for inside the others and remembered while it's in the page.
+  const disneyParts = new Map();
+  function disneyPart(selector) {
+    const known = disneyParts.get(selector);
+    if (known && known.isConnected) return known;
+    const find = (root) => {
+      const hit = root.querySelector(selector);
+      if (hit && hit.shadowRoot) return hit;
+      for (const e of root.querySelectorAll('*')) {
+        const inside = e.shadowRoot && e !== host && find(e.shadowRoot);
+        if (inside) return inside;
+      }
+      return null;
+    };
+    const ui = document.querySelector('disney-web-player-ui') || document.querySelector('disney-web-player');
+    const part = ui && (find(ui) || (ui.shadowRoot && find(ui.shadowRoot)));
+    if (part) disneyParts.set(selector, part);
+    return part || null;
+  }
+  // Its own subtitles, hidden while ours show. A style rule of the page doesn't
+  // reach into the component, so it goes inside, again for each new player.
+  const disneyHide = document.createElement('style');
+  disneyHide.textContent = '.timed-text-override-region { visibility: hidden !important; }';
+  function hideDisneySubs() {
+    const region = siteStyle && disneyPart('timed-text-override-region');
+    if (!region) disneyHide.remove();
+    else if (disneyHide.parentNode !== region.shadowRoot) region.shadowRoot.append(disneyHide);
   }
 
   function refreshStyle() {
@@ -991,13 +1040,13 @@
   // you loaded yourself: that always shows.
   function shortForSubs() {
     if (!siteFile || !video || !cues.length) return false;
-    const d = video.duration;
+    const d = lengthOf(video);
     // Under 2 minutes: Prima+'s preview of a film runs 3, with the film's own subtitles.
     return Number.isFinite(d) && d > 0 && d < 120 && cues[cues.length - 1].end / 1000 > d + 30;
   }
   function inAd() {
     const yt = !!(video && video.closest && video.closest('.ad-showing'));
-    const ad = yt || shortForSubs();
+    const ad = yt || shortForSubs() || !!(disneyClock && disneyClock.held);
     if (ad) lastAdAt = Date.now();
     if (yt) afterAd = true;
     else if (video && !video.paused && video.currentTime > 0) afterAd = false; // the video itself plays
@@ -1062,7 +1111,7 @@
     syncSiteSubs();
     let idx = [], idxDual = [];
     const hide = !cues.length || inAd() || (video.paused && settings.onPause === 'hide');
-    const now = video.currentTime * 1000 - settings.offset;
+    const now = timeOf(video) * 1000 - settings.offset;
     if (!hide && visible) idx = activeAt(now);
     const second = secondCues();
     if (!hide && dualVisible && second) idxDual = activeAt(now, second);
@@ -1145,10 +1194,12 @@
   function coveredBox(b) {
     if (!b.width || !b.height) return false;
     const root = playerRoot();
+    // Disney+'s controls are a layer of their own over the video: part of the player too.
+    const ofPlayer = (e) => containsDeep(root, e) || (onDisney && !!(e.closest('disney-web-player-ui') || e.querySelector('disney-web-player-ui')));
     const pts = [[b.left + 3, b.top + 3], [b.right - 3, b.top + 3], [b.left + 3, b.bottom - 3], [b.right - 3, b.bottom - 3], [(b.left + b.right) / 2, (b.top + b.bottom) / 2]];
     for (const [x, y] of pts) {
-      const top = document.elementsFromPoint(x, y).find((e) => e !== host && (containsDeep(root, e) || containsDeep(e, video) || paints(e)));
-      if (top && top !== document.documentElement && top !== document.body && !containsDeep(root, top) && !containsDeep(top, video)) return true;
+      const top = document.elementsFromPoint(x, y).find((e) => e !== host && (ofPlayer(e) || containsDeep(e, video) || paints(e)));
+      if (top && top !== document.documentElement && top !== document.body && !ofPlayer(top) && !containsDeep(top, video)) return true;
     }
     return false;
   }
@@ -1242,6 +1293,8 @@
         return;
       }
       if ((video.currentSrc || video.src || '') !== lastSrc) onSourceChange();
+      // Disney+'s next episode: its source may have come before its address.
+      if (onDisney && cues.length && disneyId(location.href) && disneyId(pageOfSubs()) !== disneyId(location.href)) newVideo();
       inAd();
       checkCoveredSoon(); // also while paused, when the playing loop doesn't check
     }, 1000);
@@ -1258,6 +1311,8 @@
     if (!src || src === lastSrc) return;
     lastSrc = src;
     if (srcPending) { srcPending = false; return; }
+    // Disney+ gives the same film a new source at every jump: only another title is another video.
+    if (onDisney && disneyId(pageOfSubs()) === disneyId(location.href)) return;
     // Ads in the same element change the source too; don't drop subtitles for
     // them. Unless YouTube already shows another video: then the ad comes before that one.
     const otherVideo = !!SubSettings.youTubeId(location.href) && pageOfSubs() !== SubSettings.pageOf(location.href);
@@ -1473,11 +1528,11 @@
   // The video's length, kept with the finished subtitles: on a later visit they
   // come back by themselves on a video exactly as long (checkRestore).
   function liveDurOf() {
-    const d = liveReached ? liveReached.d : heardVideo && heardVideo.duration;
+    const d = liveReached ? liveReached.d : heardVideo && lengthOf(heardVideo);
     return Number.isFinite(d) && d > 0 ? Math.round(d) : 0;
   }
   function liveShortOf() {
-    const r = liveReached || (heardVideo && { t: heardVideo.currentTime, d: heardVideo.duration });
+    const r = liveReached || (heardVideo && { t: timeOf(heardVideo), d: lengthOf(heardVideo) });
     if (!r || !Number.isFinite(r.d) || r.d <= 0 || (heardVideo && heardVideo.ended && !liveReached)) return '';
     const left = r.d - r.t;
     return left > 60 && left > r.d * 0.1 ? clock(r.t * 1000) + ' / ' + clock(r.d * 1000) : '';
@@ -1519,10 +1574,10 @@
       // stream, which has no start to go back to). Only once it plays: some
       // players (Prima+'s THEOplayer) load nothing for a jump made while paused
       // and stay stuck; a second jump gets such a stuck one going.
-      if (Number.isFinite(v.duration) && v.currentTime > 0.5) {
+      if (Number.isFinite(lengthOf(v)) && timeOf(v) > 0.5) {
         const toStart = () => {
           if (!liveOn || video !== v) return;
-          try { v.currentTime = 0; } catch (e) { return; } // the player doesn't allow it: from here, then
+          try { jumpTo(v, 0); } catch (e) { return; } // the player doesn't allow it: from here, then
           setTimeout(() => { if (v.seeking && !v.paused) try { v.currentTime = 0.05; } catch (e) { /* ignore */ } }, 2000);
         };
         if (!v.paused) toStart();
@@ -1549,7 +1604,7 @@
     clearInterval(liveTimer);
     const note = () => {
       if (!video) return;
-      liveTimes.push({ at: Date.now(), t: video.currentTime * 1000, rate: video.paused || video.seeking ? 0 : video.playbackRate });
+      liveTimes.push({ at: Date.now(), t: timeOf(video) * 1000, rate: video.paused || video.seeking ? 0 : video.playbackRate });
       if (liveTimes.length > 720) liveTimes.splice(0, 120); // three minutes
       if (liveMode !== 'transcribe') return;
       // Streaming sites go on to the next episode by themselves, often during
@@ -1557,7 +1612,7 @@
       // (or the player being replaced) ends this one, and it goes to the queue.
       if (!liveSwitchAt && (SubSettings.pageOf(location.href) !== SubSettings.pageOf(liveFrom.page) || !heardVideo.isConnected)) {
         liveSwitchAt = Date.now();
-        liveReached = { t: heardVideo.currentTime, d: heardVideo.duration };
+        liveReached = { t: timeOf(heardVideo), d: lengthOf(heardVideo) };
         notice(t('The site went on to another video, so it was stopped. The subtitles made so far go to the translation queue.'), 8000);
         send({ type: 'live-finish' });
         holdStill();
@@ -1578,7 +1633,7 @@
         if (livePlayed && !livePauseShown && Date.now() - livePausedAt > 1500) { livePauseShown = true; liveShownAt = Date.now(); pauseNote(); }
         if (!livePauseSent && Date.now() - livePausedAt > 60000) {
           livePauseSent = true;
-          send({ type: 'live-paused', time: clock(video.currentTime * 1000) });
+          send({ type: 'live-paused', time: clock(timeOf(video) * 1000) });
         }
       } else {
         // Playing again: the pause message goes at once (it would stay up 15 s).
@@ -1587,10 +1642,10 @@
       }
       if (Date.now() - liveShownAt > 20000) {
         liveShownAt = Date.now();
-        const total = Number.isFinite(video.duration) ? ' / ' + clock(video.duration * 1000) : '';
+        const total = Number.isFinite(lengthOf(video)) ? ' / ' + clock(lengthOf(video) * 1000) : '';
         if (paused && livePlayed) pauseNote();
         else if (paused) notice(t('Press Play on the video: the subtitles are made while it plays to the end.'), 15000);
-        else notice(t('Transcribing in the background: {time} · {n} lines', { time: clock(video.currentTime * 1000) + total, n: liveCues.length }), 6000);
+        else notice(t('Transcribing in the background: {time} · {n} lines', { time: clock(timeOf(video) * 1000) + total, n: liveCues.length }), 6000);
       }
     };
     note();
@@ -1632,7 +1687,7 @@
   function videoTimeAt(at) {
     let s = liveTimes[0];
     for (const x of liveTimes) { if (x.at > at) break; s = x; }
-    if (!s) return video.currentTime * 1000;
+    if (!s) return timeOf(video) * 1000;
     return s.t + Math.max(0, at - s.at) * s.rate;
   }
   // A sentence too long for a subtitle (two lines of about 42 characters) is
@@ -1686,7 +1741,7 @@
     // without showing them over the next episode, which may have its own subtitles.
     if (!liveSwitchAt && (!liveOn || !file || !file.live) && !liveBegin(msg.mode)) return;
     if (!liveOn || !video) return;
-    const now = video.currentTime * 1000 - settings.offset;
+    const now = timeOf(video) * 1000 - settings.offset;
     const parts = msg.parts || [];
     // Whisper heard almost nothing over a long loud stretch (people talk two or
     // three words a second): music or a jingle, where it tends to make up a
@@ -1883,7 +1938,7 @@
       if (!v) return;
       const { record } = restorePending;
       // Not this video (or an ad still plays): wait, and offer them after a minute.
-      if (!(Math.abs(v.duration - record.dur) <= 3)) {
+      if (!(Math.abs(lengthOf(v) - record.dur) <= 3)) {
         if (Date.now() - restorePending.since > 60000) restorePending.ask = true;
         return;
       }
@@ -2040,6 +2095,7 @@
     const want = !off && cues.length > 0;
     if (want === !!siteStyle) return;
     hideSiteSubs(want);
+    if (onDisney) hideDisneySubs();
     if (!want) stopSiteWatch();
   }
 
@@ -2156,7 +2212,7 @@
     const source = original ? original.cues : cues;
     // The site's own timing, without our sync offset; also the line just
     // starting, since the site may switch a moment before our clock says so.
-    const t = video.currentTime * 1000;
+    const t = timeOf(video) * 1000;
     const idx = [...new Set(activeAt(t, source).concat(activeAt(t + 700, source)))];
     if (!idx.length) return; // nothing to compare between lines: keep the note as it is
     const player = sitePlayer || playerOf(video); // measured once per video, not on every change
@@ -2612,7 +2668,7 @@
     refreshLangs();
     reportLive(to, state);
     const src = base.cues.map((c) => toHtml(c.text));
-    const now = video ? video.currentTime * 1000 - settings.offset : 0;
+    const now = video ? timeOf(video) * 1000 - settings.offset : 0;
     const from = Math.max(0, base.cues.findIndex((c) => c.end >= now));
     const starts = [];
     for (let i = from - (from % AI_CHUNK); i < src.length; i += AI_CHUNK) starts.push(i);
@@ -3217,6 +3273,10 @@
       document.exitFullscreen().catch(() => {});
       return;
     }
+    // Disney+: its own button, or its controls (a layer next to the video's) would be left out.
+    const own = onDisney && disneyBar() && [...disneyBar().querySelectorAll('toggle-fullscreen')].find((e) => e.getClientRects().length);
+    const press = own && own.shadowRoot && own.shadowRoot.querySelector('button');
+    if (press) return press.click();
     const container = video.parentElement || (video.getRootNode() instanceof ShadowRoot ? video.getRootNode().host : null);
     if (!container) return;
     const videoStyle = video.style.cssText;
@@ -3514,11 +3574,11 @@
   }
 
   function rateWanted(page) {
-    const d = video.duration;
+    const d = lengthOf(video);
     const due = SubSettings.rateAskDue(askData, {
       translated: !!original && visible && cues.length > 0,
       watchedMs: rateWatch.ms,
-      left: Number.isFinite(d) ? d - video.currentTime : Infinity,
+      left: Number.isFinite(d) ? d - timeOf(video) : Infinity,
       duration: Number.isFinite(d) ? d : 0,
       trouble: rateTrouble === page,
     });
@@ -3530,7 +3590,7 @@
 
   // Where the cards in the top right corner start: on Netflix below its
   // "Report a problem" flag (30 to 74 px from the top), elsewhere 12 px.
-  function cornerTop() { return onNetflix ? 84 : 12; } // a declaration: position() may call it before this line
+  function cornerTop() { return onNetflix || onDisney ? 84 : 12; } // a declaration: position() may call it before this line
 
   function placeRate() {
     if (!rateEl || !rateEl.classList.contains('on')) return;
@@ -3914,7 +3974,7 @@
 
   const noSubsPage = () => SubSettings.fingerprint(String(SubSettings.pageOf(location.href)));
   // A live stream's length grows, so it never stays the same video for 10 s.
-  const sameNoSubs = (s, v) => s.v === v && s.page === noSubsPage() && Math.abs(v.duration - s.len) <= 2;
+  const sameNoSubs = (s, v) => s.v === v && s.page === noSubsPage() && Math.abs(lengthOf(v) - s.len) <= 2;
 
   // "Make them from the audio" was pressed for this video in YouTube's menu (youtube-menu.js).
   let audioAsked = '';
@@ -3938,7 +3998,7 @@
   // What can be told at once: a film or a clip of its own, not an ad, a live
   // stream, a preview or a background loop, and nothing loaded or on its way.
   function noSubsMay(v) {
-    const d = v.duration, page = noSubsPage();
+    const d = lengthOf(v), page = noSubsPage();
     const asked = !!audioAsked && audioAsked === SubSettings.pageOf(location.href);
     if (off || !prefsLoaded || !site || !noSubsSites || (!asked && (!prefs.autoTranslate || noSubsSites.includes(site)))) return false;
     if (hasSubs() || waiting.length || liveOn || restorePending || helpMode) return false;
@@ -3998,7 +4058,7 @@
   async function noSubsWatch(v) {
     if (noSubsUp) return;
     const p = noSubsPlay;
-    if (!sameNoSubs(p, v)) { noSubsPlay = { v, page: noSubsPage(), len: v.duration, ms: 0, tries: 0 }; return; }
+    if (!sameNoSubs(p, v)) { noSubsPlay = { v, page: noSubsPage(), len: lengthOf(v), ms: 0, tries: 0 }; return; }
     p.ms += 1000;
     // Asked again a little later if not yet: the page may still be starting, or the video is too small.
     if (p.ms < NO_SUBS_MS * (p.tries + 1) || p.tries >= 6) return;
@@ -4050,7 +4110,7 @@
       noSubsSize.observe(host);
       noSubsSize.observe(noSubsEl);
     }
-    noSubsUp = { v, page: noSubsPage(), len: v.duration };
+    noSubsUp = { v, page: noSubsPage(), len: lengthOf(v) };
     // The hint to turn subtitles on in the player would say the same on the next video.
     chrome.storage.local.get('helpSites').then(({ helpSites }) => {
       const list = Array.isArray(helpSites) ? helpSites : [];
@@ -5113,13 +5173,13 @@
   // the line you just heard.
   function repeatLine() {
     if (!video) return;
-    const now = video.currentTime * 1000 - settings.offset;
+    const now = timeOf(video) * 1000 - settings.offset;
     const shows = (c) => !settings.hideSounds || !!SubLib.cleanCaption(c.text);
     let i = lastStart(now, cues);
     if (i >= 0 && cues[i].end > now && now - cues[i].start < 800) i--;
     while (i >= 0 && !shows(cues[i])) i--;
     if (i < 0) return toast(t('No line to repeat'));
-    video.currentTime = Math.max(0, (cues[i].start + settings.offset + 1) / 1000);
+    jumpTo(video, Math.max(0, (cues[i].start + settings.offset + 1) / 1000));
     if (video.paused) video.play().catch(() => {});
     toast('\u21ba ' + t('Repeat'), 800);
   }
@@ -5219,7 +5279,7 @@
   // start muted by themselves in feeds, previews and trailers are small, short or
   // looped. Not in frames: a small player fills its whole frame too.
   const MUTED_MIN = 300; // seconds long at least
-  const mainMuted = (v) => window === window.top && !v.loop && Number.isFinite(v.duration) && v.duration >= MUTED_MIN
+  const mainMuted = (v) => window === window.top && !v.loop && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN
     && !smallPlayer(v) && area(v) >= window.innerWidth * window.innerHeight / 2;
   const watched = () => {
     const playing = findVideos().filter((v) => isPlaying(v) && area(v) > 0);
@@ -5328,7 +5388,7 @@
     if (!listedTimer) listedTimer = setInterval(checkListed, 1000);
   }
   // The same video again after an ad, or at a changed address.
-  const listedKeys = (v) => [v.currentSrc, location.pathname + '|' + Math.round(v.duration)];
+  const listedKeys = (v) => [v.currentSrc, location.pathname + '|' + Math.round(lengthOf(v))];
   async function checkListed() {
     if (off || document.hidden || !prefsLoaded || !prefs.autoTranslate || !prefs.ytCaptions || restorePending || liveOn || autoBusy) return;
     const stop = () => { clearInterval(listedTimer); listedTimer = 0; };
@@ -5341,13 +5401,13 @@
       if (Date.now() - listedSince > WAIT_MS && !findVideos().length) stop(); // a frame without the player
       return;
     }
-    if (!(v.duration >= LISTED_MIN) || !Number.isFinite(v.duration) || (v.loop && v.muted) || area(v) < 300 * 160) return;
+    if (!(lengthOf(v) >= LISTED_MIN) || !Number.isFinite(lengthOf(v)) || (v.loop && v.muted) || area(v) < 300 * 160) return;
     const keys = listedKeys(v);
     if (keys.some((k) => listedDone.has(k))) return;
     if (listedFor.key !== keys[1]) listedFor = { key: keys[1], ticks: 0 };
     const n = ++listedFor.ticks;
     if (n * 1000 < SETTLE_MS || n % 5) return;
-    const item = await send({ type: 'listed-track', dur: v.duration });
+    const item = await send({ type: 'listed-track', dur: lengthOf(v) });
     // Nothing fits this video: the list may still be on its way, so a few more tries.
     if (!item && n < 30) return;
     if (cues.length || autoBusy || !isPlaying(v)) return;
@@ -6128,18 +6188,44 @@
   });
   document.dispatchEvent(new CustomEvent('subtitle-overlay-yt-ask'));
 
+  // Netflix and Disney+: the controls come and go with the mouse: lift the subtitles above
+  // them meanwhile. Checked at most once a frame, plus a late look once a fade-out has finished.
+  let liftQueued = false, liftLate = 0;
+  function queueLift() {
+    if (liftQueued) return;
+    liftQueued = true;
+    requestAnimationFrame(() => { liftQueued = false; liftForControls(); });
+    clearTimeout(liftLate);
+    liftLate = setTimeout(liftForControls, 400);
+  }
+
+  // Disney+: the film's clock from disney-hook.js, and the controls (see disneyBar).
+  if (onDisney) {
+    document.addEventListener('subtitle-overlay-disney', (e) => {
+      if (typeof e.detail !== 'string') return;
+      try {
+        const c = JSON.parse(e.detail);
+        disneyClock = c && Number.isFinite(c.shift) && Number.isFinite(c.length) ? { shift: c.shift, length: c.length, held: c.held === true } : null;
+      } catch (err) { return; }
+      kick(); // also while paused: the line for the new moment
+    });
+    document.dispatchEvent(new CustomEvent('subtitle-overlay-disney-ask'));
+    let controls = null;
+    const barWatch = new MutationObserver(queueLift);
+    setInterval(() => {
+      if (off || !video) return;
+      hideDisneySubs();
+      const o = disneyPart('main-app-controls-overlay, controls-overlay');
+      if (!o || o === controls) return;
+      barWatch.disconnect();
+      controls = o;
+      barWatch.observe(o.shadowRoot, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+      queueLift();
+    }, 1000);
+  }
+
   // Netflix: subtitle files copied from the player by netflix-hook.js.
   if (onNetflix) {
-    // The controls come and go with the mouse: lift the subtitles above them meanwhile.
-    // Checked at most once a frame, plus a late look once a fade-out has finished.
-    let liftQueued = false, liftLate = 0;
-    const queueLift = () => {
-      if (liftQueued) return;
-      liftQueued = true;
-      requestAnimationFrame(() => { liftQueued = false; liftForControls(); });
-      clearTimeout(liftLate);
-      liftLate = setTimeout(liftForControls, 400);
-    };
     let nfRoot = null;
     const nfWatch = new MutationObserver(queueLift);
     setInterval(() => {

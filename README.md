@@ -82,6 +82,7 @@ For local video files (`file://`), open the extension's **Details** and turn on 
 | `popup.html` / `.css` / `.js` | The popup with the Subtitles, Style and Controls tabs |
 | `panel.*`, `devtools.*` | Optional "Subtitles" panel in DevTools |
 | `netflix-hook.js` | Netflix only: copies the subtitles the Netflix player downloads, recognised by their content (not in the store version yet) |
+| `disney-hook.js` | Disney+ only: tells where in the film the player is (its video's own clock doesn't) |
 | `lib/subtitles.js` | Parsing SRT, VTT, ASS/SSA, TTML, HLS and YouTube formats, encodings, export |
 | `lib/settings.js` | Settings, presets, languages, shortcuts |
 | `lib/render.js` | Subtitle styling shared by the page and the popup preview |
