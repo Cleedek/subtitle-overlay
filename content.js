@@ -1615,6 +1615,14 @@
     liveTimer = 0;
     if (video) { video.removeEventListener('ended', liveEnded); video.removeEventListener('playing', livePlaying); }
   }
+  // The page is reloaded or left while the tab is listened to: Chrome would keep
+  // the tab silent on the next page too, with nothing there to say why. Only the
+  // top page says so: a frame that goes (an ad's) doesn't end it.
+  let tabHeard = false;
+  window.addEventListener('pagehide', () => {
+    if (liveOn) liveEnd();
+    if (tabHeard && window === window.top) { tabHeard = false; send({ type: 'live-gone' }); }
+  });
   // The video's time (ms) at a moment of this computer's clock.
   function videoTimeAt(at) {
     let s = liveTimes[0];
@@ -2150,11 +2158,12 @@
     if (!player) return;
     let visible = false;
     for (const i of idx) {
-      // The first line, clean: enough to recognise it, short enough to survive the site's own line breaks.
-      const first = SubLib.toRuns(source[i].text).map((r) => r.text).join('').split('\n').find((l) => squash(l).length >= 3);
-      const needle = squash(first).slice(0, 40);
-      if (needle.length < 4) continue; // too short to be sure it is a caption ("Ano.")
-      for (const el of textHolders(player, needle)) {
+      // Every line, clean: some players (ARD) draw each line in a box of its own. The start
+      // of a line is enough to recognise it, and short enough to survive the site's own line breaks.
+      const needles = SubLib.toRuns(source[i].text).map((r) => r.text).join('').split('\n')
+        .map((l) => squash(l).slice(0, 40)).filter((l) => l.length >= 4); // shorter: can't be sure it is a caption ("Ano.")
+      if (!needles.length) continue;
+      for (const el of textHolders(player, needles)) {
         // Hide it even while it is still invisible: players fade lines in or
         // reveal them by a class change a moment later.
         if (getComputedStyle(el).visibility === 'hidden') continue;
@@ -2181,8 +2190,8 @@
     siteNoteEl.classList.toggle('on', on && !siteDismissed);
   }
 
-  // Smallest elements whose text contains the needle, also inside open shadow roots.
-  function textHolders(root, needle) {
+  // Smallest elements whose text contains one of the needles, also inside open shadow roots.
+  function textHolders(root, needles) {
     const out = [];
     const walk = (node) => {
       for (const el of node.querySelectorAll('*')) {
@@ -2193,13 +2202,16 @@
           walk(el.shadowRoot);
         }
         if (el.childElementCount > 8) continue;
-        if (!squash(el.textContent).includes(needle)) continue;
-        if ([...el.children].some((c) => squash(c.textContent).includes(needle))) continue; // a child holds it more tightly
+        const text = squash(el.textContent);
+        const held = needles.filter((n) => text.includes(n));
+        if (!held.length) continue;
+        const inside = [...el.children].map((c) => squash(c.textContent));
+        if (held.every((n) => inside.some((c) => c.includes(n)))) continue; // its children hold them more tightly
         out.push(el);
       }
     };
     walk(root);
-    return out.slice(0, 4);
+    return out.slice(0, 4 * needles.length);
   }
 
 
@@ -5826,6 +5838,7 @@
         tabHasSubs = msg.has;
         return;
       case 'live-on':
+        tabHeard = true;
         if (!off && liveBegin(msg.mode)) {
           notice(liveMode === 'transcribe' ? t('Making subtitles from the audio.\nYou won’t hear this tab. Use other tabs freely, just keep this one open.') : t('Live subtitles: listening…'), 10000);
         }

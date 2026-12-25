@@ -1924,6 +1924,11 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       liveBack(tabId).then(() => liveFinish(tabId));
       return;
 
+    case 'live-gone':
+      // The page was reloaded or left (content.js): the tab gets its sound back.
+      liveBack(tabId).then((run) => run && liveStop());
+      return;
+
     case 'live-alive':
       // Transcribing, also while paused (content.js, every 20 s): each message
       // keeps this worker awake, so nothing has to be woken up when Play is pressed.
