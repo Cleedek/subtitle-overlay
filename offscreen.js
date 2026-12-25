@@ -19,12 +19,39 @@ let cap = null; // { tabId, stream, playCtx, capCtx, ratio, pos, samples, frame,
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg.target !== 'offscreen') return;
   if (msg.type === 'live-capture-start') {
-    start(msg.tabId, msg.streamId, !!msg.silent, msg.model).then(() => reply({ ok: true }), (e) => { stop(); reply({ ok: false, error: String(e.message || e) }); });
+    start(msg.tabId, msg.streamId, !!msg.silent, msg.model, !!msg.inPage).then(() => reply({ ok: true }), (e) => { stop(); reply({ ok: false, error: String(e.message || e) }); });
     return true;
   }
   if (msg.type === 'live-capture-stop') {
     stop();
     reply({ ok: true });
+  }
+  // The page's own player gives the sound (content.js pageSound), a quarter of a second at a time.
+  if (msg.type === 'live-pcm') {
+    if (cap && cap.inPage && sender.tab && sender.tab.id === cap.tabId) take(fromPcm(msg.b64), msg.at);
+  }
+  // The 30-second sample: the model gets ready while the page still listens…
+  if (msg.type === 'sample-load') {
+    if (sampleFor && sampleFor.tabId !== msg.tabId) tellSample('sample-failed', { error: 'Another tab asked for a sample.' }); // one at a time
+    sampleFor = { tabId: msg.tabId, frameId: msg.frameId };
+    picked = msg.model;
+    loadWhisper(msg.tabId).catch((e) => tellSample('sample-failed', { error: String(e.message || e) }));
+    reply({ ok: true });
+  }
+  // Not wanted (any more): a download under way ends with this page, and the graphics memory is free again.
+  if (msg.type === 'sample-stop' && !cap && sampleFor && sender.tab && sender.tab.id === sampleFor.tabId) window.close();
+  // …and then all 30 seconds come at once.
+  if (msg.type === 'sample-heard') {
+    const run = sampleFor;
+    if (!run || !sender.tab || sender.tab.id !== run.tabId) return;
+    const audio = fromPcm(msg.b64);
+    (async () => {
+      const pipe = await loadWhisper(run.tabId);
+      resetLanguage();
+      const parts = await hear(pipe, { tabId: run.tabId, audio, ms: Math.round((audio.length / RATE) * 1000), sample: true }) || [];
+      if (sampleFor === run) tellSample('sample-done', { parts, lang: lastVote });
+      resetLanguage();
+    })().catch((e) => { if (sampleFor === run) tellSample('sample-failed', { error: String(e.message || e) }); });
   }
   if (msg.type === 'live-flush') {
     // The video ended: what is still being said goes in too, then wait for Whisper.
@@ -32,6 +59,15 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     return true;
   }
 });
+
+let sampleFor = null; // { tabId, frameId }: the page a sample is made for
+const tellSample = (type, more) => { if (sampleFor) chrome.runtime.sendMessage(Object.assign({ type }, sampleFor, more)).catch(() => {}); };
+// 16-bit sound as text (how a page can send it here) back to numbers.
+function fromPcm(b64) {
+  const s = atob(b64), bytes = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+  return Float32Array.from(new Int16Array(bytes.buffer), (x) => x / 32768);
+}
 
 async function flush() {
   // The speech detector catches up first (a moment), so the last piece is cut with it.
@@ -42,10 +78,17 @@ async function flush() {
 
 // silent: transcribing in the background. Chrome mutes a captured tab, and its
 // sound is not played on, so only Whisper hears it.
-async function start(tabId, streamId, silent, model) {
+async function start(tabId, streamId, silent, model, inPage) {
   stop();
+  sampleFor = null;
   if (model && model.id) picked = model;
   resetLanguage();
+  // From the page's own player: nothing to open here, the sound comes in messages (live-pcm).
+  if (inPage) {
+    cap = newCap({ tabId, silent, inPage, stream: null, playCtx: null, capCtx: { sampleRate: RATE, close: async () => {} } });
+    getReady(tabId);
+    return;
+  }
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } },
     video: false,
@@ -71,13 +114,7 @@ async function start(tabId, streamId, silent, model) {
   source.connect(tap);
   cap = newCap({ tabId, silent, stream, playCtx, capCtx });
   tap.port.onmessage = (e) => { if (cap) take(e.data, Date.now()); };
-  // Get the model ready (the first time: download it) while the first words come.
-  // The speech detector starts with it (it borrows Whisper's ONNX Runtime).
-  const mine = cap;
-  loadWhisper(tabId).then((pipe) => loadVad(pipe)).then((session) => { if (cap === mine && session) { mine.vad = session; runVad(mine); } }, () => {});
-  loadWhisper(tabId).catch((e) => {
-    if (cap && cap.tabId === tabId) chrome.runtime.sendMessage({ type: 'live-failed', tabId, error: 'Whisper could not start: ' + String(e.message || e), big: picked.enc !== 'q4f16' }).catch(() => {});
-  });
+  getReady(tabId);
   for (const track of stream.getAudioTracks()) {
     track.addEventListener('ended', () => {
       if (!cap || cap.stream !== stream) return;
@@ -86,6 +123,16 @@ async function start(tabId, streamId, silent, model) {
       chrome.runtime.sendMessage({ type: 'live-ended', tabId: id }).catch(() => {});
     });
   }
+}
+
+// Get the model ready (the first time: download it) while the first words come.
+// The speech detector starts with it (it borrows Whisper's ONNX Runtime).
+function getReady(tabId) {
+  const mine = cap;
+  loadWhisper(tabId).then((pipe) => loadVad(pipe)).then((session) => { if (cap === mine && session) { mine.vad = session; runVad(mine); } }, () => {});
+  loadWhisper(tabId).catch((e) => {
+    if (cap && cap.tabId === tabId) chrome.runtime.sendMessage({ type: 'live-failed', tabId, error: 'Whisper could not start: ' + String(e.message || e), big: picked.enc !== 'q4f16' }).catch(() => {});
+  });
 }
 
 // base: which sample of the whole recording samples[0] is; total: samples taken so far.
@@ -100,7 +147,7 @@ function newCap(o) {
 
 function stop() {
   if (!cap) return;
-  for (const track of cap.stream.getTracks()) track.stop();
+  if (cap.stream) for (const track of cap.stream.getTracks()) track.stop();
   if (cap.playCtx) cap.playCtx.close().catch(() => {});
   cap.capCtx.close().catch(() => {});
   cap = null;
@@ -329,7 +376,8 @@ function loadWhisper(tabId) {
       const pct = Math.floor((loaded / total) * 100);
       if (pct !== shown && total > 5e6) {
         shown = pct;
-        chrome.runtime.sendMessage({ type: 'live-progress', tabId, pct, mb: Math.round(total / 1e6) }).catch(() => {});
+        if (sampleFor) tellSample('sample-progress', { pct });
+        else chrome.runtime.sendMessage({ type: 'live-progress', tabId, pct, mb: Math.round(total / 1e6) }).catch(() => {});
       }
     };
     let pipe, used = m;
@@ -342,7 +390,8 @@ function loadWhisper(tabId) {
       pipe = await pipeline('automatic-speech-recognition', NO_GPU.id, { device: NO_GPU.device, dtype: NO_GPU.dtype, progress_callback: progress });
     }
     if (used === m && m.device === 'webgpu') dropOtherModels(m); // not after the fallback: it would delete the real model
-    chrome.runtime.sendMessage({ type: 'live-progress', tabId, ready: true, model: used.id.split('/').pop() }).catch(() => {});
+    if (sampleFor) tellSample('sample-progress', { ready: true });
+    else chrome.runtime.sendMessage({ type: 'live-progress', tabId, ready: true, model: used.id.split('/').pop() }).catch(() => {});
     return pipe;
   })();
   mine.catch(() => { if (whisper === mine) whisper = null; });
@@ -366,6 +415,37 @@ async function dropOtherModels(m) {
   }
 }
 
+// What is said in one piece of sound: [{ text, from, to }] in ms from its start, or null when no one talks.
+async function hear(pipe, piece) {
+  const parts = [];
+  const probs = await speechOf(pipe, piece.audio);
+  if (probs && !probs.some((p) => p >= VAD_SPEECH)) return null;
+  try {
+    const language = await languageOf(pipe, piece);
+    // With Whisper's own timestamps: where in the piece each sentence starts and ends.
+    const out = await pipe(piece.audio, { task: 'transcribe', language, return_timestamps: true });
+    const len = piece.ms / 1000;
+    for (const ch of (out && out.chunks) || []) {
+      const said = keepable(String(ch.text || ''));
+      if (!said) continue;
+      const [a, b] = ch.timestamp || [];
+      const from = Math.min(Math.max(0, Number.isFinite(a) ? a : 0), len);
+      const to = Math.min(Number.isFinite(b) && b > from ? b : len, len);
+      parts.push({ text: said, from: Math.round(from * 1000), to: Math.round(to * 1000) });
+    }
+    snapStarts(parts, piece.audio);
+    markSpeech(parts, probs);
+    if (!parts.length && out && out.text) {
+      const said = keepable(String(out.text));
+      if (said) parts.push({ text: said, from: 0, to: piece.ms });
+    }
+  } catch (e) {
+    if (piece.sample) throw e; // the card says so, rather than that no one talked
+    console.warn('Whisper:', e);
+  }
+  return parts;
+}
+
 // One piece at a time, in order.
 async function work() {
   if (working) return;
@@ -383,36 +463,12 @@ async function work() {
       }
       if (!cap || cap.tabId !== piece.tabId) continue; // stopped meanwhile
       const started = performance.now();
-      let text = '';
-      const parts = []; // [{ text, from, to }] in ms from the piece's start
-      const probs = await speechOf(pipe, piece.audio);
-      if (probs && !probs.some((p) => p >= VAD_SPEECH)) {
+      const parts = await hear(pipe, piece);
+      if (!parts) {
         chrome.runtime.sendMessage({ type: 'live-heard', tabId: piece.tabId, seq: piece.seq, text: '', parts: [], ms: piece.ms, saidAt: piece.saidAt, took: 0, noSpeech: true }).catch(() => {});
         continue;
       }
-      try {
-        const language = await languageOf(pipe, piece);
-        // With Whisper's own timestamps: where in the piece each sentence starts and ends.
-        const out = await pipe(piece.audio, { task: 'transcribe', language, return_timestamps: true });
-        const len = piece.ms / 1000;
-        for (const ch of (out && out.chunks) || []) {
-          const said = keepable(String(ch.text || ''));
-          if (!said) continue;
-          const [a, b] = ch.timestamp || [];
-          const from = Math.min(Math.max(0, Number.isFinite(a) ? a : 0), len);
-          const to = Math.min(Number.isFinite(b) && b > from ? b : len, len);
-          parts.push({ text: said, from: Math.round(from * 1000), to: Math.round(to * 1000) });
-        }
-        snapStarts(parts, piece.audio);
-        markSpeech(parts, probs);
-        if (!parts.length && out && out.text) {
-          const said = keepable(String(out.text));
-          if (said) parts.push({ text: said, from: 0, to: piece.ms });
-        }
-        text = parts.map((p) => p.text).join(' ');
-      } catch (e) {
-        console.warn('Whisper:', e);
-      }
+      const text = parts.map((p) => p.text).join(' ');
       chrome.runtime.sendMessage({ type: 'live-heard', tabId: piece.tabId, seq: piece.seq, text, parts, ms: piece.ms, saidAt: piece.saidAt,
         took: Math.round(performance.now() - started) }).catch(() => {});
     }

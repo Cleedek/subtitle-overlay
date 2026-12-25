@@ -152,7 +152,7 @@
 
   let shownFor = ''; // the page whose translation was asked for in YouTube's menu: it keeps coming back by itself
   async function rememberFile() {
-    if (!file) return;
+    if (!file || file.sample) return;
     const page = pageOfSubs();
     const record = Object.assign({ t: Date.now(), offset: settings.offset }, file);
     // The video's length: on a later visit they come back by themselves only on one as long (checkRestore).
@@ -1581,7 +1581,8 @@
   let liveTimes = [], liveTimer = 0, livePausedAt = 0, livePauseSent = false, liveShownAt = 0, livePlayed = false, livePauseShown = false, liveAliveAt = 0;
   const clock = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(s / 3600); const m = Math.floor(s / 60) % 60;
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
-  function liveBegin(mode) {
+  let liveSound = null; // the player's own sound, when started from the card over the video
+  function liveBegin(mode, inPage) {
     // The video in front now (a site may have swapped the element since).
     const v = pickVideo() || (video && video.isConnected && video);
     if (!v) return false;
@@ -1606,6 +1607,7 @@
       // Only the extension hears the tab now: a muted video would give it silence.
       if (v.muted) v.muted = false;
       if (v.volume < 0.5) v.volume = 1;
+      if (v.ended) try { jumpTo(v, 0); } catch (e) { /* the player doesn't allow it */ } // over already: it plays again
       // The whole video, from its first moment, wherever it was (not a live
       // stream, which has no start to go back to). Only once it plays: some
       // players (Prima+'s THEOplayer) load nothing for a jump made while paused
@@ -1618,6 +1620,11 @@
         };
         if (!v.paused) toStart();
         else v.addEventListener('playing', toStart, { once: true });
+      }
+      if (inPage) {
+        try {
+          liveSound = pageSound(v, (block) => send({ target: 'offscreen', type: 'live-pcm', at: Date.now(), b64: pcm64([block]) }));
+        } catch (e) { console.warn('Subtitle Overlay: no sound from the player:', e && e.message); send({ type: 'live-stop' }); }
       }
       v.addEventListener('ended', liveEnded);
       v.addEventListener('playing', livePlaying);
@@ -1681,7 +1688,7 @@
         const total = Number.isFinite(lengthOf(video)) ? ' / ' + clock(lengthOf(video) * 1000) : '';
         if (paused && livePlayed) pauseNote();
         else if (paused) notice(t('Press Play on the video: the subtitles are made while it plays to the end.'), 15000);
-        else notice(t('Transcribing in the background: {time} · {n} lines', { time: clock(timeOf(video) * 1000) + total, n: liveCues.length }), 6000);
+        else if (!(noSubsUp && noSubsUp.step === 'whole')) notice(t('Transcribing in the background: {time} · {n} lines', { time: clock(timeOf(video) * 1000) + total, n: liveCues.length }), 6000);
       }
     };
     note();
@@ -1707,6 +1714,8 @@
   }
   function liveEnd() {
     liveOn = false;
+    if (liveSound) liveSound.stop();
+    liveSound = null;
     clearInterval(liveTimer);
     liveTimer = 0;
     if (video) { video.removeEventListener('ended', liveEnded); video.removeEventListener('playing', livePlaying); }
@@ -1716,8 +1725,10 @@
   // top page says so: a frame that goes (an ad's) doesn't end it.
   let tabHeard = false;
   window.addEventListener('pagehide', () => {
+    const mine = !!liveSound; // the player in this frame is the one listened to
     if (liveOn) liveEnd();
-    if (tabHeard && window === window.top) { tabHeard = false; send({ type: 'live-gone' }); }
+    endTrial();
+    if (tabHeard && (mine || window === window.top)) { tabHeard = false; send({ type: 'live-gone' }); }
   });
   // The video's time (ms) at a moment of this computer's clock.
   function videoTimeAt(at) {
@@ -1775,7 +1786,7 @@
     // After the site moved on, nothing starts over: lines said before the switch
     // still arrive (Whisper is a little behind) and are kept for the queue,
     // without showing them over the next episode, which may have its own subtitles.
-    if (!liveSwitchAt && (!liveOn || !file || !file.live) && !liveBegin(msg.mode)) return;
+    if (!liveSwitchAt && (!liveOn || !file || !file.live) && (msg.inPage || !liveBegin(msg.mode))) return;
     if (!liveOn || !video) return;
     const now = timeOf(video) * 1000 - settings.offset;
     const parts = msg.parts || [];
@@ -4095,6 +4106,7 @@
     if (yt && !noSubsYouTube()) return '';
     const tab = await send({ type: 'no-subs-check' });
     if (!tab || tab.subs || tab.listening || !noSubsMay(v)) return '';
+    noSubsDownload = tab.download || '';
     // Said in your language already (known from the stream): only the deaf need it written down.
     if (tab.audio.length && !settings.forDeaf && tab.audio.every((l) => SubLib.langMatch(l, prefs.translateTo))) return '';
     return !yt && hasCcButton(v) ? 'cc' : 'audio';
@@ -4111,6 +4123,239 @@
     p.tries++;
     const kind = await noSubsKind(v);
     if (kind && !noSubsUp && p === noSubsPlay && sameNoSubs(p, v)) showNoSubs(v, kind);
+  }
+
+  // ---------- 30 seconds to try, right from the card ----------
+
+  // The player's own sound (captureStream), so one click on the card is enough: no window of
+  // the extension needed. Works while the video or the tab is muted. Throws where the player
+  // won't give it (another site's file, protected films): then the popup is the way (noSubsBlocked).
+  // onBlock gets a quarter of a second at a time, 16 kHz.
+  const SOUND_RATE = 16000;
+  function pageSound(v, onBlock) {
+    const stream = v.captureStream();
+    const ctx = new AudioContext({ sampleRate: SOUND_RATE });
+    // Not an AudioWorklet: its file would have to pass the page's own rules on scripts.
+    const node = ctx.createScriptProcessor(4096, 1, 1);
+    const joined = new Map();
+    // A jump or another quality can bring a new sound track.
+    const join = () => {
+      for (const track of stream.getAudioTracks()) {
+        if (joined.has(track.id)) continue;
+        const src = ctx.createMediaStreamSource(new MediaStream([track]));
+        src.connect(node);
+        joined.set(track.id, src);
+      }
+    };
+    join();
+    stream.addEventListener('addtrack', join);
+    node.onaudioprocess = (e) => onBlock(Float32Array.from(e.inputBuffer.getChannelData(0)), joined.size > 0);
+    node.connect(ctx.destination); // plays nothing: its output stays empty
+    ctx.resume().catch(() => {});
+    return { stop() {
+      node.onaudioprocess = null;
+      stream.removeEventListener('addtrack', join);
+      for (const track of stream.getTracks()) track.stop();
+      ctx.close().catch(() => {});
+    } };
+  }
+  // Blocks of sound as 16-bit numbers in text, the way they can be sent to offscreen.js.
+  function pcm64(blocks) {
+    const out = new Int16Array(blocks.reduce((n, b) => n + b.length, 0));
+    let i = 0;
+    for (const b of blocks) for (const x of b) out[i++] = Math.max(-1, Math.min(1, x)) * 32767;
+    return SubLib.bytesToBase64(new Uint8Array(out.buffer));
+  }
+
+  // The card's steps (noSubsUp.step): '' the offer, 'wait' listening and getting the model,
+  // 'ready', 'sample' playing it, 'verdict', 'whole' the whole video, 'queue' its translation,
+  // 'done'; 'none' no one talked, 'fail', 'blocked'. Design: mockups/no-subs-sample-flow.html.
+  const TRIAL_S = 30;
+  let noSubsDownload = ''; // "560 MB" while the speech model isn't on this computer yet
+  let trial = null; // the sample: { v, sound, blocks, n, marks, last, silent, from, to, lines, pct, … }
+
+  function noSubsStep(step) {
+    noSubsUp.step = step;
+    fillNoSubs(step);
+    noSubsEl.classList.toggle('on', step !== 'sample'); // nothing over the picture while it plays
+    paintNoSubs();
+    placeNoSubs(false);
+  }
+
+  function startTrial() {
+    if (trial) return;
+    const v = noSubsUp.v;
+    trial = { v, sound: null, blocks: [], n: 0, marks: [], last: null, silent: 0, from: 0, to: 0, back: 0, lines: [], pct: 0, ready: !noSubsDownload, loadAt: 0, sentAt: 0 };
+    try { trial.sound = pageSound(v, trialHeard); } catch (e) { noSubsBlocked(); return; }
+    if (v.paused) v.play().catch(() => {});
+    noSubsStep('wait');
+    loadTrial();
+  }
+  // The model gets ready while the page listens; the sound goes to it when both are there.
+  async function loadTrial() {
+    const mine = trial;
+    mine.loadAt = Date.now();
+    mine.loaded = false;
+    mine.sentAt = 0;
+    const r = await send({ type: 'sample-load' });
+    if (trial !== mine) return;
+    if (!r || !r.ok) { trialFailed(); return; }
+    mine.loaded = true;
+    sendTrial();
+  }
+  function sendTrial() {
+    if (!trial.loaded || trial.sound || trial.sentAt) return;
+    trial.sentAt = Date.now();
+    send({ target: 'offscreen', type: 'sample-heard', b64: pcm64(trial.blocks) });
+  }
+  const adOver = (v) => !!v.closest('.ad-showing, .jw-flag-ads, .vjs-ad-playing');
+  function trialHeard(block, hasTrack) {
+    const T = trial, v = T && T.v;
+    if (!T || !T.sound || v.paused || v.seeking || adOver(v)) return;
+    const now = Date.now(), at = timeOf(v), rate = v.playbackRate, secs = block.length / SOUND_RATE;
+    // Jumped somewhere else: the 30 seconds start again there.
+    if (T.last && (at < T.last.t - 0.5 || at > T.last.t + ((now - T.last.at) / 1000) * rate + 1.5)) Object.assign(T, { blocks: [], n: 0, marks: [] });
+    T.last = { t: at, at: now };
+    // Nothing at all, not even noise: a protected film, or no sound track. The popup can still listen.
+    if (block.some((x) => x !== 0)) T.silent = -Infinity;
+    else if ((T.silent += secs) > (hasTrack ? 10 : 2)) { noSubsBlocked(); return; }
+    T.marks.push({ n: T.n, t: at - secs * rate, rate });
+    T.blocks.push(block);
+    T.n += block.length;
+    if (T.n < TRIAL_S * SOUND_RATE) return;
+    T.from = Math.max(0, T.marks[0].t);
+    T.to = at;
+    T.sound.stop();
+    T.sound = null;
+    sendTrial();
+  }
+  // The video's time (ms) at a moment of the 30 seconds (also at another speed, or paused in between).
+  function trialTime(ms) {
+    const n = (ms / 1000) * SOUND_RATE;
+    let m = trial.marks[0];
+    for (const x of trial.marks) { if (x.n > n) break; m = x; }
+    return (m.t + ((n - m.n) / SOUND_RATE) * m.rate) * 1000 - settings.offset;
+  }
+  function trialNews(msg) {
+    if (!trial || !noSubsUp || noSubsUp.step !== 'wait') return;
+    if (msg.type === 'sample-progress') { if (msg.ready) trial.ready = true; else trial.pct = msg.pct; }
+    else if (msg.type === 'sample-failed') { console.warn('Subtitle Overlay:', msg.error); trialFailed(); }
+    else trialDone(msg);
+  }
+  function trialFailed() {
+    if (noSubsUp && noSubsUp.step === 'wait') noSubsStep('fail');
+  }
+  async function trialDone({ parts, lang }) {
+    const mine = trial;
+    parts = parts.filter((p) => !(p.speech < 0.3)); // music, mostly: Whisper makes something up for it (see doubtOf)
+    if (!parts.length) { noSubsStep('none'); return; }
+    let texts = parts.map((p) => p.text);
+    if (!lang || !SubLib.langMatch(lang, prefs.translateTo)) {
+      const r = await send({ type: 'translate', to: prefs.translateTo, texts });
+      if (trial !== mine) return;
+      if (!r || !r.ok) { trialFailed(); return; }
+      texts = r.texts;
+    }
+    mine.lines = readable(parts.flatMap((p, i) => splitLong(texts[i] || p.text, trialTime(p.from), Math.max(trialTime(p.from) + 1000, trialTime(p.to)))));
+    if (noSubsUp && noSubsUp.step === 'wait') noSubsStep('ready');
+  }
+  // Back to where it listened, with the lines on the video. They are only shown: not
+  // kept for the page, not shared.
+  function playTrial() {
+    const T = trial, v = T.v;
+    T.back = timeOf(v);
+    T.wasPaused = v.paused;
+    T.landed = false;
+    cues = T.lines;
+    file = { name: 'Live.vtt', b64: SubLib.bytesToBase64(new TextEncoder().encode(SubLib.toVTT(cues))), encoding: 'utf-8', usedEncoding: 'utf-8', live: true, sample: true };
+    loadedOn = location.href;
+    visible = true;
+    noSubsStep('sample');
+    jumpTo(v, T.from);
+    v.play().catch(() => {});
+    lastKey = '';
+    position(true);
+    render(true);
+    kick();
+  }
+  function trialPlayed() {
+    const T = trial, v = T.v, at = timeOf(v);
+    if (v.seeking || adOver(v)) return;
+    if (!T.landed) { T.landed = Math.abs(at - T.from) < 3; return; }
+    if (at >= T.from - 2 && at < T.to) return;
+    clearSubs();
+    if (at >= T.to && at < T.to + 3) { // to its end; you jumped elsewhere yourself: it stays there
+      jumpTo(v, T.back);
+      if (T.wasPaused) v.pause();
+    }
+    noSubsStep('verdict');
+  }
+  function endTrial() {
+    if (!trial) return;
+    if (trial.sound) trial.sound.stop();
+    trial = null;
+    if (file && file.sample) clearSubs();
+    send({ target: 'offscreen', type: 'sample-stop' });
+  }
+
+  async function wholeVideo() {
+    if (trial.sound) trial.sound.stop();
+    trial = null; // the model stays loaded: the whole video goes on with it
+    const up = noSubsUp;
+    up.since = Date.now();
+    noSubsStep('whole');
+    const r = await send({ type: 'live-start-page' });
+    if (noSubsUp !== up || (r && r.ok)) return;
+    hideNoSubs();
+    toast((r && r.error) || t('Live subtitles stopped'), 8000);
+  }
+  // Twice a second: does this step still belong to the video?
+  function stepGoesOn() {
+    const { v, step } = noSubsUp;
+    if (off || !v.isConnected) return false;
+    if (adOver(v)) return true; // it goes on after the ad
+    if (!sameNoSubs(noSubsUp, v)) return false;
+    if (step === 'whole') {
+      // Over without lines for the queue (an error, which has its own message).
+      if (liveOn) noSubsUp.gone = 0;
+      else if (noSubsUp.gone != null && ++noSubsUp.gone > 8) return false;
+    } else if (step === 'queue') {
+      const job = queueJobs.find((j) => j && j.added >= noSubsUp.since && j.page && SubSettings.pageOf(j.page) === SubSettings.pageOf(location.href));
+      if (job && job.status === 'error') return false;
+      if (job && job.status === 'done') noSubsStep('done');
+    } else if (step !== 'done') {
+      // Subtitles turned up after all: better than ours.
+      if (offered || waiting.length || liveOn || (cues.length && !(file && file.sample))) return false;
+      if (step === 'sample') trialPlayed();
+    }
+    paintNoSubs();
+    return true;
+  }
+  // What moves in the card: how long it takes yet.
+  function paintNoSubs() {
+    const { v, step } = noSubsUp, bar = noSubsEl.querySelector('.bar i'), title = noSubsEl.querySelector('strong');
+    if (!bar) return;
+    let text, share;
+    if (step === 'wait') {
+      const T = trial, heard = T.sound ? T.n / SOUND_RATE : TRIAL_S;
+      const listen = (TRIAL_S - heard) / (v.playbackRate || 1);
+      const load = T.ready ? 0 : T.pct >= 8 ? ((Date.now() - T.loadAt) / 1000) * (100 / T.pct - 1) : 90;
+      let left = Math.max(listen, load);
+      // A guess that wavers around a minute: it goes up again only when it's clearly longer.
+      if (left > T.told && left < T.told + 45) left = T.told;
+      T.told = left;
+      share = Math.min(heard / TRIAL_S, T.ready ? 1 : T.pct / 100);
+      text = T.sound && v.paused ? t('Press Play: {n} more seconds needed', { n: Math.ceil(listen) })
+        : left >= 60 ? t('Sample ready in about {n} min', { n: Math.ceil(left / 60) }) : left > 3 ? t('Sample ready in under a minute') : t('Almost ready');
+    } else if (step === 'whole') {
+      const at = liveOn ? timeOf(v) : 0;
+      share = at / noSubsUp.len;
+      // The rest of the video, and about a minute of translating; to five minutes, as it's a guess.
+      const five = 5 * 60000, end = Date.now() + ((noSubsUp.len - at) / (v.playbackRate || 1) + 60) * 1000;
+      text = t('Ready around {time}', { time: new Date(Math.ceil(end / five) * five).toLocaleTimeString(SubI18n.lang, { hour: 'numeric', minute: '2-digit' }) });
+    } else share = 1;
+    bar.style.width = Math.round(share * 1000) / 10 + '%';
+    if (text && title.textContent !== text) title.textContent = text;
   }
 
   const NO_SUBS_CSS = `
@@ -4138,6 +4383,19 @@
     .nosubs .x { position: absolute; top: 9px; inset-inline-end: 9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 7px; background: none; color: rgba(255,255,255,.65); }
     .nosubs .x:hover { background: rgba(255,255,255,.14); color: #fff; }
     .nosubs button:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
+    .nosubs.pill { width: auto; flex-direction: row; align-items: center; padding: 9px 9px 9px 12px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .nosubs.pill strong { font: inherit; padding: 0; }
+    .nosubs.pill .x { position: static; }
+    .nosubs.pill .bar { width: 64px; }
+    .nosubs .bar { flex: none; height: 5px; border-radius: 5px; background: rgba(255,255,255,.2); overflow: hidden; }
+    .nosubs .bar i { display: block; height: 100%; width: 0; background: var(--so-acc); }
+    /* Side by side; one under the other where a language needs more room. */
+    .nosubs .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nosubs .row .go { flex: 1000 0 auto; }
+    .nosubs .row .ghost { flex: 1 0 auto; }
+    .nosubs .ghost { padding: 9px 12px; background: rgba(255,255,255,.12); }
+    .nosubs .ghost:hover { background: rgba(255,255,255,.2); }
+    .nosubs p.note { color: rgba(255,255,255,.65); font-size: 12px; }
     .nosubs .cc { display: inline-grid; place-items: center; min-width: 22px; height: 16px; box-sizing: border-box; padding: 0 3px; border-radius: 3px; border: 1.5px solid currentColor; font-size: 9.5px; font-weight: 800; line-height: 1; color: #fff; vertical-align: middle; position: relative; top: -1px; }
   `;
 
@@ -4156,7 +4414,7 @@
       noSubsSize.observe(host);
       noSubsSize.observe(noSubsEl);
     }
-    noSubsUp = { v, page: noSubsPage(), len: lengthOf(v) };
+    noSubsUp = { v, page: noSubsPage(), len: lengthOf(v), step: '' };
     // The hint to turn subtitles on in the player would say the same on the next video.
     chrome.storage.local.get('helpSites').then(({ helpSites }) => {
       const list = Array.isArray(helpSites) ? helpSites : [];
@@ -4173,39 +4431,84 @@
     noSubsTimer = setInterval(noSubsCheck, 500);
   }
 
+  const SOUND_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  // 'cc' and 'audio' are the offer; the rest are the steps above.
   function fillNoSubs(kind) {
     const go = (text, onClick, icon) => { const b = button('go', '', onClick); b.innerHTML = icon || ''; b.append(el('span', '', text)); return b; };
-    const title = t(kind === 'click' ? 'One more click' : kind === 'cc' ? 'No subtitles yet' : 'This video has no subtitles');
-    const text = el('p');
-    const nodes = [closeButton(() => closeNoSubs(true)), el('strong', '', title), text];
-    if (kind === 'click') {
-      text.textContent = t('Open Subtitle Overlay in the browser toolbar and press the highlighted button. Chrome only lets me listen from there.');
-      nodes.push(go(t('Got it'), () => closeNoSubs(false)));
+    const bar = () => { const b = el('div', 'bar'); b.append(el('i')); return b; };
+    const close = () => closeNoSubs(true);
+    let title, nodes;
+    if (kind === 'wait') {
+      title = t('Almost ready');
+      nodes = [el('strong', '', title), bar(), closeButton(close)];
+    } else if (kind === 'ready') {
+      title = t('Your sample is ready');
+      nodes = [el('p', '', t('It goes back to {time} for 30 seconds, then returns here.', { time: clock(trial.from * 1000) })), go(t('Play the sample'), playTrial)];
+    } else if (kind === 'verdict') {
+      title = t('Good enough?');
+      const row = el('div', 'row');
+      row.append(go(t('Do the whole video'), wholeVideo), button('ghost', t('No, thanks'), close));
+      nodes = [el('p', '', t('The whole video takes about {n} minutes. It plays from the start without sound.', { n: Math.ceil(noSubsUp.len / 60) })), row];
+    } else if (kind === 'whole') {
+      title = t('Ready around {time}', { time: '' }).trim();
+      nodes = [bar(), el('p', '', t('Keep this tab open and use the others as usual. I’ll let you know.')), button('quiet', t('Stop and use what’s done'), () => send({ type: 'live-stop' }))];
+    } else if (kind === 'queue') {
+      title = t('Translating…');
+      nodes = [el('p', '', t('Keep this tab open and use the others as usual. I’ll let you know.'))];
+    } else if (kind === 'done') {
+      title = t('Subtitles are ready');
+      nodes = [go(t('Play from the start'), playWhole)];
+    } else if (kind === 'none') {
+      title = t('No one talked');
+      nodes = [el('p', '', t('I heard no words in these 30 seconds. Try it where people talk.')), go(t('Try again'), () => { endTrial(); startTrial(); })];
+    } else if (kind === 'fail') {
+      const net = !trial.ready;
+      title = t(net ? 'The download stopped' : 'The sample didn’t work');
+      nodes = [el('p', '', t(net ? 'Your 30 seconds are saved. Check your connection and try again.' : 'Your 30 seconds are saved.')), go(t('Try again'), () => { noSubsStep('wait'); loadTrial(); })];
+    } else if (kind === 'blocked') {
+      title = t('One more click');
+      nodes = [el('p', '', t('This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.')), go(t('Got it'), () => closeNoSubs(false))];
     } else {
+      title = t(kind === 'cc' ? 'No subtitles yet' : 'This video has no subtitles');
       // "Try [CC] in the player first…": the key is drawn where {cc} stands.
-      const [before, after] = t(kind === 'cc' ? 'Try {cc} in the player first. Nothing there? I can write them from the audio and translate them. It takes about as long as the video, and expect some mistakes.'
-        : 'I can write them from the audio and translate them. It takes about as long as the video, and expect some mistakes.').split('{cc}');
+      const text = el('p');
+      const [before, after] = t(kind === 'cc' ? 'Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.'
+        : 'I can write them from the sound. Try 30 seconds and see if they’re good enough.').split('{cc}');
       text.append(before);
       if (after != null) text.append(el('span', 'cc', 'CC'), after);
-      nodes.push(
-        go(t('Make them from the audio'), noSubsGo, '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'),
+      nodes = [text, go(t('Try 30 seconds'), startTrial, SOUND_ICON),
+        ...(noSubsDownload ? [el('p', 'note', t('Downloads {size}, only the first time.', { size: noSubsDownload }))] : []),
         button('quiet', t('Don’t show here'), () => {
           noSubsSites = [site, ...(noSubsSites || []).filter((s) => s !== site)].slice(0, 100);
           chrome.storage.local.set({ noSubsHidden: noSubsSites }).catch(() => {});
           hideNoSubs();
-        }));
+        })];
     }
+    if (kind !== 'wait') nodes.unshift(closeButton(kind === 'whole' || kind === 'queue' || kind === 'done' ? hideNoSubs : close), el('strong', '', title));
+    noSubsEl.classList.toggle('pill', kind === 'wait');
     noSubsEl.setAttribute('aria-label', title);
     noSubsEl.replaceChildren(...nodes);
   }
 
-  // Chrome lets only the extension's window, opened from the toolbar, listen to a tab (a
-  // window opened from here with action.openPopup() is refused, tested in Chrome 159). So
-  // the card says where to go, and the button is lit up there (popup.js audioNudge).
-  function noSubsGo() {
+  // The queue kept the finished subtitles for this page: they go on screen, from the start.
+  async function playWhole() {
+    const v = noSubsUp.v;
+    hideNoSubs();
+    const record = await memRecord();
+    if (record) restoreRecord(record, v);
+    jumpTo(v, 0);
+    v.play().catch(() => {});
+  }
+
+  // The player doesn't give its sound to the page. Chrome lets only the extension's window,
+  // opened from the toolbar, listen to a tab (a window opened from here with action.openPopup()
+  // is refused, tested in Chrome 159). So the card says where to go, and the button is lit up
+  // there (popup.js audioNudge).
+  function noSubsBlocked() {
+    endTrial();
     chrome.storage.local.set({ audioNudge: Date.now() }).catch(() => {});
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); // the toolbar is hidden there
-    fillNoSubs('click');
+    noSubsStep('blocked');
   }
 
   // keep: also after a reload (the cross). "Got it" is only for now: nothing may have been started.
@@ -4219,6 +4522,7 @@
   }
   function hideNoSubs() {
     clearInterval(noSubsTimer);
+    endTrial();
     noSubsUp = null;
     noSubsPlay = { v: null, page: '', len: 0, ms: 0, tries: 0 }; // another 10 s before it may come again
     if (noSubsEl) noSubsEl.classList.remove('on');
@@ -4226,7 +4530,7 @@
   // Subtitles turned up, an ad or another video started, the audio is being written down: it goes.
   function noSubsCheck() {
     if (!noSubsUp) return;
-    if (!sameNoSubs(noSubsUp, noSubsUp.v) || !noSubsMay(noSubsUp.v)) hideNoSubs();
+    if (noSubsUp.step ? !stepGoesOn() : !sameNoSubs(noSubsUp, noSubsUp.v) || !noSubsMay(noSubsUp.v)) hideNoSubs();
     else checkCoveredSoon();
   }
 
@@ -5975,7 +6279,7 @@
         return;
       case 'live-on':
         tabHeard = true;
-        if (!off && liveBegin(msg.mode)) {
+        if (!off && liveBegin(msg.mode, msg.inPage) && !msg.inPage) {
           notice(liveMode === 'transcribe' ? t('Making subtitles from the audio.\nYou won’t hear this tab. Use other tabs freely, just keep this one open.') : t('Live subtitles: listening…'), 10000);
         }
         return;
@@ -5991,11 +6295,17 @@
       case 'live-lang':
         if (!off && liveOn && liveMode === 'live') liveRelanguage(msg.to);
         return;
+      case 'sample-progress':
+      case 'sample-done':
+      case 'sample-failed':
+        trialNews(msg);
+        return;
       case 'live-queued':
+        if (noSubsUp && noSubsUp.step === 'whole') { noSubsStep('queue'); return; }
         notice(t('Done listening: {n} lines went to the translation queue.', { n: msg.lines }), 8000);
         return;
       case 'live-progress':
-        if (off || !liveOn) return;
+        if (off || !liveOn || (noSubsUp && noSubsUp.step === 'whole' && !msg.language)) return;
         if (msg.language) {
           notice(t('Live subtitles hear: {lang}', { lang: SubSettings.languageName(msg.language) }), 4000);
         } else if (msg.ready && liveMode === 'transcribe' && video && video.paused && !video.ended) {

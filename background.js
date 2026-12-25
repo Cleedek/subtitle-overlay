@@ -1058,6 +1058,19 @@ async function speechModelBytes() {
   return bytes;
 }
 
+// The speech model for subtitles started from the card over the video: the one picked in the
+// popup if it's on this computer already, else the smallest (560 MB), so trying it stays quick.
+async function cardSpeechModel() {
+  const has = async (m) => {
+    if (!(await caches.has(SPEECH_CACHE))) return false;
+    const urls = (await (await caches.open(SPEECH_CACHE)).keys()).map((r) => r.url);
+    return ['encoder_model_' + m.enc, 'decoder_model_merged_' + m.dec].every((f) => urls.some((u) => u.includes(`/${m.id}/resolve/main/onnx/${f}.onnx`)));
+  };
+  const prefs = await SubSettings.loadTranslation(), mine = SubSettings.AUDIO_MODELS[prefs.audioModel], small = SubSettings.AUDIO_MODELS.small;
+  if (mine && await has(mine)) return { model: mine, here: true };
+  return { model: small, here: await has(small) };
+}
+
 const englishName = (code) => {
   try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch (e) { return code; }
 };
@@ -1714,27 +1727,48 @@ async function liveTranslator() {
 
 const liveRun = (tabId, mode, cfg, to) => ({ tabId, mode, cfg, to, lang: '', arrived: 0, next: 0, done: new Map(), before: [] });
 
-async function liveStart(tabId, streamId, mode) {
+async function openOffscreen() {
+  if (await chrome.offscreen.hasDocument()) return;
+  await chrome.offscreen.createDocument({ url: 'offscreen.html', reasons: ['USER_MEDIA'], justification: 'Live subtitles: listen to the tab the user picked and write down the speech.' });
+}
+
+// The 30-second sample (content.js): only the model gets ready here, the page listens itself.
+async function sampleLoad(tabId, frameId) {
+  if (live || (await chrome.storage.session.get('live')).live) return { ok: false, busy: true };
+  const { model } = await cardSpeechModel();
+  // Nothing was picked in the popup yet: it shows this one from now on, and uses it too.
+  const { audioModel } = await chrome.storage.local.get('audioModel');
+  if (!audioModel && model === SubSettings.AUDIO_MODELS.small) await SubSettings.saveTranslation({ audioModel: 'small' });
+  await openOffscreen();
+  await chrome.runtime.sendMessage({ target: 'offscreen', type: 'sample-load', tabId, frameId, model });
+  return { ok: true };
+}
+
+// inPage: { frameId } when started from the card over the video. That frame's player gives the
+// sound (content.js pageSound), so no streamId from the popup is needed.
+async function liveStart(tabId, streamId, mode, inPage) {
   await liveStop();
   mode = mode === 'transcribe' ? 'transcribe' : 'live';
   // Transcribing translates only at the end, in the queue: the model is checked there.
   const prefs = await SubSettings.loadTranslation();
   const { cfg, to } = mode === 'live' ? await liveTranslator() : { cfg: null, to: prefs.translateTo };
-  const model = SubSettings.AUDIO_MODELS[prefs.audioModel] || SubSettings.AUDIO_MODELS[SubSettings.TRANSLATION.audioModel];
-  if (!(await chrome.offscreen.hasDocument())) {
-    await chrome.offscreen.createDocument({ url: 'offscreen.html', reasons: ['USER_MEDIA'], justification: 'Live subtitles: listen to the tab the user picked and write down the speech.' });
-  }
-  const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'live-capture-start', tabId, streamId, silent: mode === 'transcribe', model });
+  const model = inPage ? (await cardSpeechModel()).model : SubSettings.AUDIO_MODELS[prefs.audioModel] || SubSettings.AUDIO_MODELS[SubSettings.TRANSLATION.audioModel];
+  await openOffscreen();
+  const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'live-capture-start', tabId, streamId, silent: mode === 'transcribe', model, inPage: !!inPage });
   if (!r || !r.ok) throw new Error((r && r.error) || 'Could not listen to this tab.');
   live = liveRun(tabId, mode, cfg, to);
   // The episode's own address and name, now: when the video ends, many sites
   // have already gone back to the series page (and the player may sit in a frame).
   const tab = await chrome.tabs.get(tabId).catch(() => null);
   if (tab) Object.assign(live, { page: tab.url, title: tab.title });
-  await chrome.storage.session.set({ live: { tabId, mode, page: live.page, title: live.title } });
+  live.inPage = !!inPage;
+  // The tab goes silent, not the video: Chrome slows down a tab in the background whose video is muted itself.
+  const hush = !!inPage && !(tab && tab.mutedInfo && tab.mutedInfo.muted);
+  if (hush) await chrome.tabs.update(tabId, { muted: true }).catch(() => {});
+  await chrome.storage.session.set({ live: { tabId, mode, page: live.page, title: live.title, inPage: live.inPage, hush } });
   // A long film: the Mac shouldn't fall asleep halfway (the screen may).
   if (mode === 'transcribe') chrome.power.requestKeepAwake('system');
-  chrome.tabs.sendMessage(tabId, { type: 'live-on', to, mode }).catch(() => {});
+  chrome.tabs.sendMessage(tabId, { type: 'live-on', to, mode, inPage: !!inPage }, inPage ? { frameId: inPage.frameId } : {}).catch(() => {});
 }
 
 async function liveStop(error) {
@@ -1744,6 +1778,7 @@ async function liveStop(error) {
   const tabId = was ? was.tabId : kept.live && kept.live.tabId;
   await chrome.storage.session.remove('live').catch(() => {});
   chrome.power.releaseKeepAwake();
+  if (kept.live && kept.live.hush) await chrome.tabs.update(tabId, { muted: false }).catch(() => {});
   if (await chrome.offscreen.hasDocument().catch(() => false)) {
     await chrome.runtime.sendMessage({ target: 'offscreen', type: 'live-capture-stop' }).catch(() => {});
   }
@@ -1768,7 +1803,7 @@ async function liveBack(tabId) {
     const mode = s.live.mode || 'live';
     const { cfg, to } = mode === 'live' ? await liveTranslator().catch(() => ({})) : { cfg: null, to: (await SubSettings.loadTranslation()).translateTo };
     if (!to) { await liveStop(); return; }
-    if (!live) live = Object.assign(liveRun(s.live.tabId, mode, cfg, to), { page: s.live.page, title: s.live.title, lang: s.live.lang || '' });
+    if (!live) live = Object.assign(liveRun(s.live.tabId, mode, cfg, to), { page: s.live.page, title: s.live.title, inPage: s.live.inPage, lang: s.live.lang || '' });
   })().finally(() => { liveWaking = null; });
   await liveWaking;
   return live && live.tabId === tabId ? live : null;
@@ -1796,7 +1831,7 @@ async function liveHeard(msg) {
     const got = run.done.get(run.next);
     run.done.delete(run.next);
     run.next++;
-    if (got.parts.length && live === run) chrome.tabs.sendMessage(run.tabId, Object.assign({ type: 'live-line', mode: run.mode }, got)).catch(() => {});
+    if (got.parts.length && live === run) chrome.tabs.sendMessage(run.tabId, Object.assign({ type: 'live-line', mode: run.mode, inPage: run.inPage }, got)).catch(() => {});
   }
 }
 
@@ -1918,6 +1953,20 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       // The popup's Live button: msg.streamId from chrome.tabCapture for msg.tabId.
       liveStart(msg.tabId, msg.streamId, msg.mode).then(() => reply({ ok: true }), (e) => { liveStop(); reply({ ok: false, error: e.message }); });
       return true;
+
+    case 'live-start-page':
+      liveStart(tabId, '', 'transcribe', { frameId: sender.frameId || 0 }).then(() => reply({ ok: true }), (e) => { liveStop(); reply({ ok: false, error: e.message }); });
+      return true;
+
+    case 'sample-load':
+      sampleLoad(tabId, sender.frameId || 0).then(reply, (e) => reply({ ok: false, error: e.message }));
+      return true;
+
+    case 'sample-progress':
+    case 'sample-done':
+    case 'sample-failed':
+      if (sender.url && sender.url.endsWith('/offscreen.html')) chrome.tabs.sendMessage(msg.tabId, msg, { frameId: msg.frameId }).catch(() => {});
+      return;
 
     case 'live-stop':
       // Transcribing: Stop sends what is written down so far to the queue.
@@ -2058,7 +2107,9 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     case 'no-subs-check':
       // Before the "no subtitles" card (content.js): does this tab have any after all (found, or only
       // listed in the stream), is a tab being listened to already (one at a time), and the stream's spoken languages.
-      Promise.all([getTab(tabId), chrome.storage.session.get('live')]).then(([t, s]) => reply({
+      // download: what the speech model would download first ('' when it's here already).
+      Promise.all([getTab(tabId), chrome.storage.session.get('live'), cardSpeechModel()]).then(([t, s, m]) => reply({
+        download: m.here ? '' : m.model.size,
         subs: visibleItems(t).length > 0 || !!(t.site && t.site.tracks.length) || (t.netflix || []).some((m) => m.tracks.length),
         listening: !!s.live, audio: t.audio || [],
       }), () => reply(null));

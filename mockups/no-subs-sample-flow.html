@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukázka 30 sekund: celý průběh</title>
+<!-- Drawn on the card in content.js (NO_SUBS_CSS). Time runs faster here. Nothing here is in the extension. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; background: #111115; color: #f1f0f5; font: 400 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
+  .lead { margin: 0 0 20px; max-width: 68ch; color: #a9a7b4; }
+  button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #b18cff; outline-offset: 2px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .picks button { padding: 6px 12px; border-radius: 8px; background: #1d1c23; color: #b9b7c4; font-size: 13.5px; }
+  .picks button[aria-pressed=true] { background: #f1f0f5; color: #17161b; }
+  .player { position: relative; height: 500px; overflow: hidden; border-radius: 12px; background: #000 url(img/tos-130.jpg) center / cover; color: #fff; font: 500 13px/1.45 system-ui, -apple-system, sans-serif; }
+  .ctl { position: absolute; inset: auto 0 0; padding: 26px 18px 14px; background: linear-gradient(transparent, rgba(0,0,0,.8)); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .line { position: relative; height: 4px; margin-bottom: 10px; border-radius: 4px; background: rgba(255,255,255,.3); }
+  .line i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+  #played { left: 0; background: #fff; }
+  #part { background: #a77bff; }
+  .card, .pill { position: absolute; right: 14px; bottom: 74px; border-radius: 12px; background: rgba(20,20,20,.94); box-shadow: 0 12px 32px -8px rgba(0,0,0,.6); }
+  .card { width: 292px; display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+  .pill { display: flex; align-items: center; gap: 10px; padding: 9px 9px 9px 12px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .card.in, .pill.in { animation: in .25s ease-out both; }
+  @keyframes in { from { opacity: 0; } }
+  .card strong { font-size: 14.5px; font-weight: 700; padding-right: 26px; }
+  .card p { margin: 0; color: rgba(255,255,255,.78); font-size: 12.5px; }
+  .card .note { color: rgba(255,255,255,.65); font-size: 12px; }
+  .x { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: none; color: rgba(255,255,255,.7); font-size: 12px; }
+  .card .x { position: absolute; top: 9px; right: 9px; }
+  .x:hover { background: rgba(255,255,255,.14); }
+  .row { display: flex; gap: 8px; }
+  .go, .ghost { padding: 9px 12px; border-radius: 8px; font-weight: 600; }
+  .go { flex: 1; background: #7a41e4; }
+  .go:hover { background: #8450ea; }
+  .ghost { background: rgba(255,255,255,.12); }
+  .quiet { align-self: center; padding: 2px 8px; background: none; color: rgba(255,255,255,.65); font-size: 12px; }
+  .quiet:hover { color: #fff; }
+  .bar { height: 5px; border-radius: 5px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #a77bff; }
+  .pill .bar { width: 64px; }
+  .cc { display: inline-grid; place-items: center; min-width: 22px; height: 16px; padding: 0 3px; border-radius: 3px; border: 1.5px solid currentColor; font-size: 9.5px; font-weight: 800; line-height: 1; }
+  .sub { position: absolute; inset: auto 24px 74px; text-align: center; font-size: 25px; font-weight: 600; line-height: 1.3; text-shadow: 0 0 4px #000, 0 1px 3px #000; }
+  .why { min-height: 76px; margin: 16px 0 0; max-width: 68ch; }
+  .why b { display: block; }
+  .why span { color: #a9a7b4; }
+  h2 { margin: 28px 0 8px; font-size: 18px; }
+  ul { margin: 0; padding-left: 20px; max-width: 68ch; color: #a9a7b4; }
+  li { margin: 4px 0; } li b { color: #f1f0f5; }
+  @media (max-width: 640px) { body { padding: 16px; } .player { height: 420px; } .sub { font-size: 19px; } }
+  @media (prefers-reduced-motion: reduce) { .card.in, .pill.in { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Ukázka 30 sekund: celý průběh</h1>
+<p class="lead">Klikej přímo na kartu ve videu. Čas tu běží rychleji než doopravdy.</p>
+<div class="picks" id="cases"></div>
+<div class="player">
+  <div class="sub" id="sub"></div>
+  <div class="ctl"><div class="line"><i id="played"></i><i id="part"></i></div><span id="time"></span></div>
+  <div id="spot"></div>
+</div>
+<p class="why" aria-live="polite"><b id="whyT"></b><span id="whyP"></span></p>
+<div class="picks" id="steps"></div>
+<h2>K rozhodnutí</h2>
+<ul>
+  <li><b>Ukázka se vrací zpátky.</b> Než se poprvé stáhne model, film je dál. Proto se přehraje znovu těch 30 sekund a pak video skočí tam, kde člověk byl.</li>
+  <li><b>Celé video potřebuje přehrát.</b> Stejně jako dnes běží od začátku bez zvuku a trvá tak dlouho jako film.</li>
+</ul>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const LEN = 2530, FROM = 14, MB = 560;
+const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const CASES = { first: 'Poprvé', next: 'Příště', cc: 'Přehrávač má CC', blocked: 'Zvuk nejde číst z karty', fail: 'Stahování selže' };
+const STEPS = { offer: 'Nabídka', wait: 'Čekání', ready: 'Hotovo', sample: 'Ukázka', verdict: 'Rozhodnutí', whole: 'Celé video', done: 'Titulky' };
+const SUBS = ['Říkal jsi, že se nevrátíš.', 'To jsem si taky myslel.', 'Tak proč jsi tady?', 'Protože mi nic jiného nezbylo.', 'Ostatní už o tom vědí?', 'Zatím ne. A nech to tak.'];
+const WHY = {
+  offer: ['Nabídka', 'Malý slib místo velkého. Velikost stahování je vidět předem a při příštím použití zmizí.'],
+  wait: ['Čekání', 'Karta se zmenší, aby nepřekážela. Zvuk se ukládá hned, model se stahuje na pozadí a film hraje dál.'],
+  ready: ['Hotovo', 'Nic se nespustí samo. Karta řekne, že se video na chvíli vrátí.'],
+  sample: ['Ukázka', 'Přeložené titulky na vlastním filmu, žádná karta přes obraz. Fialový úsek dole ukazuje, kde ukázka je.'],
+  verdict: ['Rozhodnutí', 'Teprve teď se mluví o dlouhém čekání, když už člověk viděl výsledek. "No, thanks" ho vrátí tam, kde byl.'],
+  whole: ['Celé video', 'Čas dokončení místo procent. Dá se přestat dřív a použít, co je hotové.'],
+  done: ['Titulky', 'Video začne od začátku s titulky a karta zmizí.'],
+  close: ['Zavřeno', 'Karta zmizí a u tohoto videa se už sama neukáže. Znovu ji tady otevřeš tlačítkem Nabídka.'],
+  blocked: ['Záložní cesta', 'Některé přehrávače zvuk kartě nedají. Zůstane dnešní cesta přes ikonu, ale také jen pro 30 sekund.'],
+  fail: ['Stahování selže', 'Nahraných 30 sekund zůstává, takže stačí stahování zkusit znovu.'],
+};
+let kase = 'first', step = 'offer', t = FROM, back = FROM, got = 0, failed = false, prog = 0, clock = 0;
+const X = '<button class="x" data-do="close" aria-label="Close">✕</button>';
+const CARD = {
+  offer: () => `<div class="card">${X}<strong>${kase === 'cc' ? 'No subtitles yet' : 'This video has no subtitles'}</strong>
+    <p>${kase === 'cc' ? 'Try <span class="cc">CC</span> in the player first. Nothing there? ' : ''}I can write them from the sound. Try 30 seconds and see if they're good enough.</p>
+    <button class="go" data-do="try">Try 30 seconds</button>
+    ${kase === 'next' ? '' : '<div class="note">Downloads 560 MB, only the first time.</div>'}<button class="quiet" data-do="close">Don't show here</button></div>`,
+  wait: () => `<div class="pill"><span id="wt"></span><div class="bar"><i id="wb"></i></div><button class="x" data-do="close" aria-label="Cancel">✕</button></div>`,
+  fail: () => `<div class="card">${X}<strong>The download stopped</strong><p>Your 30 seconds are saved. Check your connection and try again.</p><button class="go" data-do="retry">Try again</button></div>`,
+  blocked: () => `<div class="card">${X}<strong>One more click</strong><p>This player doesn't let me listen from here. Open Subtitle Overlay in the browser toolbar and press "Try 30 seconds" there.</p><button class="go" data-do="close">Got it</button></div>`,
+  ready: () => `<div class="card">${X}<strong>Your sample is ready</strong><p>It goes back to ${mmss(FROM)} for 30 seconds, then returns here.</p><button class="go" data-do="sample">Play the sample</button></div>`,
+  sample: () => '',
+  verdict: () => `<div class="card">${X}<strong>Good enough?</strong><p>The whole video takes about 42 minutes. It plays from the start without sound.</p><div class="row"><button class="go" data-do="whole">Do the whole video</button><button class="ghost" data-do="no">No, thanks</button></div></div>`,
+  whole: () => `<div class="card">${X}<strong>Ready around 21:40</strong><div class="bar"><i id="pb"></i></div><p>Keep this tab open and use the others as usual. I'll let you know.</p><button class="quiet" data-do="done">Stop and use what's done</button></div>`,
+  done: () => `<div class="card">${X}<strong>Subtitles are ready</strong><button class="go" data-do="watch">Play from the start</button></div>`,
+  watch: () => '',
+  close: () => '',
+};
+function go(s) {
+  step = s; clock = 0;
+  if (s === 'wait' && !got) t = FROM;
+  if (s === 'ready' && t < 46) t = kase === 'next' ? 46 : 118;
+  if (s === 'sample') { back = Math.max(t, 46); t = FROM; }
+  if (s === 'verdict' && back <= FROM) back = 118;
+  if (s === 'whole') { t = 0; prog = 0; }
+  if (s === 'done') t = LEN;
+  if (s === 'watch') t = 0;
+  $('spot').innerHTML = CARD[s]();
+  $('spot').firstElementChild?.classList.add('in');
+  const w = WHY[s === 'watch' ? 'done' : s];
+  $('whyT').textContent = w[0]; $('whyP').textContent = w[1];
+  for (const b of $('steps').children) b.setAttribute('aria-pressed', b.dataset.step === (s === 'watch' ? 'done' : s === 'fail' || s === 'blocked' ? 'wait' : s));
+  paint();
+}
+function paint() {
+  $('time').textContent = `${mmss(t)} / ${mmss(LEN)}`;
+  $('played').style.width = (t / LEN) * 100 + '%';
+  const heard = step === 'wait' ? Math.min(30, Math.max(0, t - FROM)) : 30;
+  const show = ['wait', 'fail', 'ready', 'sample', 'verdict'].includes(step);
+  $('part').style.left = (FROM / LEN) * 100 + '%';
+  $('part').style.width = show ? Math.max(.6, (heard / LEN) * 100) + '%' : 0;
+  const on = step === 'sample' || step === 'watch';
+  $('sub').textContent = on ? SUBS[Math.floor((step === 'sample' ? t - FROM : t) / 5) % SUBS.length] : '';
+  if (step === 'wait') {
+    const need = kase === 'next' ? 32 : 104, p = Math.min(1, kase === 'next' ? heard / 30 : got / MB);
+    const left = need - (t - FROM);
+    $('wt').textContent = left > 45 ? 'Sample ready in about 2 min' : left > 5 ? 'Sample ready in under a minute' : 'Almost ready';
+    $('wb').style.width = p * 100 + '%';
+  }
+  if (step === 'whole') $('pb').style.width = prog * 100 + '%';
+}
+function act(a) {
+  if (a === 'try') { got = 0; failed = false; go(kase === 'blocked' ? 'blocked' : 'wait'); }
+  else if (a === 'retry') { failed = true; go('wait'); }
+  else if (a === 'no') { t = back; go('close'); }
+  else { if (a === 'close') got = 0; go(a); }
+}
+setInterval(() => {
+  const dt = .1; clock += dt;
+  if (step === 'wait') {
+    t += dt * 12;
+    if (kase !== 'next') got = Math.min(MB, got + (MB / 104) * 12 * dt);
+    if (kase === 'fail' && !failed && got > 250) return go('fail');
+    if (kase === 'next' ? t >= FROM + 32 : got >= MB) return go('ready');
+  } else if (step === 'sample') { t += dt * 3; if (t >= FROM + 30) { t = back; return go('verdict'); } }
+  else if (step === 'whole') { prog = Math.min(1, prog + dt / 8); t = prog * LEN; if (prog >= 1) return go('done'); }
+  else if (['offer', 'fail', 'ready', 'verdict', 'blocked', 'watch', 'close'].includes(step)) t = Math.min(LEN, t + dt);
+  paint();
+}, 100);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.do) act(b.dataset.do);
+  if (b.dataset.step) { if (b.dataset.step === 'wait') return act('try'); if (b.dataset.step === 'offer') { t = FROM; got = 0; } go(b.dataset.step); }
+  if (b.dataset.case) { kase = b.dataset.case; t = back = FROM; got = 0; failed = false; for (const c of $('cases').children) c.setAttribute('aria-pressed', c === b); go('offer'); }
+});
+$('cases').innerHTML = Object.entries(CASES).map(([k, v]) => `<button data-case="${k}" aria-pressed="${k === kase}">${v}</button>`).join('');
+$('steps').innerHTML = Object.entries(STEPS).map(([k, v]) => `<button data-step="${k}">${v}</button>`).join('');
+go('offer');
+</script>
+</body>
+</html>
