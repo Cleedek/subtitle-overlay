@@ -91,6 +91,16 @@
     },
     {
       "matches": [
+        "https://*.disneyplus.com/*"
+      ],
+      "js": [
+        "disney-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
         "https://www.primevideo.com/*",
         "https://www.amazon.com/*",
         "https://www.amazon.co.uk/*",

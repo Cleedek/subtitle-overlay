@@ -28,9 +28,21 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
     if (!installedAt) chrome.storage.local.set({ installedAt: Date.now() });
   }).catch(() => {});
 });
-// Browsers add content scripts only to pages opened from now on. In YouTube tabs
-// already open, at least the ⋮ menu gets its item without a reload.
-chrome.runtime.onInstalled.addListener(async () => {
+// Browsers add content scripts only to pages opened from now on. A new install gets
+// them in the tabs already open too (often the very video it was installed for).
+// After an update the old copies still run there: only YouTube's ⋮ menu gets its item.
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason === 'install') {
+    for (const tab of await chrome.tabs.query({ url: 'https://www.youtube.com/*', discarded: false })) {
+      chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => { window.__subOverlayLate = true; } }).catch(() => {});
+    }
+    for (const c of chrome.runtime.getManifest().content_scripts) {
+      for (const tab of await chrome.tabs.query({ url: c.matches, discarded: false })) {
+        chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: !!c.all_frames }, files: c.js, world: c.world || 'ISOLATED' }).catch(() => {});
+      }
+    }
+    return;
+  }
   for (const tab of await chrome.tabs.query({ url: 'https://www.youtube.com/*' })) {
     chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['lib/i18n.js', 'lib/subtitles.js', 'lib/settings.js', 'youtube-menu.js'] }).catch(() => {});
   }
