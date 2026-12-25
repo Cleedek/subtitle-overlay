@@ -953,5 +953,18 @@
   "Show {lang}": "Prikaži: {lang}",
   "{n} more languages": "Drugi jezici ({n})",
   "Do this automatically?": "Raditi ovo automatski?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Titlovi će se tada pojavljivati sami. To možeš isključiti u proširenju."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Titlovi će se tada pojavljivati sami. To možeš isključiti u proširenju.",
+  "Start later": "Pokreni kasnije",
+  "Starts at {time}": "Počinje u {time}",
+  "Start now": "Pokreni sada",
+  "Pick a time": "Odaberi vrijeme",
+  "Set": "Postavi",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Ostavi ovu karticu otvorenom i ne zatvaraj poklopac prijenosnog računala. Računalo neće prijeći u stanje mirovanja dok red čekanja ne završi.",
+  "Leave the laptop open: with the lid closed it can overheat": "Ostavi prijenosnik otvoren: sa zatvorenim poklopcem može se pregrijati",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Lokalni AI zagrijava računalo. Stavi ga na stalak ili tvrdu podlogu da ima zraka i smanji svjetlinu do kraja.",
+  "Need to close the lid?": "Moraš zatvoriti poklopac?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac sa zatvorenim poklopcem prelazi u stanje mirovanja. {a} ili {b} mogu ga držati uključenim; u aplikaciji uključi opciju za zatvoreni poklopac.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "U postavkama napajanja sustava Windows promijeni što se događa kad zatvoriš poklopac kako bi prijenosnik nastavio raditi.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Prije zatvaranja smanji svjetlinu do kraja i priključi punjač. Nikad ne stavljaj uključeni prijenosnik u torbu ili na krevet.",
+  "Move to the top": "Pomakni na vrh"
 }

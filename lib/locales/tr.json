@@ -953,5 +953,18 @@
   "Show {lang}": "Göster: {lang}",
   "{n} more languages": "Diğer diller ({n})",
   "Do this automatically?": "Bu otomatik yapılsın mı?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Altyazılar bundan sonra kendiliğinden görünür. Bunu uzantıdan kapatabilirsin."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Altyazılar bundan sonra kendiliğinden görünür. Bunu uzantıdan kapatabilirsin.",
+  "Start later": "Sonra başlat",
+  "Starts at {time}": "Başlangıç: {time}",
+  "Start now": "Şimdi başlat",
+  "Pick a time": "Saat seç",
+  "Set": "Ayarla",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Bu sekmeyi açık tut ve dizüstü bilgisayarın kapağını kapatma. Kuyruk bitene kadar bilgisayar uyku moduna geçmez.",
+  "Leave the laptop open: with the lid closed it can overheat": "Dizüstü bilgisayarı açık bırak: kapağı kapalıyken aşırı ısınabilir",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Yerel yapay zekâ bilgisayarı ısıtır. Hava alması için onu bir standa veya sert bir yüzeye koy ve parlaklığı sonuna kadar kıs.",
+  "Need to close the lid?": "Kapağı kapatman mı gerekiyor?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac, kapağı kapanınca uyku moduna geçer. {a} veya {b} onu çalışır durumda tutabilir; uygulamada kapalı kapak seçeneğini aç.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows güç ayarlarında kapak kapanınca ne olacağını değiştir; böylece bilgisayar çalışmaya devam eder.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Kapatmadan önce parlaklığı sonuna kadar kıs ve şarja tak. Çalışan bir dizüstü bilgisayarı asla çantaya veya yatağa koyma.",
+  "Move to the top": "En üste taşı"
 }

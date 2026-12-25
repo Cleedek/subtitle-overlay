@@ -954,5 +954,18 @@
   "Show {lang}": "Mostra: {lang}",
   "{n} more languages": "Altres idiomes ({n})",
   "Do this automatically?": "Vols que es faci automàticament?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "A partir d'ara els subtítols apareixeran sols. Ho pots desactivar a l'extensió."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "A partir d'ara els subtítols apareixeran sols. Ho pots desactivar a l'extensió.",
+  "Start later": "Comença més tard",
+  "Starts at {time}": "Comença a les {time}",
+  "Start now": "Comença ara",
+  "Pick a time": "Tria una hora",
+  "Set": "Defineix",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Mantén aquesta pestanya oberta i no tanquis la tapa del portàtil. L'ordinador no se suspendrà fins que s'acabi la cua.",
+  "Leave the laptop open: with the lid closed it can overheat": "Deixa el portàtil obert: amb la tapa tancada es pot sobreescalfar",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "La IA local escalfa l'ordinador. Posa'l en un suport o una superfície dura perquè li arribi l'aire i abaixa la brillantor al mínim.",
+  "Need to close the lid?": "Has de tancar la tapa?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Un Mac se suspèn amb la tapa tancada. {a} o {b} el poden mantenir en marxa; activa l'opció de tapa tancada a l'aplicació.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "A la configuració d'energia de Windows, canvia què passa en tancar la tapa perquè el portàtil continuï funcionant.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Abans de tancar-lo, abaixa la brillantor al mínim i endolla'l. No posis mai un portàtil en marxa dins d'una bossa ni sobre el llit.",
+  "Move to the top": "Mou al principi"
 }

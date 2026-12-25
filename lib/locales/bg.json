@@ -953,5 +953,18 @@
   "Show {lang}": "Покажи: {lang}",
   "{n} more languages": "Други езици ({n})",
   "Do this automatically?": "Да става ли автоматично?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "След това субтитрите ще се появяват сами. Можеш да го изключиш в разширението."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "След това субтитрите ще се появяват сами. Можеш да го изключиш в разширението.",
+  "Start later": "Старт по-късно",
+  "Starts at {time}": "Започва в {time}",
+  "Start now": "Започни сега",
+  "Pick a time": "Избери час",
+  "Set": "Задай",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Не затваряй този раздел, нито капака на лаптопа. Компютърът няма да заспи, докато опашката не свърши.",
+  "Leave the laptop open: with the lid closed it can overheat": "Остави лаптопа отворен: със затворен капак може да прегрее",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Локалният AI загрява компютъра. Сложи го на стойка или твърда повърхност, за да има достъп на въздух, и намали яркостта докрай.",
+  "Need to close the lid?": "Трябва да затвориш капака?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac заспива при затворен капак. {a} или {b} могат да го държат включен; включи опцията за затворен капак в приложението.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "В настройките за захранване на Windows промени какво става при затваряне на капака, за да продължи лаптопът да работи.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Преди да го затвориш, намали яркостта докрай и го включи в зарядното. Никога не слагай работещ лаптоп в чанта или на легло.",
+  "Move to the top": "Премести най-горе"
 }

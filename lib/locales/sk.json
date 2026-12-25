@@ -953,5 +953,18 @@
   "Show {lang}": "Ukázať: {lang}",
   "{n} more languages": "Ďalšie jazyky ({n})",
   "Do this automatically?": "Robiť to automaticky?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Titulky sa potom budú objavovať samy. Vypneš to v rozšírení."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Titulky sa potom budú objavovať samy. Vypneš to v rozšírení.",
+  "Start later": "Odložený štart",
+  "Starts at {time}": "Začne o {time}",
+  "Start now": "Spustiť hneď",
+  "Pick a time": "Vybrať čas",
+  "Set": "Nastaviť",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Nechaj túto kartu otvorenú a nezatváraj veko notebooku. Počítač nezaspí, kým sa front neskončí.",
+  "Leave the laptop open: with the lid closed it can overheat": "Nechaj notebook otvorený: so zatvoreným vekom sa môže prehriať",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Lokálna AI počítač veľmi zahrieva. Daj ho na stojan alebo pevný povrch, aby k nemu mohol vzduch, a stiahni jas úplne na minimum.",
+  "Need to close the lid?": "Potrebuješ veko zatvoriť?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac so zatvoreným vekom zaspí. Hore ho udrží napríklad {a} alebo {b}, v aplikácii zapni voľbu pre zatvorené veko.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "V nastaveniach napájania vo Windows zmeň, čo sa stane po zatvorení veka, aby notebook bežal ďalej.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Skôr než ho zatvoríš, stiahni jas úplne na minimum a pripoj nabíjačku. Bežiaci notebook nikdy nedávaj do tašky ani na posteľ.",
+  "Move to the top": "Posunúť na začiatok"
 }

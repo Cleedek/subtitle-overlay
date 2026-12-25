@@ -953,5 +953,18 @@
   "Show {lang}": "Näytä: {lang}",
   "{n} more languages": "Muut kielet ({n})",
   "Do this automatically?": "Tehdäänkö tämä automaattisesti?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Tekstitykset ilmestyvät sitten itsestään. Voit poistaa tämän käytöstä laajennuksessa."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Tekstitykset ilmestyvät sitten itsestään. Voit poistaa tämän käytöstä laajennuksessa.",
+  "Start later": "Aloita myöhemmin",
+  "Starts at {time}": "Alkaa klo {time}",
+  "Start now": "Aloita nyt",
+  "Pick a time": "Valitse aika",
+  "Set": "Aseta",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Pidä tämä välilehti auki äläkä sulje kannettavan kantta. Tietokone ei mene lepotilaan ennen kuin jono on valmis.",
+  "Leave the laptop open: with the lid closed it can overheat": "Jätä kannettava auki: kansi kiinni se voi ylikuumentua",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Paikallinen tekoäly kuumentaa tietokonetta. Aseta se telineelle tai kovalle alustalle, jotta ilma kiertää, ja säädä kirkkaus aivan pienimmälle.",
+  "Need to close the lid?": "Pitääkö kansi sulkea?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac menee lepotilaan, kun kansi on kiinni. {a} tai {b} voi pitää sen käynnissä; ota sovelluksessa käyttöön suljetun kannen valinta.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Muuta Windowsin virta-asetuksista, mitä kannen sulkeminen tekee, jotta kannettava jatkaa toimintaansa.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Säädä ennen sulkemista kirkkaus aivan pienimmälle ja kytke laturi. Älä koskaan laita käynnissä olevaa kannettavaa laukkuun tai sängylle.",
+  "Move to the top": "Siirrä ensimmäiseksi"
 }

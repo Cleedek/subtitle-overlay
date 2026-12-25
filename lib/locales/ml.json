@@ -996,5 +996,18 @@
   "Show {lang}": "കാണിക്കുക: {lang}",
   "{n} more languages": "മറ്റ് ഭാഷകൾ ({n})",
   "Do this automatically?": "ഇത് സ്വയമേവ ചെയ്യാൻ താൽപ്പര്യമുണ്ടോ?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "പിന്നീട് സബ്ടൈറ്റിലുകൾ തനിയെ കാണിക്കും. ഇത് എക്സ്റ്റൻഷനിൽ ഓഫാക്കാം."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "പിന്നീട് സബ്ടൈറ്റിലുകൾ തനിയെ കാണിക്കും. ഇത് എക്സ്റ്റൻഷനിൽ ഓഫാക്കാം.",
+  "Start later": "പിന്നീട് തുടങ്ങുക",
+  "Starts at {time}": "{time}-ന് തുടങ്ങും",
+  "Start now": "ഇപ്പോൾ തുടങ്ങുക",
+  "Pick a time": "സമയം തിരഞ്ഞെടുക്കുക",
+  "Set": "സജ്ജമാക്കുക",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "ഈ ടാബ് തുറന്നുവയ്ക്കുക, ലാപ്ടോപ്പിന്റെ മൂടി അടയ്ക്കരുത്. ക്യൂ തീരുന്നതുവരെ കമ്പ്യൂട്ടർ സ്ലീപ്പ് മോഡിലേക്ക് പോകില്ല.",
+  "Leave the laptop open: with the lid closed it can overheat": "ലാപ്ടോപ്പ് തുറന്നുവയ്ക്കുക: മൂടി അടച്ചാൽ അമിതമായി ചൂടാകാം",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "ലോക്കൽ AI കമ്പ്യൂട്ടറിനെ ചൂടാക്കും. കാറ്റ് കിട്ടാൻ അത് സ്റ്റാൻഡിലോ ഉറച്ച പ്രതലത്തിലോ വയ്ക്കുക, തെളിച്ചം പൂർണ്ണമായി കുറയ്ക്കുക.",
+  "Need to close the lid?": "മൂടി അടയ്ക്കേണ്ടതുണ്ടോ?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "മൂടി അടച്ചാൽ Mac സ്ലീപ്പ് മോഡിലേക്ക് പോകും. {a} അല്ലെങ്കിൽ {b} അതിനെ പ്രവർത്തിപ്പിച്ചു നിർത്തും; ആപ്പിൽ അടഞ്ഞ മൂടിക്കുള്ള ഓപ്ഷൻ ഓണാക്കുക.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ലാപ്ടോപ്പ് പ്രവർത്തനം തുടരാൻ Windows പവർ ക്രമീകരണങ്ങളിൽ മൂടി അടയ്ക്കുമ്പോൾ എന്തു സംഭവിക്കണമെന്ന് മാറ്റുക.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "അടയ്ക്കുന്നതിനു മുമ്പ് തെളിച്ചം പൂർണ്ണമായി കുറച്ച് ചാർജർ ഘടിപ്പിക്കുക. പ്രവർത്തിക്കുന്ന ലാപ്ടോപ്പ് ഒരിക്കലും ബാഗിലോ കിടക്കയിലോ വയ്ക്കരുത്.",
+  "Move to the top": "ഏറ്റവും മുകളിലേക്ക് നീക്കുക"
 }

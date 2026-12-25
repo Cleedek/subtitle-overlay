@@ -953,5 +953,18 @@
   "Show {lang}": "{lang} 표시",
   "{n} more languages": "다른 언어 ({n})",
   "Do this automatically?": "자동으로 할까요?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "이제부터 자막이 저절로 나타나요. 확장 프로그램에서 끌 수 있어요."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "이제부터 자막이 저절로 나타나요. 확장 프로그램에서 끌 수 있어요.",
+  "Start later": "나중에 시작",
+  "Starts at {time}": "{time}에 시작",
+  "Start now": "지금 시작",
+  "Pick a time": "시간 선택",
+  "Set": "설정",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "이 탭을 열어 두고 노트북 덮개를 닫지 마세요. 대기열이 끝날 때까지 컴퓨터가 절전 모드로 들어가지 않아요.",
+  "Leave the laptop open: with the lid closed it can overheat": "노트북을 열어 두세요. 덮개를 닫으면 과열될 수 있어요",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "로컬 AI를 쓰면 컴퓨터가 뜨거워져요. 공기가 통하도록 거치대나 단단한 바닥에 두고 화면 밝기를 최저로 낮추세요.",
+  "Need to close the lid?": "덮개를 닫아야 하나요?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac은 덮개를 닫으면 잠자기 상태가 돼요. {a} 또는 {b} 앱으로 계속 켜 둘 수 있어요. 앱에서 덮개를 닫았을 때의 옵션을 켜세요.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows 전원 설정에서 덮개를 닫을 때의 동작을 바꾸면 노트북이 계속 작동해요.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "닫기 전에 화면 밝기를 최저로 낮추고 충전기를 연결하세요. 작동 중인 노트북을 가방 안이나 침대 위에 두지 마세요.",
+  "Move to the top": "맨 위로 이동"
 }

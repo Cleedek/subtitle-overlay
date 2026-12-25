@@ -1052,5 +1052,19 @@
   "Show {lang}": "Көрсету: {lang}",
   "{n} more languages": "Басқа тілдер ({n})",
   "Do this automatically?": "Бұл автоматты түрде істелсін бе?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Содан кейін субтитрлер өздігінен шығады. Мұны кеңейтімде өшіре аласыз."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Содан кейін субтитрлер өздігінен шығады. Мұны кеңейтімде өшіре аласыз.",
+  "Start later": "Кейін бастау",
+  "Starts at {time}": "Басталуы: {time}",
+  "Start now": "Қазір бастау",
+  "Pick a time": "Уақытты таңдау",
+  "Set": "Орнату",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Бұл қойындыны ашық қалдырыңыз және ноутбуктің қақпағын жаппаңыз. Кезек аяқталғанша компьютер ұйқы режиміне өтпейді.",
+  "In {n} hours": "{n} сағаттан кейін",
+  "Leave the laptop open: with the lid closed it can overheat": "Ноутбукті ашық қалдырыңыз: қақпағы жабық болса, қызып кетуі мүмкін",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Жергілікті AI компьютерді қыздырады. Ауа өтуі үшін оны тұғырға немесе қатты бетке қойып, жарықтықты барынша азайтыңыз.",
+  "Need to close the lid?": "Қақпағын жабу керек пе?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac қақпағы жабылғанда ұйқы режиміне өтеді. {a} немесе {b} оны жұмыс күйінде ұстай алады; қолданбада жабық қақпақ параметрін қосыңыз.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Ноутбук жұмысын жалғастыруы үшін Windows қуат параметрлерінде қақпақ жабылғанда не болатынын өзгертіңіз.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Жабар алдында жарықтықты барынша азайтып, зарядтағышқа қосыңыз. Жұмыс істеп тұрған ноутбукті ешқашан сөмкеге немесе төсекке қоймаңыз.",
+  "Move to the top": "Ең жоғары жылжыту"
 }

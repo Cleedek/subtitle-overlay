@@ -953,5 +953,18 @@
   "Show {lang}": "Arată: {lang}",
   "{n} more languages": "Alte limbi ({n})",
   "Do this automatically?": "Să se facă automat?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Subtitrările vor apărea apoi singure. Poți opri asta în extensie."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Subtitrările vor apărea apoi singure. Poți opri asta în extensie.",
+  "Start later": "Pornește mai târziu",
+  "Starts at {time}": "Începe la {time}",
+  "Start now": "Pornește acum",
+  "Pick a time": "Alege o oră",
+  "Set": "Setează",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Ține această filă deschisă și nu închide capacul laptopului. Computerul nu va intra în repaus până când coada nu se termină.",
+  "Leave the laptop open: with the lid closed it can overheat": "Lasă laptopul deschis: cu capacul închis se poate supraîncălzi",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "AI-ul local încălzește computerul. Pune-l pe un suport sau pe o suprafață tare ca să aibă aer și redu luminozitatea la minimum.",
+  "Need to close the lid?": "Trebuie să închizi capacul?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Un Mac intră în repaus cu capacul închis. {a} sau {b} îl pot ține pornit; activează în aplicație opțiunea pentru capac închis.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "În setările de alimentare din Windows, schimbă ce se întâmplă la închiderea capacului, ca laptopul să meargă mai departe.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Înainte să-l închizi, redu luminozitatea la minimum și conectează încărcătorul. Nu pune niciodată un laptop pornit în geantă sau pe pat.",
+  "Move to the top": "Mută la început"
 }

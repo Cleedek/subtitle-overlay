@@ -954,5 +954,18 @@
   "Show {lang}": "Rodyti: {lang}",
   "{n} more languages": "Kitos kalbos ({n})",
   "Do this automatically?": "Daryti tai automatiškai?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Tada subtitrai atsiras patys. Tai gali išjungti plėtinyje."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Tada subtitrai atsiras patys. Tai gali išjungti plėtinyje.",
+  "Start later": "Pradėti vėliau",
+  "Starts at {time}": "Prasidės {time}",
+  "Start now": "Pradėti dabar",
+  "Pick a time": "Pasirink laiką",
+  "Set": "Nustatyti",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Laikyk šį skirtuką atidarytą ir neuždaryk nešiojamojo kompiuterio dangčio. Kompiuteris neužmigs, kol eilė nesibaigs.",
+  "Leave the laptop open: with the lid closed it can overheat": "Palik nešiojamąjį kompiuterį atidarytą: uždarytas jis gali perkaisti",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Vietinis DI kaitina kompiuterį. Padėk jį ant stovo ar kieto paviršiaus, kad gautų oro, ir sumažink ryškumą iki minimumo.",
+  "Need to close the lid?": "Reikia uždaryti dangtį?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac uždarius dangtį užmiega. {a} arba {b} gali jį išlaikyti veikiantį; programoje įjunk uždaryto dangčio parinktį.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows maitinimo nustatymuose pakeisk, kas vyksta uždarius dangtį, kad kompiuteris veiktų toliau.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Prieš uždarydamas sumažink ryškumą iki minimumo ir prijunk įkroviklį. Niekada nedėk veikiančio nešiojamojo kompiuterio į krepšį ar ant lovos.",
+  "Move to the top": "Perkelti į pradžią"
 }

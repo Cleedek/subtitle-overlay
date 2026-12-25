@@ -996,5 +996,18 @@
   "Show {lang}": "दाखवा: {lang}",
   "{n} more languages": "इतर भाषा ({n})",
   "Do this automatically?": "हे आपोआप करायचे का?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "त्यानंतर सबटायटल्स आपोआप दिसतील. तुम्ही हे एक्स्टेंशनमध्ये बंद करू शकता."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "त्यानंतर सबटायटल्स आपोआप दिसतील. तुम्ही हे एक्स्टेंशनमध्ये बंद करू शकता.",
+  "Start later": "नंतर सुरू करा",
+  "Starts at {time}": "{time} वाजता सुरू होईल",
+  "Start now": "आता सुरू करा",
+  "Pick a time": "वेळ निवडा",
+  "Set": "सेट करा",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "हा टॅब उघडा ठेवा आणि लॅपटॉपचे झाकण बंद करू नका. रांग पूर्ण होईपर्यंत कॉम्प्युटर स्लीप मोडमध्ये जाणार नाही.",
+  "Leave the laptop open: with the lid closed it can overheat": "लॅपटॉप उघडा ठेवा: झाकण बंद असल्यास तो जास्त गरम होऊ शकतो",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "लोकल AI मुळे कॉम्प्युटर गरम होतो. हवा मिळण्यासाठी तो स्टँडवर किंवा कठीण पृष्ठभागावर ठेवा आणि ब्राइटनेस पूर्ण कमी करा.",
+  "Need to close the lid?": "झाकण बंद करायचे आहे?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "झाकण बंद केल्यावर Mac स्लीप मोडमध्ये जातो. {a} किंवा {b} तो चालू ठेवू शकतात; ॲपमध्ये बंद झाकणाचा पर्याय चालू करा.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "लॅपटॉप चालू राहण्यासाठी Windows च्या पॉवर सेटिंग्जमध्ये झाकण बंद केल्यावर काय होते ते बदला.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "बंद करण्यापूर्वी ब्राइटनेस पूर्ण कमी करा आणि चार्जर लावा. चालू लॅपटॉप कधीही बॅगेत किंवा बेडवर ठेवू नका.",
+  "Move to the top": "सर्वात वर हलवा"
 }

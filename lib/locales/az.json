@@ -1052,5 +1052,19 @@
   "Show {lang}": "Göstər: {lang}",
   "{n} more languages": "Digər dillər ({n})",
   "Do this automatically?": "Bu avtomatik edilsin?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Bundan sonra subtitrlər özü görünəcək. Bunu genişlənmədə söndürə bilərsən."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Bundan sonra subtitrlər özü görünəcək. Bunu genişlənmədə söndürə bilərsən.",
+  "Start later": "Sonra başla",
+  "Starts at {time}": "Başlama vaxtı: {time}",
+  "Start now": "İndi başla",
+  "Pick a time": "Vaxt seç",
+  "Set": "Təyin et",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Bu tabı açıq saxla və noutbukun qapağını bağlama. Növbə bitənə qədər kompüter yuxu rejiminə keçməyəcək.",
+  "In {n} hours": "{n} saat sonra",
+  "Leave the laptop open: with the lid closed it can overheat": "Noutbuku açıq saxla: qapağı bağlı olanda həddən artıq qıza bilər",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Lokal AI kompüteri qızdırır. Hava alması üçün onu altlığa və ya bərk səthə qoy və parlaqlığı tam azalt.",
+  "Need to close the lid?": "Qapağı bağlamaq lazımdır?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac qapağı bağlananda yuxu rejiminə keçir. {a} və ya {b} onu işlək saxlaya bilər; tətbiqdə bağlı qapaq seçimini yandır.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows-un enerji ayarlarında qapaq bağlananda nə baş verəcəyini dəyiş ki, noutbuk işləməyə davam etsin.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Bağlamazdan əvvəl parlaqlığı tam azalt və noutbuku şarja qoş. İşləyən noutbuku heç vaxt çantaya və ya çarpayıya qoyma.",
+  "Move to the top": "Ən yuxarı çək"
 }

@@ -955,5 +955,18 @@
   "Show {lang}": "顯示{lang}",
   "{n} more languages": "其他語言（{n}）",
   "Do this automatically?": "以後自動顯示嗎？",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "之後字幕會自動出現。可以在擴充功能中關閉。"
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "之後字幕會自動出現。可以在擴充功能中關閉。",
+  "Start later": "稍後開始",
+  "Starts at {time}": "{time} 開始",
+  "Start now": "立即開始",
+  "Pick a time": "選擇時間",
+  "Set": "設定",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "請保持此分頁開啟，也不要闔上筆電。佇列完成之前，電腦不會進入睡眠。",
+  "Leave the laptop open: with the lid closed it can overheat": "請讓筆電保持開啟：闔上後可能會過熱",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "本機 AI 會讓電腦發熱。請把它放在支架或堅硬的表面上以便通風，並將螢幕亮度調到最低。",
+  "Need to close the lid?": "需要闔上筆電嗎？",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac 闔上後會進入睡眠。{a} 或 {b} 可以讓它繼續運作；請在 App 中開啟闔上螢幕的選項。",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "在 Windows 的電源設定中變更闔上螢幕時的動作，讓筆電繼續運作。",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "闔上之前，請將螢幕亮度調到最低並接上電源。切勿把運作中的筆電放進包包或放在床上。",
+  "Move to the top": "移到最前"
 }

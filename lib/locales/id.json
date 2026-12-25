@@ -953,5 +953,18 @@
   "Show {lang}": "Tampilkan: {lang}",
   "{n} more languages": "Bahasa lain ({n})",
   "Do this automatically?": "Lakukan ini secara otomatis?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Subtitel akan muncul sendiri. Kamu bisa mematikannya di ekstensi."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Subtitel akan muncul sendiri. Kamu bisa mematikannya di ekstensi.",
+  "Start later": "Mulai nanti",
+  "Starts at {time}": "Mulai pukul {time}",
+  "Start now": "Mulai sekarang",
+  "Pick a time": "Pilih waktu",
+  "Set": "Atur",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Biarkan tab ini terbuka dan jangan tutup layar laptop. Komputer tidak akan masuk mode tidur sampai antrean selesai.",
+  "Leave the laptop open: with the lid closed it can overheat": "Biarkan laptop terbuka: jika ditutup, laptop bisa kepanasan",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "AI lokal membuat komputer panas. Taruh di dudukan atau permukaan keras agar terkena udara, dan turunkan kecerahan sampai paling rendah.",
+  "Need to close the lid?": "Perlu menutup laptop?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac masuk mode tidur saat ditutup. {a} atau {b} bisa membuatnya tetap berjalan; aktifkan opsi layar tertutup di aplikasinya.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Di setelan daya Windows, ubah apa yang terjadi saat laptop ditutup agar laptop tetap berjalan.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Sebelum menutupnya, turunkan kecerahan sampai paling rendah dan sambungkan pengisi daya. Jangan pernah menaruh laptop yang menyala di dalam tas atau di atas kasur.",
+  "Move to the top": "Pindah ke paling atas"
 }

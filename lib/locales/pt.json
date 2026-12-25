@@ -953,5 +953,18 @@
   "Show {lang}": "Mostrar: {lang}",
   "{n} more languages": "Outras línguas ({n})",
   "Do this automatically?": "Fazer isto automaticamente?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "As legendas passam a aparecer sozinhas. Pode desativar isto na extensão."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "As legendas passam a aparecer sozinhas. Pode desativar isto na extensão.",
+  "Start later": "Começar mais tarde",
+  "Starts at {time}": "Começa às {time}",
+  "Start now": "Começar agora",
+  "Pick a time": "Escolher um horário",
+  "Set": "Definir",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Mantenha esta aba aberta e não feche a tampa do notebook. O computador não entrará em suspensão até a fila terminar.",
+  "Leave the laptop open: with the lid closed it can overheat": "Deixe o notebook aberto: com a tampa fechada ele pode superaquecer",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "A IA local esquenta o computador. Coloque-o em um suporte ou superfície dura para receber ar e reduza o brilho ao mínimo.",
+  "Need to close the lid?": "Precisa fechar a tampa?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Um Mac entra em repouso com a tampa fechada. {a} ou {b} podem mantê-lo funcionando; ative no app a opção para tampa fechada.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Nas configurações de energia do Windows, mude o que acontece ao fechar a tampa para o notebook continuar funcionando.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Antes de fechar, reduza o brilho ao mínimo e conecte o carregador. Nunca coloque um notebook ligado em uma bolsa ou sobre a cama.",
+  "Move to the top": "Mover para o início"
 }

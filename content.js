@@ -4772,9 +4772,11 @@
   const queueApplied = new Set(); // job ids already put on screen here
   const queueSeen = new Map();  // job id -> status at the last look (to notice it finishing)
   let queuePaused = false;
+  let queueStartAt = 0; // "Start later" on the queue page
   function readQueue(all) {
     const q = all.batchQueue || {};
     queuePaused = !!q.paused;
+    queueStartAt = q.startAt || 0;
     const inbox = Object.keys(all).filter((k) => k.startsWith('queue:') && all[k]).map((k) => all[k]);
     queueJobs = (Array.isArray(q.jobs) ? q.jobs : []).concat(inbox);
   }
@@ -4880,7 +4882,7 @@
         : j.status === 'running' && !queuePaused ? (prog && prog.steps > 1 ? t('Step {n} of {total}', { n: prog.step, total: prog.steps }) + ' · ' : '')
           + (j.phase === 'clean' ? t('Fixing the transcript') + ' · ' + lines
             : j.phase === 'notes' ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: total }) : t('Translating') + ' · ' + lines)
-          : (queuePaused ? t('Paused') : t('Waiting')) + (n ? ' · ' + lines : '');
+          : (queueStartAt ? t('Starts at {time}', { time: new Intl.DateTimeFormat(SubI18n.dates, { timeStyle: 'short' }).format(queueStartAt) }) : queuePaused ? t('Paused') : t('Waiting')) + (n ? ' · ' + lines : '');
     const foot = el('div', 'ai-foot');
     foot.append(steps ? note : el('div', 'ai-note', note));
     const acts = el('div', 'ai-acts');

@@ -697,3 +697,7 @@ Při vydání:
 - Nové jazyky ru a bg (rozhraní, překlad, popisy `store/descriptions/ru.txt` a `bg.txt`, 5 screenshotů v `store/images/ru/` a `store/images/bg/`). Počet jazyků všude 35.
 - Screenshot 1 a 3 přerenderované ve všech jazycích kvůli "35". EN a CS screenshot 3 a promo banner `marquee-promo-1400x560.png` (globální, `store/` i `cs/`) přepsané stejným písmem jako minule (bez zdroje). Kontrola OCR všech 184 obrázků: "33" ani "34" už nikde.
 - Při vydání: nahrát balíček (ru a bg se v Dashboardu objeví až pak), vyplnit ru a bg, nahrát znovu všechny popisy, screenshoty 1 a 3 všude a banner (globální i český slot).
+
+## 1.4.3: nový text pro oprávnění power (odložený start fronty, 25. 12. 2026)
+
+- **power:** Used in two cases, both started by the user. 1) While subtitles are being made from a tab's audio (a whole film can take an hour or more), so the video keeps playing and the transcription is not cut off. 2) When the user sets a later start time for the translation queue ("Start later"), so the computer does not fall asleep before the queue starts and finishes. In both cases the extension calls requestKeepAwake 'system' (the screen may still turn off) and releases it as soon as the work ends, is stopped, or the queue tab is closed.

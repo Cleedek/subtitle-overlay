@@ -953,5 +953,18 @@
   "Show {lang}": "Εμφάνιση: {lang}",
   "{n} more languages": "Άλλες γλώσσες ({n})",
   "Do this automatically?": "Να γίνεται αυτόματα;",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Οι υπότιτλοι θα εμφανίζονται πλέον μόνοι τους. Μπορείς να το απενεργοποιήσεις στην επέκταση."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Οι υπότιτλοι θα εμφανίζονται πλέον μόνοι τους. Μπορείς να το απενεργοποιήσεις στην επέκταση.",
+  "Start later": "Έναρξη αργότερα",
+  "Starts at {time}": "Ξεκινά στις {time}",
+  "Start now": "Έναρξη τώρα",
+  "Pick a time": "Διάλεξε ώρα",
+  "Set": "Ορισμός",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Κράτα αυτή την καρτέλα ανοιχτή και μην κλείσεις το καπάκι του λάπτοπ. Ο υπολογιστής δεν θα μπει σε αναστολή μέχρι να τελειώσει η ουρά.",
+  "Leave the laptop open: with the lid closed it can overheat": "Άφησε το λάπτοπ ανοιχτό: με κλειστό καπάκι μπορεί να υπερθερμανθεί",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Το τοπικό AI ζεσταίνει τον υπολογιστή. Βάλ' τον σε βάση ή σε σκληρή επιφάνεια για να παίρνει αέρα και χαμήλωσε τελείως τη φωτεινότητα.",
+  "Need to close the lid?": "Πρέπει να κλείσεις το καπάκι;",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Ένα Mac μπαίνει σε αναστολή με κλειστό καπάκι. Το {a} ή το {b} μπορεί να το κρατήσει σε λειτουργία· ενεργοποίησε στην εφαρμογή την επιλογή για κλειστό καπάκι.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Στις ρυθμίσεις ενέργειας των Windows άλλαξε τι γίνεται όταν κλείνει το καπάκι, ώστε το λάπτοπ να συνεχίσει να δουλεύει.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Πριν το κλείσεις, χαμήλωσε τελείως τη φωτεινότητα και σύνδεσε τον φορτιστή. Μη βάζεις ποτέ λάπτοπ που δουλεύει σε τσάντα ή στο κρεβάτι.",
+  "Move to the top": "Μετακίνηση στην κορυφή"
 }

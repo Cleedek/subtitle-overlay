@@ -953,5 +953,18 @@
   "Show {lang}": "Ipakita: {lang}",
   "{n} more languages": "Iba pang wika ({n})",
   "Do this automatically?": "Gawin ito nang awtomatiko?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Kusa nang lalabas ang mga subtitle. Puwede mo itong i-off sa extension."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Kusa nang lalabas ang mga subtitle. Puwede mo itong i-off sa extension.",
+  "Start later": "Simulan mamaya",
+  "Starts at {time}": "Magsisimula nang {time}",
+  "Start now": "Simulan ngayon",
+  "Pick a time": "Pumili ng oras",
+  "Set": "Itakda",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Panatilihing bukas ang tab na ito at huwag isara ang laptop. Hindi matutulog ang computer hanggang matapos ang pila.",
+  "Leave the laptop open: with the lid closed it can overheat": "Iwanang bukas ang laptop: kapag nakasara, puwede itong mag-overheat",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Pinapainit ng lokal na AI ang computer. Ilagay ito sa stand o matigas na patungan para mahanginan, at ibaba nang todo ang brightness.",
+  "Need to close the lid?": "Kailangan mo ba itong isara?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Natutulog ang Mac kapag isinara. Mapapanatili itong tumatakbo ng {a} o {b}; i-on sa app ang opsyon para sa nakasarang laptop.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Sa power settings ng Windows, baguhin ang nangyayari kapag isinara ang laptop para tuloy itong tumakbo.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Bago ito isara, ibaba nang todo ang brightness at isaksak ang charger. Huwag kailanman ilagay ang tumatakbong laptop sa bag o sa kama.",
+  "Move to the top": "Ilipat sa pinakataas"
 }

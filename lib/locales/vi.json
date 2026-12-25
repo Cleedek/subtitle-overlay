@@ -953,5 +953,18 @@
   "Show {lang}": "Hiện {lang}",
   "{n} more languages": "Ngôn ngữ khác ({n})",
   "Do this automatically?": "Tự động làm việc này?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Phụ đề sẽ tự hiện ra. Bạn có thể tắt trong tiện ích."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Phụ đề sẽ tự hiện ra. Bạn có thể tắt trong tiện ích.",
+  "Start later": "Bắt đầu sau",
+  "Starts at {time}": "Bắt đầu lúc {time}",
+  "Start now": "Bắt đầu ngay",
+  "Pick a time": "Chọn giờ",
+  "Set": "Đặt",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Hãy để tab này mở và đừng gập máy tính xách tay. Máy tính sẽ không ngủ cho đến khi hàng đợi hoàn tất.",
+  "Leave the laptop open: with the lid closed it can overheat": "Hãy để máy tính xách tay mở: khi gập lại, máy có thể quá nóng",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "AI chạy trên máy làm máy tính nóng lên. Đặt máy lên giá đỡ hoặc mặt cứng để thoáng khí và giảm độ sáng xuống mức thấp nhất.",
+  "Need to close the lid?": "Bạn cần gập máy lại?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac sẽ ngủ khi gập lại. {a} hoặc {b} có thể giữ cho máy tiếp tục chạy; hãy bật tùy chọn khi gập máy trong ứng dụng.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Trong cài đặt nguồn của Windows, hãy đổi hành động khi gập máy để máy tiếp tục chạy.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Trước khi gập, hãy giảm độ sáng xuống mức thấp nhất và cắm sạc. Đừng bao giờ để máy đang chạy trong túi hoặc trên giường.",
+  "Move to the top": "Di chuyển lên đầu"
 }

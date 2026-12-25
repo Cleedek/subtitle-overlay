@@ -996,5 +996,18 @@
   "Show {lang}": "બતાવો: {lang}",
   "{n} more languages": "બીજી ભાષાઓ ({n})",
   "Do this automatically?": "આ ઑટોમૅટિક રીતે કરવું છે?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "પછી સબટાઇટલ્સ આપોઆપ દેખાશે. તમે આને એક્સટેન્શનમાં બંધ કરી શકો છો."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "પછી સબટાઇટલ્સ આપોઆપ દેખાશે. તમે આને એક્સટેન્શનમાં બંધ કરી શકો છો.",
+  "Start later": "પછી શરૂ કરો",
+  "Starts at {time}": "{time} વાગ્યે શરૂ થશે",
+  "Start now": "હમણાં શરૂ કરો",
+  "Pick a time": "સમય પસંદ કરો",
+  "Set": "સેટ કરો",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "આ ટૅબ ખુલ્લું રાખો અને લૅપટૉપનું ઢાંકણ બંધ ન કરો. કતાર પૂરી ન થાય ત્યાં સુધી કમ્પ્યુટર સ્લીપ મોડમાં નહીં જાય.",
+  "Leave the laptop open: with the lid closed it can overheat": "લૅપટૉપ ખુલ્લું રાખો: ઢાંકણ બંધ હોય તો તે વધુ પડતું ગરમ થઈ શકે છે",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "લોકલ AI કમ્પ્યુટરને ગરમ કરે છે. હવા મળે તે માટે તેને સ્ટૅન્ડ અથવા કઠણ સપાટી પર મૂકો અને બ્રાઇટનેસ સાવ ઓછી કરો.",
+  "Need to close the lid?": "ઢાંકણ બંધ કરવું જરૂરી છે?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "ઢાંકણ બંધ થતાં Mac સ્લીપ મોડમાં જાય છે. {a} અથવા {b} તેને ચાલુ રાખી શકે છે; ઍપમાં બંધ ઢાંકણનો વિકલ્પ ચાલુ કરો.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windowsના પાવર સેટિંગમાં ઢાંકણ બંધ કરવાથી શું થાય તે બદલો, જેથી લૅપટૉપ ચાલતું રહે.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "બંધ કરતાં પહેલાં બ્રાઇટનેસ સાવ ઓછી કરો અને ચાર્જર જોડો. ચાલુ લૅપટૉપને ક્યારેય બૅગમાં કે પથારી પર ન મૂકો.",
+  "Move to the top": "સૌથી ઉપર ખસેડો"
 }

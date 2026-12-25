@@ -954,5 +954,18 @@
   "Show {lang}": "Näita: {lang}",
   "{n} more languages": "Teised keeled ({n})",
   "Do this automatically?": "Kas teha seda automaatselt?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Subtiitrid ilmuvad siis ise. Saad selle laienduses välja lülitada."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Subtiitrid ilmuvad siis ise. Saad selle laienduses välja lülitada.",
+  "Start later": "Alusta hiljem",
+  "Starts at {time}": "Algab kell {time}",
+  "Start now": "Alusta kohe",
+  "Pick a time": "Vali kellaaeg",
+  "Set": "Määra",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Hoia see vaheleht avatud ja ära sule sülearvuti kaant. Arvuti ei lähe unerežiimi enne, kui järjekord on valmis.",
+  "Leave the laptop open: with the lid closed it can overheat": "Jäta sülearvuti lahti: suletud kaanega võib see üle kuumeneda",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Kohalik AI ajab arvuti kuumaks. Pane see alusele või kõvale pinnale, et õhk ligi pääseks, ja keera heledus päris maha.",
+  "Need to close the lid?": "Kas pead kaane sulgema?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac läheb suletud kaanega unerežiimi. {a} või {b} saab selle töös hoida; lülita rakenduses sisse suletud kaane valik.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Muuda Windowsi toitesätetes, mis juhtub kaane sulgemisel, et sülearvuti edasi töötaks.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Enne sulgemist keera heledus päris maha ja ühenda laadija. Ära kunagi pane töötavat sülearvutit kotti ega voodile.",
+  "Move to the top": "Liiguta esimeseks"
 }

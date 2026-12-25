@@ -996,5 +996,18 @@
   "Show {lang}": "காட்டு: {lang}",
   "{n} more languages": "பிற மொழிகள் ({n})",
   "Do this automatically?": "இதைத் தானாகச் செய்யவா?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "இனி வசனங்கள் தானாகத் தோன்றும். இதை நீட்டிப்பில் ஆஃப் செய்யலாம்."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "இனி வசனங்கள் தானாகத் தோன்றும். இதை நீட்டிப்பில் ஆஃப் செய்யலாம்.",
+  "Start later": "பிறகு தொடங்கு",
+  "Starts at {time}": "{time} மணிக்குத் தொடங்கும்",
+  "Start now": "இப்போது தொடங்கு",
+  "Pick a time": "நேரத்தைத் தேர்ந்தெடுக்கவும்",
+  "Set": "அமை",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "இந்தத் தாவலை மூடாமல் வைத்திருக்கவும், மடிக்கணினியின் மூடியையும் மூட வேண்டாம். வரிசை முடியும் வரை கணினி உறக்க நிலைக்குச் செல்லாது.",
+  "Leave the laptop open: with the lid closed it can overheat": "மடிக்கணினியைத் திறந்தே வைக்கவும்: மூடினால் அதிக வெப்பமடையலாம்",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "உள்ளக AI கணினியைச் சூடாக்கும். காற்று கிடைக்க அதை ஸ்டாண்டில் அல்லது கடினமான பரப்பில் வைத்து, ஒளிர்வை முழுவதும் குறைக்கவும்.",
+  "Need to close the lid?": "மூடியை மூட வேண்டுமா?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "மூடியை மூடினால் Mac உறக்க நிலைக்குச் செல்லும். {a} அல்லது {b} அதைத் தொடர்ந்து இயங்க வைக்கும்; செயலியில் மூடிய நிலைக்கான விருப்பத்தை இயக்கவும்.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "மடிக்கணினி தொடர்ந்து இயங்க, Windows மின்சக்தி அமைப்புகளில் மூடியை மூடும்போது நடப்பதை மாற்றவும்.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "மூடும் முன் ஒளிர்வை முழுவதும் குறைத்து, சார்ஜரை இணைக்கவும். இயங்கும் மடிக்கணினியை ஒருபோதும் பையிலோ படுக்கையிலோ வைக்க வேண்டாம்.",
+  "Move to the top": "முதலிடத்திற்கு நகர்த்து"
 }

@@ -996,5 +996,18 @@
   "Show {lang}": "Onyesha: {lang}",
   "{n} more languages": "Lugha nyingine ({n})",
   "Do this automatically?": "Kufanya hivi kiotomatiki?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Manukuu yataonekana yenyewe. Unaweza kuzima hili kwenye kiendelezi."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Manukuu yataonekana yenyewe. Unaweza kuzima hili kwenye kiendelezi.",
+  "Start later": "Anza baadaye",
+  "Starts at {time}": "Itaanza saa {time}",
+  "Start now": "Anza sasa",
+  "Pick a time": "Chagua saa",
+  "Set": "Weka",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Acha kichupo hiki kikiwa wazi na usifunge kifuniko cha kompyuta ya mkononi. Kompyuta haitalala hadi foleni iishe.",
+  "Leave the laptop open: with the lid closed it can overheat": "Acha kompyuta ya mkononi ikiwa wazi: ikifungwa inaweza kupata joto kupita kiasi",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "AI ya kwenye kompyuta huipasha joto. Iweke kwenye stendi au sehemu ngumu ili ipate hewa, na upunguze mwangaza kabisa.",
+  "Need to close the lid?": "Unahitaji kufunga kifuniko?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac hulala kifuniko kikifungwa. {a} au {b} inaweza kuifanya iendelee kufanya kazi; washa chaguo la kifuniko kilichofungwa kwenye programu.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Katika mipangilio ya nishati ya Windows, badilisha kinachotokea ukifunga kifuniko ili kompyuta iendelee kufanya kazi.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Kabla ya kuifunga, punguza mwangaza kabisa na uiunganishe na chaja. Usiweke kamwe kompyuta inayofanya kazi ndani ya mfuko au juu ya kitanda.",
+  "Move to the top": "Sogeza juu kabisa"
 }

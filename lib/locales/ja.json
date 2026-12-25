@@ -953,5 +953,18 @@
   "Show {lang}": "{lang}を表示",
   "{n} more languages": "ほかの言語（{n}）",
   "Do this automatically?": "自動で表示しますか？",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "次から字幕が自動で表示されます。拡張機能でオフにできます。"
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "次から字幕が自動で表示されます。拡張機能でオフにできます。",
+  "Start later": "あとで開始",
+  "Starts at {time}": "{time} に開始",
+  "Start now": "今すぐ開始",
+  "Pick a time": "時刻を選ぶ",
+  "Set": "設定",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "このタブは開いたままにし、ノートパソコンのふたも閉じないでください。キューが終わるまでコンピューターはスリープしません。",
+  "Leave the laptop open: with the lid closed it can overheat": "ノートパソコンは開いたままに。ふたを閉じると過熱するおそれがあります",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "ローカル AI を使うとコンピューターが熱くなります。スタンドや硬い面に置いて風通しをよくし、画面の明るさを最小にしてください。",
+  "Need to close the lid?": "ふたを閉じる必要がありますか？",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac はふたを閉じるとスリープします。{a} や {b} を使うと動かし続けられます。アプリで、ふたを閉じたときの設定をオンにしてください。",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Windows の電源設定で、ふたを閉じたときの動作を変更すると、そのまま動き続けます。",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "閉じる前に、画面の明るさを最小にして充電器につないでください。動作中のノートパソコンをバッグの中やベッドの上に置かないでください。",
+  "Move to the top": "先頭に移動"
 }

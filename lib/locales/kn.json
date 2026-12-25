@@ -996,5 +996,18 @@
   "Show {lang}": "ತೋರಿಸಿ: {lang}",
   "{n} more languages": "ಇತರ ಭಾಷೆಗಳು ({n})",
   "Do this automatically?": "ಇದನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮಾಡಬೇಕೇ?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "ನಂತರ ಸಬ್‌ಟೈಟಲ್‌ಗಳು ತಾವಾಗಿಯೇ ಕಾಣಿಸುತ್ತವೆ. ಇದನ್ನು ಎಕ್ಸ್‌ಟೆನ್ಶನ್‌ನಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "ನಂತರ ಸಬ್‌ಟೈಟಲ್‌ಗಳು ತಾವಾಗಿಯೇ ಕಾಣಿಸುತ್ತವೆ. ಇದನ್ನು ಎಕ್ಸ್‌ಟೆನ್ಶನ್‌ನಲ್ಲಿ ಆಫ್ ಮಾಡಬಹುದು.",
+  "Start later": "ನಂತರ ಪ್ರಾರಂಭಿಸಿ",
+  "Starts at {time}": "{time} ಕ್ಕೆ ಪ್ರಾರಂಭ",
+  "Start now": "ಈಗಲೇ ಪ್ರಾರಂಭಿಸಿ",
+  "Pick a time": "ಸಮಯ ಆಯ್ಕೆಮಾಡಿ",
+  "Set": "ಹೊಂದಿಸಿ",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ ಮತ್ತು ಲ್ಯಾಪ್‌ಟಾಪ್ ಮುಚ್ಚಳವನ್ನು ಮುಚ್ಚಬೇಡಿ. ಕ್ಯೂ ಮುಗಿಯುವವರೆಗೆ ಕಂಪ್ಯೂಟರ್ ಸ್ಲೀಪ್ ಮೋಡ್‌ಗೆ ಹೋಗುವುದಿಲ್ಲ.",
+  "Leave the laptop open: with the lid closed it can overheat": "ಲ್ಯಾಪ್‌ಟಾಪ್ ತೆರೆದಿಡಿ: ಮುಚ್ಚಳ ಮುಚ್ಚಿದರೆ ಅದು ಅತಿಯಾಗಿ ಬಿಸಿಯಾಗಬಹುದು",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "ಸ್ಥಳೀಯ AI ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಬಿಸಿ ಮಾಡುತ್ತದೆ. ಗಾಳಿ ಸಿಗುವಂತೆ ಅದನ್ನು ಸ್ಟ್ಯಾಂಡ್ ಅಥವಾ ಗಟ್ಟಿ ಮೇಲ್ಮೈ ಮೇಲೆ ಇಡಿ ಮತ್ತು ಹೊಳಪನ್ನು ಪೂರ್ತಿ ಕಡಿಮೆ ಮಾಡಿ.",
+  "Need to close the lid?": "ಮುಚ್ಚಳ ಮುಚ್ಚಬೇಕೇ?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "ಮುಚ್ಚಳ ಮುಚ್ಚಿದರೆ Mac ಸ್ಲೀಪ್ ಮೋಡ್‌ಗೆ ಹೋಗುತ್ತದೆ. {a} ಅಥವಾ {b} ಅದನ್ನು ಚಾಲನೆಯಲ್ಲಿಡಬಹುದು; ಆ್ಯಪ್‌ನಲ್ಲಿ ಮುಚ್ಚಿದ ಮುಚ್ಚಳದ ಆಯ್ಕೆಯನ್ನು ಆನ್ ಮಾಡಿ.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "ಲ್ಯಾಪ್‌ಟಾಪ್ ಚಾಲನೆಯಲ್ಲಿರಲು Windows ಪವರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಮುಚ್ಚಳ ಮುಚ್ಚಿದಾಗ ಏನಾಗಬೇಕು ಎಂಬುದನ್ನು ಬದಲಿಸಿ.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "ಮುಚ್ಚುವ ಮೊದಲು ಹೊಳಪನ್ನು ಪೂರ್ತಿ ಕಡಿಮೆ ಮಾಡಿ ಮತ್ತು ಚಾರ್ಜರ್ ಜೋಡಿಸಿ. ಚಾಲನೆಯಲ್ಲಿರುವ ಲ್ಯಾಪ್‌ಟಾಪ್ ಅನ್ನು ಎಂದಿಗೂ ಬ್ಯಾಗ್‌ನಲ್ಲಿ ಅಥವಾ ಹಾಸಿಗೆಯ ಮೇಲೆ ಇಡಬೇಡಿ.",
+  "Move to the top": "ಮೇಲ್ತುದಿಗೆ ಸರಿಸಿ"
 }

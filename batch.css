@@ -97,7 +97,7 @@ a.job-name:hover { text-decoration: underline; }
    under its button, in page coordinates, so it scrolls along with the page. */
 .show-on { display: inline-flex; align-items: center; gap: 6px; }
 .show-on svg { flex: none; transition: transform .15s var(--ease); }
-.show-on[aria-expanded="true"] svg { transform: rotate(180deg); }
+.show-on[aria-expanded="true"]:not(#later) svg { transform: rotate(180deg); }
 .job-note.showing { color: var(--accent-text); }
 .job-note.error-text { color: var(--danger); }
 .tab-menu {
@@ -131,6 +131,23 @@ a.job-name:hover { text-decoration: underline; }
 }
 .sort-row:hover, .sort-row:focus-visible { background: var(--panel-hover); }
 .sort-sub { font-size: 11.5px; font-weight: 400; color: var(--muted); }
+/* "Start later": the hours with their clock time at the right end, then a time of your own. */
+.later-menu { width: min(310px, calc(100vw - 24px)); }
+.later-row { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+.later-row .sort-sub { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.later-time { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; padding: 7px 8px; }
+.later-time label { flex: 1; font-weight: 500; }
+.later-time button { padding: 4px 12px; font-size: 12.5px; }
+.lid { --warn: oklch(0.8 0.15 65); margin-bottom: 14px; font-size: 13px; }
+:root[data-theme="light"] .lid { --warn: oklch(0.53 0.14 50); }
+.lid.hot { padding: 12px 14px; border: 1px solid var(--warn); border-radius: 10px; background: color-mix(in oklab, var(--warn) 12%, var(--panel)); }
+.lid strong { color: var(--warn); font-size: 13.5px; font-weight: 650; }
+.lid p { margin: 4px 0 0; }
+.lid.hot details { margin-top: 8px; }
+.lid summary { cursor: pointer; width: fit-content; color: var(--muted); }
+.lid summary:hover { color: var(--text); }
+.lid a { color: inherit; font-weight: 600; }
+#laterNote { margin-bottom: 12px; }
 .tab-empty { padding: 10px 8px 8px; font-size: 12.5px; color: var(--muted); }
 .tab-empty strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
 .tab-foot { margin: 4px 2px 0; padding: 8px 6px 4px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--faint); }

@@ -954,5 +954,18 @@
   "Show {lang}": "הצגה: {lang}",
   "{n} more languages": "שפות נוספות ({n})",
   "Do this automatically?": "לעשות את זה אוטומטית?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "הכתוביות יופיעו מעכשיו מעצמן. אפשר לכבות את זה בתוסף."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "הכתוביות יופיעו מעכשיו מעצמן. אפשר לכבות את זה בתוסף.",
+  "Start later": "התחלה מאוחר יותר",
+  "Starts at {time}": "מתחיל בשעה {time}",
+  "Start now": "התחלה עכשיו",
+  "Pick a time": "בחירת שעה",
+  "Set": "הגדרה",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "השאירו את הכרטיסייה הזו פתוחה ואל תסגרו את מכסה המחשב הנייד. המחשב לא ייכנס למצב שינה עד שהתור יסתיים.",
+  "Leave the laptop open: with the lid closed it can overheat": "השאירו את המחשב הנייד פתוח: כשהמכסה סגור הוא עלול להתחמם יתר על המידה",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "בינה מלאכותית מקומית מחממת את המחשב. הניחו אותו על מעמד או על משטח קשה כדי שיגיע אליו אוויר, והנמיכו את הבהירות עד הסוף.",
+  "Need to close the lid?": "צריכים לסגור את המכסה?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "‏Mac נכנס למצב שינה כשהמכסה סגור. {a} או {b} יכולים להשאיר אותו פועל; הפעילו באפליקציה את האפשרות למכסה סגור.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "בהגדרות צריכת החשמל של Windows, שנו את מה שקורה בסגירת המכסה כדי שהמחשב ימשיך לפעול.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "לפני הסגירה, הנמיכו את הבהירות עד הסוף וחברו למטען. לעולם אל תשימו מחשב נייד פועל בתיק או על מיטה.",
+  "Move to the top": "הזזה לראש הרשימה"
 }

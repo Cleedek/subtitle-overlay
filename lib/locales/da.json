@@ -953,5 +953,18 @@
   "Show {lang}": "Vis: {lang}",
   "{n} more languages": "Andre sprog ({n})",
   "Do this automatically?": "Skal det ske automatisk?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Så vises underteksterne af sig selv. Du kan slå det fra i udvidelsen."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Så vises underteksterne af sig selv. Du kan slå det fra i udvidelsen.",
+  "Start later": "Start senere",
+  "Starts at {time}": "Starter kl. {time}",
+  "Start now": "Start nu",
+  "Pick a time": "Vælg et tidspunkt",
+  "Set": "Indstil",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Hold denne fane åben, og luk ikke den bærbare computer. Computeren går ikke i dvale, før køen er færdig.",
+  "Leave the laptop open: with the lid closed it can overheat": "Lad den bærbare stå åben: med låget lukket kan den blive overophedet",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Lokal AI gør computeren varm. Stil den på et stativ eller en hård overflade, så der kommer luft til, og skru helt ned for lysstyrken.",
+  "Need to close the lid?": "Har du brug for at lukke låget?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "En Mac går i dvale, når låget er lukket. {a} eller {b} kan holde den i gang; slå indstillingen for lukket låg til i appen.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Skift i strømindstillingerne i Windows, hvad der sker, når låget lukkes, så computeren kører videre.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Skru helt ned for lysstyrken, og sæt opladeren til, før du lukker den. Læg aldrig en tændt bærbar i en taske eller på en seng.",
+  "Move to the top": "Flyt øverst"
 }

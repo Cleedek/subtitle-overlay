@@ -954,5 +954,18 @@
   "Show {lang}": "Prikaži: {lang}",
   "{n} more languages": "Drugi jeziki ({n})",
   "Do this automatically?": "Naj se to zgodi samodejno?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Podnapisi se bodo nato prikazali sami. To lahko izklopiš v razširitvi."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Podnapisi se bodo nato prikazali sami. To lahko izklopiš v razširitvi.",
+  "Start later": "Začni pozneje",
+  "Starts at {time}": "Začetek ob {time}",
+  "Start now": "Začni zdaj",
+  "Pick a time": "Izberi čas",
+  "Set": "Nastavi",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Ta zavihek pusti odprt in ne zapiraj pokrova prenosnika. Računalnik ne bo prešel v spanje, dokler se vrsta ne konča.",
+  "Leave the laptop open: with the lid closed it can overheat": "Prenosnik pusti odprt: z zaprtim pokrovom se lahko pregreje",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Lokalna UI segreva računalnik. Postavi ga na stojalo ali trdo podlago, da dobi zrak, in zmanjšaj svetlost do konca.",
+  "Need to close the lid?": "Moraš zapreti pokrov?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "Mac z zaprtim pokrovom preide v spanje. {a} ali {b} ga lahko ohrani delujočega; v aplikaciji vklopi možnost za zaprt pokrov.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "V nastavitvah napajanja v sistemu Windows spremeni, kaj se zgodi ob zaprtju pokrova, da bo prenosnik deloval naprej.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Preden ga zapreš, zmanjšaj svetlost do konca in priključi polnilnik. Delujočega prenosnika nikoli ne daj v torbo ali na posteljo.",
+  "Move to the top": "Premakni na začetek"
 }

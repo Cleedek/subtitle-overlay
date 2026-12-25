@@ -953,5 +953,18 @@
   "Show {lang}": "Visa: {lang}",
   "{n} more languages": "Andra språk ({n})",
   "Do this automatically?": "Göra detta automatiskt?",
-  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Undertexterna visas då av sig själva. Du kan stänga av det i tillägget."
+  "Subtitles will then appear by themselves. You can turn this off in the extension.": "Undertexterna visas då av sig själva. Du kan stänga av det i tillägget.",
+  "Start later": "Starta senare",
+  "Starts at {time}": "Startar kl. {time}",
+  "Start now": "Starta nu",
+  "Pick a time": "Välj en tid",
+  "Set": "Ställ in",
+  "Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.": "Håll den här fliken öppen och stäng inte locket på datorn. Datorn går inte i viloläge förrän kön är klar.",
+  "Leave the laptop open: with the lid closed it can overheat": "Låt datorn stå öppen: med locket stängt kan den överhettas",
+  "Local AI makes the computer hot. Put it on a stand or a hard surface so air can get to it, and turn the brightness all the way down.": "Lokal AI gör datorn varm. Ställ den på ett stativ eller en hård yta så att den får luft, och sänk ljusstyrkan helt.",
+  "Need to close the lid?": "Behöver du stänga locket?",
+  "A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.": "En Mac går i viloläge när locket stängs. {a} eller {b} kan hålla den i gång; slå på alternativet för stängt lock i appen.",
+  "In the Windows power settings, change what closing the lid does, so the laptop keeps running.": "Ändra i Windows energiinställningar vad som händer när locket stängs, så att datorn fortsätter att arbeta.",
+  "Before you close it, turn the brightness all the way down and plug it in. Never put a running laptop in a bag or on a bed.": "Sänk ljusstyrkan helt och anslut laddaren innan du stänger den. Lägg aldrig en dator som är i gång i en väska eller på en säng.",
+  "Move to the top": "Flytta överst"
 }
