@@ -20,7 +20,7 @@ Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázer
 
 1.4.1 je odeslaná a čeká na kontrolu (potvrdil Filip 23. 12.; v obchodě je zatím 1.4.0). Plán pro 1.4.2: konec týdne.
 
-**Stav 26. 12.:** v obchodě je 1.4.1. Balíček 1.4.2 v konceptu je nově z commitu 49f1ca7 (173 souborů, navíc opravy YouTube: tlačítko CC, dvojité titulky i po aktualizaci, Shorts, ztlumená videa); starší `-built-*.zip` nenahrávat. Porovnáno se soubory: balíček, 51 popisů, screenshoty, Host permission. "Start later" ve frontě v něm není, jde do 1.4.3. Před Submit ještě nasadit zásady soukromí na cleedek.com (větev `subtitle-overlay-1.4.2`).
+**Stav 26. 12.:** v obchodě je 1.4.1. Balíček 1.4.2 v konceptu je nově z commitu 49f1ca7 (173 souborů, navíc opravy YouTube: tlačítko CC, dvojité titulky i po aktualizaci, Shorts, ztlumená videa); starší `-built-*.zip` nenahrávat. Porovnáno se soubory: balíček, 51 popisů, screenshoty, Host permission. "Start later" ve frontě v něm není, jde do 1.4.3. Zásady soukromí jsou od 26. 12. na cleedek.com (EN + CS). Zbývá Submit (Filip).
 
 **Zbývá, až bude 1.4.1 schválená:**
 1. Nasadit zásady ochrany soukromí na cleedek.com (větev výše, případně upravit datum).
