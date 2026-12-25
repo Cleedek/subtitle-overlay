@@ -44,6 +44,7 @@
   let lastSrc = '';
   let srcPending = false; // the subtitles were put on a video with no source yet: its first one is theirs
   let lastAdAt = 0;
+  let afterAd = false;    // YouTube's ad played last: the video itself hasn't started (again) yet
   let lastKey = '';
   let lastGeom = '';
   let raf = 0;
@@ -995,8 +996,11 @@
     return Number.isFinite(d) && d > 0 && d < 120 && cues[cues.length - 1].end / 1000 > d + 30;
   }
   function inAd() {
-    const ad = !!(video && video.closest && video.closest('.ad-showing')) || shortForSubs();
+    const yt = !!(video && video.closest && video.closest('.ad-showing'));
+    const ad = yt || shortForSubs();
     if (ad) lastAdAt = Date.now();
+    if (yt) afterAd = true;
+    else if (video && !video.paused && video.currentTime > 0) afterAd = false; // the video itself plays
     return ad;
   }
 
@@ -1257,7 +1261,8 @@
     // Ads in the same element change the source too; don't drop subtitles for
     // them. Unless YouTube already shows another video: then the ad comes before that one.
     const otherVideo = !!SubSettings.youTubeId(location.href) && pageOfSubs() !== SubSettings.pageOf(location.href);
-    if ((inAd() || Date.now() - lastAdAt < 5000) && !otherVideo) return;
+    // On a slow connection the video can come long after its ad (afterAd, read before inAd changes it).
+    if ((afterAd || inAd() || Date.now() - lastAdAt < 5000) && !otherVideo) return;
     if (!cues.length) return;
     // Same page, new stream: Prima+ loads one when you pick another audio language.
     // As long as the new one is equally long, it's the same film.
@@ -4772,24 +4777,40 @@
   const queueApplied = new Set(); // job ids already put on screen here
   const queueSeen = new Map();  // job id -> status at the last look (to notice it finishing)
   let queuePaused = false;
-  function readQueue(all) {
-    const q = all.batchQueue || {};
+  // Only the queue's own keys, kept up to date from the changes: this runs in every
+  // frame of every page, and reading everything stored each time the queue saves is slow.
+  const isQueueKey = (k) => k === 'batchQueue' || k.startsWith('queue:');
+  let queueStore = {};
+  function readQueue() {
+    const q = queueStore.batchQueue || {};
     queuePaused = !!q.paused;
-    const inbox = Object.keys(all).filter((k) => k.startsWith('queue:') && all[k]).map((k) => all[k]);
+    const inbox = Object.keys(queueStore).filter((k) => k.startsWith('queue:') && queueStore[k]).map((k) => queueStore[k]);
     queueJobs = (Array.isArray(q.jobs) ? q.jobs : []).concat(inbox);
   }
-  chrome.storage.local.get(null).then((all) => {
-    readQueue(all);
+  // (getKeys: Chrome 130 and later.)
+  const queueRead = async () => {
+    const area = chrome.storage.local;
+    const keys = area.getKeys ? (await area.getKeys()).filter(isQueueKey) : null;
+    const all = keys ? (keys.length ? await area.get(keys) : {}) : await area.get(null);
+    return Object.fromEntries(Object.entries(all).filter(([k]) => isQueueKey(k)));
+  };
+  const queueChanged = {}; // changes that came while the first read was on its way
+  let queueLoaded = false;
+  queueRead().then((all) => {
+    queueStore = Object.assign(all, queueChanged);
+    queueLoaded = true;
+    readQueue();
     for (const j of queueJobs) if (j && j.id) queueSeen.set(j.id, j.status);
     refreshLangs();
-  }).catch(() => {});
+  }).catch(() => { queueLoaded = true; Object.assign(queueStore, queueChanged); });
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'local' || !Object.keys(changes).some((k) => k === 'batchQueue' || k.startsWith('queue:'))) return;
-    chrome.storage.local.get(null).then((all) => {
-      readQueue(all);
-      queueFinished();
-      refreshLangs();
-    }).catch(() => {});
+    const keys = area === 'local' ? Object.keys(changes).filter(isQueueKey) : [];
+    if (!keys.length) return;
+    for (const k of keys) (queueLoaded ? queueStore : queueChanged)[k] = changes[k].newValue;
+    if (!queueLoaded) return;
+    readQueue();
+    queueFinished();
+    refreshLangs();
   });
   // The card's bar and time left move on by themselves while it's open: every
   // 2 s while a model reads a whole file (that bar runs on time), else every 30 s.
@@ -5378,7 +5399,7 @@
     const from = (item.lang || '').toLowerCase();
     let sameLang = from === prefs.translateTo.toLowerCase() || from.split('-')[0] === prefs.translateTo;
     if (!sameLang && !item.asr) notice(t('Translating to {lang}…', { lang }), 15000);
-    let message;
+    let message, mine = null;
     try {
       const saved = await savedFor(item);
       const res = await chrome.runtime.sendMessage({ type: 'fetch-item', id: item.id });
@@ -5435,6 +5456,7 @@
       sdhFile = sdhSite ? name : '';
       const r = loadBytes(name, b64, 'auto', liveVideo(), autoCaps);
       if (!r.ok) throw new Error(r.error);
+      mine = file;
       autoLoaded = siteFile = true;
       if (sdhSite && sameLang) {
         countOwn();
@@ -5455,6 +5477,8 @@
     } catch (e) {
       message = e.message;
     }
+    // Replaced or taken off meanwhile: that isn't a failure, and what replaced them speaks for itself.
+    if (mine && baseOf().file !== mine) return;
     // Nobody asked for these: no card about them if they couldn't even be read.
     if (item.listed && !cues.length) { toastEl?.classList.remove('on'); return; }
     showFoundCard(item, 'fail', message);
@@ -5977,6 +6001,7 @@
     // another language than yours. Nothing came: syncCcButton takes the press back.
     // Switched off by you (ccOffEarly): stays off on this video.
     let autoCcId = '';
+    let startedLate = !!window.__subOverlayLate; // installed while this tab was already open (background.js)
     // Also in YouTube's player on other sites: there only with sound, as pages
     // play muted ones as decoration.
     function autoCaptions() {
@@ -5984,7 +6009,9 @@
       if (!(prefs.autoTranslate && prefs.ytCaptions) && !askedToTranslate()) return;
       const id = SubSettings.youTubeId(location.href);
       if (!id || id === autoCcId || id === ccOffEarly) return;
-      if (!ccButton || !ccButton.isConnected || !ccButton.offsetParent || ccButton.getAttribute('aria-pressed') === 'true') return;
+      if (!ccButton || !ccButton.isConnected || !ccButton.offsetParent) return;
+      const on = ccButton.getAttribute('aria-pressed') === 'true';
+      if (on && !startedLate) return;
       // Really playing, not an ad, and a moment in: subtitles from last time come back by themselves first.
       const player = ccButton.closest('.html5-video-player') || document.getElementById('movie_player');
       const v = player && player.querySelector('video');
@@ -6003,6 +6030,15 @@
       // The automatic captions are in the language spoken. With none, the ones written by people tell.
       const spoken = info.tracks.filter((x) => x.asr);
       if (!settings.forDeaf && (spoken.length ? spoken : info.tracks).every((x) => SubLib.langMatch(x.lang, prefs.translateTo))) return;
+      if (on) {
+        // The player got its captions before we were here: off and on again, and it sends them once more.
+        startedLate = false;
+        ccPressedAt = now;
+        const b = ccButton;
+        b.click();
+        setTimeout(() => { if (b.getAttribute('aria-pressed') !== 'true') b.click(); }, 700);
+        return;
+      }
       ccBefore = false;
       readCcMemory();
       ccPressedAt = now;
