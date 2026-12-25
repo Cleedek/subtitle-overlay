@@ -722,10 +722,14 @@
     return n;
   }
 
-  // Before 1.4.2 a stopped copy (retired) put its overlay back on going fullscreen: it goes again.
+  // Before 1.4.2 a stopped copy (retired) put its overlay back on going fullscreen, or with
+  // the next video: it goes again, at once (hostWatch: the places an overlay can be put).
   function dropOldHosts() {
-    if (!retired) for (const other of document.querySelectorAll('subtitle-overlay-root')) if (other !== host) other.remove();
+    if (retired || orphaned()) return; // this is the stopped copy: the other overlay is the new one's
+    for (const other of document.querySelectorAll('subtitle-overlay-root')) if (other !== host) other.remove();
   }
+  const hostWatch = new MutationObserver(dropOldHosts);
+  hostWatch.observe(document.documentElement, { childList: true });
 
   // Puts the overlay where it can be seen: inside the fullscreen element when
   // the site's player container is fullscreen, otherwise at the page root.
@@ -739,6 +743,7 @@
       parent = root instanceof ShadowRoot && containsDeep(fe, root.host) && fe.shadowRoot ? root : fe;
     }
     if (host.parentNode !== parent) parent.appendChild(host);
+    hostWatch.observe(parent, { childList: true });
     // The site's fullscreen of the bare video (a plain <video controls> and its
     // own button): nothing inside a video can show, so the overlay goes on top
     // of it as a popover, the one other thing a page can put above fullscreen.
@@ -5321,8 +5326,10 @@
   // start muted by themselves in feeds, previews and trailers are small, short or
   // looped. Not in frames: a small player fills its whole frame too.
   const MUTED_MIN = 300; // seconds long at least
-  const mainMuted = (v) => window === window.top && !v.loop && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN
-    && !smallPlayer(v) && area(v) >= window.innerWidth * window.innerHeight / 2;
+  const mainMuted = (v) => window === window.top && !smallPlayer(v)
+    // The video YouTube's address names, however short.
+    && ((!!addressVideo() && !!v.closest('#movie_player, #shorts-player'))
+      || (!v.loop && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN && area(v) >= window.innerWidth * window.innerHeight / 2));
   const watched = () => {
     const playing = findVideos().filter((v) => isPlaying(v) && area(v) > 0);
     return playing.find(audible) || playing.find(mainMuted);
