@@ -1,6 +1,6 @@
 # shots.py <folder|GLOBAL>...: replace all 5 screenshots of a language with the local files, one Save draft each.
 import sys,os,time,json,subprocess
-D='/Users/filip/subtitle-overlay/store/dashboard'; IMG=D+'/../images'; T=os.environ['CRA_TAB']
+D='/Users/filip/subtitle-overlay/store/dashboard'; IMG=os.environ.get('IMG',D+'/../images'); T=os.environ['CRA_TAB']
 g={'__file__':D+'/fill.py'}; exec(open(D+'/fill.py').read().split("code = sys.argv[1]")[0],g); js=g['js']
 def poll(f,secs,step=.4):
     e=time.time()+secs
