@@ -994,5 +994,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Võin need heli järgi kirja panna. Proovi 30 sekundit ja vaata, kas need on piisavalt head.",
   "Your 30 seconds are saved. Check your connection and try again.": "Sinu 30 sekundit on salvestatud. Kontrolli ühendust ja proovi uuesti.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "See mängija ei lase mul siit kuulata. Ava brauseri tööriistaribalt Subtitle Overlay ja vajuta esiletõstetud nuppu.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Proovi kõigepealt mängijas nuppu {cc}. Ikka mitte midagi? Võin need heli järgi kirja panna. Proovi 30 sekundit ja vaata, kas need on piisavalt head."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Proovi kõigepealt mängijas nuppu {cc}. Ikka mitte midagi? Võin need heli järgi kirja panna. Proovi 30 sekundit ja vaata, kas need on piisavalt head.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Subtiitreid pole? **Proovi 30 sekundit**: helist tehtud näidis otse video kohal",
+  "**Start later**: the translation queue starts at the time you pick": "**Alusta hiljem**: tõlkejärjekord algab sinu valitud ajal"
 }

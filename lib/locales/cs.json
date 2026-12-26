@@ -1009,5 +1009,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Můžu je napsat ze zvuku. Zkus 30 sekund a uvidíš, jestli ti stačí.",
   "Your 30 seconds are saved. Check your connection and try again.": "Tvých 30 sekund je uložených. Zkontroluj připojení a zkus to znovu.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Tenhle přehrávač mi odsud nedovolí poslouchat. Otevři Subtitle Overlay v liště prohlížeče a stiskni zvýrazněné tlačítko.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Zkus nejdřív {cc} v přehrávači. Nic? Můžu je napsat ze zvuku. Zkus 30 sekund a uvidíš, jestli ti stačí."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Zkus nejdřív {cc} v přehrávači. Nic? Můžu je napsat ze zvuku. Zkus 30 sekund a uvidíš, jestli ti stačí.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Žádné titulky? **Zkusit 30 sekund**: ukázka vytvořená ze zvuku, rovnou nad videem",
+  "**Start later**: the translation queue starts at the time you pick": "**Odložený start**: fronta překladů se spustí v čase, který si vybereš"
 }

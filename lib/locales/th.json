@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ฉันเขียนคำบรรยายจากเสียงให้ได้ ลอง 30 วินาทีแล้วดูว่าดีพอไหม",
   "Your 30 seconds are saved. Check your connection and try again.": "บันทึก 30 วินาทีของคุณไว้แล้ว ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "เครื่องเล่นนี้ไม่ให้ฉันฟังจากตรงนี้ เปิด Subtitle Overlay ในแถบเครื่องมือของเบราว์เซอร์ แล้วกดปุ่มที่ไฮไลต์ไว้",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ลองกด {cc} ในเครื่องเล่นก่อน ยังไม่มีอะไรขึ้นใช่ไหม ฉันเขียนคำบรรยายจากเสียงให้ได้ ลอง 30 วินาทีแล้วดูว่าดีพอไหม"
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ลองกด {cc} ในเครื่องเล่นก่อน ยังไม่มีอะไรขึ้นใช่ไหม ฉันเขียนคำบรรยายจากเสียงให้ได้ ลอง 30 วินาทีแล้วดูว่าดีพอไหม",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "ไม่มีคำบรรยาย? **ลอง 30 วินาที**: ตัวอย่างที่สร้างจากเสียง แสดงบนวิดีโอทันที",
+  "**Start later**: the translation queue starts at the time you pick": "**เริ่มภายหลัง**: คิวแปลจะเริ่มตามเวลาที่คุณเลือก"
 }

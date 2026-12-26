@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "يمكنني كتابتها من الصوت. جرّب 30 ثانية وانظر إن كانت جيدة بما يكفي.",
   "Your 30 seconds are saved. Check your connection and try again.": "ثوانيك الثلاثون محفوظة. تحقق من اتصالك وحاول مرة أخرى.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "هذا المشغّل لا يسمح لي بالاستماع من هنا. افتح Subtitle Overlay من شريط أدوات المتصفح واضغط الزر المميّز.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "جرّب {cc} في المشغّل أولًا. لم يظهر شيء؟ يمكنني كتابتها من الصوت. جرّب 30 ثانية وانظر إن كانت جيدة بما يكفي."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "جرّب {cc} في المشغّل أولًا. لم يظهر شيء؟ يمكنني كتابتها من الصوت. جرّب 30 ثانية وانظر إن كانت جيدة بما يكفي.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "لا توجد ترجمة؟ **جرّب 30 ثانية**: عيّنة مأخوذة من الصوت، مباشرةً فوق الفيديو",
+  "**Start later**: the translation queue starts at the time you pick": "**البدء لاحقًا**: تبدأ قائمة انتظار الترجمة في الوقت الذي تختاره"
 }

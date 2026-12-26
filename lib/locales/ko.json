@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "오디오를 듣고 자막을 적을 수 있어요. 30초만 해 보고 괜찮은지 확인하세요.",
   "Your 30 seconds are saved. Check your connection and try again.": "30초는 저장되어 있어요. 연결을 확인하고 다시 시도하세요.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "이 플레이어에서는 여기서 들을 수 없어요. 브라우저 툴바에서 Subtitle Overlay를 열고 강조 표시된 버튼을 누르세요.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "먼저 플레이어에서 {cc}를 눌러 보세요. 아무것도 안 나오나요? 오디오를 듣고 자막을 적을 수 있어요. 30초만 해 보고 괜찮은지 확인하세요."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "먼저 플레이어에서 {cc}를 눌러 보세요. 아무것도 안 나오나요? 오디오를 듣고 자막을 적을 수 있어요. 30초만 해 보고 괜찮은지 확인하세요.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "자막이 없나요? **30초 해 보기**: 오디오로 만든 샘플을 동영상 위에서 바로 볼 수 있어요",
+  "**Start later**: the translation queue starts at the time you pick": "**나중에 시작**: 선택한 시간에 번역 대기열이 시작돼요"
 }

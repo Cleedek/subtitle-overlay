@@ -1036,5 +1036,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ನಾನು ಆಡಿಯೋದಿಂದ ಅವುಗಳನ್ನು ಬರೆಯಬಲ್ಲೆ. 30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ, ಅವು ಸಾಕಷ್ಟು ಚೆನ್ನಾಗಿವೆಯೇ ನೋಡಿ.",
   "Your 30 seconds are saved. Check your connection and try again.": "ನಿಮ್ಮ 30 ಸೆಕೆಂಡುಗಳು ಉಳಿಸಲ್ಪಟ್ಟಿವೆ. ನಿಮ್ಮ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "ಈ ಪ್ಲೇಯರ್ ಇಲ್ಲಿಂದ ಕೇಳಲು ನನಗೆ ಬಿಡುವುದಿಲ್ಲ. ಬ್ರೌಸರ್ ಟೂಲ್‌ಬಾರ್‌ನಲ್ಲಿ Subtitle Overlay ತೆರೆದು, ಹೈಲೈಟ್ ಆಗಿರುವ ಬಟನ್ ಒತ್ತಿರಿ.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ಮೊದಲು ಪ್ಲೇಯರ್‌ನಲ್ಲಿ {cc} ಪ್ರಯತ್ನಿಸಿ. ಅಲ್ಲಿ ಏನೂ ಇಲ್ಲವೇ? ನಾನು ಆಡಿಯೋದಿಂದ ಅವುಗಳನ್ನು ಬರೆಯಬಲ್ಲೆ. 30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ, ಅವು ಸಾಕಷ್ಟು ಚೆನ್ನಾಗಿವೆಯೇ ನೋಡಿ."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ಮೊದಲು ಪ್ಲೇಯರ್‌ನಲ್ಲಿ {cc} ಪ್ರಯತ್ನಿಸಿ. ಅಲ್ಲಿ ಏನೂ ಇಲ್ಲವೇ? ನಾನು ಆಡಿಯೋದಿಂದ ಅವುಗಳನ್ನು ಬರೆಯಬಲ್ಲೆ. 30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ, ಅವು ಸಾಕಷ್ಟು ಚೆನ್ನಾಗಿವೆಯೇ ನೋಡಿ.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "ಸಬ್‌ಟೈಟಲ್‌ಗಳಿಲ್ಲವೇ? **30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ**: ಆಡಿಯೋದಿಂದ ರಚಿಸಿದ ಮಾದರಿ, ನೇರವಾಗಿ ವೀಡಿಯೊ ಮೇಲೆ",
+  "**Start later**: the translation queue starts at the time you pick": "**ನಂತರ ಪ್ರಾರಂಭಿಸಿ**: ಅನುವಾದದ ಕ್ಯೂ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಸಮಯಕ್ಕೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ"
 }

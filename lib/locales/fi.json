@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Voin kirjoittaa sen äänestä. Kokeile 30 sekuntia ja katso, onko se riittävän hyvä.",
   "Your 30 seconds are saved. Check your connection and try again.": "30 sekuntiasi on tallennettu. Tarkista yhteys ja yritä uudelleen.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Tämä soitin ei anna minun kuunnella täältä. Avaa Subtitle Overlay selaimen työkalupalkista ja paina korostettua painiketta.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Kokeile ensin soittimen {cc}-painiketta. Eikö mitään näy? Voin kirjoittaa sen äänestä. Kokeile 30 sekuntia ja katso, onko se riittävän hyvä."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Kokeile ensin soittimen {cc}-painiketta. Eikö mitään näy? Voin kirjoittaa sen äänestä. Kokeile 30 sekuntia ja katso, onko se riittävän hyvä.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Ei tekstitystä? **Kokeile 30 sekuntia**: äänestä tehty näyte suoraan videon päällä",
+  "**Start later**: the translation queue starts at the time you pick": "**Aloita myöhemmin**: käännösjono alkaa valitsemaasi aikaan"
 }

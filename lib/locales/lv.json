@@ -994,5 +994,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Varu tos pierakstīt no skaņas. Izmēģini 30 sekundes un paskaties, vai tie ir pietiekami labi.",
   "Your 30 seconds are saved. Check your connection and try again.": "Tavas 30 sekundes ir saglabātas. Pārbaudi savienojumu un mēģini vēlreiz.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Šis atskaņotājs neļauj man klausīties no šejienes. Atver Subtitle Overlay pārlūka rīkjoslā un nospied izcelto pogu.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Vispirms pamēģini {cc} atskaņotājā. Nekā nav? Varu tos pierakstīt no skaņas. Izmēģini 30 sekundes un paskaties, vai tie ir pietiekami labi."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Vispirms pamēģini {cc} atskaņotājā. Nekā nav? Varu tos pierakstīt no skaņas. Izmēģini 30 sekundes un paskaties, vai tie ir pietiekami labi.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nav subtitru? **Izmēģināt 30 sekundes**: no skaņas izveidots paraugs tieši virs video",
+  "**Start later**: the translation queue starts at the time you pick": "**Sākt vēlāk**: tulkošanas rinda sākas tevis izvēlētajā laikā"
 }

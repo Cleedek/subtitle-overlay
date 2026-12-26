@@ -1079,5 +1079,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ខ្ញុំអាចសរសេរវាពីសំឡេង។ សាក 30 វិនាទី ហើយមើលថាវាល្អគ្រប់គ្រាន់ឬអត់។",
   "Your 30 seconds are saved. Check your connection and try again.": "30 វិនាទីរបស់អ្នកត្រូវបានរក្សាទុក។ ពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្ដងទៀត។",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "កម្មវិធីចាក់នេះមិនឱ្យខ្ញុំស្ដាប់ពីទីនេះទេ។ បើក Subtitle Overlay ក្នុងរបារឧបករណ៍របស់កម្មវិធីរុករក ហើយចុចប៊ូតុងដែលបន្លិច។",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "សាក {cc} ក្នុងកម្មវិធីចាក់ជាមុនសិន។ គ្មានអ្វីនៅទីនោះឬ? ខ្ញុំអាចសរសេរវាពីសំឡេង។ សាក 30 វិនាទី ហើយមើលថាវាល្អគ្រប់គ្រាន់ឬអត់។"
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "សាក {cc} ក្នុងកម្មវិធីចាក់ជាមុនសិន។ គ្មានអ្វីនៅទីនោះឬ? ខ្ញុំអាចសរសេរវាពីសំឡេង។ សាក 30 វិនាទី ហើយមើលថាវាល្អគ្រប់គ្រាន់ឬអត់។",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "គ្មានអក្សររត់ឬ? **សាក 30 វិនាទី**: គំរូដែលបង្កើតពីសំឡេង នៅលើវីដេអូផ្ទាល់",
+  "**Start later**: the translation queue starts at the time you pick": "**ចាប់ផ្ដើមពេលក្រោយ**: ជួរបកប្រែចាប់ផ្ដើមនៅម៉ោងដែលអ្នកជ្រើស"
 }

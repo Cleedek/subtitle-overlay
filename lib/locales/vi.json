@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Mình có thể chép phụ đề từ âm thanh. Hãy thử 30 giây xem có đủ tốt không.",
   "Your 30 seconds are saved. Check your connection and try again.": "30 giây của bạn đã được lưu. Hãy kiểm tra kết nối rồi thử lại.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Trình phát này không cho mình nghe từ đây. Mở Subtitle Overlay trên thanh công cụ của trình duyệt và nhấn nút được làm nổi bật.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Hãy thử nút {cc} trong trình phát trước. Vẫn không có gì? Mình có thể chép phụ đề từ âm thanh. Hãy thử 30 giây xem có đủ tốt không."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Hãy thử nút {cc} trong trình phát trước. Vẫn không có gì? Mình có thể chép phụ đề từ âm thanh. Hãy thử 30 giây xem có đủ tốt không.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Không có phụ đề? **Thử 30 giây**: bản mẫu tạo từ âm thanh, ngay trên video",
+  "**Start later**: the translation queue starts at the time you pick": "**Bắt đầu sau**: hàng đợi dịch bắt đầu vào giờ bạn chọn"
 }

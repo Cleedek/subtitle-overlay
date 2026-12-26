@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Мога да ги напиша от звука. Пробвай 30 секунди и виж дали са достатъчно добри.",
   "Your 30 seconds are saved. Check your connection and try again.": "Твоите 30 секунди са запазени. Провери връзката си и опитай отново.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Този плейър не ми позволява да слушам оттук. Отвори Subtitle Overlay от лентата на браузъра и натисни осветения бутон.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Първо опитай {cc} в плейъра. Нищо ли няма? Мога да ги напиша от звука. Пробвай 30 секунди и виж дали са достатъчно добри."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Първо опитай {cc} в плейъра. Нищо ли няма? Мога да ги напиша от звука. Пробвай 30 секунди и виж дали са достатъчно добри.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Няма субтитри? **Пробвай 30 секунди**: проба, направена от звука, направо върху видеото",
+  "**Start later**: the translation queue starts at the time you pick": "**Старт по-късно**: опашката за превод тръгва в избрания от теб час"
 }

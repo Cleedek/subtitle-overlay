@@ -994,5 +994,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Galiu juos užrašyti iš garso. Išbandyk 30 sekundžių ir pažiūrėk, ar jie pakankamai geri.",
   "Your 30 seconds are saved. Check your connection and try again.": "Tavo 30 sekundžių išsaugota. Patikrink ryšį ir bandyk dar kartą.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Šis grotuvas neleidžia man klausytis iš čia. Atidaryk Subtitle Overlay naršyklės įrankių juostoje ir paspausk paryškintą mygtuką.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Pirmiausia pabandyk {cc} grotuve. Nieko nėra? Galiu juos užrašyti iš garso. Išbandyk 30 sekundžių ir pažiūrėk, ar jie pakankamai geri."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Pirmiausia pabandyk {cc} grotuve. Nieko nėra? Galiu juos užrašyti iš garso. Išbandyk 30 sekundžių ir pažiūrėk, ar jie pakankamai geri.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nėra subtitrų? **Išbandyti 30 sekundžių**: iš garso sukurtas pavyzdys tiesiai virš vaizdo įrašo",
+  "**Start later**: the translation queue starts at the time you pick": "**Pradėti vėliau**: vertimo eilė prasideda tavo pasirinktu laiku"
 }

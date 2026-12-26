@@ -1093,5 +1093,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Ularni ovozdan yoza olaman. 30 soniya sinab, yetarlicha yaxshi ekanini koʻring.",
   "Your 30 seconds are saved. Check your connection and try again.": "30 soniyangiz saqlandi. Ulanishni tekshirib, qayta urinib koʻring.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Bu pleyer menga shu yerdan tinglashga ruxsat bermaydi. Brauzer asboblar panelida Subtitle Overlayʼni oching va ajratib koʻrsatilgan tugmani bosing.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Avval pleyerda {cc} ni sinab koʻring. U yerda hech narsa yoʻqmi? Ularni ovozdan yoza olaman. 30 soniya sinab, yetarlicha yaxshi ekanini koʻring."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Avval pleyerda {cc} ni sinab koʻring. U yerda hech narsa yoʻqmi? Ularni ovozdan yoza olaman. 30 soniya sinab, yetarlicha yaxshi ekanini koʻring.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Subtitr yoʻqmi? **30 soniya sinab koʻrish**: ovozdan yaratilgan namuna, bevosita video ustida",
+  "**Start later**: the translation queue starts at the time you pick": "**Keyinroq boshlash**: tarjima navbati siz tanlagan vaqtda boshlanadi"
 }

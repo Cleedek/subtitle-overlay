@@ -1036,5 +1036,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ஆடியோவிலிருந்து நான் அவற்றை எழுத முடியும். 30 வினாடிகள் முயற்சித்து, போதுமான அளவு நன்றாக உள்ளனவா என்று பார்க்கவும்.",
   "Your 30 seconds are saved. Check your connection and try again.": "உங்கள் 30 வினாடிகள் சேமிக்கப்பட்டுள்ளன. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "இந்தப் பிளேயர் இங்கிருந்து என்னைக் கேட்க விடவில்லை. உலாவியின் கருவிப்பட்டியில் Subtitle Overlay ஐத் திறந்து, ஹைலைட் செய்யப்பட்ட பட்டனை அழுத்தவும்.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "முதலில் பிளேயரில் {cc} முயற்சிக்கவும். அங்கே எதுவும் இல்லையா? ஆடியோவிலிருந்து நான் அவற்றை எழுத முடியும். 30 வினாடிகள் முயற்சித்து, போதுமான அளவு நன்றாக உள்ளனவா என்று பார்க்கவும்."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "முதலில் பிளேயரில் {cc} முயற்சிக்கவும். அங்கே எதுவும் இல்லையா? ஆடியோவிலிருந்து நான் அவற்றை எழுத முடியும். 30 வினாடிகள் முயற்சித்து, போதுமான அளவு நன்றாக உள்ளனவா என்று பார்க்கவும்.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "சப்டைட்டில் இல்லையா? **30 வினாடிகள் முயற்சி செய்**: ஆடியோவிலிருந்து உருவாக்கிய மாதிரி, நேரடியாக வீடியோவின் மேல்",
+  "**Start later**: the translation queue starts at the time you pick": "**பிறகு தொடங்கு**: மொழிபெயர்ப்பு வரிசை நீங்கள் தேர்ந்தெடுக்கும் நேரத்தில் தொடங்கும்"
 }

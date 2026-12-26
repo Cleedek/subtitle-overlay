@@ -1079,5 +1079,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "အသံမှ ရေးပေးနိုင်သည်။ 30 စက္ကန့် စမ်းပြီး လုံလောက်အောင် ကောင်းမကောင်း ကြည့်ပါ။",
   "Your 30 seconds are saved. Check your connection and try again.": "သင့် 30 စက္ကန့်ကို သိမ်းထားပြီးပါပြီ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "ဤပလေယာက ဤနေရာမှ နားထောင်ခွင့် မပေးပါ။ ဘရောက်ဇာ၏ ကိရိယာဘားတွင် Subtitle Overlay ကို ဖွင့်ပြီး အသားပေးထားသော ခလုတ်ကို နှိပ်ပါ။",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "အရင်ဆုံး ပလေယာတွင် {cc} ကို စမ်းကြည့်ပါ။ ဘာမျှ မရှိဘူးလား။ အသံမှ ရေးပေးနိုင်သည်။ 30 စက္ကန့် စမ်းပြီး လုံလောက်အောင် ကောင်းမကောင်း ကြည့်ပါ။"
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "အရင်ဆုံး ပလေယာတွင် {cc} ကို စမ်းကြည့်ပါ။ ဘာမျှ မရှိဘူးလား။ အသံမှ ရေးပေးနိုင်သည်။ 30 စက္ကန့် စမ်းပြီး လုံလောက်အောင် ကောင်းမကောင်း ကြည့်ပါ။",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "စာတန်းထိုး မရှိဘူးလား။ **30 စက္ကန့် စမ်းကြည့်ရန်**: အသံမှ ဖန်တီးထားသော နမူနာကို ဗီဒီယိုပေါ်တွင် တိုက်ရိုက်ပြသည်",
+  "**Start later**: the translation queue starts at the time you pick": "**နောက်မှ စတင်ရန်**: ဘာသာပြန်တန်းစီသည် သင်ရွေးထားသော အချိန်တွင် စတင်သည်"
 }

@@ -994,5 +994,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Els puc escriure a partir de l'àudio. Prova 30 segons i mira si són prou bons.",
   "Your 30 seconds are saved. Check your connection and try again.": "Els teus 30 segons estan desats. Comprova la connexió i torna-ho a provar.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Aquest reproductor no em deixa escoltar des d'aquí. Obre Subtitle Overlay a la barra d'eines del navegador i prem el botó ressaltat.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Primer prova {cc} al reproductor. No surt res? Els puc escriure a partir de l'àudio. Prova 30 segons i mira si són prou bons."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Primer prova {cc} al reproductor. No surt res? Els puc escriure a partir de l'àudio. Prova 30 segons i mira si són prou bons.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "No hi ha subtítols? **Prova 30 segons**: una mostra feta a partir de l'àudio, directament sobre el vídeo",
+  "**Start later**: the translation queue starts at the time you pick": "**Comença més tard**: la cua de traducció comença a l'hora que triïs"
 }

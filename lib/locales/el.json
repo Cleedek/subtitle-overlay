@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Μπορώ να τους γράψω από τον ήχο. Δοκίμασε 30 δευτερόλεπτα και δες αν είναι αρκετά καλοί.",
   "Your 30 seconds are saved. Check your connection and try again.": "Τα 30 δευτερόλεπτά σου αποθηκεύτηκαν. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Αυτό το πρόγραμμα αναπαραγωγής δεν με αφήνει να ακούσω από εδώ. Άνοιξε το Subtitle Overlay από τη γραμμή εργαλείων του προγράμματος περιήγησης και πάτησε το επισημασμένο κουμπί.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Δοκίμασε πρώτα το {cc} στο πρόγραμμα αναπαραγωγής. Τίποτα; Μπορώ να τους γράψω από τον ήχο. Δοκίμασε 30 δευτερόλεπτα και δες αν είναι αρκετά καλοί."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Δοκίμασε πρώτα το {cc} στο πρόγραμμα αναπαραγωγής. Τίποτα; Μπορώ να τους γράψω από τον ήχο. Δοκίμασε 30 δευτερόλεπτα και δες αν είναι αρκετά καλοί.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Δεν υπάρχουν υπότιτλοι; **Δοκίμασε 30 δευτερόλεπτα**: ένα δείγμα από τον ήχο, κατευθείαν πάνω στο βίντεο",
+  "**Start later**: the translation queue starts at the time you pick": "**Έναρξη αργότερα**: η ουρά μεταφράσεων ξεκινά την ώρα που θα διαλέξεις"
 }

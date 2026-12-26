@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Mogu ih napisati iz zvuka. Isprobaj 30 sekundi i pogledaj jesu li dovoljno dobri.",
   "Your 30 seconds are saved. Check your connection and try again.": "Tvojih 30 sekundi je spremljeno. Provjeri vezu i pokušaj ponovno.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Ovaj player ne dopušta mi slušanje odavde. Otvori Subtitle Overlay na alatnoj traci preglednika i pritisni istaknuti gumb.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Najprije isprobaj {cc} u playeru. Ništa? Mogu ih napisati iz zvuka. Isprobaj 30 sekundi i pogledaj jesu li dovoljno dobri."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Najprije isprobaj {cc} u playeru. Ništa? Mogu ih napisati iz zvuka. Isprobaj 30 sekundi i pogledaj jesu li dovoljno dobri.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nema titlova? **Isprobaj 30 sekundi**: uzorak napravljen iz zvuka, odmah iznad videa",
+  "**Start later**: the translation queue starts at the time you pick": "**Pokreni kasnije**: red čekanja za prijevod kreće u vrijeme koje odabereš"
 }

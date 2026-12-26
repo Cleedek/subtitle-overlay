@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Saya boleh menulisnya daripada audio. Cuba 30 saat dan lihat sama ada cukup baik.",
   "Your 30 seconds are saved. Check your connection and try again.": "30 saat anda telah disimpan. Semak sambungan anda dan cuba lagi.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Pemain ini tidak membenarkan saya mendengar dari sini. Buka Subtitle Overlay pada bar alat pelayar dan tekan butang yang diserlahkan.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Cuba {cc} dalam pemain dahulu. Tiada apa-apa? Saya boleh menulisnya daripada audio. Cuba 30 saat dan lihat sama ada cukup baik."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Cuba {cc} dalam pemain dahulu. Tiada apa-apa? Saya boleh menulisnya daripada audio. Cuba 30 saat dan lihat sama ada cukup baik.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Tiada sari kata? **Cuba 30 saat**: contoh yang dibuat daripada audio, terus di atas video",
+  "**Start later**: the translation queue starts at the time you pick": "**Mula kemudian**: baris gilir terjemahan bermula pada masa yang anda pilih"
 }

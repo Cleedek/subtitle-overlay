@@ -1097,5 +1097,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Би дуунаас нь бичиж чадна. 30 секунд туршаад хангалттай сайн эсэхийг хараарай.",
   "Your 30 seconds are saved. Check your connection and try again.": "Таны 30 секунд хадгалагдсан. Холболтоо шалгаад дахин оролдоорой.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Энэ тоглуулагч намайг эндээс сонсохыг зөвшөөрөхгүй байна. Хөтчийн хэрэгслийн мөрөөс Subtitle Overlay-г нээгээд тодруулсан товчийг дарна уу.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Эхлээд тоглуулагчийн {cc} товчийг туршаарай. Юу ч гарахгүй байна уу? Би дуунаас нь бичиж чадна. 30 секунд туршаад хангалттай сайн эсэхийг хараарай."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Эхлээд тоглуулагчийн {cc} товчийг туршаарай. Юу ч гарахгүй байна уу? Би дуунаас нь бичиж чадна. 30 секунд туршаад хангалттай сайн эсэхийг хараарай.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Хадмал алга уу? **30 секунд турших**: дуунаас гаргасан жишээ, шууд видеоны дээр",
+  "**Start later**: the translation queue starts at the time you pick": "**Дараа эхлүүлэх**: орчуулгын дараалал таны сонгосон цагт эхэлнэ"
 }

@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "音声から書き起こせます。30 秒試して、十分かどうか確かめてください。",
   "Your 30 seconds are saved. Check your connection and try again.": "30 秒分は保存されています。接続を確認して、もう一度お試しください。",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "このプレーヤーでは、ここから音声を聞き取れません。ブラウザのツールバーから Subtitle Overlay を開き、強調表示されたボタンを押してください。",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "まずプレーヤーの {cc} を試してください。出てきませんか？音声から書き起こせます。30 秒試して、十分かどうか確かめてください。"
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "まずプレーヤーの {cc} を試してください。出てきませんか？音声から書き起こせます。30 秒試して、十分かどうか確かめてください。",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "字幕がない? **30 秒試す**：音声から作ったサンプルを動画の上ですぐに確認できます",
+  "**Start later**: the translation queue starts at the time you pick": "**あとで開始**：選んだ時刻に翻訳キューが始まります"
 }

@@ -1036,5 +1036,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "నేను ఆడియో నుండి వాటిని రాయగలను. 30 సెకన్లు ప్రయత్నించి, అవి సరిపడా బాగున్నాయో లేదో చూడండి.",
   "Your 30 seconds are saved. Check your connection and try again.": "మీ 30 సెకన్లు సేవ్ అయ్యాయి. మీ కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "ఈ ప్లేయర్ ఇక్కడి నుండి నన్ను విననివ్వదు. బ్రౌజర్ టూల్‌బార్‌లో Subtitle Overlayను తెరిచి, హైలైట్ అయిన బటన్‌ను నొక్కండి.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ముందుగా ప్లేయర్‌లో {cc} ప్రయత్నించండి. అక్కడ ఏమీ లేదా? నేను ఆడియో నుండి వాటిని రాయగలను. 30 సెకన్లు ప్రయత్నించి, అవి సరిపడా బాగున్నాయో లేదో చూడండి."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ముందుగా ప్లేయర్‌లో {cc} ప్రయత్నించండి. అక్కడ ఏమీ లేదా? నేను ఆడియో నుండి వాటిని రాయగలను. 30 సెకన్లు ప్రయత్నించి, అవి సరిపడా బాగున్నాయో లేదో చూడండి.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "సబ్‌టైటిల్స్ లేవా? **30 సెకన్లు ప్రయత్నించండి**: ఆడియో నుండి తయారైన నమూనా, నేరుగా వీడియోపైనే",
+  "**Start later**: the translation queue starts at the time you pick": "**తర్వాత ప్రారంభించండి**: అనువాద క్యూ మీరు ఎంచుకున్న సమయానికి ప్రారంభమవుతుంది"
 }

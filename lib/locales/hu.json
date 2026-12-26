@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Le tudom írni a hang alapján. Próbálj ki 30 másodpercet, és nézd meg, elég jó-e.",
   "Your 30 seconds are saved. Check your connection and try again.": "A 30 másodperced el van mentve. Ellenőrizd a kapcsolatot, és próbáld újra.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Ez a lejátszó nem engedi, hogy innen hallgassam. Nyisd meg a Subtitle Overlayt a böngésző eszköztárán, és nyomd meg a kiemelt gombot.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Először próbáld a lejátszó {cc} gombját. Semmi? Le tudom írni a hang alapján. Próbálj ki 30 másodpercet, és nézd meg, elég jó-e."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Először próbáld a lejátszó {cc} gombját. Semmi? Le tudom írni a hang alapján. Próbálj ki 30 másodpercet, és nézd meg, elég jó-e.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nincs felirat? **Próbálj ki 30 másodpercet**: a hangból készült minta, közvetlenül a videó fölött",
+  "**Start later**: the translation queue starts at the time you pick": "**Indítás később**: a fordítási várólista a választott időpontban indul"
 }

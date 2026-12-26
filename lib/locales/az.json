@@ -1093,5 +1093,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Onları səsdən yaza bilərəm. 30 saniyəni yoxla və kifayət qədər yaxşı olub-olmadığına bax.",
   "Your 30 seconds are saved. Check your connection and try again.": "30 saniyən yadda saxlanılıb. Bağlantını yoxla və yenidən cəhd et.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Bu pleyer buradan dinləməyimə icazə vermir. Brauzerin alətlər panelində Subtitle Overlay-i aç və işıqlanan düyməni bas.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Əvvəlcə pleyerdə {cc} yoxla. Orada heç nə yoxdur? Onları səsdən yaza bilərəm. 30 saniyəni yoxla və kifayət qədər yaxşı olub-olmadığına bax."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Əvvəlcə pleyerdə {cc} yoxla. Orada heç nə yoxdur? Onları səsdən yaza bilərəm. 30 saniyəni yoxla və kifayət qədər yaxşı olub-olmadığına bax.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Subtitr yoxdur? **30 saniyəni yoxla**: səsdən hazırlanan nümunə, birbaşa videonun üzərində",
+  "**Start later**: the translation queue starts at the time you pick": "**Sonra başla**: tərcümə növbəsi seçdiyin vaxtda başlayır"
 }

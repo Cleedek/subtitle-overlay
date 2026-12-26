@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "मैं ऑडियो से इन्हें लिख सकता हूँ। 30 सेकंड आज़माएँ और देखें कि ये काफ़ी अच्छे हैं या नहीं।",
   "Your 30 seconds are saved. Check your connection and try again.": "आपके 30 सेकंड सेव हैं। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "यह प्लेयर मुझे यहाँ से सुनने नहीं देता। ब्राउज़र के टूलबार में Subtitle Overlay खोलें और हाइलाइट किया हुआ बटन दबाएँ।",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "पहले प्लेयर में {cc} आज़माएँ। कुछ नहीं आया? मैं ऑडियो से इन्हें लिख सकता हूँ। 30 सेकंड आज़माएँ और देखें कि ये काफ़ी अच्छे हैं या नहीं।"
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "पहले प्लेयर में {cc} आज़माएँ। कुछ नहीं आया? मैं ऑडियो से इन्हें लिख सकता हूँ। 30 सेकंड आज़माएँ और देखें कि ये काफ़ी अच्छे हैं या नहीं।",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "सबटाइटल नहीं हैं? **30 सेकंड आज़माएँ**: ऑडियो से बना एक नमूना, सीधे वीडियो के ऊपर",
+  "**Start later**: the translation queue starts at the time you pick": "**बाद में शुरू करें**: अनुवाद की कतार आपके चुने हुए समय पर शुरू होती है"
 }

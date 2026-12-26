@@ -1036,5 +1036,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Ninaweza kuyaandika kutokana na sauti. Jaribu sekunde 30 uone kama yanatosha.",
   "Your 30 seconds are saved. Check your connection and try again.": "Sekunde zako 30 zimehifadhiwa. Angalia muunganisho wako na ujaribu tena.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Kichezaji hiki hakiniruhusu kusikiliza kutoka hapa. Fungua Subtitle Overlay kwenye upau wa vidhibiti wa kivinjari na ubonyeze kitufe kilichoangaziwa.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Jaribu kwanza {cc} kwenye kichezaji. Hakuna kitu? Ninaweza kuyaandika kutokana na sauti. Jaribu sekunde 30 uone kama yanatosha."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Jaribu kwanza {cc} kwenye kichezaji. Hakuna kitu? Ninaweza kuyaandika kutokana na sauti. Jaribu sekunde 30 uone kama yanatosha.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Hakuna manukuu? **Jaribu sekunde 30**: sampuli iliyotengenezwa kutokana na sauti, moja kwa moja juu ya video",
+  "**Start later**: the translation queue starts at the time you pick": "**Anza baadaye**: foleni ya tafsiri huanza wakati unaochagua"
 }

@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Sesten yazabilirim. 30 saniye dene ve yeterince iyi mi, gör.",
   "Your 30 seconds are saved. Check your connection and try again.": "30 saniyen kaydedildi. Bağlantını kontrol edip tekrar dene.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Bu oynatıcı buradan dinlememe izin vermiyor. Tarayıcının araç çubuğunda Subtitle Overlay’i aç ve vurgulanan düğmeye bas.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Önce oynatıcıdaki {cc} düğmesini dene. Bir şey çıkmadı mı? Sesten yazabilirim. 30 saniye dene ve yeterince iyi mi, gör."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Önce oynatıcıdaki {cc} düğmesini dene. Bir şey çıkmadı mı? Sesten yazabilirim. 30 saniye dene ve yeterince iyi mi, gör.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Altyazı yok mu? **30 saniye dene**: sesten oluşturulan bir örnek, doğrudan videonun üstünde",
+  "**Start later**: the translation queue starts at the time you pick": "**Sonra başlat**: çeviri kuyruğu seçtiğin saatte başlar"
 }

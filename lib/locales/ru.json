@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Я могу записать их по звуку. Попробуй 30 секунд и посмотри, подходят ли они.",
   "Your 30 seconds are saved. Check your connection and try again.": "Твои 30 секунд сохранены. Проверь соединение и попробуй ещё раз.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Этот плеер не даёт мне слушать отсюда. Открой Subtitle Overlay на панели браузера и нажми выделенную кнопку.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Сначала попробуй {cc} в плеере. Ничего нет? Я могу записать их по звуку. Попробуй 30 секунд и посмотри, подходят ли они."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Сначала попробуй {cc} в плеере. Ничего нет? Я могу записать их по звуку. Попробуй 30 секунд и посмотри, подходят ли они.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Нет субтитров? **Попробовать 30 секунд**: образец, созданный по звуку, прямо поверх видео",
+  "**Start later**: the translation queue starts at the time you pick": "**Начать позже**: очередь перевода начнётся в выбранное время"
 }

@@ -1036,5 +1036,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ከድምፁ ልጽፋቸው እችላለሁ። 30 ሰከንድ ይሞክሩና በቂ ጥራት እንዳላቸው ይመልከቱ።",
   "Your 30 seconds are saved. Check your connection and try again.": "30 ሰከንዶችዎ ተቀምጠዋል። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "ይህ ማጫወቻ ከዚህ እንዳዳምጥ አይፈቅድልኝም። በአሳሹ የመሣሪያ አሞሌ ላይ Subtitle Overlayን ይክፈቱና የደመቀውን አዝራር ይጫኑ።",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "መጀመሪያ በማጫወቻው ውስጥ {cc} ይሞክሩ። እዚያ ምንም የለም? ከድምፁ ልጽፋቸው እችላለሁ። 30 ሰከንድ ይሞክሩና በቂ ጥራት እንዳላቸው ይመልከቱ።"
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "መጀመሪያ በማጫወቻው ውስጥ {cc} ይሞክሩ። እዚያ ምንም የለም? ከድምፁ ልጽፋቸው እችላለሁ። 30 ሰከንድ ይሞክሩና በቂ ጥራት እንዳላቸው ይመልከቱ።",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "ሰብታይትል የለም? **30 ሰከንድ ይሞክሩ**: ከድምፁ የተሠራ ናሙና፣ በቀጥታ ቪዲዮው ላይ",
+  "**Start later**: the translation queue starts at the time you pick": "**በኋላ ጀምር**: የትርጉም ወረፋው በመረጡት ሰዓት ይጀምራል"
 }

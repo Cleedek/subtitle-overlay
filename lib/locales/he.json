@@ -994,5 +994,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "אפשר לכתוב אותן מהשמע. נסו 30 שניות ובדקו אם הן מספיק טובות.",
   "Your 30 seconds are saved. Check your connection and try again.": "30 השניות שלך נשמרו. בדקו את החיבור ונסו שוב.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "הנגן הזה לא מאפשר לי להאזין מכאן. פתחו את Subtitle Overlay בסרגל הכלים של הדפדפן ולחצו על הכפתור המודגש.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "כדאי לנסות קודם את {cc} בנגן. לא הופיע כלום? אפשר לכתוב אותן מהשמע. נסו 30 שניות ובדקו אם הן מספיק טובות."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "כדאי לנסות קודם את {cc} בנגן. לא הופיע כלום? אפשר לכתוב אותן מהשמע. נסו 30 שניות ובדקו אם הן מספיק טובות.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "אין כתוביות? **לנסות 30 שניות**: דוגמה שנוצרת מהשמע, ישירות מעל הסרטון",
+  "**Start later**: the translation queue starts at the time you pick": "**התחלה מאוחר יותר**: תור התרגום מתחיל בשעה שבוחרים"
 }

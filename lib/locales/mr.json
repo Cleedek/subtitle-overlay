@@ -1036,5 +1036,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "मी ती ऑडिओवरून लिहू शकतो. 30 सेकंद वापरून पाहा आणि ती पुरेशी चांगली आहेत का ते बघा.",
   "Your 30 seconds are saved. Check your connection and try again.": "तुमचे 30 सेकंद सेव्ह केले आहेत. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "हा प्लेअर मला इथून ऐकू देत नाही. ब्राउझरच्या टूलबारमध्ये Subtitle Overlay उघडा आणि हायलाइट केलेले बटण दाबा.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "आधी प्लेअरमध्ये {cc} वापरून पाहा. तिथे काही नाही? मी ती ऑडिओवरून लिहू शकतो. 30 सेकंद वापरून पाहा आणि ती पुरेशी चांगली आहेत का ते बघा."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "आधी प्लेअरमध्ये {cc} वापरून पाहा. तिथे काही नाही? मी ती ऑडिओवरून लिहू शकतो. 30 सेकंद वापरून पाहा आणि ती पुरेशी चांगली आहेत का ते बघा.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "सबटायटल्स नाहीत? **30 सेकंद वापरून पाहा**: ऑडिओवरून तयार केलेला नमुना, थेट व्हिडिओवर",
+  "**Start later**: the translation queue starts at the time you pick": "**नंतर सुरू करा**: भाषांतराची रांग तुम्ही निवडलेल्या वेळी सुरू होते"
 }

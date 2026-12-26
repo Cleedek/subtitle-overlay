@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Le pot scrie din sunet. Încearcă 30 de secunde și vezi dacă sunt destul de bune.",
   "Your 30 seconds are saved. Check your connection and try again.": "Cele 30 de secunde sunt salvate. Verifică conexiunea și încearcă din nou.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Playerul acesta nu mă lasă să ascult de aici. Deschide Subtitle Overlay din bara browserului și apasă butonul evidențiat.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Încearcă mai întâi {cc} în player. Nu apare nimic? Le pot scrie din sunet. Încearcă 30 de secunde și vezi dacă sunt destul de bune."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Încearcă mai întâi {cc} în player. Nu apare nimic? Le pot scrie din sunet. Încearcă 30 de secunde și vezi dacă sunt destul de bune.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nu există subtitrări? **Încearcă 30 de secunde**: o mostră creată din sunet, direct deasupra videoclipului",
+  "**Start later**: the translation queue starts at the time you pick": "**Pornește mai târziu**: coada de traducere pornește la ora aleasă de tine"
 }

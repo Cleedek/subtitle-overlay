@@ -995,5 +995,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "我可以根据音频写出字幕。先试 30 秒，看看够不够好。",
   "Your 30 seconds are saved. Check your connection and try again.": "你的 30 秒已保存。请检查网络连接，然后重试。",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "这个播放器不允许我从这里收听。从浏览器工具栏打开 Subtitle Overlay，然后按下高亮的按钮。",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "先试试播放器里的 {cc}。还是没有？我可以根据音频写出字幕。先试 30 秒，看看够不够好。"
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "先试试播放器里的 {cc}。还是没有？我可以根据音频写出字幕。先试 30 秒，看看够不够好。",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "没有字幕？**试试 30 秒**：用音频生成的样例，直接显示在视频上",
+  "**Start later**: the translation queue starts at the time you pick": "**稍后开始**：翻译队列会在你选的时间开始"
 }

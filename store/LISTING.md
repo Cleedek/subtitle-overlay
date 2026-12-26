@@ -2,6 +2,38 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro 1.4.3: ukázka 30 sekund a odložený start (příprava 26. 12. 2026)
+
+**Počkat, až bude 1.4.2 schválená.** Do té doby na koncept v Dashboardu nesahat. Balíček 1.4.2 je z commitu 49f1ca7, ne z konce větve `release/1.4.2`.
+
+**Co je nového proti 1.4.2:**
+- Karta "This video has no subtitles" nabízí **Try 30 seconds**: ukázka ze zvuku přímo nad videem, pak celé video. Bez otevírání rozšíření. Když přehrávač zvuk nedá, karta pošle do okna rozšíření jako dřív.
+- Fronta: **Start later** (za pár hodin nebo v určený čas), počítač mezitím neusne, upozornění na zavřené víko, tlačítko "Move to the top".
+- TED: už žádné falešné "No video found", když přehrávač video při startu na chvíli schová.
+
+**Hotovo:** verze v `manifest.json`, karta Co je nového, všechny nové texty v 58 jazycích.
+
+**Vyzkoušet před balíčkem:** dlouhé video (aspoň 20 min) přepisované v záložce na pozadí; přepis spuštěný z okna rozšíření (jeho kód se kvůli ukázce měnil); Netflix; odložený start přes skutečné hodiny a s lokální AI.
+
+**Zbývá (rozhodne Filip):** řádky do popisů, zásady soukromí, jestli ukázat ukázku na screenshotu.
+
+Návrh řádků do popisů (pak do všech 51 jazyků):
+- EN, první odrážka v SUBTITLES FROM THE AUDIO: • NEW: no subtitles at all? Click "Try 30 seconds" on the card over the video, see if the result is good enough, then let it do the whole video. A free speech model (Whisper) on your own computer writes down what's said
+- CS: • NOVÉ: video nemá žádné titulky? Na kartě nad videem klikni na "Zkusit 30 sekund", podívej se, jestli ti výsledek stačí, a pak nech udělat celé video. Řeč zapisuje bezplatný model (Whisper) přímo ve tvém počítači
+- EN, TRANSLATION QUEUE: • NEW: "Start later" starts the queue at the time you pick, for example overnight. Keep the queue tab open and the laptop lid up
+- CS: • NOVÉ: "Odložený start" spustí frontu v čase, který si vybereš, třeba přes noc. Nech záložku s frontou otevřenou a nezavírej víko notebooku
+
+Zásady soukromí (`store/privacy-policy.html` i cleedek.com, EN + CS; musí být venku před odesláním). Dnešní text zná jen zvuk z okna rozšíření. Za větu o tab capture doplnit:
+- EN: If you click "Try 30 seconds" on the card over a video without subtitles, the extension instead reads the sound of that video directly on the page: 30 seconds, or the whole video if you then click "Do the whole video" (its tab is muted meanwhile). It is turned into text in the same way, on your own computer, and the sound is neither saved nor sent anywhere.
+- CS: Když na kartě nad videem bez titulků klikneš na "Zkusit 30 sekund", rozšíření místo toho čte zvuk toho videa přímo na stránce: 30 sekund, nebo celé video, pokud pak klikneš na "Udělat celé video" (záložka je mezitím ztlumená). Na text ho převádí stejně, ve tvém počítači, a zvuk se nikam neukládá ani neposílá.
+- K větě o tom, že počítač neusne, doplnit i odložený start fronty.
+
+**Privacy practices v Dashboardu** (nová oprávnění nejsou, mění se tři texty, limit 1 000 znaků):
+
+- **Host permission (1.4.3, 997 znaků):** Videos with subtitles can be on any website, so it must run on any page, hide the site's own subtitles while showing its own, and read subtitle files the page loaded. It first checks whether the site offers subtitles in the user's language and uses those: YouTube's caption address with only the language changed, the list Netflix's or Prime Video's player receives, or the HLS/DASH manifest. On netflix.com it adds the user's language to the player's subtitle list request. On youtube.com, on a click on "Translate subtitles", it loads that one video's page in a hidden frame without playing it and reads its subtitles. If a video has no subtitles and the user clicks "Try 30 seconds", its sound is turned into text on the device and never sent. Subtitle text goes only to the translator the user picked. To find subtitles others improved, 5 characters of a one-way fingerprint and the language go to subs.cleedek.com (developer's server); improved ones go there only if the user agrees to share.
+- **offscreen:** The speech model needs a page with Web Audio, WebGPU and WebAssembly, which the service worker does not have. An offscreen document (reason USER_MEDIA) receives the captured tab audio, or the sound of the one video the user clicked "Try 30 seconds" on, cuts it into pieces at pauses with a bundled speech detector (Silero VAD) and runs the Whisper model on the device. It is created only when the user starts making subtitles from the audio.
+- **power:** Used in two cases, both started by the user. 1) While subtitles are being made from a video's audio (a whole film can take an hour or more), so the video keeps playing and the transcription is not cut off. 2) When the user sets a later start time for the translation queue ("Start later"), so the computer does not fall asleep before the queue starts and finishes. In both cases the extension calls requestKeepAwake 'system' (the screen may still turn off) and releases it as soon as the work ends, is stopped, or the queue tab is closed.
+
 ## Postup pro 1.4.2: menu na YouTube + dalších osm jazyků (příprava 22. 12. 2026)
 
 Urdština, barmština, nepálština, khmérština, uzbečtina, kazaština, ázerbájdžánština, bosenština. Celkem **59 jazyků** včetně angličtiny. Store tyto jazyky pro stránky rozšíření nenabízí, takže nemají vlastní popis ani screenshoty.
@@ -699,7 +731,3 @@ Při vydání:
 - Nové jazyky ru a bg (rozhraní, překlad, popisy `store/descriptions/ru.txt` a `bg.txt`, 5 screenshotů v `store/images/ru/` a `store/images/bg/`). Počet jazyků všude 35.
 - Screenshot 1 a 3 přerenderované ve všech jazycích kvůli "35". EN a CS screenshot 3 a promo banner `marquee-promo-1400x560.png` (globální, `store/` i `cs/`) přepsané stejným písmem jako minule (bez zdroje). Kontrola OCR všech 184 obrázků: "33" ani "34" už nikde.
 - Při vydání: nahrát balíček (ru a bg se v Dashboardu objeví až pak), vyplnit ru a bg, nahrát znovu všechny popisy, screenshoty 1 a 3 všude a banner (globální i český slot).
-
-## 1.4.3: nový text pro oprávnění power (odložený start fronty, 25. 12. 2026)
-
-- **power:** Used in two cases, both started by the user. 1) While subtitles are being made from a tab's audio (a whole film can take an hour or more), so the video keeps playing and the transcription is not cut off. 2) When the user sets a later start time for the translation queue ("Start later"), so the computer does not fall asleep before the queue starts and finishes. In both cases the extension calls requestKeepAwake 'system' (the screen may still turn off) and releases it as soon as the work ends, is stopped, or the queue tab is closed.

@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Jeg kan skrive dem ud fra lyden. Prøv 30 sekunder, og se, om de er gode nok.",
   "Your 30 seconds are saved. Check your connection and try again.": "Dine 30 sekunder er gemt. Tjek din forbindelse, og prøv igen.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Denne afspiller lader mig ikke lytte herfra. Åbn Subtitle Overlay i browserens værktøjslinje, og tryk på den fremhævede knap.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Prøv først {cc} i afspilleren. Sker der ikke noget? Jeg kan skrive dem ud fra lyden. Prøv 30 sekunder, og se, om de er gode nok."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Prøv først {cc} i afspilleren. Sker der ikke noget? Jeg kan skrive dem ud fra lyden. Prøv 30 sekunder, og se, om de er gode nok.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Ingen undertekster? **Prøv 30 sekunder**: en prøve lavet ud fra lyden, direkte over videoen",
+  "**Start later**: the translation queue starts at the time you pick": "**Start senere**: oversættelseskøen starter på det tidspunkt, du vælger"
 }

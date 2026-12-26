@@ -993,5 +993,7 @@
   "I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Kaya kong isulat ang mga ito mula sa audio. Subukan ang 30 segundo at tingnan kung ayos na.",
   "Your 30 seconds are saved. Check your connection and try again.": "Naka-save ang 30 segundo mo. Tingnan ang koneksyon mo at subukan ulit.",
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Hindi ako pinapayagan ng player na ito na makinig mula rito. Buksan ang Subtitle Overlay sa toolbar ng browser at pindutin ang naka-highlight na button.",
-  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Subukan muna ang {cc} sa player. Wala pa rin? Kaya kong isulat ang mga ito mula sa audio. Subukan ang 30 segundo at tingnan kung ayos na."
+  "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Subukan muna ang {cc} sa player. Wala pa rin? Kaya kong isulat ang mga ito mula sa audio. Subukan ang 30 segundo at tingnan kung ayos na.",
+  "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Walang subtitle? **Subukan ang 30 segundo**: sample na gawa mula sa audio, sa ibabaw mismo ng video",
+  "**Start later**: the translation queue starts at the time you pick": "**Simulan mamaya**: magsisimula ang pila ng pagsasalin sa oras na pipiliin mo"
 }
