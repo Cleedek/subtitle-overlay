@@ -463,6 +463,7 @@ section > .settings:first-child > .group:first-child { padding-top: 0; border-to
 .save { display: flex; flex-direction: column; gap: 8px; }
 .save .small { margin: 0; }
 button.wide { width: 100%; padding: 8px 10px; }
+#saveForm label { flex-basis: 100%; }
 #presetName { flex: 1; }
 
 .translate { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; color: var(--muted); }
@@ -848,7 +849,6 @@ body.feedback #feedbackView { display: block !important; }
   transition: background-color .15s var(--ease), border-color .15s var(--ease);
 }
 #fbMessage { display: block; resize: vertical; min-height: 96px; max-height: 240px; }
-#fbMessage::placeholder, #fbEmail::placeholder { color: var(--faint); }
 #fbMessage:hover, #fbEmail:hover { border-color: var(--line-strong); }
 #fbMessage:focus-visible, #fbEmail:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px var(--accent-soft); }
 .fb-tech { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; margin-bottom: 12px; border-block: 1px solid var(--line); }
@@ -863,6 +863,8 @@ body.feedback #feedbackView { display: block !important; }
 .fb-state .fb-address { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
 .fb-address button { padding: 1px 7px; font-size: 11px; }
 #feedbackView .hint { margin: 0; font-size: 11.5px; color: var(--faint); }
+#feedbackView .hint.error { color: var(--danger); }
+#fbEmail[aria-invalid="true"] { border-color: var(--danger); }
 #feedbackView .fb-note { margin-bottom: 12px; }
 #feedbackView label.setting-label { cursor: pointer; }
 
@@ -1172,3 +1174,18 @@ html:lang(ur) :is(p, small, li, .hint) { line-height: 1.8; }
 html:is(:lang(my), :lang(km)) body { line-height: 1.6; }
 html:is(:lang(my), :lang(km)) h1 { line-height: 1.5; }
 html:lang(ur) h1 { line-height: 1.7; }
+
+/* ---------- the queue's unfinished files ---------- */
+
+.queue-card {
+  display: grid; gap: 6px; width: 100%; padding: 10px 12px; margin: 0 0 12px; text-align: start; font-weight: 400;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+}
+.queue-card[hidden] { display: none; }
+.queue-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--muted); }
+.queue-card-top strong { font-weight: 500; }
+.queue-go { color: var(--link); font-weight: 600; }
+.queue-name { unicode-bidi: plaintext; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 650; }
+.queue-track { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.queue-track i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s var(--ease); }
+.queue-note { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }

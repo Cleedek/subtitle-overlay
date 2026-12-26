@@ -139,7 +139,9 @@
     const ask = ++modelsAsked;
     const ai = aiOf();
     modelsFor = prefs.translator + '|' + (ai.key ? prefs[ai.key] : prefs.localUrl);
-    $('aiModel').replaceChildren();
+    // The model in use stays readable while the list loads, instead of an empty box.
+    $('aiModel').replaceChildren(...(prefs[ai.model] ? [Object.assign(el('option', '', prefs[ai.model]), { value: prefs[ai.model] })] : []));
+    $('aiModel').disabled = true;
     aiMsg(t('Loading models…'));
     const res = await chrome.runtime.sendMessage({ type: 'ai-models' }).catch((e) => ({ ok: false, error: e.message }));
     if (ask !== modelsAsked) return;
@@ -150,6 +152,7 @@
       return aiMsg(prefs.translator === 'local' ? t('No models installed. In Terminal run: ollama pull gemma3:12b') : t('No models found for this key.'), true);
     }
     $('aiModel').replaceChildren(...res.models.map((m) => Object.assign(el('option', '', m), { value: m })));
+    $('aiModel').disabled = false;
     const saved = prefs[ai.model];
     const pick = SubSettings.pickModel(prefs.translator, res.models, saved, prefs.translateTo, prefs.localSize);
     $('aiModel').value = pick;
@@ -305,10 +308,9 @@
 
   // ---------- running ----------
 
-  // Lines a chunk-by-chunk pass went through, so a finished file is 100 %.
-  const linesDone = (job) => job.chunks.reduce((n, i) => n + Math.min(CHUNK, job.lines.length - i), 0);
+  const linesDone = (job) => SubSettings.jobLines(job, job.chunks);
   // While the model fixes a transcript, the bar shows how far that got.
-  const cleanDone = (job) => (job.cleanChunks || []).reduce((n, i) => n + Math.min(CHUNK, job.lines.length - i), 0);
+  const cleanDone = (job) => SubSettings.jobLines(job, job.cleanChunks);
   // Time per 30-line request, smoothed: one slow answer (a model loading) doesn't swing it.
   const timed = (job, ms) => { job.msPer = job.msPer ? Math.round(job.msPer * 0.7 + ms * 0.3) : ms; };
   // What reading a whole file took each model last time: { model: ms }.
@@ -495,6 +497,7 @@
       }
       if (!jobs.includes(job)) return;
       job.status = 'done';
+      cheer.set(job.id, document.hidden ? 0 : Date.now());
       delete job.phase;
       if (prefs.aiSaveFile) download(job);
       // With the original's fingerprint: the same subtitles on a video get this copy instead of a new translation.
@@ -514,6 +517,15 @@
       render();
     }
   }
+
+  // A file that just finished gets a small pop of its tick. The list is redrawn often, so it
+  // remembers when it began; one finished behind another tab waits (0) until you're back.
+  const cheer = new Map(); // job id -> when
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || ![...cheer.values()].includes(0)) return;
+    for (const [id, at] of cheer) if (!at) cheer.set(id, Date.now());
+    render();
+  });
 
   let asking = false; // waiting for another open copy to finish or close
   async function run() {
@@ -978,7 +990,9 @@
   async function openMenu(button, id, file) {
     menuFor = id;
     markOpen();
-    menu.replaceChildren(el('div', 'tab-empty', t('Looking for videos…')));
+    // Rows in the shape of the tabs that are coming, so the menu doesn't jump when they do.
+    const ghost = () => { const row = el('div', 'tab-row ghost-row'); row.append(el('span', 'fav'), el('span', 'bone'), el('span', 'bone short')); row.setAttribute('aria-hidden', 'true'); return row; };
+    menu.replaceChildren(el('div', 'tab-menu-title', t('Looking for videos…')), ghost(), ghost());
     if (!menu.matches(':popover-open')) menu.showPopover();
     // Under the button, its right edge on the button's, in page coordinates so the
     // page scrolls it along; above the button when it wouldn't fit below (the last
@@ -1131,7 +1145,12 @@
     const li = el('li', 'job ' + job.status);
     li.dataset.id = job.id;
     const head = el('div', 'job-head');
-    if (job.status === 'done') head.append(el('span', 'job-check', '✓'));
+    if (job.status === 'done') {
+      const check = el('span', 'job-check', '✓');
+      const since = cheer.get(job.id) ? Date.now() - cheer.get(job.id) : Infinity;
+      if (since < 700) { check.classList.add('cheer'); check.style.animationDelay = -since + 'ms'; }
+      head.append(check);
+    }
     const name = el('span', 'job-name', job.title || job.name);
     name.title = job.title || job.name;
     const x = el('button', 'ghost job-x', '×');
@@ -1444,6 +1463,11 @@
       return li;
     }));
   }
+
+  // Unfinished files first: whoever comes back to them sees how far they got, above the
+  // settings. Decided once, as the page opens; it never moves under your hands.
+  const inbox = Object.keys(await chrome.storage.local.get(null)).some((k) => k.startsWith(INBOX));
+  if (inbox || live.length || jobs.some(active)) document.querySelector('.settings').before($('queue'));
 
   render();
   // "Saved subtitles" in the popup opens this page at that list; the card over a

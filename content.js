@@ -23,7 +23,8 @@
   let stashed = null;     // previous subtitles after a video swap, for "Restore"
   let original = null;    // { file, cues } of the untranslated subtitles while a translation shows
   const translations = new Map(); // language -> translated cues, so switching back is instant
-  let fixing = null; // a line being fixed by hand: { list, i, box } (startFix)
+  let fixing = null; // a line being fixed by hand: { list, i, box, field, was, key } (startFix)
+  const fixDrafts = new Map(); // fixes the video closed before they were saved: line -> typed text
   const fixesChecked = new WeakSet(); // lists the saved fixes were already laid over (applyFixes)
   // YouTube's automatic captions fixed by the AI in their own language (no translation):
   // shown and saved like a translation into that language, with another prompt.
@@ -3115,7 +3116,9 @@
       box.addEventListener(type, (e) => e.stopPropagation());
     }
     const field = el('textarea', 'fix-field');
-    field.value = plainOf(c.text);
+    // Typed earlier and closed by the video playing on: it's still here.
+    const was = plainOf(c.text), key = [langOfList(list), i, c.start, was].join('|');
+    field.value = fixDrafts.has(key) ? fixDrafts.get(key) : was;
     field.rows = 1;
     field.spellcheck = true;
     field.lang = langOfList(list);
@@ -3129,7 +3132,7 @@
     field.addEventListener('input', fit);
     field.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); saveFix(field.value); }
-      else if (e.key === 'Escape') { e.preventDefault(); closeFix(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeFix(true); }
     });
     // The original line above, when this translation was made from it line by line.
     const base = baseOf();
@@ -3160,21 +3163,24 @@
     box.style.top = (br.top - pr.top) + 'px';
     box.style.width = Math.min(pr.width - 24, Math.max(br.width + 48, 360)) + 'px';
     picEl.append(box);
-    fixing = { list, i, box };
+    fixing = { list, i, box, field, was, key };
     fit();
     field.focus({ preventScroll: true });
     field.setSelectionRange(field.value.length, field.value.length);
     lastKey = '';
     render(true);
   }
-  function closeFix() {
+  // drop: saved or cancelled. Otherwise something else closed it, and what was typed waits for the next Fix on that line.
+  function closeFix(drop) {
     if (!fixing) return;
+    const { field, was, key } = fixing;
+    if (drop || field.value === was) fixDrafts.delete(key); else fixDrafts.set(key, field.value);
     fixing.box.remove();
     fixing = null;
     lastKey = '';
     render(true);
   }
-  // Played on or other subtitles came: the field goes, nothing is saved.
+  // Played on or other subtitles came: the field goes, its text is kept as a draft.
   function closeFixIfStale() {
     if (fixing && (!video || !video.paused || (fixing.list !== cues && fixing.list !== secondCues()))) closeFix();
   }
@@ -3186,7 +3192,7 @@
     const c = list[i];
     const machine = c.fixed ? c.machine : c.text;
     let value = text == null ? machine : text.replace(/\r/g, '').split('\n').map((s) => s.trim()).filter(Boolean).join('\n');
-    closeFix();
+    closeFix(true);
     if (!value) return;
     // A tag around the whole machine line stays (italics for a voice off screen).
     const wrap = /^<([ibu])>([\s\S]*)<\/\1>$/.exec(machine.trim());
@@ -3837,6 +3843,8 @@
     .help .check input { margin: 2px 0 0; accent-color: var(--so-acc); }
     .help input[type=email] { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); font-size: 12.5px; color: #fff; }
     .help input[type=email][aria-invalid=true] { border-color: #fca5a5; }
+    .help .field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; }
+    .help .field > :is(textarea, input) { font-weight: 400; }
     .help .bad { color: #fca5a5; }
     .help button:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
   `;
@@ -4819,8 +4827,6 @@
     const note = el('textarea');
     note.rows = 2;
     note.maxLength = 1000;
-    note.placeholder = t('Anything to add? (optional)');
-    note.setAttribute('aria-label', t('Anything to add? (optional)'));
     note.value = wiz.note;
     note.addEventListener('input', () => { wiz.note = note.value; });
     // "Let me know when it's fixed": the only way to hear back, so it says what the address is for.
@@ -4830,17 +4836,31 @@
     notify.addEventListener('change', () => { wiz.notify = notify.checked; redrawSend(); if (wiz.notify) helpEl.querySelector('input[type=email]')?.focus({ preventScroll: true }); });
     const notifyRow = el('label', 'check');
     notifyRow.append(notify, el('span', '', t('Let me know when it’s fixed on {site}', { site: d.site })));
-    out.push(note, notifyRow);
+    const noteRow = el('label', 'field');
+    noteRow.append(el('span', '', t('Anything to add? (optional)')), note);
+    out.push(noteRow, notifyRow);
     if (wiz.notify) {
       const mail = el('input');
       mail.type = 'email';
       mail.autocomplete = 'email';
-      mail.placeholder = t('Your email');
-      mail.setAttribute('aria-label', t('Your email'));
       mail.value = wiz.email;
-      if (wiz.emailBad) mail.setAttribute('aria-invalid', 'true');
-      mail.addEventListener('input', () => { wiz.email = mail.value; if (wiz.emailBad) { wiz.emailBad = false; mail.removeAttribute('aria-invalid'); helpEl.querySelector('.mailhint').className = 'soft mailhint'; helpEl.querySelector('.mailhint').textContent = t('Only to write to you about this.'); } });
-      out.push(mail, el('p', 'soft mailhint' + (wiz.emailBad ? ' bad' : ''), t(wiz.emailBad ? 'This email doesn’t look right.' : 'Only to write to you about this.')));
+      const hint = el('p');
+      hint.id = 'so-mailhint';
+      hint.setAttribute('role', 'status');
+      mail.setAttribute('aria-describedby', hint.id);
+      // Changed in place: a redraw on blur would take Send away from under the click that caused it.
+      const mark = (bad) => {
+        wiz.emailBad = bad;
+        mail.setAttribute('aria-invalid', String(bad));
+        hint.className = 'soft' + (bad ? ' bad' : '');
+        hint.textContent = t(bad ? 'This email doesn’t look right.' : 'Only to write to you about this.');
+      };
+      mark(!!wiz.emailBad);
+      mail.addEventListener('input', () => { wiz.email = mail.value; if (wiz.emailBad) mark(false); });
+      mail.addEventListener('blur', () => { const v = mail.value.trim(); if (wiz && v && !EMAIL_OK.test(v)) { mark(true); hint.scrollIntoView({ block: 'nearest' }); } });
+      const mailRow = el('label', 'field');
+      mailRow.append(el('span', '', t('Your email')), mail);
+      out.push(mailRow, hint);
     }
     const acts = el('div', 'acts');
     const go = button('btn main', t('Send'), sendReport);

@@ -1475,6 +1475,36 @@
     $(id).addEventListener('click', () => { chrome.tabs.create({ url: chrome.runtime.getURL('batch.html' + hash) }); window.close(); });
   }
 
+  // Files the queue hasn't finished show on the first screen. It only runs while its tab is
+  // open: closed, the card says Resume, and opening the page carries on where it stopped.
+  async function renderQueue() {
+    const all = await chrome.storage.local.get(null);
+    const { jobs = [], paused, startAt } = all.batchQueue || {};
+    const left = [...jobs, ...Object.keys(all).filter((k) => k.startsWith('queue:')).map((k) => all[k])]
+      .filter((j) => j && Array.isArray(j.lines) && (j.status === 'running' || j.status === 'waiting'));
+    $('queueCard').hidden = !left.length;
+    if (!left.length) return;
+    const open = !!queueView();
+    const job = left.find((j) => j.status === 'running') || left[0];
+    const running = open && !paused && job.status === 'running';
+    const fixing = job.phase === 'clean';
+    const n = SubSettings.jobLines(job, fixing ? job.cleanChunks : job.chunks), total = job.lines.length;
+    const prog = running ? SubSettings.jobProgress(job) : null;
+    const reading = running && job.phase === 'notes';
+    const state = running ? t(fixing ? 'Fixing the transcript' : reading ? 'Reading all the lines first' : 'Translating')
+      : !open || (paused && !startAt) ? t('Paused')
+        : paused ? t('Starts at {time}', { time: new Intl.DateTimeFormat(SubI18n.dates, { timeStyle: 'short' }).format(startAt) }) : t('Waiting');
+    $('queueName').textContent = (job.title || job.name) + (left.length > 1 ? ' +' + (left.length - 1) : '');
+    $('queueFill').style.width = Math.floor((prog && prog.reading != null ? prog.reading : n / total) * 100) + '%';
+    $('queueNote').textContent = [state, (reading ? '' : n + ' / ') + t('{n} lines', { n: total }), SubSettings.etaText(prog, t)].filter(Boolean).join(' · ');
+    $('queueGo').textContent = open ? t('Open the queue') : t('Resume');
+  }
+  $('queueCard').addEventListener('click', openQueueTab);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && Object.keys(changes).some((k) => k === 'batchQueue' || k.startsWith('queue:'))) renderQueue();
+  });
+  renderQueue();
+
   $('downloadTranslated').addEventListener('click', async () => {
     const lf = loadedFrame();
     const file = lf && await chrome.tabs.sendMessage(tab.id, { type: 'export' }, { frameId: lf.frameId }).catch(() => null);
@@ -1816,7 +1846,16 @@
     const res = await chrome.runtime.sendMessage({ type: 'add-to-queue', tabId: tab.id, lines, lang, title: episodeTitle(), fileName: file.name });
     if (!res || !res.ok) throw new Error(res ? res.error : t('Failed.'));
   }
-  const queueView = () => chrome.extension.getViews({ type: 'tab' }).find((v) => v.location.pathname === '/batch.html');
+  function queueView() { return chrome.extension.getViews({ type: 'tab' }).find((v) => v.location.pathname === '/batch.html'); }
+  function openQueueTab() {
+    const view = queueView();
+    if (!view) return chrome.tabs.create({ url: chrome.runtime.getURL('batch.html') });
+    view.chrome.tabs.getCurrent((there) => {
+      if (!there) return;
+      chrome.tabs.update(there.id, { active: true });
+      chrome.windows.update(there.windowId, { focused: true });
+    });
+  }
 
   // After "Add to queue": "Added to the translation queue. Open the queue ↗"
   function queueNote() {
@@ -1831,13 +1870,7 @@
     a.textContent = t('Open the queue') + ' ↗';
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      const view = queueView();
-      if (!view) return chrome.tabs.create({ url: chrome.runtime.getURL('batch.html') });
-      view.chrome.tabs.getCurrent((there) => {
-        if (!there) return;
-        chrome.tabs.update(there.id, { active: true });
-        chrome.windows.update(there.windowId, { focused: true });
-      });
+      openQueueTab();
     });
     p.append(done, a);
     return p;

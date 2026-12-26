@@ -135,7 +135,7 @@
       <button id="feedbackBack" class="round-btn" title="Back" aria-label="Back"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <h1>Write to me</h1>
     </div>
-    <form id="fbForm">
+    <form id="fbForm" novalidate>
       <div id="fbTypes" class="fb-types" role="radiogroup" aria-label="What is this about?">
         <button type="button" role="radio" data-type="problem" aria-checked="true">Problem</button>
         <button type="button" role="radio" data-type="idea" aria-checked="false">Idea</button>
@@ -147,7 +147,8 @@
       </div>
       <div class="fb-field">
         <label for="fbEmail" class="setting-label">Your email (optional)</label>
-        <input id="fbEmail" type="email" autocomplete="email" placeholder="Only if you'd like a reply.">
+        <input id="fbEmail" type="email" autocomplete="email" aria-describedby="fbEmailHint">
+        <p id="fbEmailHint" class="hint" role="status">Only if you'd like a reply.</p>
       </div>
       <div class="fb-tech">
         <div class="setting-head">
@@ -194,6 +195,14 @@
       <button id="alertMore" class="ghost"></button>
     </div>
   </div>
+
+  <!-- Files the translation queue hasn't finished: how far it got and the way back to it (popup.js renderQueue). -->
+  <button id="queueCard" class="queue-card" type="button" hidden>
+    <span class="queue-card-top"><strong>Translation queue</strong> <span id="queueGo" class="queue-go"></span></span>
+    <span id="queueName" class="queue-name"></span>
+    <span class="queue-track" aria-hidden="true"><i id="queueFill"></i></span>
+    <span id="queueNote" class="queue-note"></span>
+  </button>
 
   <!-- "How to start": for someone whose subtitles never showed yet. Its steps tick themselves (popup.js renderGuide). -->
   <div id="startGuide" class="guide-card" hidden>
@@ -465,7 +474,7 @@
             </div>
             <div class="ai-fields" id="localFields" hidden>
               <label for="localUrl" class="label">Server address</label>
-              <input id="localUrl" type="text" spellcheck="false" placeholder="http://localhost:11434" aria-describedby="urlMsg">
+              <input id="localUrl" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="http://localhost:11434" aria-describedby="urlMsg">
               <p id="urlMsg" class="hint error" hidden></p>
               <div id="urlFound" class="url-found" hidden><span id="urlFoundText"></span><button id="urlUse" type="button" class="primary"></button></div>
               <p class="hint">Ollama uses port 11434, LM Studio uses port 1234 (turn its server on first).</p>
@@ -801,7 +810,8 @@
 
   <section class="save">
     <div id="saveForm" class="row" hidden>
-      <input id="presetName" type="text" placeholder="Preset name" maxlength="30">
+      <label for="presetName" class="setting-label">Preset name</label>
+      <input id="presetName" type="text" maxlength="30">
       <button id="presetSave" class="primary">Save</button>
       <button id="presetCancel" class="ghost">Cancel</button>
     </div>

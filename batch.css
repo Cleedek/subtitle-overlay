@@ -209,3 +209,18 @@ a.job-name:hover { text-decoration: underline; }
 .step-eta { margin-left: auto; min-width: 0; color: var(--muted); text-align: right; }
 .step-eta > span { white-space: nowrap; }
 .step-eta.alone { margin-left: 0; text-align: left; }
+
+/* A file that just finished: its tick pops once (batch.js cheer). */
+.job-check.cheer { animation: cheer .7s var(--ease) both; border-radius: 50%; }
+@keyframes cheer {
+  0% { transform: scale(.2); box-shadow: 0 0 0 0 color-mix(in oklch, var(--success) 50%, transparent); }
+  45% { transform: scale(1.35); }
+  100% { transform: none; box-shadow: 0 0 0 12px transparent; }
+}
+/* The "Show on…" menu while it looks for tabs. */
+.ghost-row { pointer-events: none; }
+.ghost-row .fav { background: var(--line); }
+.bone { height: 11px; width: 75%; border-radius: 4px; background: var(--line); animation: bone 1.2s ease-in-out infinite alternate; }
+.bone.short { grid-column: 2; height: 9px; width: 40%; }
+@keyframes bone { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .job-check.cheer, .bone { animation: none; } }

@@ -10,6 +10,7 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 - Karta "This video has no subtitles" nabízí **Try 30 seconds**: ukázka ze zvuku přímo nad videem, pak celé video. Bez otevírání rozšíření. Když přehrávač zvuk nedá, karta pošle do okna rozšíření jako dřív.
 - Fronta: **Start later** (za pár hodin nebo v určený čas), počítač mezitím neusne, upozornění na zavřené víko, tlačítko "Move to the top".
 - TED: už žádné falešné "No video found", když přehrávač video při startu na chvíli schová.
+- Méně zbytečných kroků: okno rozšíření ukazuje nedokončenou frontu, na její stránce jsou nedokončené soubory nahoře, rozepsaná oprava titulku se neztratí, když se video rozběhne, a e-mail se kontroluje hned po opuštění pole.
 
 **Hotovo:** verze v `manifest.json`, karta Co je nového, všechny nové texty v 58 jazycích.
 
