@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No subtitles card: three ideas</title>
+<!-- Drawn on the card in content.js (NO_SUBS_CSS). Pictures only, nothing here is in the extension. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #111115; color: #f1f0f5; font: 400 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1160px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+  h2 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; }
+  .lead { margin: 0; max-width: 70ch; color: #a9a7b4; }
+  section { margin-top: 48px; padding-top: 32px; border-top: 1px solid #2a2932; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0 14px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 8px; color: #a9a7b4; font-size: 13.5px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0; }
+  .facts dt { font-weight: 650; font-size: 14px; }
+  .facts dd { margin: 2px 0 0; color: #a9a7b4; font-size: 14px; max-width: 60ch; }
+  .player { position: relative; height: 340px; overflow: hidden; border-radius: 12px; background: #000 url(img/tos-130.jpg) center / cover; color: #fff; font: 500 13px/1.45 system-ui, -apple-system, sans-serif; }
+  .ctl { position: absolute; inset: auto 0 0; height: 48px; display: flex; align-items: center; gap: 18px; padding: 0 18px; background: linear-gradient(transparent, rgba(0,0,0,.8)); font-size: 12.5px; }
+  .ctl .time { flex: 1; }
+  .ctl svg { display: block; }
+  .cc { display: inline-grid; place-items: center; min-width: 24px; height: 17px; padding: 0 3px; border-radius: 3px; border: 1.5px solid currentColor; font-size: 10px; font-weight: 800; line-height: 1; }
+  .ring { outline: 2.5px solid #b18cff; outline-offset: 6px; border-radius: 4px; }
+  .card { position: absolute; right: 14px; bottom: 62px; width: 292px; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: rgba(20,20,20,.94); box-shadow: 0 12px 32px -8px rgba(0,0,0,.6); }
+  .card strong { font-size: 14.5px; font-weight: 700; padding-right: 26px; }
+  .card p { margin: 0; color: rgba(255,255,255,.75); font-size: 12.5px; }
+  .card .x { position: absolute; top: 14px; right: 15px; color: rgba(255,255,255,.65); }
+  .go { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border-radius: 8px; background: #7a41e4; font-weight: 600; }
+  .quiet { align-self: center; color: rgba(255,255,255,.65); font-size: 12px; }
+  .point { right: 20px; width: 270px; bottom: 70px; }
+  .point::after { content: ""; position: absolute; right: 31px; bottom: -7px; width: 14px; height: 14px; background: rgb(20,20,20); transform: rotate(45deg); }
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 12.5px; color: rgba(255,255,255,.85); }
+  .checks li { display: flex; align-items: center; gap: 8px; }
+  .sub { position: absolute; left: 24px; right: 24px; bottom: 62px; text-align: center; font-size: 21px; font-weight: 600; line-height: 1.3; text-shadow: 0 0 4px #000, 0 1px 3px #000; }
+  .tag { position: absolute; left: 14px; top: 14px; padding: 5px 10px; border-radius: 8px; background: rgba(20,20,20,.94); font-size: 12.5px; }
+  .top { bottom: auto; top: 14px; }
+  .row { display: flex; gap: 8px; }
+  .row .go { flex: 1; }
+  .ghost { padding: 9px 12px; border-radius: 8px; background: rgba(255,255,255,.12); font-weight: 600; }
+  .key { padding: 1px 7px; border-radius: 5px; background: rgba(255,255,255,.2); font-size: 12px; }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .meta b { display: block; font-size: 13.5px; }
+  .meta span { color: rgba(255,255,255,.7); font-size: 12px; line-height: 1.3; display: block; }
+  .bar { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #8f5bf2 35%, rgba(255,255,255,.2) 35%); }
+  @media (max-width: 1000px) { body { padding: 20px; } .pair, .facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>No subtitles card: three ideas</h1>
+<p class="lead">Today the card promises one button. Behind it are the toolbar icon, a second button, a first-time download and a wait as long as the video.</p>
+
+<section>
+<h2>Today</h2>
+<div class="pair">
+  <figure><div class="player"><div class="card"><span class="x">✕</span><strong>No subtitles yet</strong><p>Try <span class="cc">CC</span> in the player first. Nothing there? I can write them from the audio and translate them. It takes about as long as the video, and expect some mistakes.</p><div class="go">Make them from the audio</div><div class="quiet">Don't show here</div></div><div class="ctl"><span>▶</span><span class="time">0:14 / 42:10</span><span class="cc">CC</span><span>⛶</span></div></div><figcaption>The card comes after 10 seconds. The CC advice is a word in a paragraph.</figcaption></figure>
+  <figure><div class="player"><div class="card"><span class="x">✕</span><strong>One more click</strong><p>Open Subtitle Overlay in the browser toolbar and press the highlighted button. Chrome only lets me listen from there.</p><div class="go">Got it</div></div><div class="ctl"><span>▶</span><span class="time">0:19 / 42:10</span><span class="cc">CC</span><span>⛶</span></div></div><figcaption>The button didn't start anything. It sends the person somewhere else.</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>1. Point at the button</h2>
+<p class="lead">Don't describe CC, show it. Offer the audio only once CC is ruled out.</p>
+<div class="pair">
+  <figure><div class="player"><div class="card point"><span class="x">✕</span><strong>Turn on CC here</strong><p>This site sends subtitles only after that. I'll translate them to Turkish.</p><div class="quiet">Nothing there?</div></div><div class="ctl"><span>▶</span><span class="time">0:14 / 42:10</span><span class="cc ring">CC</span><span>⛶</span></div></div><figcaption>The player's own CC button gets a ring, and the card sits right above it.</figcaption></figure>
+  <figure><div class="player"><div class="card"><span class="x">✕</span><strong>This video has no subtitles</strong><ul class="checks"><li>✓ Looked in the page</li><li>✓ You tried CC in the player</li><li>✓ Subtitle Overlay is working</li></ul><div class="go">Write them from the audio</div><div class="quiet">Load my own subtitle file</div></div><div class="ctl"><span>▶</span><span class="time">0:26 / 42:10</span><span class="cc">CC</span><span>⛶</span></div></div><figcaption>After "Nothing there?": what was checked, so it doesn't look broken.</figcaption></figure>
+</div>
+<dl class="facts"><div><dt>Helps when</dt><dd>The site has subtitles, but the person never turned them on, or thinks the extension is broken.</dd></div><div><dt>Cost</dt><dd>Small. The extension already finds the CC button. It doesn't make the audio path any easier.</dd></div></dl>
+</section>
+
+<section>
+<h2>2. Try 30 seconds</h2>
+<p class="lead">Let people see the result on their own video before they commit to a long wait.</p>
+<div class="pair">
+  <figure><div class="player"><div class="card"><span class="x">✕</span><strong>No subtitles. Want a sample?</strong><p>I'll listen to 30 seconds and show you the translation. Free, on your computer.</p><div class="go">Try 30 seconds</div><div class="quiet">Don't show here</div></div><div class="ctl"><span>▶</span><span class="time">0:14 / 42:10</span><span>⛶</span></div></div><figcaption>A small promise in place of a big one.</figcaption></figure>
+  <figure><div class="player"><div class="card top"><span class="x">✕</span><strong>That was a sample. Good enough?</strong><p>The whole video takes about 42 minutes.</p><div class="row"><div class="go">Do the whole video</div><div class="ghost">No</div></div></div><div class="sub">Geri dönmeyeceğini söylemiştin.</div><div class="ctl"><span>▶</span><span class="time">0:44 / 42:10</span><span>⛶</span></div></div><figcaption>The person judges the quality, then decides.</figcaption></figure>
+</div>
+<dl class="facts"><div><dt>Helps when</dt><dd>The site really has no subtitles, and the person doubts it's worth waiting.</dd></div><div><dt>Cost</dt><dd>Large. The button can start it right away where the player lets the sound be read (tested on TED and YouTube). It needs a much smaller speech model for the sample, or the download ruins it.</dd></div></dl>
+</section>
+
+<section>
+<h2>3. Order it, come back later</h2>
+<p class="lead">Be open about the wait, start with one key, and say when it will be ready.</p>
+<div class="pair">
+  <figure><div class="player"><div class="card"><span class="x">✕</span><strong>Get subtitles for this video</strong><div class="meta"><div><b>42 min</b><span>to write them</span></div><div><b>560 MB</b><span>only the first time</span></div><div><b>Free</b><span>some mistakes</span></div></div><div class="go">Press <span class="key">Alt</span><span class="key">Shift</span><span class="key">S</span> to start</div><div class="quiet">Don't show here</div></div><div class="ctl"><span>▶</span><span class="time">0:14 / 42:10</span><span>⛶</span></div></div><figcaption>Three facts in place of a paragraph. The key replaces the trip to the toolbar.</figcaption></figure>
+  <figure><div class="player"><div class="card"><span class="x">✕</span><strong>Ready around 21:40</strong><div class="bar"></div><p>Keep this tab open and use the others as usual. I'll let you know when it's done.</p><div class="quiet">Stop and use what's done</div></div><div class="ctl"><span>❚❚</span><span class="time">14:46 / 42:10</span><span>⛶</span></div></div><figcaption>A finish time and a progress bar, so the wait has an end.</figcaption></figure>
+</div>
+<dl class="facts"><div><dt>Helps when</dt><dd>The person wants the subtitles, but gets lost between the card and the toolbar.</dd></div><div><dt>Cost</dt><dd>Medium. Chrome should accept a keyboard shortcut in place of the toolbar click, but that has to be tested first.</dd></div></dl>
+</section>
+</main>
+</body>
+</html>
