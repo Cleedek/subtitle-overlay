@@ -1992,7 +1992,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     case 'live-alive':
       // Transcribing, also while paused (content.js, every 20 s): each message
       // keeps this worker awake, so nothing has to be woken up when Play is pressed.
-      liveBack(tabId);
+      // The queue may have let the computer sleep meanwhile (batch.js): ask again.
+      liveBack(tabId).then((run) => run && run.mode === 'transcribe' && chrome.power.requestKeepAwake('system'));
       return;
 
     case 'live-paused':

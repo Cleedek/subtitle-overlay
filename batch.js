@@ -31,6 +31,7 @@
     return !!line.doubt && words.length <= 3;
   }
   const KEY = 'batchQueue';
+  const LATER_NOTE = 'Keep this tab open and the laptop lid up. The computer won’t go to sleep until the queue is done.';
   // Lines travel as HTML so <i>/<b> and line breaks survive the round trip (as in content.js).
   const toHtml = (raw) => SubLib.cleanText(raw).replace(/\n/g, '<br>');
   const fromHtml = (html) => String(html || '')
@@ -53,10 +54,12 @@
   // ahead: moved above the pass started over a video (see "passes over a video").
   let jobs = [];
   let paused = false;
+  let startAt = 0; // "Start later": paused until then (ms), 0 = no time set
   async function loadJobs() {
     const stored = (await chrome.storage.local.get(KEY))[KEY] || {};
     jobs = Array.isArray(stored.jobs) ? stored.jobs : [];
     paused = !!stored.paused;
+    startAt = (paused && stored.startAt) || 0;
     for (const j of jobs) {
       if (j.status === 'running') j.status = 'waiting';
       j.retry = '';
@@ -80,7 +83,7 @@
   const modelName = () => (aiOf() && prefs[aiOf().model]) || '';
 
   async function save() {
-    try { await chrome.storage.local.set({ [KEY]: { jobs, paused } }); }
+    try { await chrome.storage.local.set({ [KEY]: { jobs, paused, startAt } }); }
     catch (e) { say(t('Couldn’t save the queue: {error}', { error: e.message }), true); }
     checkLive();
     wakeUp();
@@ -199,11 +202,13 @@
     if (changes.keepFor) $('keepFor').value = prefs.keepFor;
     if (Object.keys(changes).some((k) => k.startsWith('lib:'))) renderSaved();
     showTranslator();
+    showLid();
     // Another open copy of this page runs the queue: show what it does.
     if (changes[KEY] && !mine) {
       const v = changes[KEY].newValue || {};
       jobs = v.jobs || [];
       paused = !!v.paused;
+      startAt = v.startAt || 0;
       render();
     }
     const added = Object.keys(changes).filter((k) => k.startsWith(INBOX) && changes[k].newValue);
@@ -223,7 +228,8 @@
     for (const j of list) if (!jobs.some((x) => x.id === j.id)) place(j);
     // A transcript from the audio was asked for and nobody watches it arrive:
     // a queue paused some other day would keep it waiting unseen.
-    if (paused && list.some((j) => j.audio)) paused = false;
+    // One with a start time set starts by itself, so it waits for that.
+    if (paused && !startAt && list.some((j) => j.audio)) paused = false;
     if (live.length) sortAhead();
     await save();
     render();
@@ -525,17 +531,44 @@
       // Chrome's Memory Saver would close a background tab, and the queue with it.
       chrome.tabs.getCurrent((tab) => { if (tab) chrome.tabs.update(tab.id, { autoDiscardable: false }).catch(() => {}); });
       try {
-        for (let job; !paused && (job = jobs.find((j) => j.status === 'waiting'));) {
+        for (;;) {
+          if (paused && startAt) {
+            // Short naps: after the computer slept, the time is checked again soon.
+            delayed = true;
+            stayAwake();
+            const left = startAt - Date.now();
+            if (left > 0) { await nap(Math.min(left, 30000)); continue; }
+            paused = false;
+            startAt = 0;
+            await save();
+            render();
+          }
+          const job = !paused && jobs.find((j) => j.status === 'waiting');
+          if (!job) { if (paused && startAt) continue; break; }
           if (giveWay(job)) await nap(5000);
           else await work(job);
         }
       } finally {
         mine = false;
+        letSleep();
         chrome.tabs.getCurrent((tab) => { if (tab) chrome.tabs.update(tab.id, { autoDiscardable: true }).catch(() => {}); });
         render();
       }
     });
   }
+
+  // A queue with a start time runs when nobody is there: the computer may not fall
+  // asleep before it starts, nor before it's done (the screen may go dark).
+  let delayed = false;
+  const stayAwake = () => chrome.power.requestKeepAwake('system');
+  function letSleep() {
+    if (delayed) chrome.power.releaseKeepAwake();
+    delayed = false;
+  }
+  // One request for the whole extension: a transcription that ends lets the computer sleep,
+  // so the queue asks again (and the other way round: 'live-alive' in background.js).
+  setInterval(() => { if (mine && delayed) stayAwake(); }, 20000);
+  addEventListener('pagehide', letSleep);
 
   // Stops the request that's out now (a local model stops working too).
   // Fixing a transcript asks in the spoken language (job.spoken), translating
@@ -545,13 +578,7 @@
     for (const to of new Set([current.lang, current.spoken].filter(Boolean))) chrome.runtime.sendMessage({ type: 'ai-stop', to }).catch(() => {});
   }
 
-  $('pause').addEventListener('click', async () => {
-    paused = !paused;
-    if (paused) stopCurrent();
-    await save();
-    render();
-    if (!paused) run();
-  });
+  $('pause').addEventListener('click', () => edit({ pause: !paused }));
   $('saveAll').addEventListener('click', async () => {
     // A moment between files, or the browser may drop some of them.
     for (const job of jobs.filter((j) => j.status === 'done')) { download(job); await new Promise((r) => setTimeout(r, 400)); }
@@ -628,14 +655,23 @@
 
   // ---------- moving and removing ----------
 
-  // change: { id, move: -1 | 1 } swaps a waiting file with the waiting file
+  // change: { id, move: 'top' } puts a waiting file first; { id, move: -1 | 1 } swaps a waiting file with the waiting file
   // above or below it (they're translated top to bottom), or the pass over a
-  // video between them; { live: true, move } moves that pass; { id } removes a file.
+  // video between them; { live: true, move } moves that pass; { id } removes a file;
+  // { pause, startAt } pauses the queue (until a time) or starts it now.
   // While another open copy runs the queue, its next save would undo the
   // change here, so that copy makes it.
   async function edit(change) {
     if (await queueRunsElsewhere()) {
       return chrome.storage.local.set({ [EDIT]: Object.assign({ t: Date.now() }, change) });
+    }
+    if (change.pause != null) {
+      paused = change.pause;
+      startAt = (paused && change.startAt) || 0;
+      if (paused) stopCurrent();
+      await save();
+      render();
+      return void run();
     }
     const job = jobs.find((j) => j.id === change.id);
     if (!job && !change.live && !change.sort) return;
@@ -648,6 +684,13 @@
       const other = change.move < 0 ? jobs.filter((j) => j.ahead && active(j)).pop() : jobs.find((j) => !j.ahead && j.status === 'waiting');
       if (!other) return;
       other.ahead = change.move > 0;
+    } else if (change.move === 'top') {
+      // Next in line: above every waiting file, and above a pass over a video. The one being translated finishes first.
+      if (job.status !== 'waiting') return;
+      const rest = jobs.filter((j) => j !== job);
+      const first = rest.findIndex((j) => j.status === 'waiting');
+      if (first >= 0) jobs = rest.toSpliced(first, 0, job);
+      if (live.length) job.ahead = true;
     } else if (change.move) {
       const order = waitingOrder();
       const at = job.status === 'waiting' ? order.indexOf(job) : -1;
@@ -698,6 +741,71 @@
     sortMenu.querySelector('.sort-row').focus();
   });
   sortMenu.addEventListener('toggle', (e) => { if (e.newState === 'closed') $('sort').setAttribute('aria-expanded', 'false'); });
+
+  // "Start later": in a few hours, or at a time of your own (tomorrow's, if it has passed today).
+  const dayTime = (ms) => new Intl.DateTimeFormat(SubI18n.dates, { timeStyle: 'short' }).format(ms);
+  // Chrome writes "In 5 hours" by itself, but not in every language: those have it in their own file.
+  const hourText = new Intl.RelativeTimeFormat(SubI18n.dates, { numeric: 'always' });
+  const inHours = (n) => (t('In {n} hours') !== 'In {n} hours' ? t('In {n} hours', { n }) : hourText.format(n, 'hour'));
+  const laterMenu = el('div', 'tab-menu sort-menu later-menu');
+  laterMenu.popover = 'auto';
+  const startLater = (ms) => { laterMenu.hidePopover(); edit({ pause: true, startAt: ms }); };
+  const timeForm = el('form', 'later-time');
+  const timeField = Object.assign(el('input'), { type: 'time', required: true, id: 'laterTime' });
+  const timeLabel = Object.assign(el('label', '', t('Pick a time')), { htmlFor: 'laterTime' });
+  timeForm.append(timeLabel, timeField, el('button', '', t('Set')));
+  timeForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const [h, m] = timeField.value.split(':').map(Number);
+    const at = new Date();
+    at.setHours(h, m, 0, 0);
+    if (at <= Date.now()) at.setDate(at.getDate() + 1);
+    startLater(at.getTime());
+  });
+  document.body.append(laterMenu);
+  $('later').popoverTargetElement = laterMenu;
+  $('later').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (laterMenu.matches(':popover-open')) return laterMenu.hidePopover();
+    // With a time set, the way back to a queue that starts files as they come.
+    const off = el('button', 'sort-row later-off', t('Turn off the timer'));
+    off.addEventListener('click', () => { laterMenu.hidePopover(); edit({ pause: false }); });
+    laterMenu.replaceChildren(el('div', 'tab-menu-title', t('Start later')), ...(startAt ? [off] : []), ...[1, 2, 3, 5, 8].map((h) => {
+      const b = el('button', 'sort-row later-row');
+      const at = Date.now() + h * 3600000;
+      b.append(el('span', '', cap(inHours(h))), el('span', 'sort-sub', dayTime(at)));
+      b.addEventListener('click', () => startLater(Date.now() + h * 3600000));
+      return b;
+    }), timeForm, el('div', 'tab-foot', t(LATER_NOTE)));
+    laterMenu.showPopover();
+    const r = $('later').getBoundingClientRect();
+    // Above the button when there's no room below it (an empty queue sits low on the page).
+    const h = laterMenu.offsetHeight;
+    const up = r.bottom + 6 + h > innerHeight && r.top - 6 - h >= 0;
+    laterMenu.style.top = (up ? r.top - 6 - h : r.bottom + 6) + scrollY + 'px';
+    laterMenu.style.left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - laterMenu.offsetWidth - 12)) + scrollX + 'px';
+    $('later').setAttribute('aria-expanded', 'true');
+    laterMenu.querySelector('.later-row').focus();
+  });
+  laterMenu.addEventListener('toggle', (e) => { if (e.newState === 'closed') $('later').setAttribute('aria-expanded', 'false'); });
+
+  // A closed lid: no extension can keep the laptop running then, so it says what can, and why better not.
+  // caffeinate isn't among them: it doesn't hold a Mac awake with the lid closed.
+  const LID_APPS = { '{a}': ['Amphetamine', 'https://apps.apple.com/app/amphetamine/id937984704'], '{b}': ['Mole', 'https://mole.fit/'] };
+  const lidHelp = /Mac/i.test(navigator.platform) ? 'A Mac goes to sleep with the lid closed. {a} or {b} can keep it running; turn on the closed lid option in the app.'
+    : /Win/i.test(navigator.platform) ? 'In the Windows power settings, change what closing the lid does, so the laptop keeps running.' : '';
+  $('lidHow').hidden = !lidHelp;
+  $('lidSystem').append(...t(lidHelp).split(/(\{[ab]\})/).map((part) => {
+    if (!LID_APPS[part]) return part;
+    const [name, href] = LID_APPS[part];
+    return Object.assign(el('a', '', name), { href, target: '_blank', rel: 'noopener' });
+  }));
+  function showLid() {
+    const hot = prefs.translator === 'local';
+    $('lid').hidden = !startAt || !(hot || lidHelp);
+    $('lid').classList.toggle('hot', hot);
+    $('lidHeat').hidden = !hot;
+  }
 
   // After a move the cards glide to their new places, so the eye can follow
   // the file; the one that was moved passes over the other.
@@ -935,14 +1043,21 @@
     $('sort').hidden = jobs.filter((j) => j.status === 'waiting').length < 2;
     // Running: an icon alone (its name for screen readers and on hover). Paused: icon and word, filled.
     const pause = $('pause');
-    pause.classList.toggle('primary', paused);
-    pause.classList.toggle('ghost', !paused);
+    // A start time with no files yet: there's nothing to start, so the button turns the timer off.
+    const timerOnly = startAt > 0 && !waiting;
+    const resume = timerOnly ? 'Turn off the timer' : startAt ? 'Start now' : 'Resume';
+    pause.classList.toggle('primary', paused && !timerOnly);
+    pause.classList.toggle('ghost', !paused || timerOnly);
     pause.classList.toggle('paused', paused);
+    pause.classList.toggle('timer-only', timerOnly);
     // Paused: the running job's bar stands still too (no sweep).
     $('jobs').classList.toggle('paused', paused);
-    pause.querySelector('span').textContent = paused ? t('Resume') : '';
+    pause.querySelector('span').textContent = paused ? t(resume) : '';
     pause.title = paused ? '' : t('Pause');
-    pause.setAttribute('aria-label', t(paused ? 'Resume' : 'Pause'));
+    pause.setAttribute('aria-label', t(paused ? resume : 'Pause'));
+    $('later').querySelector('span').textContent = startAt ? t('Starts at {time}', { time: dayTime(startAt) }) : t('Start later');
+    $('laterNote').hidden = !startAt;
+    showLid();
     $('saveAll').hidden = !done;
     $('clearDone').hidden = !done;
     // The list is drawn anew: an arrow that had the focus keeps it, on the file
@@ -1045,7 +1160,7 @@
             + (fixing ? t('Fixing the transcript') + ' · ' + lines
               : job.phase === 'notes' ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: total })
                 : t('Translating') + ' · ' + lines))
-          : (paused ? t('Paused') : t('Waiting')) + (n ? ' · ' + lines : '');
+          : (startAt ? t('Starts at {time}', { time: dayTime(startAt) }) : paused ? t('Paused') : t('Waiting')) + (n ? ' · ' + lines : '');
     const foot = el('div', 'job-foot');
     foot.append(job.status === 'done' ? shownNote(job.id, el('span', 'job-note', note)) : el('span', 'job-note', note));
     if (job.status === 'done') {
@@ -1066,6 +1181,8 @@
       if (waiting.length > 1) {
         const at = waiting.indexOf(job);
         const order = el('span', 'job-order');
+        // From the third place on: one step up does the same from the second.
+        if (at > 1) order.append(moveButton({ id: job.id, move: 'top' }));
         order.append(moveButton({ id: job.id, move: -1 }, at === 0), moveButton({ id: job.id, move: 1 }, at === waiting.length - 1));
         foot.append(order);
       }
@@ -1119,12 +1236,13 @@
 
   function moveButton(change, last) {
     const move = change.move;
-    const label = t(move < 0 ? 'Move up' : 'Move down');
-    const b = el('button', 'ghost job-move', move < 0 ? '↑' : '↓');
+    const label = t(move === 'top' ? 'Move to the top' : move < 0 ? 'Move up' : 'Move down');
+    const b = el('button', 'ghost job-move', move === 'top' ? '' : move < 0 ? '↑' : '↓');
+    if (move === 'top') b.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2h8M6 11V4M3 6.8L6 3.8l3 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     b.dataset.move = move;
     b.title = label;
     b.setAttribute('aria-label', label);
-    b.disabled = last;
+    b.disabled = !!last;
     b.addEventListener('click', () => edit(change));
     return b;
   }
