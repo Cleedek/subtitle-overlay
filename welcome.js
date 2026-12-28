@@ -119,14 +119,18 @@
   $('lang').value = prefs.translateTo;
   $('lang').addEventListener('change', () => {
     prefs.translateTo = $('lang').value;
-    SubSettings.saveTranslation({ translateTo: prefs.translateTo });
-    translate();
+    SubSettings.saveTranslation({ translateTo: prefs.translateTo }).then((saved) => {
+      prefs.secondLang = saved.secondLang;
+      showSecond();
+      translate();
+    });
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     if (changes.translateTo && changes.translateTo.newValue !== prefs.translateTo) {
       prefs.translateTo = changes.translateTo.newValue;
       $('lang').value = prefs.translateTo;
+      showSecond();
       translate();
     }
     if (changes.secondLang && changes.secondLang.newValue !== prefs.secondLang) {
@@ -147,6 +151,7 @@
     const on = secondOn();
     $('secondAdd').hidden = on;
     $('secondRow').hidden = $('secondNote').hidden = !on;
+    SubSettings.lockMain($('second'), prefs.translateTo, (name) => t('{lang} (main subtitles)', { lang: name }));
     $('second').value = prefs.secondLang || 'orig';
   }
   async function setSecond(on) {

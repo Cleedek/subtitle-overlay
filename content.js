@@ -77,6 +77,7 @@
         if (changes[k]) prefs[k] = changes[k].newValue != null ? changes[k].newValue : SubSettings.TRANSLATION[k];
       }
       if ((changes.secondLang || changes.audioSecond) && cues.length) { wantSecond(); ensureSecond(); lastKey = ''; position(true); render(true); refreshLangs(); }
+      if (changes.fixLines) { closeFix(); lastKey = ''; render(true); }
       if (changes.translateTo) { drawFound(); relanguageSoon(); }
       if (['translator', 'geminiKey', 'geminiModel', 'claudeKey', 'claudeModel', 'openaiKey', 'openaiModel', 'localUrl', 'localKey', 'localModel'].some((k) => changes[k])) aiChanged();
     }
@@ -3085,7 +3086,9 @@
   });
   // After render: a dot after fixed lines; paused, a Fix button instead (and
   // the line being fixed hidden under its field).
+  // Switched off in the popup: no button and no dot; lines already fixed stay fixed.
   function decorateFixes(layer, shown, list) {
+    if (!prefs.fixLines) return;
     const can = video && video.paused && !!langOfList(list);
     [...layer.children].forEach((block, k) => {
       const c = shown[k] && (shown[k].ref || shown[k]);

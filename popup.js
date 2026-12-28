@@ -369,7 +369,7 @@
   // remembered as your favourite and used by every Translate button.
   const prefs = await SubSettings.loadTranslation();
   let lang = prefs.translateTo;
-  for (const key of ['autoTranslate', 'ytCaptions', 'aiNotices', 'aiSaveFile']) {
+  for (const key of ['autoTranslate', 'ytCaptions', 'aiNotices', 'aiSaveFile', 'fixLines']) {
     $(key).checked = prefs[key];
     $(key).addEventListener('change', () => SubSettings.saveTranslation({ [key]: $(key).checked }));
   }
@@ -409,6 +409,8 @@
     $('shareDelete').disabled = false;
     if (r && r.ok) showShare(); else $('shareCountText').textContent = t('Didn’t work: {error}', { error: (r && r.error) || t('Failed.') });
   });
+  // The same sentence as in What's new, without its bold marks.
+  $('fixLinesHint').textContent = t('Pause the video and **Fix** any translated line by hand').replace(/\*\*/g, '');
   // Lines fixed by hand over the video ('fix:<src>|<lang>', content.js saveFix).
   async function showFixes() {
     const all = await chrome.storage.local.get(null);
@@ -440,7 +442,11 @@
   orig.value = 'orig';
   orig.textContent = t('Original');
   $('secondLang').replaceChildren(orig, ...SubSettings.LANGUAGES.map(langOption));
-  $('secondLang').value = prefs.secondLang || 'orig';
+  const showSecondLang = (second) => {
+    SubSettings.lockMain($('secondLang'), lang, (name) => t('{lang} (main subtitles)', { lang: name }));
+    $('secondLang').value = second;
+  };
+  showSecondLang(prefs.secondLang);
   $('secondLang').addEventListener('change', () => SubSettings.saveTranslation({ secondLang: $('secondLang').value }));
 
   // Translator: Google alone, or Google first and then, when you click Improve,
@@ -1302,7 +1308,7 @@
     showAudioImprove();
     lang = $('lang').value;
     showTranscribe();
-    await SubSettings.saveTranslation({ translateTo: lang });
+    showSecondLang((await SubSettings.saveTranslation({ translateTo: lang })).secondLang);
     translateMsg('');
     const lf = loadedFrame();
     if (lf) renderTranslate(lf.report.loaded);

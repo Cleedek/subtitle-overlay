@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stejný jazyk dvakrát: tři řešení</title>
+<!-- Mockup only: nothing here runs in the extension. Uses the real popup.css. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  body { width: auto; max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1.t { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+  h2.t { font-size: 18px; letter-spacing: -.01em; text-transform: none; color: var(--text); margin: 56px 0 6px; }
+  .lead { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 72ch; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px; margin-top: 24px; align-items: start; }
+  .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 380px)); }
+  .grid h3 { font-size: 15px; margin: 0 0 4px; }
+  .grid .d { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin: 0 0 14px; min-height: 5em; }
+  .two .d { min-height: 0; }
+  .rec { color: var(--success); font-weight: 600; font-size: 12.5px; }
+  .pop { border: 1px solid var(--line-strong); border-radius: 12px; padding: 2px 16px; background: var(--bg); }
+  .pop section:first-child { border-top: 0; }
+  .note { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--panel); font-size: 12.5px; }
+  .note p { margin: 0; }
+  .note .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pc { font-size: 13.5px; line-height: 1.5; margin: 14px 0 0; color: var(--muted); }
+  .pc b { color: var(--text); }
+  .before #ownSection .transcribe, .before .transcribe { margin-top: 14px !important; gap: 6px !important; }
+  .before #audioDetails { margin-top: 2px !important; }
+  /* The longer "main subtitles" row must not widen the closed picker. */
+  .pop select.compact { width: 132px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1 class="t">Stejný jazyk dvakrát</h1>
+<p class="lead">Dnes: když je hlavní i druhý jazyk stejný, druhé titulky se potichu vypnou a popup nic neřekne. Všechny tři ukázky jsou živé, zkus v nich nastavit dvakrát vietnamštinu.</p>
+<div class="grid" id="opts"></div>
+<h2 class="t">Your own subtitles: rozestupy</h2>
+<p class="lead">Mezi soubory a zvukem je teď dvojnásobná mezera a popisek drží u tlačítka, ke kterému patří.</p>
+<div class="grid two">
+  <div class="before"><h3>Předtím</h3><div class="pop"><section id="ownSection"><h2>Your own subtitles</h2>
+    <div class="foot-list own-list">
+      <button id="pick" class="foot-row"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 2v3.3h3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="foot-text"><span id="pickText">Load subtitle file</span><span class="foot-sub formats">SRT, VTT, ASS, SSA, TTML</span></span></button>
+      <button id="openBatch" class="foot-row"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="foot-text">Translate files in the background…</span><svg class="chev" width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="openSaved" class="foot-row"><svg class="bookmark" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2h7a.5.5 0 0 1 .5.5V14l-4-3-4 3V2.5a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="foot-text">Saved subtitles</span><svg class="chev" width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <input id="file" type="file" accept=".srt,.vtt,.ttml,.ttml2,.dfxp,.xml,.ass,.ssa" hidden>
+    <p class="muted small own-tip">Tip: you can also drag a subtitle file straight onto the video.</p>
+    
+    <div class="transcribe" id="transcribeBox">
+      <button id="transcribeBtn" class="wide transcribe-btn">
+        <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="transcribeLabel">Make subtitles from the audio</span>
+        <span class="beta-chip">Beta</span>
+      </button>
+      <p id="transcribeHint" class="small transcribe-hint">For videos without subtitles. Keep this tab open until the end.</p>
+      
+      <details class="ai-details" id="audioDetails">
+        <summary><span>Subtitles from audio</span><span id="audioSummary" class="ai-summary"></span></summary>
+        </details></div></section></div></div>
+  <div><h3>Teď</h3><div class="pop"><section id="ownSection"><h2>Your own subtitles</h2>
+    <div class="foot-list own-list">
+      <button id="pick" class="foot-row"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 2v3.3h3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="foot-text"><span id="pickText">Load subtitle file</span><span class="foot-sub formats">SRT, VTT, ASS, SSA, TTML</span></span></button>
+      <button id="openBatch" class="foot-row"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="foot-text">Translate files in the background…</span><svg class="chev" width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="openSaved" class="foot-row"><svg class="bookmark" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2h7a.5.5 0 0 1 .5.5V14l-4-3-4 3V2.5a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="foot-text">Saved subtitles</span><svg class="chev" width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <input id="file" type="file" accept=".srt,.vtt,.ttml,.ttml2,.dfxp,.xml,.ass,.ssa" hidden>
+    <p class="muted small own-tip">Tip: you can also drag a subtitle file straight onto the video.</p>
+    
+    <div class="transcribe" id="transcribeBox">
+      <button id="transcribeBtn" class="wide transcribe-btn">
+        <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="transcribeLabel">Make subtitles from the audio</span>
+        <span class="beta-chip">Beta</span>
+      </button>
+      <p id="transcribeHint" class="small transcribe-hint">For videos without subtitles. Keep this tab open until the end.</p>
+      
+      <details class="ai-details" id="audioDetails">
+        <summary><span>Subtitles from audio</span><span id="audioSummary" class="ai-summary"></span></summary>
+        </details></div></section></div></div>
+</div>
+<script>
+const L = [['cs','🇨🇿 Czech'],['en','🇬🇧 English'],['vi','🇻🇳 Vietnamese'],['de','🇩🇪 German'],['es','🇪🇸 Spanish']];
+const name = (c) => c === 'orig' ? 'Original' : L.find((l) => l[0] === c)[1].split(' ')[1];
+const O = [
+  { id: 'lock', h: '1. Nejde to vybrat', rec: 1, d: 'Hlavní jazyk je v druhém seznamu zašedlý s důvodem. Když změníš hlavní jazyk na ten druhý, jazyky se prohodí.', pc: '<b>Plus:</b> chyba nemůže vzniknout a nikdo nic neřeší. <b>Mínus:</b> prohození proběhne bez vysvětlení.', main: 'vi', second: 'cs' },
+  { id: 'swap', h: '2. Prohodí se a řekne to', d: 'Vybrat jde všechno. Stejný jazyk oba prohodí, popup to napíše a nabídne Undo.', pc: '<b>Plus:</b> rychlé prohození, jako v překladači. <b>Mínus:</b> výběr druhého jazyka změní i ten hlavní, a to může překvapit.', main: 'vi', second: 'cs' },
+  { id: 'ask', h: '3. Upozorní a nabídne opravu', d: 'Stejný jazyk vybrat jde, ale hned pod ním je vysvětlení a dvě tlačítka, která to spraví.', pc: '<b>Plus:</b> popup nic nemění sám. <b>Mínus:</b> uživatel musí číst a rozhodnout se kvůli něčemu, co nikdo nechce.', main: 'vi', second: 'vi' },
+];
+for (const o of O) {
+  const el = document.createElement('div');
+  el.id = o.id;
+  el.innerHTML = `<h3>${o.h} ${o.rec ? '<span class="rec">Doporučuji</span>' : ''}</h3><p class="d">${o.d}</p>
+  <div class="pop"><section><h2>Translation</h2><div class="setting first"><div class="setting-head"><span class="setting-label">Translate to</span><select class="compact m" aria-label="Translate to"></select></div></div></section>
+  <section><h2>Second subtitles</h2><div class="segmented three"><button aria-selected="false">Off</button><button aria-selected="true">For learning</button><button aria-selected="false">Together</button></div>
+  <div class="setting"><div class="setting-head"><span class="setting-label">Second language</span><select class="compact s" aria-label="Second language"></select></div><div class="note" role="status" hidden></div></div></section></div><p class="pc">${o.pc}</p>`;
+  document.getElementById('opts').append(el);
+  const m = el.querySelector('.m'), s = el.querySelector('.s'), note = el.querySelector('.note');
+  let main = o.main, second = o.second;
+  const btn = (text, fn) => { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; return b; };
+  function say(text, ...btns) {
+    note.hidden = !text; note.replaceChildren();
+    if (!text) return;
+    const p = document.createElement('p'); p.textContent = text;
+    const r = document.createElement('div'); r.className = 'row'; r.append(...btns);
+    note.append(p, r);
+  }
+  function draw() {
+    m.replaceChildren(...L.map(([c, n]) => new Option(n, c)));
+    s.replaceChildren(new Option('Original', 'orig'), ...L.map(([c, n]) => {
+      const taken = o.id === 'lock' && c === main;
+      const x = new Option(taken ? n + ' (main subtitles)' : n, c); x.disabled = taken; return x;
+    }));
+    m.value = main; s.value = second;
+    if (o.id === 'ask') {
+      if (main !== second) return say('');
+      const other = main === 'en' ? 'cs' : 'en';
+      say(`Both are ${name(main)}, so you’ll see only one set of subtitles.`,
+        btn('Use the original', () => { second = 'orig'; draw(); }), btn('Use ' + name(other), () => { second = other; draw(); }));
+    }
+  }
+  function pick(m2, s2) {
+    const was = [main, second];
+    if (m2 === s2 && o.id !== 'ask') [m2, s2] = m2 !== main ? [m2, main] : [second === 'orig' ? main : second, second === 'orig' ? 'orig' : main];
+    const swapped = o.id === 'swap' && m2 === was[1] && s2 === was[0];
+    main = m2; second = s2; draw();
+    if (o.id === 'swap') say(swapped ? 'Languages swapped, so you don’t get the same one twice.' : '', btn('Undo', () => { [main, second] = was; draw(); say(''); }));
+  }
+  m.onchange = () => pick(m.value, second);
+  s.onchange = () => pick(main, s.value);
+  draw();
+}
+</script>
+</body>
+</html>
