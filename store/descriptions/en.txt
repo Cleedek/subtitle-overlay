@@ -56,6 +56,7 @@ FINDS THE SUBTITLES A SITE LOADS
 • Several videos on one page? Pick which one the subtitles belong to
 
 SUBTITLES FROM THE AUDIO (BETA)
+• NEW: click "Try 30 seconds" on the card over a video without subtitles, see a sample first, then let it do the whole video
 • No subtitles at all? Click "Make subtitles from the audio" in the popup. A free speech model (Whisper) on your own computer writes down what's said while the video plays to the end
 • You won't hear that tab in the meantime: use other tabs freely, just keep it open. A notification can tell you when the subtitles are ready
 • Then they're translated in the translation queue and show over the video in your language, with what was said as a second line if you want it
@@ -65,6 +66,7 @@ SUBTITLES FROM THE AUDIO (BETA)
 
 TRANSLATION QUEUE AND SAVED SUBTITLES
 • Drop in several .srt, .vtt, .ass, .ssa or .ttml files, or click "Add to queue" on subtitles a site loads. They're translated one after another while you do something else; the queue tab can stay in the background
+• NEW: "Start later" starts the queue at the time you pick, for example overnight. Keep the queue tab open and the laptop lid up
 • Works with Google, Gemini, Claude, OpenAI or your local model
 • While a file is in the queue, the card over its video shows how far it got, and the finished file replaces Google's lines on its own
 • Improved subtitles are kept in the extension for as long as you choose, and come back when you return to the video, and on any other page with the same subtitles, without asking the AI again

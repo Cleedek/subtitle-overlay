@@ -997,5 +997,6 @@
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Tento prehrávač mi odtiaľto nedovolí počúvať. Otvor Subtitle Overlay na lište prehliadača a stlač zvýraznené tlačidlo.",
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Najprv skús {cc} v prehrávači. Nič? Môžem ich napísať zo zvuku. Skús 30 sekúnd a uvidíš, či ti stačia.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Žiadne titulky? **Skúsiť 30 sekúnd**: ukážka vytvorená zo zvuku, rovno nad videom",
-  "**Start later**: the translation queue starts at the time you pick": "**Odložený štart**: front prekladov sa spustí v čase, ktorý si vyberieš"
+  "**Start later**: the translation queue starts at the time you pick": "**Odložený štart**: front prekladov sa spustí v čase, ktorý si vyberieš",
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okno rozšírenia ukazuje nedokončený front prekladov a tlačidlom **Pokračovať** ho zase spustíš"
 }

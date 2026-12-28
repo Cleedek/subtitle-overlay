@@ -56,6 +56,7 @@ ATROD SUBTITRUS, KO VIETNE IELĀDĒ
 • Vairāki video vienā lapā? Izvēlies, kuram pieder subtitri
 
 SUBTITRI NO SKAŅAS (BETA)
+• JAUNUMS: kartītē virs video bez subtitriem noklikšķini "Izmēģināt 30 sekundes", vispirms apskati paraugu un tad ļauj izveidot visu video
 • Subtitru nav vispār? Paplašinājuma logā noklikšķini "Izveidot subtitrus no skaņas". Bezmaksas runas modelis (Whisper) tavā datorā pieraksta teikto, kamēr video tiek atskaņots līdz beigām
 • Pa to laiku šo cilni nedzirdēsi: droši izmanto citas cilnes, tikai atstāj to atvērtu. Paziņojums var pateikt, kad subtitri ir gatavi
 • Tad tie tiek iztulkoti tulkošanas rindā un parādās virs video tavā valodā, ja vēlies, ar teikto kā otro rindu
@@ -65,6 +66,7 @@ SUBTITRI NO SKAŅAS (BETA)
 
 TULKOŠANAS RINDA UN SAGLABĀTIE SUBTITRI
 • Iemet vairākus .srt, .vtt, .ass, .ssa vai .ttml failus vai noklikšķini "Pievienot rindai" pie subtitriem, ko ielādē vietne. Tie tiek tulkoti viens pēc otra, kamēr tu dari ko citu; rindas cilne var būt fonā
+• JAUNUMS: "Sākt vēlāk" palaiž rindu tevis izvēlētā laikā, piemēram, naktī. Atstāj atvērtu rindas cilni un klēpjdatora vāku
 • Darbojas ar Google, Gemini, Claude, OpenAI vai tavu lokālo modeli
 • Kamēr fails ir rindā, kartīte virs tā video rāda, cik daudz izdarīts, un gatavais fails pats aizstāj Google rindas
 • Uzlabotie subtitri tiek glabāti paplašinājumā tik ilgi, cik izvēlies, un atgriežas, kad atgriezies pie video, un jebkurā citā lapā ar tiem pašiem subtitriem, atkārtoti nejautājot MI

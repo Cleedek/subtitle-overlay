@@ -56,6 +56,7 @@ ENCUENTRA LOS SUBTÍTULOS QUE CARGA UNA WEB
 • ¿Varios vídeos en una misma página? Elige a cuál pertenecen los subtítulos
 
 SUBTÍTULOS A PARTIR DEL AUDIO (BETA)
+• NUEVO: haz clic en "Probar 30 segundos" en la tarjeta sobre un vídeo sin subtítulos, mira primero una muestra y luego deja que haga todo el vídeo
 • ¿Sin ningún subtítulo? Haz clic en "Crear subtítulos a partir del audio" en la ventana emergente. Un modelo de voz gratuito (Whisper) en tu propio ordenador escribe lo que se dice mientras el vídeo se reproduce hasta el final
 • Mientras tanto no oirás esa pestaña: usa otras con libertad, solo déjala abierta. Una notificación puede avisarte cuando los subtítulos estén listos
 • Después se traducen en la cola de traducción y aparecen sobre el vídeo en tu idioma, y si quieres, con lo que se dijo como segunda línea
@@ -65,6 +66,7 @@ SUBTÍTULOS A PARTIR DEL AUDIO (BETA)
 
 COLA DE TRADUCCIÓN Y SUBTÍTULOS GUARDADOS
 • Arrastra varios archivos .srt, .vtt, .ass, .ssa o .ttml, o pulsa "Añadir a la cola" en los subtítulos que carga una web. Se traducen uno tras otro mientras haces otra cosa; la pestaña de la cola puede quedarse en segundo plano
+• NUEVO: "Empezar más tarde" pone en marcha la cola a la hora que elijas, por ejemplo de noche. Deja abiertas la pestaña de la cola y la tapa del portátil
 • Funciona con Google, Gemini, Claude, OpenAI o tu modelo local
 • Mientras un archivo está en la cola, la tarjeta sobre su vídeo muestra cuánto lleva, y el archivo terminado sustituye por sí solo las líneas de Google
 • Los subtítulos mejorados se guardan en la extensión el tiempo que tú elijas, y vuelven cuando regresas al vídeo, y en cualquier otra página con los mismos subtítulos, sin volver a preguntar a la IA

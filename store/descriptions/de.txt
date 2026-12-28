@@ -56,6 +56,7 @@ FINDET DIE UNTERTITEL, DIE EINE SEITE LÄDT
 • Mehrere Videos auf einer Seite? Wähle aus, zu welchem die Untertitel gehören
 
 UNTERTITEL AUS DEM TON (BETA)
+• NEU: Klick auf der Karte über einem Video ohne Untertitel auf "30 Sekunden testen", sieh dir erst eine Probe an und lass dann das ganze Video machen
 • Gar keine Untertitel? Klick im Popup auf "Untertitel aus dem Ton erstellen". Ein kostenloses Spracherkennungsmodell (Whisper) auf deinem eigenen Computer schreibt auf, was gesagt wird, während das Video bis zum Ende läuft
 • Den Tab hörst du so lange nicht: Nutze andere Tabs ruhig weiter, lass nur diesen offen. Eine Benachrichtigung kann dir sagen, wann die Untertitel fertig sind
 • Dann werden sie in der Übersetzungswarteschlange übersetzt und erscheinen über dem Video in deiner Sprache, auf Wunsch mit dem Gesagten als zweiter Zeile
@@ -65,6 +66,7 @@ UNTERTITEL AUS DEM TON (BETA)
 
 ÜBERSETZUNGSWARTESCHLANGE UND GESPEICHERTE UNTERTITEL
 • Zieh mehrere .srt-, .vtt-, .ass-, .ssa- oder .ttml-Dateien hinein, oder klicke bei Untertiteln, die eine Seite lädt, auf "Zur Warteschlange". Sie werden nacheinander übersetzt, während du etwas anderes machst; der Tab mit der Warteschlange kann im Hintergrund bleiben
+• NEU: "Später starten" startet die Warteschlange zur gewählten Zeit, zum Beispiel nachts. Lass den Tab und den Laptop offen
 • Funktioniert mit Google, Gemini, Claude, OpenAI oder deinem lokalen Modell
 • Solange eine Datei in der Warteschlange ist, zeigt die Karte über ihrem Video, wie weit sie ist, und die fertige Datei ersetzt von selbst die Zeilen von Google
 • Verbesserte Untertitel bleiben so lange in der Erweiterung, wie du willst, und kommen zurück, wenn du wieder zum Video gehst, und auch auf jeder anderen Seite mit denselben Untertiteln, ohne die KI erneut zu fragen

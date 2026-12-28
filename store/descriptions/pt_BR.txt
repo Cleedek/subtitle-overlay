@@ -56,6 +56,7 @@ ENCONTRA AS LEGENDAS QUE O SITE CARREGA
 • Vários vídeos na mesma página? Escolha a qual deles as legendas pertencem
 
 LEGENDAS A PARTIR DO ÁUDIO (BETA)
+• NOVO: clique em "Testar 30 segundos" no cartão sobre um vídeo sem legendas, veja primeiro uma amostra e depois deixe fazer o vídeo inteiro
 • Sem legenda nenhuma? Clique em "Criar legendas a partir do áudio" na janela da extensão. Um modelo de fala gratuito (Whisper) no seu próprio computador escreve o que é dito enquanto o vídeo toca até o fim
 • Nesse meio-tempo você não vai ouvir aquela aba: use outras à vontade, só deixe ela aberta. Uma notificação pode avisar quando as legendas estiverem prontas
 • Depois elas são traduzidas na fila de tradução e aparecem sobre o vídeo no seu idioma, e se quiser, com o que foi dito como segunda linha
@@ -65,6 +66,7 @@ LEGENDAS A PARTIR DO ÁUDIO (BETA)
 
 FILA DE TRADUÇÃO E LEGENDAS SALVAS
 • Solte vários arquivos .srt, .vtt, .ass, .ssa ou .ttml, ou clique em "Adicionar à fila" nas legendas que um site carrega. Eles são traduzidos um após o outro enquanto você faz outra coisa; a aba da fila pode ficar em segundo plano
+• NOVO: "Começar mais tarde" inicia a fila no horário que você escolher, por exemplo à noite. Deixe abertas a aba da fila e a tampa do notebook
 • Funciona com Google, Gemini, Claude, OpenAI ou seu modelo local
 • Enquanto um arquivo está na fila, o cartão sobre o vídeo dele mostra até onde chegou, e o arquivo pronto substitui sozinho as linhas do Google
 • As legendas melhoradas ficam guardadas na extensão pelo tempo que você escolher, e voltam quando você volta ao vídeo, e em qualquer outra página com as mesmas legendas, sem perguntar de novo à IA

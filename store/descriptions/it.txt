@@ -56,6 +56,7 @@ TROVA I SOTTOTITOLI CHE UN SITO CARICA
 • Più video nella stessa pagina? Scegli a quale appartengono i sottotitoli
 
 SOTTOTITOLI DALL’AUDIO (BETA)
+• NOVITÀ: fai clic su "Prova 30 secondi" sulla scheda sopra un video senza sottotitoli, guarda prima un assaggio, poi lascia che faccia tutto il video
 • Nessun sottotitolo? Fai clic su "Crea sottotitoli dall’audio" nella finestra dell’estensione. Un modello vocale gratuito (Whisper) sul tuo computer scrive ciò che viene detto mentre il video va fino alla fine
 • Nel frattempo quella scheda non la senti: usa pure le altre, tienila solo aperta. Una notifica può avvisarti quando i sottotitoli sono pronti
 • Poi vengono tradotti nella coda di traduzione e compaiono sul video nella tua lingua, e se vuoi con ciò che è stato detto come seconda riga
@@ -65,6 +66,7 @@ SOTTOTITOLI DALL’AUDIO (BETA)
 
 CODA DI TRADUZIONE E SOTTOTITOLI SALVATI
 • Trascina più file .srt, .vtt, .ass, .ssa o .ttml, oppure clicca "Aggiungi alla coda" sui sottotitoli caricati da un sito. Vengono tradotti uno dopo l’altro mentre fai altro; la scheda della coda può restare in background
+• NOVITÀ: "Avvia più tardi" avvia la coda all’ora che scegli, per esempio di notte. Lascia aperti la scheda della coda e il coperchio del portatile
 • Funziona con Google, Gemini, Claude, OpenAI o il tuo modello locale
 • Finché un file è in coda, la scheda sopra il suo video mostra a che punto è, e il file finito sostituisce da solo le righe di Google
 • I sottotitoli migliorati restano nell’estensione per tutto il tempo che scegli, e ricompaiono quando torni al video, e su qualsiasi altra pagina con gli stessi sottotitoli, senza chiedere di nuovo all'IA

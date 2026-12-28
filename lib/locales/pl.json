@@ -997,5 +997,6 @@
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "Ten odtwarzacz nie pozwala mi stąd słuchać. Otwórz Subtitle Overlay na pasku przeglądarki i naciśnij wyróżniony przycisk.",
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Najpierw spróbuj {cc} w odtwarzaczu. Nic nie ma? Mogę je spisać z dźwięku. Wypróbuj 30 sekund i zobacz, czy są wystarczająco dobre.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Brak napisów? **Wypróbuj 30 sekund**: próbka utworzona z dźwięku, od razu nad filmem",
-  "**Start later**: the translation queue starts at the time you pick": "**Rozpocznij później**: kolejka tłumaczeń rusza o wybranej przez ciebie godzinie"
+  "**Start later**: the translation queue starts at the time you pick": "**Rozpocznij później**: kolejka tłumaczeń rusza o wybranej przez ciebie godzinie",
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okienko pokazuje niedokończoną kolejkę tłumaczeń, a **Wznów** uruchamia ją ponownie"
 }

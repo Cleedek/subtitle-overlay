@@ -56,6 +56,7 @@ MENEMUKAN SUBTITLE YANG DIMUAT SITUS
 • Ada beberapa video di satu halaman? Pilih video mana yang memiliki subtitle tersebut
 
 SUBTITLE DARI AUDIO (BETA)
+• BARU: klik "Coba 30 detik" di kartu di atas video tanpa subtitle, lihat contohnya dulu, lalu biarkan mengerjakan seluruh video
 • Tidak ada subtitle sama sekali? Klik "Buat subtitle dari audio" di popup. Model ucapan gratis (Whisper) di komputermu sendiri menuliskan apa yang diucapkan selagi video diputar sampai habis
 • Sementara itu kamu tidak akan mendengar tab itu: silakan pakai tab lain, cukup biarkan tab itu terbuka. Notifikasi bisa memberi tahu saat subtitle sudah siap
 • Lalu subtitle diterjemahkan di antrean terjemahan dan tampil di atas video dalam bahasamu, dan kalau mau, dengan ucapan aslinya sebagai baris kedua
@@ -65,6 +66,7 @@ SUBTITLE DARI AUDIO (BETA)
 
 ANTREAN TERJEMAHAN DAN SUBTITLE TERSIMPAN
 • Masukkan beberapa file .srt, .vtt, .ass, .ssa atau .ttml, atau klik "Tambahkan ke antrean" pada subtitle yang dimuat situs. Semuanya diterjemahkan satu per satu sementara kamu melakukan hal lain; tab antrean boleh tetap di latar belakang
+• BARU: "Mulai nanti" memulai antrean pada waktu yang kamu pilih, misalnya malam hari. Biarkan tab antrean dan layar laptop tetap terbuka
 • Bisa dengan Google, Gemini, Claude, OpenAI, atau model lokalmu
 • Selama file ada di antrean, kartu di atas videonya menunjukkan sudah sejauh mana prosesnya, dan file yang selesai menggantikan baris dari Google dengan sendirinya
 • Subtitle yang disempurnakan disimpan di ekstensi selama yang kamu mau, dan muncul lagi saat kamu kembali ke video itu, dan di halaman lain mana pun dengan subtitle yang sama, tanpa bertanya lagi ke AI

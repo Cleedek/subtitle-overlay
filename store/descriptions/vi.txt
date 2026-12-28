@@ -56,6 +56,7 @@ TỰ TÌM PHỤ ĐỀ MÀ TRANG WEB TẢI
 • Trang có nhiều video? Bạn chọn video nào là của bộ phụ đề đó
 
 PHỤ ĐỀ TỪ ÂM THANH (BETA)
+• MỚI: bấm "Thử 30 giây" trên thẻ hiện trên video không có phụ đề, xem thử một đoạn trước, rồi để nó làm cả video
 • Không có phụ đề nào? Bấm "Tạo phụ đề từ âm thanh" trong cửa sổ bật lên. Một mô hình giọng nói miễn phí (Whisper) ngay trên máy tính của bạn ghi lại lời nói trong lúc video phát đến hết
 • Trong lúc đó bạn sẽ không nghe thấy tab ấy: cứ dùng các tab khác, chỉ cần để tab đó mở. Một thông báo có thể cho bạn biết khi phụ đề đã xong
 • Sau đó phụ đề được dịch trong hàng đợi dịch và hiện trên video bằng ngôn ngữ của bạn, và nếu muốn, kèm lời nói gốc ở dòng thứ hai
@@ -65,6 +66,7 @@ PHỤ ĐỀ TỪ ÂM THANH (BETA)
 
 HÀNG ĐỢI DỊCH VÀ PHỤ ĐỀ ĐÃ LƯU
 • Thả vào vài tệp .srt, .vtt, .ass, .ssa hoặc .ttml, hoặc bấm "Thêm vào hàng đợi" với phụ đề mà trang tải. Các tệp sẽ được dịch lần lượt trong khi bạn làm việc khác; tab hàng đợi có thể để chạy nền
+• MỚI: "Bắt đầu sau" chạy hàng đợi vào giờ bạn chọn, ví dụ ban đêm. Hãy để mở thẻ hàng đợi và nắp máy tính xách tay
 • Dùng được với Google, Gemini, Claude, OpenAI hoặc mô hình cục bộ của bạn
 • Khi một tệp đang nằm trong hàng đợi, thẻ trên video của nó cho biết đã xong đến đâu, và tệp hoàn tất tự thay các dòng của Google
 • Phụ đề đã cải thiện được giữ trong tiện ích bao lâu tùy bạn chọn, và tự hiện lại khi bạn quay lại video, và cả trên bất kỳ trang nào khác có cùng phụ đề, không cần hỏi lại AI

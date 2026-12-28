@@ -56,6 +56,7 @@ ZNAJDUJE NAPISY, KTÓRE WCZYTUJE STRONA
 • Kilka filmów na jednej stronie? Wybierz, do którego należą napisy
 
 NAPISY Z DŹWIĘKU (BETA)
+• NOWOŚĆ: na karcie nad filmem bez napisów kliknij "Wypróbuj 30 sekund", najpierw zobacz próbkę, a potem niech zrobi cały film
 • Film w ogóle bez napisów? Kliknij w okienku "Utwórz napisy z dźwięku". Darmowy model mowy (Whisper) na twoim własnym komputerze zapisuje, co pada, gdy film gra do końca
 • W tym czasie nie usłyszysz tej karty: swobodnie korzystaj z innych kart, tylko ją zostaw otwartą. Gdy napisy będą gotowe, może pojawić się powiadomienie
 • Potem są tłumaczone w kolejce tłumaczeń i wyświetlają się na filmie w twoim języku, a jeśli chcesz, z oryginalną wypowiedzią jako drugim wierszem
@@ -65,6 +66,7 @@ NAPISY Z DŹWIĘKU (BETA)
 
 KOLEJKA TŁUMACZEŃ I ZACHOWANE NAPISY
 • Wrzuć kilka plików .srt, .vtt, .ass, .ssa lub .ttml albo kliknij "Dodaj do kolejki" przy napisach, które wczytuje strona. Tłumaczą się jeden po drugim, a ty w tym czasie robisz coś innego; karta z kolejką może zostać w tle
+• NOWOŚĆ: "Rozpocznij później" uruchamia kolejkę o wybranej godzinie, na przykład w nocy. Zostaw otwartą kartę kolejki i pokrywę laptopa
 • Działa z Google, Gemini, Claude, OpenAI lub twoim lokalnym modelem
 • Gdy plik jest w kolejce, karta nad jego wideo pokazuje, jak daleko zaszedł, a gotowy plik sam zastępuje linijki od Google
 • Ulepszone napisy zostają w rozszerzeniu tak długo, jak zechcesz, i wracają, gdy wrócisz do filmu, a także na każdej innej stronie z tymi samymi napisami, bez ponownego pytania AI

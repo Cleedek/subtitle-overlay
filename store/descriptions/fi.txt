@@ -56,6 +56,7 @@ LÖYTÄÄ SIVUSTON LATAAMAT TEKSTITYKSET
 • Useita videoita samalla sivulla? Valitse, mihin niistä tekstitys kuuluu
 
 TEKSTITYS ÄÄNESTÄ (BETA)
+• UUTTA: klikkaa "Kokeile 30 sekuntia" tekstittämättömän videon päällä olevassa kortissa, katso ensin näyte ja anna sen sitten tehdä koko video
 • Ei tekstitystä lainkaan? Valitse ponnahdusikkunasta "Tee tekstitys äänestä". Ilmainen puhemalli (Whisper) omalla tietokoneellasi kirjoittaa puheen muistiin, kun video toistuu loppuun asti
 • Et kuule sitä välilehteä sillä välin: käytä vapaasti muita välilehtiä, pidä vain se auki. Ilmoitus voi kertoa, kun tekstitys on valmis
 • Sitten se käännetään käännösjonossa ja näkyy videon päällä omalla kielelläsi, halutessasi alkuperäinen puhe toisena rivinä
@@ -65,6 +66,7 @@ TEKSTITYS ÄÄNESTÄ (BETA)
 
 KÄÄNNÖSJONO JA TALLENNETUT TEKSTITYKSET
 • Pudota useita .srt-, .vtt-, .ass-, .ssa- tai .ttml-tiedostoja tai klikkaa "Lisää jonoon" sivuston lataaman tekstityksen kohdalla. Ne käännetään yksi kerrallaan sillä aikaa, kun teet muuta; jonon välilehti voi jäädä taustalle
+• UUTTA: "Aloita myöhemmin" käynnistää jonon valitsemaasi aikaan, esimerkiksi yöllä. Pidä jonon välilehti ja kannettavan kansi auki
 • Toimii Googlen, Geminin, Clauden, OpenAI:n tai paikallisen mallisi kanssa
 • Kun tiedosto on jonossa, sen videon päällä oleva kortti näyttää, kuinka pitkällä se on, ja valmis tiedosto korvaa Googlen rivit itsestään
 • Parannetut tekstitykset säilyvät laajennuksessa niin kauan kuin haluat ja palaavat, kun palaat videon pariin, ja millä tahansa muulla sivulla, jossa on samat tekstitykset, kysymättä tekoälyltä uudelleen

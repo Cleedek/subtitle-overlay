@@ -56,6 +56,7 @@ NAJDE PODNAPISE, KI JIH SPLETNO MESTO NALOŽI
 • Več videov na eni strani? Izberi, h kateremu podnapisi spadajo
 
 PODNAPISI IZ ZVOKA (BETA)
+• NOVO: na kartici nad videom brez podnapisov klikni "Preizkusi 30 sekund", najprej si oglej vzorec, nato pa naj naredi cel video
 • Sploh ni podnapisov? V oknu razširitve klikni "Naredi podnapise iz zvoka". Brezplačen govorni model (Whisper) na tvojem računalniku zapiše, kar je izrečeno, medtem ko se video predvaja do konca
 • Medtem tega zavihka ne boš slišal: druge zavihke uporabljaj brez skrbi, samo tega pusti odprtega. Obvestilo ti lahko sporoči, ko so podnapisi pripravljeni
 • Nato se prevedejo v čakalni vrsti prevodov in se pokažejo čez video v tvojem jeziku, po želji z izrečenim kot drugo vrstico
@@ -65,6 +66,7 @@ PODNAPISI IZ ZVOKA (BETA)
 
 ČAKALNA VRSTA PREVODOV IN SHRANJENI PODNAPISI
 • Spusti več datotek .srt, .vtt, .ass, .ssa ali .ttml ali klikni "Dodaj v vrsto" pri podnapisih, ki jih naloži spletno mesto. Prevedejo se ena za drugo, medtem ko delaš kaj drugega; zavihek z vrsto je lahko v ozadju
+• NOVO: "Začni pozneje" zažene čakalno vrsto ob času, ki ga izbereš, na primer ponoči. Zavihek z vrsto in pokrov prenosnika pusti odprta
 • Deluje z Googlom, Gemini, Claude, OpenAI ali tvojim lokalnim modelom
 • Dokler je datoteka v vrsti, kartica čez njen video kaže, koliko je narejenega, končana datoteka pa sama zamenja Googlove vrstice
 • Izboljšani podnapisi ostanejo v razširitvi, kolikor dolgo želiš, in se vrnejo, ko se vrneš k videu, ter na kateri koli drugi strani z istimi podnapisi, brez ponovnega vpraševanja UI

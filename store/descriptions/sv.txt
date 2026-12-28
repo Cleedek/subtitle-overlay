@@ -56,6 +56,7 @@ HITTAR UNDERTEXTERNA SOM EN WEBBPLATS LADDAR
 • Flera videor på samma sida? Välj vilken undertexterna hör till
 
 UNDERTEXTER FRÅN LJUDET (BETA)
+• NYTT: klicka på "Prova 30 sekunder" på kortet över en video utan undertexter, titta först på ett prov och låt den sedan göra hela videon
 • Inga undertexter alls? Klicka på "Gör undertexter från ljudet" i popup-fönstret. En gratis talmodell (Whisper) på din egen dator skriver ner det som sägs medan videon spelas till slutet
 • Den fliken hör du inte under tiden: använd gärna andra flikar, håll bara den öppen. En avisering kan tala om när undertexterna är klara
 • Sedan översätts de i översättningskön och visas över videon på ditt språk, och om du vill, med det som sades som en andra rad
@@ -65,6 +66,7 @@ UNDERTEXTER FRÅN LJUDET (BETA)
 
 ÖVERSÄTTNINGSKÖ OCH SPARADE UNDERTEXTER
 • Släpp in flera .srt-, .vtt-, .ass-, .ssa- eller .ttml-filer, eller klicka på "Lägg till i kön" vid undertexter som en webbplats laddar. De översätts en efter en medan du gör något annat; fliken med kön kan ligga i bakgrunden
+• NYTT: "Starta senare" startar kön vid den tid du väljer, till exempel på natten. Låt köns flik och datorns lock vara öppna
 • Fungerar med Google, Gemini, Claude, OpenAI eller din lokala modell
 • Medan en fil ligger i kön visar kortet över dess video hur långt den har kommit, och den färdiga filen ersätter Googles rader av sig själv
 • Förbättrade undertexter sparas i tillägget så länge du vill och kommer tillbaka när du återvänder till videon, och på alla andra sidor med samma undertexter, utan att fråga AI:n igen

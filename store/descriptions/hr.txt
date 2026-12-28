@@ -56,6 +56,7 @@ PRONALAZI TITLOVE KOJE STRANICA UČITA
 • Više videa na jednoj stranici? Odaberi kojem titlovi pripadaju
 
 TITLOVI IZ ZVUKA (BETA)
+• NOVO: na kartici iznad videa bez titlova klikni "Isprobaj 30 sekundi", prvo pogledaj uzorak, a onda pusti da napravi cijeli video
 • Video bez ikakvih titlova? U skočnom prozoru klikni "Napravi titlove iz zvuka". Besplatni model govora (Whisper) na tvom vlastitom računalu zapisuje što je rečeno dok se video reproducira do kraja
 • Tu karticu u međuvremenu nećeš čuti: slobodno koristi druge kartice, samo nju ostavi otvorenom. Obavijest ti može javiti kad su titlovi gotovi
 • Zatim se prevode u redu prijevoda i prikazuju preko videa na tvom jeziku, a po želji i s izgovorenim kao drugim retkom
@@ -65,6 +66,7 @@ TITLOVI IZ ZVUKA (BETA)
 
 RED PRIJEVODA I SPREMLJENI TITLOVI
 • Ubaci nekoliko .srt, .vtt, .ass, .ssa ili .ttml datoteka ili klikni "Dodaj u red čekanja" kod titlova koje stranica učita. Prevode se jedni za drugima dok radiš nešto drugo; kartica s redom može ostati u pozadini
+• NOVO: "Pokreni kasnije" pokreće red u vrijeme koje odabereš, na primjer noću. Ostavi karticu s redom i poklopac prijenosnika otvorene
 • Radi s Googleom, Geminijem, Claudeom, OpenAI-jem ili tvojim lokalnim modelom
 • Dok je datoteka u redu čekanja, kartica nad njezinim videom pokazuje dokle je stigla, a gotova datoteka sama zamjenjuje Googleove retke
 • Poboljšani titlovi čuvaju se u proširenju koliko god ti odabereš i vraćaju se kad se vratiš na video, i na bilo kojoj drugoj stranici s istim titlovima, bez ponovnog pitanja AI-ju

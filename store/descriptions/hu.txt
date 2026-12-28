@@ -56,6 +56,7 @@ MEGTALÁLJA AZ OLDAL FELIRATAIT
 • Több videó egy oldalon? Kiválaszthatod, melyikhez tartoznak a feliratok
 
 FELIRAT A HANGBÓL (BÉTA)
+• ÚJ: kattints a "Próbálj ki 30 másodpercet" gombra a felirat nélküli videó fölötti kártyán, nézz meg előbb egy mintát, aztán jöhet az egész videó
 • Egyáltalán nincs felirat? Kattints a felugró ablakban a "Felirat készítése a hangból" gombra. Egy ingyenes beszédmodell (Whisper) a saját gépeden leírja, ami elhangzik, amíg a videó végigmegy
 • Közben azt a lapot nem hallod: nyugodtan használj más lapokat, csak azt hagyd nyitva. Értesítés jelezheti, ha kész a felirat
 • Ezután a fordítási várólistán lefordul, és a te nyelveden jelenik meg a videón, ha szeretnéd, az elhangzottakkal második sorként
@@ -65,6 +66,7 @@ FELIRAT A HANGBÓL (BÉTA)
 
 FORDÍTÁSI VÁRÓLISTA ÉS MENTETT FELIRATOK
 • Húzz be több .srt, .vtt, .ass, .ssa vagy .ttml fájlt, vagy kattints a "Hozzáadás a várólistához" gombra az oldal által betöltött feliratoknál. Egymás után fordítódnak le, amíg te mást csinálsz; a várólista lapja a háttérben maradhat
+• ÚJ: a "Indítás később" az általad választott időpontban indítja a sort, például éjjel. Hagyd nyitva a sor lapját és a laptop fedelét
 • Működik a Google, a Gemini, a Claude, az OpenAI vagy a saját helyi modelled segítségével
 • Amíg egy fájl a várólistán van, a videója fölötti kártya mutatja, meddig jutott, és a kész fájl magától leváltja a Google sorait
 • A javított feliratok addig maradnak a bővítményben, ameddig szeretnéd, és visszatérnek, amikor újra megnyitod a videót, és bármely más oldalon is, ahol ugyanaz a felirat, anélkül hogy újra megkérdeznéd az MI-t

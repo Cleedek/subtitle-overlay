@@ -56,6 +56,7 @@ TROBA ELS SUBTÍTOLS QUE CARREGA UN LLOC
 • Hi ha diversos vídeos a la pàgina? Tria a quin pertanyen els subtítols
 
 SUBTÍTOLS A PARTIR DE L'ÀUDIO (BETA)
+• NOU: fes clic a "Prova 30 segons" a la targeta sobre un vídeo sense subtítols, mira primer una mostra i després deixa que faci tot el vídeo
 • No hi ha cap subtítol? Fes clic a "Crea subtítols a partir de l'àudio" a la finestra de l'extensió. Un model de veu gratuït (Whisper) al teu ordinador escriu el que es diu mentre el vídeo es reprodueix fins al final
 • Mentrestant no sentiràs aquella pestanya: fes servir altres pestanyes sense problema, però deixa-la oberta. Una notificació et pot avisar quan els subtítols estiguin a punt
 • Després es tradueixen a la cua de traduccions i es mostren sobre el vídeo en el teu idioma, amb el que s'ha dit com a segona línia si ho vols
@@ -65,6 +66,7 @@ SUBTÍTOLS A PARTIR DE L'ÀUDIO (BETA)
 
 CUA DE TRADUCCIONS I SUBTÍTOLS DESATS
 • Deixa anar diversos fitxers .srt, .vtt, .ass, .ssa o .ttml, o fes clic a "Afegeix a la cua" en els subtítols que carrega un lloc. Es tradueixen un rere l'altre mentre fas una altra cosa; la pestanya de la cua pot quedar en segon pla
+• NOU: "Comença més tard" engega la cua a l'hora que triïs, per exemple a la nit. Deixa oberta la pestanya de la cua i la tapa del portàtil
 • Funciona amb Google, Gemini, Claude, OpenAI o el teu model local
 • Mentre un fitxer és a la cua, la targeta sobre el seu vídeo mostra fins on ha arribat, i el fitxer acabat substitueix sol les línies de Google
 • Els subtítols millorats es guarden a l'extensió tant de temps com triïs, i tornen quan tornes al vídeo, i a qualsevol altra pàgina amb els mateixos subtítols, sense tornar a preguntar a la IA

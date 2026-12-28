@@ -56,6 +56,7 @@ FINDER DE UNDERTEKSTER, SIDEN INDLÆSER
 • Flere videoer på én side? Vælg, hvilken underteksterne hører til
 
 UNDERTEKSTER UD FRA LYDEN (BETA)
+• NYT: klik på "Prøv 30 sekunder" på kortet over en video uden undertekster, se først en prøve, og lad den så tage hele videoen
 • Ingen undertekster overhovedet? Klik på "Lav undertekster ud fra lyden" i pop op-vinduet. En gratis talemodel (Whisper) på din egen computer skriver ned, hvad der bliver sagt, mens videoen spiller til ende
 • Den fane hører du ikke imens: brug bare andre faner, hold den blot åben. En notifikation kan fortælle dig, når underteksterne er klar
 • Derefter oversættes de i oversættelseskøen og vises over videoen på dit sprog, og hvis du vil, med det sagte som en ekstra linje
@@ -65,6 +66,7 @@ UNDERTEKSTER UD FRA LYDEN (BETA)
 
 OVERSÆTTELSESKØ OG GEMTE UNDERTEKSTER
 • Træk flere .srt-, .vtt-, .ass-, .ssa- eller .ttml-filer ind, eller klik på "Føj til køen" ved undertekster, som en side indlæser. De oversættes én efter én, mens du laver noget andet; kø-fanen kan blive i baggrunden
+• NYT: "Start senere" starter køen på det tidspunkt, du vælger, for eksempel om natten. Lad køens fane og den bærbares låg være åbne
 • Virker med Google, Gemini, Claude, OpenAI eller din lokale model
 • Mens en fil står i køen, viser kortet over dens video, hvor langt den er nået, og den færdige fil erstatter af sig selv Googles linjer
 • Forbedrede undertekster gemmes i udvidelsen, så længe du vælger, og kommer tilbage, når du vender tilbage til videoen, og på enhver anden side med de samme undertekster, uden at spørge AI'en igen

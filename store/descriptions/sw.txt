@@ -55,6 +55,7 @@ HUPATA MANUKUU AMBAYO TOVUTI INAPAKIA
 • Kuna video kadhaa kwenye ukurasa mmoja? Chagua manukuu ni ya ipi
 
 MANUKUU KUTOKANA NA SAUTI (BETA)
+• MPYA: bofya "Jaribu sekunde 30" kwenye kadi iliyo juu ya video isiyo na manukuu, ona sampuli kwanza, kisha iache ifanye video nzima
 • Hakuna manukuu kabisa? Bofya "Tengeneza manukuu kutokana na sauti" kwenye dirisha la kiendelezi. Modeli ya matamshi isiyolipishwa (Whisper) kwenye kompyuta yako huandika yanayosemwa huku video ikicheza hadi mwisho
 • Hutasikia kichupo hicho wakati huo: tumia vichupo vingine kwa uhuru, acha tu hicho kikiwa wazi. Arifa inaweza kukujulisha manukuu yakiwa tayari
 • Kisha hutafsiriwa kwenye foleni ya tafsiri na kuonekana juu ya video kwa lugha yako, pamoja na yaliyosemwa kama mstari wa pili ukitaka
@@ -64,6 +65,7 @@ MANUKUU KUTOKANA NA SAUTI (BETA)
 
 FOLENI YA TAFSIRI NA MANUKUU YALIYOHIFADHIWA
 • Dondosha faili kadhaa za .srt, .vtt, .ass, .ssa au .ttml, au ubofye "Ongeza kwenye foleni" kwenye manukuu ambayo tovuti inapakia. Hutafsiriwa moja baada ya nyingine huku ukifanya mambo mengine; kichupo cha foleni kinaweza kubaki chinichini
+• MPYA: "Anza baadaye" huanzisha foleni wakati unaochagua, kwa mfano usiku. Acha kichupo cha foleni na kifuniko cha kompyuta yako vikiwa wazi
 • Hufanya kazi na Google, Gemini, Claude, OpenAI au modeli yako ya kwenye kompyuta
 • Faili ikiwa kwenye foleni, kadi iliyo juu ya video yake huonyesha imefika wapi, na faili iliyokamilika huchukua nafasi ya mistari ya Google yenyewe
 • Manukuu yaliyoboreshwa huwekwa kwenye kiendelezi kwa muda unaochagua, na hurudi unaporudi kwenye video, na kwenye ukurasa mwingine wowote wenye manukuu yale yale, bila kuiuliza AI tena

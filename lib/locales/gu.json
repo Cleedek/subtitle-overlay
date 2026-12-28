@@ -1040,5 +1040,6 @@
   "This player doesn’t let me listen from here. Open Subtitle Overlay in the browser toolbar and press the highlighted button.": "આ પ્લેયર મને અહીંથી સાંભળવા દેતું નથી. બ્રાઉઝરના ટૂલબારમાં Subtitle Overlay ખોલો અને હાઇલાઇટ કરેલું બટન દબાવો.",
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "પહેલાં પ્લેયરમાં {cc} અજમાવો. ત્યાં કંઈ નથી? હું ઑડિયો પરથી તે લખી શકું છું. 30 સેકન્ડ અજમાવો અને જુઓ કે તે પૂરતાં સારાં છે કે નહીં.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "સબટાઇટલ નથી? **30 સેકન્ડ અજમાવો**: ઑડિયો પરથી બનાવેલો નમૂનો, સીધો વીડિયો પર",
-  "**Start later**: the translation queue starts at the time you pick": "**પછી શરૂ કરો**: અનુવાદની કતાર તમે પસંદ કરેલા સમયે શરૂ થાય છે"
+  "**Start later**: the translation queue starts at the time you pick": "**પછી શરૂ કરો**: અનુવાદની કતાર તમે પસંદ કરેલા સમયે શરૂ થાય છે",
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "પૉપઅપ તમારી અધૂરી અનુવાદની કતાર બતાવે છે, અને **ફરી ચાલુ કરો** તેને ફરી શરૂ કરે છે"
 }

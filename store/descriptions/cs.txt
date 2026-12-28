@@ -56,6 +56,7 @@ NAJDE TITULKY, KTERÉ WEB NAČTE
 • Víc videí na stránce? Vybereš, ke kterému titulky patří
 
 TITULKY ZE ZVUKU (BETA)
+• NOVÉ: na kartě nad videem bez titulků klikni na "Zkusit 30 sekund", podívej se na ukázku, a pak nech udělat celé video
 • Video úplně bez titulků? Klikni v popupu na "Vytvořit titulky ze zvuku". Bezplatný model řeči (Whisper) přímo ve tvém počítači zapisuje, co zazní, zatímco video hraje až do konce
 • Tu záložku mezitím neuslyšíš: klidně používej jiné záložky, jen ji nech otevřenou. Až budou titulky hotové, může ti přijít oznámení
 • Pak se přeloží ve frontě překladů a ukážou se přes video ve tvém jazyce, a když chceš, s tím, co zaznělo, jako druhým řádkem
@@ -65,6 +66,7 @@ TITULKY ZE ZVUKU (BETA)
 
 FRONTA PŘEKLADŮ A ULOŽENÉ TITULKY
 • Přidej několik souborů .srt, .vtt, .ass, .ssa nebo .ttml, nebo klikni na "Přidat do fronty" u titulků, které web načte. Přeloží se jeden po druhém, zatímco děláš něco jiného; záložka s frontou může zůstat na pozadí
+• NOVÉ: "Odložený start" spustí frontu v čase, který si vybereš, třeba přes noc. Nech záložku s frontou otevřenou a nezavírej víko notebooku
 • Funguje s Googlem, Gemini, Claude, OpenAI i s tvým lokálním modelem
 • Zatímco je soubor ve frontě, karta nad jeho videem ukazuje, kolik je hotovo, a hotový soubor sám nahradí řádky od Googlu
 • Vylepšené titulky zůstanou v rozšíření tak dlouho, jak si vybereš, a vrátí se, když se k videu vrátíš, a taky na jakékoli jiné stránce se stejnými titulky, aniž by se znovu ptaly AI
