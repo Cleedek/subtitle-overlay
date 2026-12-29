@@ -694,6 +694,7 @@
   "your local model": "tvoj lokalni model",
   "Stop and translate what’s done": "Zaustavi i prevedi gotovo",
   "Make subtitles from the audio": "Napravi titlove iz zvuka",
+  "Subtitles from the audio don’t work for live streams yet.": "Titlovi iz zvuka još ne rade za prijenose uživo.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Slušam, za tebe bez zvuka. Ostavi ovu karticu otvorenom; ovaj prozor možeš zatvoriti. Zatim se prevodi pomoću {model} ({lang}).",
   "You’ll get a notification.": "Dobit ćeš obavještenje.",
   "Could not listen to this tab.": "Nije moguće slušati ovu karticu.",

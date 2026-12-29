@@ -1703,6 +1703,10 @@
       && (audioNudged || (!/(^|\.)(youtube\.com|youtu\.be)$/.test(host) && !noSubsHidden.includes(host)
         && vids.some((v) => v.played >= NO_SUBS_AFTER) && !capturedItems.length && !vids.some((v) => v.tracks && v.tracks.length)))); } catch (e) { show = false; }
     card.classList.toggle('cc-only', !SubSettings.audioOffered(lang)); // just the CC tip
+    // A live stream has no end to wait for: a line says so where the button would be.
+    let stream = false;
+    try { stream = !transcribing && !!(targetVideo() || {}).stream; } catch (e) { /* called early, see above */ }
+    for (const box of [card, $('transcribeBox')]) box.classList.toggle('stream', stream);
     card.classList.toggle('asked', audioNudged && SubSettings.audioOffered(lang)); // sent here by the card over the video: without the CC tip
     if (show && !$('noSubsCc').childNodes.length) {
       // "Turn on subtitles with [CC] in the player…": the key is drawn where {cc} stands.

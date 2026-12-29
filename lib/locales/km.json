@@ -671,6 +671,7 @@
   "your local model": "ម៉ូដែលក្នុងម៉ាស៊ីនរបស់អ្នក",
   "Stop and translate what’s done": "ឈប់ ហើយបកប្រែអ្វីដែលមាន",
   "Make subtitles from the audio": "បង្កើតអក្សររត់ពីសំឡេង",
+  "Subtitles from the audio don’t work for live streams yet.": "អក្សររត់ពីសំឡេងមិនទាន់ដំណើរការសម្រាប់ការផ្សាយផ្ទាល់នៅឡើយទេ។",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "កំពុងស្ដាប់ ស្ងាត់សម្រាប់អ្នក។ ទុកផ្ទាំងនេះឱ្យបើក អ្នកអាចបិទផ្ទាំងផ្នែកបន្ថែមនេះបាន។ បន្ទាប់មកនឹងបកប្រែដោយ {model}៖ {lang}។",
   "You’ll get a notification.": "អ្នកនឹងទទួលបានការជូនដំណឹង។",
   "Could not listen to this tab.": "មិនអាចស្ដាប់ផ្ទាំងនេះបានទេ។",

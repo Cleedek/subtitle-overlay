@@ -654,6 +654,7 @@
   "your local model": "نموذجك المحلي",
   "Stop and translate what’s done": "إيقاف وترجمة ما اكتمل",
   "Make subtitles from the audio": "إنشاء ترجمة من الصوت",
+  "Subtitles from the audio don’t work for live streams yet.": "الترجمة من الصوت لا تعمل مع البث المباشر بعد.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "جارٍ الاستماع، والصوت مكتوم لك. أبقِ علامة التبويب هذه مفتوحة، ويمكنك إغلاق هذه النافذة. ثم يُترجم باستخدام {model} ({lang}).",
   "You’ll get a notification.": "ستصلك رسالة إشعار.",
   "Could not listen to this tab.": "تعذّر الاستماع إلى علامة التبويب هذه.",

@@ -671,6 +671,7 @@
   "your local model": "သင့်စက်ရှိ မော်ဒယ်",
   "Stop and translate what’s done": "ရပ်ပြီး ရပြီးသားကို ဘာသာပြန်ရန်",
   "Make subtitles from the audio": "အသံမှ စာတန်းထိုး ဖန်တီးရန်",
+  "Subtitles from the audio don’t work for live streams yet.": "အသံမှ စာတန်းထိုးသည် တိုက်ရိုက်ထုတ်လွှင့်မှုများအတွက် အလုပ်မလုပ်သေးပါ။",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "နားထောင်နေသည်၊ သင့်အတွက် အသံပိတ်ထားသည်။ ဤတက်ဘ်ကို ဖွင့်ထားပါ၊ ဤဝင်းဒိုးကို ပိတ်နိုင်သည်။ ပြီးလျှင် {model} ဖြင့် ဘာသာပြန်မည်: {lang}။",
   "You’ll get a notification.": "သင့်ထံ အသိပေးချက် ရောက်မည်။",
   "Could not listen to this tab.": "ဤတက်ဘ်ကို နားထောင်၍မရပါ။",

@@ -4080,13 +4080,17 @@
   }
 
   // YouTube's list of the video's captions, from the page itself (youtube-hook.js).
-  function noSubsYouTube() {
+  function youTubeInfo() {
     let info = null;
     const got = (e) => { try { info = JSON.parse(e.detail); } catch (err) { /* no list */ } };
     document.addEventListener('subtitle-overlay-yt-tracks', got);
     document.dispatchEvent(new CustomEvent('subtitle-overlay-yt-tracks-ask'));
     document.removeEventListener('subtitle-overlay-yt-tracks', got);
-    return !!info && !!info.v && info.v === SubSettings.youTubeId(location.href) && !info.live && !info.tracks.length;
+    return info && info.v && info.v === SubSettings.youTubeId(location.href) ? info : null;
+  }
+  function noSubsYouTube() {
+    const info = youTubeInfo();
+    return !!info && !info.live && !info.tracks.length;
   }
 
   // The player's own CC or subtitles button, also while its bar is faded out.
@@ -6164,6 +6168,21 @@
     try { for (let i = 0; i < v.played.length; i++) sec += v.played.end(i) - v.played.start(i); } catch (e) { /* none */ }
     return Math.round(sec);
   }
+  // A live stream: no end, or (HLS, YouTube, an endless file) a length that keeps growing.
+  // Growing for a while and still at it: a normal video's length is only corrected at the start.
+  const growing = new WeakMap(); // video -> { from, since, to, at }
+  document.addEventListener('durationchange', (e) => {
+    const v = e.target, d = v.duration, g = growing.get(v), now = Date.now();
+    if (!Number.isFinite(d)) return;
+    if (g && d >= g.to && d - g.to < 60) Object.assign(g, { to: d, at: now });
+    else growing.set(v, { from: d, since: now, to: d, at: now });
+  }, true);
+  function isStream(v) {
+    if (disneyClock || !v.duration) return false;
+    const g = growing.get(v), yt = /(^|\.)youtube\.com$/.test(location.hostname) && youTubeInfo();
+    return !!(yt && yt.live) || v.duration > 1e7 // also the huge numbers some players use for "no end"
+      || (!!g && g.at - g.since > 8000 && g.to - g.from > 5 && (v.paused || Date.now() - g.at < 30000));
+  }
   function videoList() {
     const current = video && cues.length ? video : pickVideo();
     return findVideos().map((v, index) => {
@@ -6175,7 +6194,7 @@
       })).filter((t) => t.count > 0);
       return {
         index, width: Math.round(r.width), height: Math.round(r.height), visible: area(v) > 0,
-        playing: isPlaying(v), current: v === current, tracks, played: playedFor(v),
+        playing: isPlaying(v), current: v === current, tracks, played: playedFor(v), stream: isStream(v),
       };
     }).filter((x) => x.visible || x.tracks.length);
   }

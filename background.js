@@ -1731,6 +1731,16 @@ async function openOffscreen() {
   if (await chrome.offscreen.hasDocument()) return;
   await chrome.offscreen.createDocument({ url: 'offscreen.html', reasons: ['USER_MEDIA'], justification: 'Live subtitles: listen to the tab the user picked and write down the speech.' });
 }
+// That page closes itself when it has had nothing to do for a while (offscreen.js rest).
+// Asked just as it goes, it doesn't answer: then a new one is asked.
+async function askOffscreen(msg) {
+  for (let i = 0; ; i++) {
+    await openOffscreen();
+    const r = await chrome.runtime.sendMessage(Object.assign({ target: 'offscreen' }, msg)).catch(() => null);
+    if (r || i > 1) return r;
+    await sleep(300);
+  }
+}
 
 // The 30-second sample (content.js): only the model gets ready here, the page listens itself.
 async function sampleLoad(tabId, frameId) {
@@ -1739,9 +1749,8 @@ async function sampleLoad(tabId, frameId) {
   // Nothing was picked in the popup yet: it shows this one from now on, and uses it too.
   const { audioModel } = await chrome.storage.local.get('audioModel');
   if (!audioModel && model === SubSettings.AUDIO_MODELS.small) await SubSettings.saveTranslation({ audioModel: 'small' });
-  await openOffscreen();
-  await chrome.runtime.sendMessage({ target: 'offscreen', type: 'sample-load', tabId, frameId, model });
-  return { ok: true };
+  const r = await askOffscreen({ type: 'sample-load', tabId, frameId, model });
+  return { ok: !!r };
 }
 
 // inPage: { frameId } when started from the card over the video. That frame's player gives the
@@ -1753,8 +1762,7 @@ async function liveStart(tabId, streamId, mode, inPage) {
   const prefs = await SubSettings.loadTranslation();
   const { cfg, to } = mode === 'live' ? await liveTranslator() : { cfg: null, to: prefs.translateTo };
   const model = inPage ? (await cardSpeechModel()).model : SubSettings.AUDIO_MODELS[prefs.audioModel] || SubSettings.AUDIO_MODELS[SubSettings.TRANSLATION.audioModel];
-  await openOffscreen();
-  const r = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'live-capture-start', tabId, streamId, silent: mode === 'transcribe', model, inPage: !!inPage });
+  const r = await askOffscreen({ type: 'live-capture-start', tabId, streamId, silent: mode === 'transcribe', model, inPage: !!inPage });
   if (!r || !r.ok) throw new Error((r && r.error) || 'Could not listen to this tab.');
   live = liveRun(tabId, mode, cfg, to);
   // The episode's own address and name, now: when the video ends, many sites

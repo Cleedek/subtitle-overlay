@@ -654,6 +654,7 @@
   "your local model": "tavs lokālais modelis",
   "Stop and translate what’s done": "Apturēt un iztulkot paveikto",
   "Make subtitles from the audio": "Izveidot subtitrus no skaņas",
+  "Subtitles from the audio don’t work for live streams yet.": "Subtitri no skaņas tiešraidēm vēl nedarbojas.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Klausos, tev apklusināts. Turi šo cilni atvērtu; šo logu vari aizvērt. Pēc tam tiek iztulkots uz: {lang} ar {model}.",
   "You’ll get a notification.": "Saņemsi paziņojumu.",
   "Could not listen to this tab.": "Šo cilni neizdevās noklausīties.",

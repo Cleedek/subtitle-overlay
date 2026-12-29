@@ -681,6 +681,7 @@
   "your local model": "آپ کا لوکل ماڈل",
   "Stop and translate what’s done": "روکیں اور جو تیار ہے اس کا ترجمہ کریں",
   "Make subtitles from the audio": "آواز سے سب ٹائٹلز بنائیں",
+  "Subtitles from the audio don’t work for live streams yet.": "آواز سے سب ٹائٹلز ابھی لائیو نشریات کے لیے کام نہیں کرتے۔",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "سن رہا ہے، آپ کے لیے خاموش۔ یہ ٹیب کھلا رکھیں؛ یہ ونڈو بند کر سکتے ہیں۔ پھر {model} سے ترجمہ ہو گا: {lang}۔",
   "You’ll get a notification.": "آپ کو اطلاع ملے گی۔",
   "Could not listen to this tab.": "اس ٹیب کو سنا نہیں جا سکا۔",

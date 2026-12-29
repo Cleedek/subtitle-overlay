@@ -654,6 +654,7 @@
   "your local model": "sinu kohalik mudel",
   "Stop and translate what’s done": "Peata ja tõlgi tehtu",
   "Make subtitles from the audio": "Tee subtiitrid helist",
+  "Subtitles from the audio don’t work for live streams yet.": "Subtiitrid helist ei tööta otseülekannete puhul veel.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Kuulan, sinu jaoks vaigistatud. Hoia see vaheleht avatud; selle akna võid sulgeda. Seejärel tõlgitakse keelde: {lang} mudeliga {model}.",
   "You’ll get a notification.": "Saad teavituse.",
   "Could not listen to this tab.": "Seda vahelehte ei õnnestunud kuulata.",

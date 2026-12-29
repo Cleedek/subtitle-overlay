@@ -17,7 +17,8 @@ const SILENT = 0.004;           // a piece never louder than this is not sent
 let cap = null; // { tabId, stream, playCtx, capCtx, ratio, pos, samples, frame, ... }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-  if (msg.target !== 'offscreen') return;
+  if (msg.target !== 'offscreen' || leaving) return; // no answer: background.js asks a new page
+  rest();
   if (msg.type === 'live-capture-start') {
     start(msg.tabId, msg.streamId, !!msg.silent, msg.model, !!msg.inPage).then(() => reply({ ok: true }), (e) => { stop(); reply({ ok: false, error: String(e.message || e) }); });
     return true;
@@ -39,7 +40,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     reply({ ok: true });
   }
   // Not wanted (any more): a download under way ends with this page, and the graphics memory is free again.
-  if (msg.type === 'sample-stop' && !cap && sampleFor && sender.tab && sender.tab.id === sampleFor.tabId) window.close();
+  if (msg.type === 'sample-stop' && !cap && sampleFor && sender.tab && sender.tab.id === sampleFor.tabId) leave();
   // …and then all 30 seconds come at once.
   if (msg.type === 'sample-heard') {
     const run = sampleFor;
@@ -61,7 +62,23 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 });
 
 let sampleFor = null; // { tabId, frameId }: the page a sample is made for
-const tellSample = (type, more) => { if (sampleFor) chrome.runtime.sendMessage(Object.assign({ type }, sampleFor, more)).catch(() => {}); };
+const tellSample = (type, more) => {
+  if (!sampleFor) return;
+  chrome.runtime.sendMessage(Object.assign({ type }, sampleFor, more)).catch(() => {});
+  if (type === 'sample-done' || type === 'sample-failed') { sampleFor.over = true; rest(); }
+};
+
+// A loaded model holds 2 to 3 GB of memory. A few minutes after the last use this page
+// closes, which gives all of it back (background.js opens it again when needed); never
+// while it listens, writes down, loads or downloads, or a sample is still waited for.
+const REST_MS = 3 * 60000; // long enough to watch the sample and then ask for the whole video
+let restTimer = 0, leaving = false;
+const leave = () => { leaving = true; window.close(); };
+const inUse = () => !!cap || working || queue.length > 0 || loading || (!!sampleFor && !sampleFor.over);
+function rest() {
+  clearTimeout(restTimer);
+  restTimer = setTimeout(() => (inUse() ? rest() : leave()), REST_MS);
+}
 // 16-bit sound as text (how a page can send it here) back to numbers.
 function fromPcm(b64) {
   const s = atob(b64), bytes = new Uint8Array(s.length);
@@ -151,6 +168,7 @@ function stop() {
   if (cap.playCtx) cap.playCtx.close().catch(() => {});
   cap.capCtx.close().catch(() => {});
   cap = null;
+  rest();
 }
 
 // A block of sound at the listening side's rate: down to 16 kHz (only if
@@ -343,6 +361,7 @@ let whisper = null; // Promise of the pipeline
 let whisperOf = ''; // which model it is
 let TensorType = null;
 let working = false;
+let loading = false; // the model is downloading or getting ready
 
 function loadWhisper(tabId) {
   const key = picked.id + ' ' + picked.enc + ' ' + picked.dec;
@@ -350,6 +369,7 @@ function loadWhisper(tabId) {
   // Another model was picked since: the old one leaves the graphics memory first.
   const old = whisper;
   whisperOf = key;
+  loading = true;
   const mine = whisper = (async () => {
     if (old) await old.then((p) => p.dispose(), () => {});
     const { pipeline, env, Tensor } = await import('./lib/vendor/transformers/transformers.min.js');
@@ -394,7 +414,8 @@ function loadWhisper(tabId) {
     else chrome.runtime.sendMessage({ type: 'live-progress', tabId, ready: true, model: used.id.split('/').pop() }).catch(() => {});
     return pipe;
   })();
-  mine.catch(() => { if (whisper === mine) whisper = null; });
+  const over = () => { if (whisper === mine) loading = false; rest(); };
+  mine.then(over, () => { over(); if (whisper === mine) whisper = null; });
   return mine;
 }
 

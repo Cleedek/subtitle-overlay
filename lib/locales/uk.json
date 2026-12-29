@@ -654,6 +654,7 @@
   "your local model": "твоя локальна модель",
   "Stop and translate what’s done": "Зупинити й перекласти готове",
   "Make subtitles from the audio": "Створити субтитри зі звуку",
+  "Subtitles from the audio don’t work for live streams yet.": "Субтитри зі звуку поки не працюють для прямих трансляцій.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Слухаю, для тебе без звуку. Залиш цю вкладку відкритою; це вікно можна закрити. Потім усе перекладе {model} ({lang}).",
   "You’ll get a notification.": "Ти отримаєш сповіщення.",
   "Could not listen to this tab.": "Не вдалося слухати цю вкладку.",

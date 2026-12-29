@@ -654,6 +654,7 @@
   "your local model": "tavo vietinis modelis",
   "Stop and translate what’s done": "Stabdyti ir išversti tai, kas padaryta",
   "Make subtitles from the audio": "Sukurti subtitrus iš garso",
+  "Subtitles from the audio don’t work for live streams yet.": "Subtitrai iš garso tiesioginėms transliacijoms dar neveikia.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Klausausi, tau nutildyta. Laikyk šį skirtuką atidarytą; šį langą gali uždaryti. Tada išverčiama į: {lang} su {model}.",
   "You’ll get a notification.": "Gausi pranešimą.",
   "Could not listen to this tab.": "Nepavyko klausytis šio skirtuko.",

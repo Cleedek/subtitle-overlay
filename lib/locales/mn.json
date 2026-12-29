@@ -684,6 +684,7 @@
   "your local model": "таны локал модель",
   "Stop and translate what’s done": "Зогсоож, бэлэн хэсгийг орчуулах",
   "Make subtitles from the audio": "Дуунаас хадмал гаргах",
+  "Subtitles from the audio don’t work for live streams yet.": "Дуунаас хадмал гаргах нь шууд дамжуулалтад одоогоор ажиллахгүй.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Сонсож байна, дууг нь танд хаасан. Энэ табыг нээлттэй байлгана уу; энэ цонхыг хааж болно. Дараа нь {model} орчуулна: {lang}.",
   "You’ll get a notification.": "Танд мэдэгдэл ирнэ.",
   "Could not listen to this tab.": "Энэ табыг сонсож чадсангүй.",

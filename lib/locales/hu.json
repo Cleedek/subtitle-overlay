@@ -654,6 +654,7 @@
   "your local model": "a helyi modelled",
   "Stop and translate what’s done": "Leállítás és a kész rész lefordítása",
   "Make subtitles from the audio": "Felirat készítése a hangból",
+  "Subtitles from the audio don’t work for live streams yet.": "A hangból készített felirat élő közvetítéseknél még nem működik.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Figyelés folyamatban, neked némítva. Hagyd nyitva ezt a lapot; ezt az ablakot bezárhatod. Utána {model} fordítja le ({lang}).",
   "You’ll get a notification.": "Értesítést kapsz.",
   "Could not listen to this tab.": "Nem sikerült figyelni ezt a lapot.",

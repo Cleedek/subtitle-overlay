@@ -219,6 +219,7 @@
     <p id="noSubsCc" class="nosubs-lead"></p>
     <div class="nosubs-still">Still nothing?</div>
     <p class="nosubs-text">They can be written down from the sound on this computer, then translated. The video plays to the end in this tab.</p>
+    <p class="small stream-no">Subtitles from the audio don’t work for live streams yet.</p>
     <button id="noSubsStart" class="wide transcribe-btn primary">
       <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <span>Make subtitles from the audio</span>
@@ -633,6 +634,7 @@
     <!-- Transcribe (beta): subtitles for a video that has none, written down from
          its sound by Whisper on this computer, then translated in the queue (popup.js, background.js). -->
     <div class="transcribe" id="transcribeBox">
+      <p class="small stream-no">Subtitles from the audio don’t work for live streams yet.</p>
       <button id="transcribeBtn" class="wide transcribe-btn">
         <svg class="transcribe-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7v2M5 4.5v7M8 2v12M11 4.5v7M14 7v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span id="transcribeLabel">Make subtitles from the audio</span>

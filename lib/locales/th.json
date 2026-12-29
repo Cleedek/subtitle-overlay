@@ -654,6 +654,7 @@
   "your local model": "โมเดลในเครื่องของคุณ",
   "Stop and translate what’s done": "หยุดและแปลส่วนที่เสร็จแล้ว",
   "Make subtitles from the audio": "สร้างคำบรรยายจากเสียง",
+  "Subtitles from the audio don’t work for live streams yet.": "คำบรรยายจากเสียงยังใช้กับการถ่ายทอดสดไม่ได้",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "กำลังฟัง โดยปิดเสียงไว้ให้คุณ เปิดแท็บนี้ไว้ ปิดหน้าต่างนี้ได้ จากนั้นจะแปลด้วย {model} ({lang})",
   "You’ll get a notification.": "คุณจะได้รับการแจ้งเตือน",
   "Could not listen to this tab.": "ฟังแท็บนี้ไม่ได้",

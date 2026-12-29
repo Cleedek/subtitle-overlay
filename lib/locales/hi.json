@@ -654,6 +654,7 @@
   "your local model": "आपका लोकल मॉडल",
   "Stop and translate what’s done": "रोकें और तैयार हिस्से का अनुवाद करें",
   "Make subtitles from the audio": "ऑडियो से सबटाइटल बनाएँ",
+  "Subtitles from the audio don’t work for live streams yet.": "ऑडियो से सबटाइटल अभी लाइव स्ट्रीम के लिए काम नहीं करते।",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "सुन रहा है, आपके लिए म्यूट। यह टैब खुला रखें; यह विंडो आप बंद कर सकते हैं। फिर {model} से अनुवाद होगा ({lang})।",
   "You’ll get a notification.": "आपको एक सूचना मिलेगी।",
   "Could not listen to this tab.": "इस टैब को सुना नहीं जा सका।",

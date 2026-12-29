@@ -654,6 +654,7 @@
   "your local model": "你的本地模型",
   "Stop and translate what’s done": "停止并翻译已完成部分",
   "Make subtitles from the audio": "从音频生成字幕",
+  "Subtitles from the audio don’t work for live streams yet.": "音频生成字幕暂不支持直播。",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "正在聆听，已为你静音。请保持此标签页打开；可以关闭此窗口。之后会用 {model} 翻译（{lang}）。",
   "You’ll get a notification.": "你会收到一条通知。",
   "Could not listen to this tab.": "无法聆听此标签页。",

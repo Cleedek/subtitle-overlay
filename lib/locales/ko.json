@@ -654,6 +654,7 @@
   "your local model": "로컬 모델",
   "Stop and translate what’s done": "중지하고 완료된 부분 번역",
   "Make subtitles from the audio": "오디오로 자막 만들기",
+  "Subtitles from the audio don’t work for live streams yet.": "오디오로 자막 만들기는 아직 라이브 방송에서 작동하지 않습니다.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "듣는 중이며, 사용자에게는 음소거됩니다. 이 탭은 열어 두세요. 이 창은 닫아도 됩니다. 그다음 {model}(으)로 번역됩니다({lang}).",
   "You’ll get a notification.": "알림을 받게 됩니다.",
   "Could not listen to this tab.": "이 탭을 들을 수 없습니다.",

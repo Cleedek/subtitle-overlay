@@ -654,6 +654,7 @@
   "your local model": "mô hình cục bộ của bạn",
   "Stop and translate what’s done": "Dừng và dịch phần đã xong",
   "Make subtitles from the audio": "Tạo phụ đề từ âm thanh",
+  "Subtitles from the audio don’t work for live streams yet.": "Phụ đề từ âm thanh chưa dùng được cho video phát trực tiếp.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Đang nghe, đã tắt tiếng cho bạn. Hãy để tab này mở; bạn có thể đóng cửa sổ này. Sau đó sẽ được dịch bằng {model} ({lang}).",
   "You’ll get a notification.": "Bạn sẽ nhận được thông báo.",
   "Could not listen to this tab.": "Không thể nghe tab này.",

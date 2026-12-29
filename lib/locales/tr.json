@@ -654,6 +654,7 @@
   "your local model": "yerel modelin",
   "Stop and translate what’s done": "Durdur, biten kısmın çevirisini yap",
   "Make subtitles from the audio": "Sesten altyazı oluştur",
+  "Subtitles from the audio don’t work for live streams yet.": "Sesten altyazı, canlı yayınlarda henüz çalışmıyor.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Sekme dinleniyor, senin için sessiz. Bu sekmeyi açık tut; bu pencereyi kapatabilirsin. Ardından {model} ile çevirisi yapılır ({lang}).",
   "You’ll get a notification.": "Bir bildirim alacaksın.",
   "Could not listen to this tab.": "Bu sekme dinlenemedi.",

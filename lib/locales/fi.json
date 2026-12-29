@@ -654,6 +654,7 @@
   "your local model": "paikallinen mallisi",
   "Stop and translate what’s done": "Pysäytä ja käännä valmis osa",
   "Make subtitles from the audio": "Tee tekstitys äänestä",
+  "Subtitles from the audio don’t work for live streams yet.": "Tekstitys äänestä ei toimi vielä suorissa lähetyksissä.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Kuunnellaan, ääni mykistetty sinulta. Pidä tämä välilehti auki; voit sulkea tämän ikkunan. Sitten se käännetään mallilla {model} ({lang}).",
   "You’ll get a notification.": "Saat ilmoituksen.",
   "Could not listen to this tab.": "Tätä välilehteä ei voitu kuunnella.",

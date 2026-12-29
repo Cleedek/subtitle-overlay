@@ -685,6 +685,7 @@
   "your local model": "మీ లోకల్ మోడల్",
   "Stop and translate what’s done": "ఆపి, పూర్తయినంత వరకు అనువదించండి",
   "Make subtitles from the audio": "ఆడియో నుండి సబ్‌టైటిల్స్ తయారు చేయండి",
+  "Subtitles from the audio don’t work for live streams yet.": "ఆడియో నుండి సబ్‌టైటిల్స్ లైవ్ స్ట్రీమ్‌లకు ఇంకా పనిచేయవు.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "వింటోంది, మీకు మాత్రం సౌండ్ రాదు. ఈ ట్యాబ్‌ను తెరిచే ఉంచండి; ఈ విండోను మూసివేయవచ్చు. ఆపై {model}‌తో {lang}‌లోకి అనువాదమవుతుంది.",
   "You’ll get a notification.": "మీకు నోటిఫికేషన్ వస్తుంది.",
   "Could not listen to this tab.": "ఈ ట్యాబ్‌ను వినడం కుదరలేదు.",

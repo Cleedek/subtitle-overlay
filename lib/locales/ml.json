@@ -685,6 +685,7 @@
   "your local model": "നിങ്ങളുടെ ലോക്കൽ മോഡൽ",
   "Stop and translate what’s done": "നിർത്തി, ഇതുവരെയുള്ളത് വിവർത്തനം ചെയ്യുക",
   "Make subtitles from the audio": "ഓഡിയോയിൽ നിന്ന് സബ്ടൈറ്റിലുകൾ ഉണ്ടാക്കുക",
+  "Subtitles from the audio don’t work for live streams yet.": "ഓഡിയോയിൽ നിന്നുള്ള സബ്ടൈറ്റിലുകൾ ലൈവ് സ്ട്രീമുകളിൽ ഇതുവരെ പ്രവർത്തിക്കില്ല.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "കേൾക്കുന്നു, നിങ്ങൾക്ക് മ്യൂട്ടാണ്. ഈ ടാബ് തുറന്നുവയ്ക്കുക; ഈ വിൻഡോ അടയ്ക്കാം. പിന്നെ {model} ഉപയോഗിച്ച് {lang} ഭാഷയിലേക്ക് വിവർത്തനം ചെയ്യും.",
   "You’ll get a notification.": "നിങ്ങൾക്ക് ഒരു അറിയിപ്പ് കിട്ടും.",
   "Could not listen to this tab.": "ഈ ടാബ് കേൾക്കാനായില്ല.",

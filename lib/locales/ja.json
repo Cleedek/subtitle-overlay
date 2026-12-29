@@ -654,6 +654,7 @@
   "your local model": "ローカルモデル",
   "Stop and translate what’s done": "停止して完了分を翻訳",
   "Make subtitles from the audio": "音声から字幕を作成",
+  "Subtitles from the audio don’t work for live streams yet.": "音声からの字幕作成は、ライブ配信にはまだ対応していません。",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "聞き取り中です（あなたにはミュート）。このタブは開いたままにしてください。このウィンドウは閉じてかまいません。その後 {model} で翻訳されます（{lang}）。",
   "You’ll get a notification.": "通知が届きます。",
   "Could not listen to this tab.": "このタブを聞き取れませんでした。",
