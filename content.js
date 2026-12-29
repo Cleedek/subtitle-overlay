@@ -5448,6 +5448,7 @@
   // Physical keys (event.code), so Option on a Mac doesn't change the match.
   const ACTIONS = {
     toggle: { kind: 'toggle' },
+    captions: { kind: 'toggle', soft: true },
     main: { kind: 'toggle-one', second: false },
     second: { kind: 'toggle-one', second: true },
     earlier: { kind: 'offset', delta: -100 },
@@ -5488,12 +5489,39 @@
       return;
     }
     if (!action || isTyping(e)) return;
+    if (action.soft) return captionsKey(e, action);
     if (cues.length) runAction(action);
     else if (tabHasSubs) send({ type: 'forward-key', action });
     else return;
     e.preventDefault();
     e.stopImmediatePropagation();
   }, true);
+
+  // C for subtitles, as in most players. The key always goes to the site too, and ours
+  // follow a moment later, unless the site used it for something else: it took the key,
+  // went to another page, or put the cursor in a field. If what it did was switch its own
+  // captions (which stay hidden under ours), ours switch as well.
+  // On YouTube the CC button does this (ccWatch), so here only videos without a working one
+  // (or another key you picked instead of C).
+  let ytCcWorks = () => false;
+  // When the address last changed. The site may see the key, and act on it, before we do.
+  let movedAt = 0;
+  if (window.navigation) navigation.addEventListener('currententrychange', (e) => { if (e.from && e.from.url !== location.href) movedAt = performance.now(); });
+  function captionsKey(e, action) {
+    if (!e.isTrusted || e.repeat || !(cues.length || tabHasSubs) || (e.code === 'KeyC' && ytCcWorks())) return;
+    const tracks = video && video.textTracks;
+    let switched = false;
+    const onSwitch = () => { switched = true; };
+    if (tracks) tracks.addEventListener('change', onSwitch);
+    setTimeout(() => {
+      if (tracks) tracks.removeEventListener('change', onSwitch);
+      // Nobody was typing at the press (isTyping above), so a field with the cursor in it is new.
+      if (movedAt >= e.timeStamp || isTyping({ target: document.activeElement })) return;
+      if (e.defaultPrevented && !switched) return;
+      if (cues.length) runAction(action);
+      else send({ type: 'forward-key', action });
+    }, 80);
+  }
 
   function fmtOffset(ms) {
     return (ms > 0 ? '+' : ms < 0 ? '−' : '') + (Math.abs(ms) / 1000).toFixed(1) + ' s';
@@ -5508,6 +5536,7 @@
       toast(t('Sync: {offset}', { offset: fmtOffset(settings.offset) }));
       render(true);
     } else if (a.kind === 'toggle') {
+      if (a.soft && !(video && area(video))) return; // the video is no longer on the page
       // Anything showing -> all off; all off -> back to the languages that were on.
       const on = !(visible || (dualVisible && dualOn()));
       if (on) showAll(); else hideAll();
@@ -6413,6 +6442,7 @@
       const p = all.length > 1 && video && area(video) && video.closest('.html5-video-player');
       return (p && all.find((b) => p.contains(b))) || all.find((b) => b.offsetParent && !smallPlayer(b)) || all[0];
     }
+    ytCcWorks = () => !!ccButton && ccButton.isConnected && !!ccButton.offsetParent && ccButton.getAttribute('aria-disabled') !== 'true';
     const adPlays = () => { const p = ccButton.closest('.html5-video-player'); return !!p && p.classList.contains('ad-showing'); };
     let ccBefore = null; // the button's state before our press, while that press stands (null: it's your own)
     // You switched the button off while ours were still on their way (the player had

@@ -22,7 +22,7 @@ The code is public so anyone can check what the extension does. It is plain Java
 - **Translation queue:** drop in several subtitle files (any of the formats above), or click **Add to queue** on subtitles a site loads, and they're translated one after another in the queue tab. **Improve** clicked over a video goes first: the queue waits and shows that pass in its list, where the arrows can put a file above it. Improved subtitles are kept under **Saved subtitles** for as long as you choose (a day to forever, or not at all) and come back when you return to the video; **Play** opens the page a file came from.
 - **Two languages at once:** a second set at the other edge of the video.
 - **Style:** 1,800+ Google Fonts, colour, outline, shadow, background box with blur, position, size that follows the player, your own presets.
-- **Sync and shortcuts:** shift timing by 0.1 s or 1 s, repeat the current line, click a line to copy it, fullscreen with subtitles. Every shortcut can be changed.
+- **Sync and shortcuts:** shift timing by 0.1 s or 1 s, repeat the current line, click a line to copy it, fullscreen with subtitles. C shows or hides the subtitles, unless the site uses that key for something else. Every shortcut can be changed.
 - **Light or dark:** the popup and the extension's pages come in a dark (default) or light look, or follow the browser (Appearance, in the Interface group at the bottom of the popup, under every tab, next to the language).
 
 ## Privacy: what leaves your browser
