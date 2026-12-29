@@ -4,7 +4,7 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 
 ## Postup pro 1.4.3: ukázka 30 sekund a odložený start (příprava 26. 12. 2026)
 
-**Stav 29. 12.:** 1.4.2 je v obchodě. Balíček `dist/subtitle-overlay-1.4.3.zip` je z commitu 130de1d (173 souborů) a je v konceptu v Dashboardu. Zásady soukromí jsou na cleedek.com (EN + CS, 29. 12.). Novinky jsou v 51 popisech (30 sekund ne v am, gu, ml, te: tam přepis zvuku není), nová videa z prosince v angličtině a češtině. Screenshoty beze změny. **Zbývá Submit for review (Filip, plán 1. až 2. 1. 2027).** Kratší texty novinek, než je návrh níž: jsou přidané jako vlastní řádky, původní odrážky zůstaly.
+**Stav 29. 12.:** 1.4.2 je v obchodě. Balíček `dist/subtitle-overlay-1.4.3.zip` je z commitu 130de1d (173 souborů) a je v konceptu v Dashboardu. Zásady soukromí jsou na cleedek.com (EN + CS, 29. 12.). Novinky jsou v 51 popisech (30 sekund ne v am, gu, ml, te: tam přepis zvuku není), nová videa z prosince v angličtině a češtině. Screenshoty beze změny. **30. 12.:** balíček sestaven znovu z commitu be0786c (173 souborů), navíc klávesa C zapíná a vypíná titulky na všech webech. **V konceptu v Dashboardu je pořád starý balíček z 130de1d** (kopie `dist/subtitle-overlay-1.4.3-built-130de1d.zip`): před odesláním nahrát nový. **Zbývá Submit for review (Filip, plán 1. až 2. 1. 2027).** Kratší texty novinek, než je návrh níž: jsou přidané jako vlastní řádky, původní odrážky zůstaly.
 
 **Co je nového proti 1.4.2:**
 - Karta "This video has no subtitles" nabízí **Try 30 seconds**: ukázka ze zvuku přímo nad videem, pak celé video. Bez otevírání rozšíření. Když přehrávač zvuk nedá, karta pošle do okna rozšíření jako dřív.
@@ -13,6 +13,7 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 - Hlavní a druhé titulky nemůžou být ve stejném jazyce: hlavní jazyk je v druhém seznamu zašedlý, změna hlavního na ten druhý je prohodí (i na uvítací stránce).
 - Ovládání: vypínač **Ruční opravy řádků** (výchozí zapnuto) schová tlačítko Opravit na videu.
 - Větší mezery v sekci Vlastní titulky.
+- Klávesa **C** skryje a ukáže titulky i mimo YouTube, pokud ji web nepoužívá na něco jiného. Jde změnit nebo vypnout ve zkratkách.
 - Méně zbytečných kroků: okno rozšíření ukazuje nedokončenou frontu, na její stránce jsou nedokončené soubory nahoře, rozepsaná oprava titulku se neztratí, když se video rozběhne, a e-mail se kontroluje hned po opuštění pole.
 
 **Hotovo:** verze v `manifest.json`, karta Co je nového, všechny nové texty v 58 jazycích.
