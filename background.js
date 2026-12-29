@@ -398,9 +398,9 @@ const M3U8_URL = /\.m3u8$/i;
 const MPD_URL = /\.mpd$/i;
 // Seek-bar preview pictures come as WebVTT too (Mux "storyboard.vtt", JW Player "thumbnails.vtt").
 const PICTURES_URL = /(storyboard|thumbnails?|thumbs)[^/]*\.(web)?vtt$/i;
-// So do chapter titles ("chapters.vtt", "chapters-en.vtt"). Only a file name that
+// So do chapter titles ("chapters.vtt", "chapters-en.vtt", "chapter.vtt"). Only a file name that
 // starts with "chapters" counts, so "chapter-3.en.vtt" or "Book chapters.vtt" stay subtitles.
-const CHAPTERS_URL = /\/chapters([-_.][^/]*)?\.(web)?vtt$/i;
+const CHAPTERS_URL = /\/chapter(s([-_.][^/]*)?)?\.(web)?vtt$/i;
 // Bilibili's JSON subtitles (see SubLib.parseBilibili): bilibili.com keeps them on
 // hdslb.com (".../bfs/subtitle/….json", AI ones ".../bfs/ai_subtitle/prod/…" without
 // an ending), bilibili.tv on bstarstatic.com (".../ogv/subtitle/….json").
@@ -2117,6 +2117,11 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       });
       return;
     }
+
+    case 'not-subs':
+      // Only a greeting (content.js: onlyGreeting): the tab has no subtitles after all.
+      getTab(tabId).then((t) => { t.items = t.items.filter((i) => i.id !== msg.id); saveTab(tabId); });
+      return;
 
     case 'listed-track':
       listedTrack(tabId, msg.dur).then(reply, () => reply(null));
