@@ -1468,7 +1468,7 @@
     if (!v) return { ok: false, error: t('No video found on this page.') };
     cues = parsed;
     file = { name, b64, encoding: encoding || 'auto', usedEncoding: used };
-    if (asr) file.asr = true;
+    if (typeof asr === 'boolean') file.asr = asr; // missing: not known (a file from the queue)
     if (made && made.model && made.lang) file.made = { lang: made.lang, model: made.model, from: made.from === 'saved' ? 'saved' : 'queue', audio: !!made.audio };
     loadedOn = location.href;
     putOn = SubSettings.pageOf(loadedOn);
@@ -2387,8 +2387,10 @@
       .catch((e) => ({ ok: false, error: e.message }));
     if (!res || !res.ok) {
       toast(t('Translation didn’t work'));
+      noteFail(res);
       return { ok: false, error: res ? res.error : t('Translation failed.') };
     }
+    noteWorked(true);
     if (baseOf().file !== base.file) return { ok: false, error: t('Other subtitles were loaded meanwhile.') };
     // Brought back meanwhile (a reload restores a saved one, with the AI's lines): that one stays.
     if (translations.has(to)) return { ok: true, list: translations.get(to) };
@@ -2793,10 +2795,12 @@
         if (!stillWanted()) return;
         if (res && res.stopped && offMidway) { k--; continue; }
         if (!res || !res.ok) {
+          noteFail(res);
           const err = new Error(res ? res.error || t('Translation failed.') : t('Translation failed.'));
           err.found = (res && res.found) || null; // Ollama or LM Studio answers at its usual address instead
           throw err;
         }
+        noteWorked(false);
         state.ms += Date.now() - t0;
         // Time per chunk, smoothed, for "About 12 min left" in the card.
         state.msPer = state.msPer ? Math.round(state.msPer * 0.7 + (Date.now() - t0) * 0.3) : Date.now() - t0;
@@ -3761,6 +3765,37 @@
     other: { q: 'What’s going on?', multi: true, list: [['vanish', 'Subtitles disappear'], ['inTheWay', 'They get in the way'], ['slow', 'It slows the video down'],
       ['switches', 'The language switches'], ['elsewhere', 'Something else']] },
   };
+  // Why the last translation or improvement on this page failed, for the report: a short code
+  // from background.js (fail), never the message. "google-": Google's step, else the AI's.
+  // One that worked since then isn't a problem any more.
+  let failed = null; // { code, page }
+  const herePage = () => SubSettings.pageOf(location.href);
+  function noteFail(res) { failed = { code: (res && res.code) || 'other', page: herePage() }; }
+  function noteWorked(google) { if (failed && failed.code.startsWith('google-') === google) failed = null; }
+  const FAILS = { 'no-key': 'No API key', 'bad-key': 'API key not accepted', 'no-model': 'No model chosen', limit: 'Limit used up',
+    'no-credit': 'No credit left', region: 'Not available in this country', offline: 'No connection', unreachable: 'Local model not answering',
+    refused: 'Local model refused', timeout: 'No answer in time', 'no-lines': 'No lines came back', other: 'Something else' };
+  function failLabel(code) {
+    const c = code.replace('google-', '');
+    return (c === code ? '' : 'Google: ') + (/^http-/.test(c) ? c.replace('http-', 'HTTP ') : t(FAILS[c] || FAILS.other));
+  }
+  // Only the makers' own model names go into a report, any other name is 'other': a model
+  // on your computer or server can be called anything.
+  const MODEL_NAME = /^(gemini|gemma|claude|gpt)(-(\d[\d.]{0,9}[a-z]{0,2}|flash|pro|lite|ultra|preview|exp|latest|thinking|it|e\db|opus|sonnet|haiku|fable|mini|nano|turbo|chat|sol|terra|luna))+$/;
+  // The translator chosen, what failed last, and whether the lines are the site's automatic captions.
+  function translatorFacts() {
+    const ai = aiOf(), model = aiModel(), base = baseOf().file, queued = queueJobFor(prefs.translateTo);
+    return {
+      translator: ai ? prefs.translator : 'google',
+      model: !model ? '' : (prefs.translator === 'local' ? SubSettings.LOCAL_MODELS[model] : MODEL_NAME.test(model)) ? model : 'other',
+      error: failed && failed.page === herePage() ? failed.code
+        : queued && queued.status === 'error' ? queued.code || 'other'
+        // Improve doesn't even start without these, so nothing failed yet.
+        : ai && ai.key && !prefs[ai.key] ? 'no-key' : ai && !model ? 'no-model' : '',
+      // Known on YouTube only (its files are named youtube-…); null elsewhere.
+      autoCaptions: base ? (base.asr ? true : base.asr === false && /^youtube-/.test(base.name || '') ? false : null) : offered && offered.yt ? !!offered.asr : null,
+    };
+  }
   const EMAIL_OK = /^[^\s@<>,;:"]{1,64}@[^\s@<>,;:"]{1,189}\.[^\s@<>,;:".]{2,}$/;
   let helpEl = null;
   let helpVideo = null;   // the video being watched for it
@@ -4684,7 +4719,7 @@
     } else if (wiz.step === 'audio') {
       card.append(...audioInfo());
     } else if (wiz.step === 'sent') {
-      card.append(el('p', 'soft', t('Only the site’s name and your answers went out. I look at every site that comes up, and the most reported ones first.')));
+      card.append(el('p', 'soft', t('Only the site’s name, your answers and a few technical details were sent. I look at every site that comes up, and the most reported ones first.')));
       if (wiz.notify && wiz.email) card.append(el('p', 'soft', t('I’ll write to you once it’s fixed.')));
       const acts = el('div', 'acts');
       acts.append(button('btn main', t('Close'), hideHelp));
@@ -4766,6 +4801,7 @@
       cc: wiz.problem === 'no_subs' ? wiz.cc : '',
       details: DETAILS[wiz.problem] ? wiz.details : [],
       email: wiz.notify ? wiz.email.trim() : '',
+      ...wiz.facts,
     };
   }
 
@@ -4805,11 +4841,17 @@
   }
 
   function sendForm() {
+    wiz.facts = translatorFacts(); // read once here, so what goes out is what you see
     const d = reportData();
     const yes = t('Yes'), no = t('No');
     const dl = el('dl');
     for (const [k, v] of [['Site', d.site], ['Problem', t(PROBLEMS[d.problem])], ['Video', d.checks.video ? yes : no],
-      ['Subtitles from the site', d.checks.siteSubs ? yes : no], ['Version', chrome.runtime.getManifest().version]]) {
+      ['Subtitles from the site', d.checks.siteSubs ? yes : no],
+      ...(d.autoCaptions == null ? [] : [['YouTube auto captions', d.autoCaptions ? yes : no]]),
+      ['Translator', [d.translator === 'google' ? 'Google' : d.translator === 'local' ? t('Local model') : SubSettings.AI[d.translator].name,
+        d.model === 'other' ? t('Another model') : d.model].filter(Boolean).join(' · ')],
+      ...(d.error ? [['Last error', failLabel(d.error)]] : []),
+      ['Version', chrome.runtime.getManifest().version]]) {
       dl.append(el('dt', '', t(k)), el('dd', '', v));
     }
     const out = [dl];
