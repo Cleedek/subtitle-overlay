@@ -17,7 +17,7 @@ const SILENT = 0.004;           // a piece never louder than this is not sent
 let cap = null; // { tabId, stream, playCtx, capCtx, ratio, pos, samples, frame, ... }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
-  if (msg.target !== 'offscreen') return;
+  if (msg.target !== 'offscreen' || leaving) return; // no answer: background.js asks a new page
   rest();
   if (msg.type === 'live-capture-start') {
     start(msg.tabId, msg.streamId, !!msg.silent, msg.model, !!msg.inPage).then(() => reply({ ok: true }), (e) => { stop(); reply({ ok: false, error: String(e.message || e) }); });
@@ -40,7 +40,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     reply({ ok: true });
   }
   // Not wanted (any more): a download under way ends with this page, and the graphics memory is free again.
-  if (msg.type === 'sample-stop' && !cap && sampleFor && sender.tab && sender.tab.id === sampleFor.tabId) window.close();
+  if (msg.type === 'sample-stop' && !cap && sampleFor && sender.tab && sender.tab.id === sampleFor.tabId) leave();
   // …and then all 30 seconds come at once.
   if (msg.type === 'sample-heard') {
     const run = sampleFor;
@@ -72,11 +72,12 @@ const tellSample = (type, more) => {
 // closes, which gives all of it back (background.js opens it again when needed); never
 // while it listens, writes down, loads or downloads, or a sample is still waited for.
 const REST_MS = 3 * 60000; // long enough to watch the sample and then ask for the whole video
-let restTimer = 0;
+let restTimer = 0, leaving = false;
+const leave = () => { leaving = true; window.close(); };
 const inUse = () => !!cap || working || queue.length > 0 || loading || (!!sampleFor && !sampleFor.over);
 function rest() {
   clearTimeout(restTimer);
-  restTimer = setTimeout(() => (inUse() ? rest() : window.close()), REST_MS);
+  restTimer = setTimeout(() => (inUse() ? rest() : leave()), REST_MS);
 }
 // 16-bit sound as text (how a page can send it here) back to numbers.
 function fromPcm(b64) {

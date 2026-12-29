@@ -1737,7 +1737,7 @@ async function askOffscreen(msg) {
   for (let i = 0; ; i++) {
     await openOffscreen();
     const r = await chrome.runtime.sendMessage(Object.assign({ target: 'offscreen' }, msg)).catch(() => null);
-    if (r || i) return r;
+    if (r || i > 1) return r;
     await sleep(300);
   }
 }
