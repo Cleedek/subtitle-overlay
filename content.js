@@ -5690,13 +5690,13 @@
   // start muted by themselves in feeds, previews and trailers are small, short or
   // looped. Not in frames: a small player fills its whole frame too.
   const MUTED_MIN = 300; // seconds long at least
-  // And only when it's the page's one video: with more of them (a feed, a wall of clips),
-  // playing or not, turning subtitles on is left to you. Tiny ones don't count.
-  const onlyVideo = (v) => !findVideos().some((o) => o !== v && area(o) >= 200 * 120);
+  // With more of them playing at once it has to be clearly the main one: no other even half
+  // as big. Ones that only wait (a trailer, the next in a feed) don't matter.
+  const mainPlaying = (v) => !findVideos().some((o) => o !== v && isPlaying(o) && area(o) >= area(v) / 2);
   const mainMuted = (v) => window === window.top && !smallPlayer(v)
     // The video YouTube's address names, however short.
     && ((!!addressVideo() && !!v.closest('#movie_player, #shorts-player'))
-      || (!v.loop && onlyVideo(v) && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN && area(v) >= window.innerWidth * window.innerHeight / 3));
+      || (!v.loop && mainPlaying(v) && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN && area(v) >= window.innerWidth * window.innerHeight / 3));
   const watched = () => {
     const playing = findVideos().filter((v) => isPlaying(v) && area(v) > 0);
     return playing.find(audible) || playing.find(mainMuted);
