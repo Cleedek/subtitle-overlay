@@ -523,7 +523,7 @@
   "in recent versions": "സമീപകാല പതിപ്പുകളിൽ",
   "Before **Improve** starts, the AI notes who is who, so names and forms of address stay consistent": "**മെച്ചപ്പെടുത്തുക** തുടങ്ങുന്നതിന് മുമ്പ്, ആരൊക്കെയാണ് കഥാപാത്രങ്ങളെന്ന് AI കുറിച്ചുവയ്ക്കും; അതുകൊണ്ട് പേരുകളും സംബോധനകളും ഉടനീളം ഒരുപോലെയിരിക്കും",
   "Subtitles from {site}: {lang}": "{site} നൽകുന്ന സബ്ടൈറ്റിലുകൾ: {lang}",
-  "Google translates at once. Click Improve and an AI on your own computer rewrites it, so it reads like real speech. Free, and nothing leaves your computer.": "Google ഉടൻ വിവർത്തനം ചെയ്യും. \"മെച്ചപ്പെടുത്തുക\" ക്ലിക്ക് ചെയ്താൽ നിങ്ങളുടെ സ്വന്തം കമ്പ്യൂട്ടറിലെ AI അത് മാറ്റിയെഴുതും, അപ്പോൾ ശരിക്കുള്ള സംസാരം പോലെ വായിക്കാം. സൗജന്യമാണ്, നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ നിന്ന് ഒന്നും പുറത്തുപോകില്ല.",
+  "Google translates at once. Click Improve and an AI on your own computer rewrites it, so it reads like real speech. Free.": "Google ഉടൻ വിവർത്തനം ചെയ്യും. \"മെച്ചപ്പെടുത്തുക\" ക്ലിക്ക് ചെയ്താൽ നിങ്ങളുടെ സ്വന്തം കമ്പ്യൂട്ടറിലെ AI അത് മാറ്റിയെഴുതും, അപ്പോൾ ശരിക്കുള്ള സംസാരം പോലെ വായിക്കാം. സൗജന്യമാണ്.",
   "Free": "സൗജന്യം",
   "Subtitles that sound like people talk": "ആളുകൾ സംസാരിക്കുന്നതുപോലുള്ള സബ്ടൈറ്റിലുകൾ",
   "Google translates each line on its own. The AI reads the whole scene, so jokes, names and who is talking come out right.": "Google ഓരോ വരിയും വെവ്വേറെ വിവർത്തനം ചെയ്യുന്നു. AI മുഴുവൻ രംഗവും വായിക്കുന്നു, അതുകൊണ്ട് തമാശകളും പേരുകളും ആരാണ് സംസാരിക്കുന്നതെന്നതും ശരിയായി വരും.",

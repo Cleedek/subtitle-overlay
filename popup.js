@@ -458,7 +458,7 @@
     gemini: 'Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.',
     claude: 'Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.',
     openai: 'Google translates at once. Click Improve and OpenAI rewrites it with the whole scene in mind. Needs an API key.',
-    local: 'Google translates at once. Click Improve and an AI on your own computer rewrites it, so it reads like real speech. Free, and nothing leaves your computer.',
+    local: 'Google translates at once. Click Improve and an AI on your own computer rewrites it, so it reads like real speech. Free.',
   };
   let translator = prefs.translator;
   $('geminiKey').value = prefs.geminiKey;
