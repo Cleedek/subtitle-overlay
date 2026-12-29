@@ -713,6 +713,12 @@ async function shareSend(job) {
   return r;
 }
 
+// Why a translation or the AI failed, as a short code for the problem report (content.js failLabel):
+// the message itself can quote the server, so it never goes out.
+const fail = (code, message) => Object.assign(new Error(message), { fail: code });
+const failOf = (e) => e.fail || (e.unreachable ? 'unreachable' : e.name === 'TimeoutError' ? 'timeout'
+  : e instanceof TypeError && /fetch|network/i.test(e.message) ? 'offline' : 'other');
+
 async function translateBatch(lines, to, from = 'auto') {
   const body = new URLSearchParams();
   for (const l of lines) body.append('q', SubLib.unshout(l));
@@ -725,14 +731,14 @@ async function translateBatch(lines, to, from = 'auto') {
     try { r = await fetch(GOOGLE_URL + '&sl=' + encodeURIComponent(from) + '&tl=' + encodeURIComponent(to), { method: 'POST', body, signal: AbortSignal.timeout(30000) }); }
     catch (e) { err = e; }
     if (wait && (err ? err.name !== 'TimeoutError' : r.status >= 500)) { await sleep(wait); continue; }
-    if (err) throw new Error(tr('Can’t reach Google Translate. Check your internet connection.'));
+    if (err) throw fail(err.name === 'TimeoutError' ? 'timeout' : 'offline', tr('Can’t reach Google Translate. Check your internet connection.'));
     break;
   }
-  if (r.status === 429) throw new Error(tr('Google Translate says "too many requests". Wait a few minutes and try again.'));
-  if (r.status >= 500) throw new Error(tr('Google Translate has a problem right now. Try again in a moment.'));
-  if (!r.ok) throw new Error(tr('Google Translate answered HTTP {status}.', { status: r.status }));
+  if (r.status === 429) throw fail('limit', tr('Google Translate says "too many requests". Wait a few minutes and try again.'));
+  if (r.status >= 500) throw fail('http-' + r.status, tr('Google Translate has a problem right now. Try again in a moment.'));
+  if (!r.ok) throw fail('http-' + r.status, tr('Google Translate answered HTTP {status}.', { status: r.status }));
   const data = await r.json();
-  if (!Array.isArray(data) || data.length !== lines.length) throw new Error(tr('Google Translate sent back something unexpected.'));
+  if (!Array.isArray(data) || data.length !== lines.length) throw fail('no-lines', tr('Google Translate sent back something unexpected.'));
   // With sl=auto each result is [text, detected language]; a single line can come back bare.
   return data.map((d) => (Array.isArray(d) ? d : [d, '']));
 }
@@ -804,15 +810,15 @@ const OPENAI_BASE = 'https://api.openai.com/v1';
 async function aiConfig() {
   const p = await SubSettings.loadTranslation();
   if (p.translator === 'gemini') {
-    if (!p.geminiKey) throw new Error(tr('Add your Gemini API key in the extension popup.'));
+    if (!p.geminiKey) throw fail('no-key', tr('Add your Gemini API key in the extension popup.'));
     return { kind: 'gemini', base: GEMINI_BASE, key: p.geminiKey, model: /omni/.test(p.geminiModel) ? '' : p.geminiModel }; // Omni makes video: an old default, not a choice
   }
   if (p.translator === 'claude') {
-    if (!p.claudeKey) throw new Error(tr('Add your Claude API key in the extension popup.'));
+    if (!p.claudeKey) throw fail('no-key', tr('Add your Claude API key in the extension popup.'));
     return { kind: 'claude', base: CLAUDE_BASE, key: p.claudeKey, model: p.claudeModel };
   }
   if (p.translator === 'openai') {
-    if (!p.openaiKey) throw new Error(tr('Add your OpenAI API key in the extension popup.'));
+    if (!p.openaiKey) throw fail('no-key', tr('Add your OpenAI API key in the extension popup.'));
     return { kind: 'openai', base: OPENAI_BASE, key: p.openaiKey, model: p.openaiModel };
   }
   if (p.translator === 'local') {
@@ -915,9 +921,9 @@ async function findLocal(base) {
 }
 // What a failed request tells the popup and the card over the video.
 async function aiFailure(e) {
-  if (!e.unreachable) return { ok: false, error: e.message };
+  if (!e.unreachable) return { ok: false, error: e.message, code: failOf(e) };
   const p = await SubSettings.loadTranslation();
-  return { ok: false, error: e.message, unreachable: true, found: await findLocal(p.localUrl) };
+  return { ok: false, error: e.message, code: failOf(e), unreachable: true, found: await findLocal(p.localUrl) };
 }
 
 async function aiModels(cfg) {
@@ -1196,7 +1202,7 @@ async function readPieces(r, sse, info, signal, cfg) {
         try { j = JSON.parse(row); } catch (e) { continue; }
         if (j.error) {
           // Whatever the server calls it: with part of an answer written, that part counts.
-          if (!text.trim()) throw new Error(tr('The model server answered HTTP {status}.', { status: 500 }) + ' ' + String(j.error.message || j.error).slice(0, 200));
+          if (!text.trim()) throw fail('http-500', tr('The model server answered HTTP {status}.', { status: 500 }) + ' ' + String(j.error.message || j.error).slice(0, 200));
           info.cut = info.loop = over = true;
           break;
         }
@@ -1288,12 +1294,15 @@ async function aiChat(cfg, body, signal, info = {}) {
       delete body.response_format;
       continue;
     }
-    if (r.status === 403 && ollama) throw new Error(tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
-    if ((r.status === 401 || r.status === 403) && cfg.kind === 'local' && !cfg.key) throw new Error(tr('This server asks for an API key. Add it in the extension popup.'));
-    if (r.status === 401 || r.status === 403 || /api key/i.test(said)) throw new Error(tr('The API key was not accepted.') + (said ? ' ' + said : ''));
-    if (r.status === 429 && cfg.kind === 'gemini') throw new Error(tr('The free Gemini limit is used up for now. Try again later.') + (said ? ' ' + said : ''));
-    if (r.status === 429 || r.status === 529) throw new Error(tr('The AI is busy or the limit is used up for now. Try again later.') + (said ? ' ' + said : ''));
-    throw new Error(tr('The model server answered HTTP {status}.', { status: r.status }) + (said ? ' ' + said : ''));
+    // For the problem report only: refused because of the country, or no credit on the account.
+    const why = /location is not supported|country, region/i.test(said) ? 'region'
+      : cfg.kind !== 'gemini' && /credit balance|billing/i.test(said) ? 'no-credit' : '';
+    if (r.status === 403 && ollama) throw fail('refused', tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
+    if ((r.status === 401 || r.status === 403) && cfg.kind === 'local' && !cfg.key) throw fail('no-key', tr('This server asks for an API key. Add it in the extension popup.'));
+    if (r.status === 401 || r.status === 403 || /api key/i.test(said)) throw fail(why || 'bad-key', tr('The API key was not accepted.') + (said ? ' ' + said : ''));
+    if (r.status === 429 && cfg.kind === 'gemini') throw fail('limit', tr('The free Gemini limit is used up for now. Try again later.') + (said ? ' ' + said : ''));
+    if (r.status === 429 || r.status === 529) throw fail(why || 'limit', tr('The AI is busy or the limit is used up for now. Try again later.') + (said ? ' ' + said : ''));
+    throw fail(why || 'http-' + r.status, tr('The model server answered HTTP {status}.', { status: r.status }) + (said ? ' ' + said : ''));
   }
 }
 
@@ -1339,7 +1348,7 @@ const bare = (html) => String(html || '').replace(/<[^>]*>|&#?\w+;/g, '').replac
 async function aiTranslate(lines, before, to, signal, sheet, clean, doubt) {
   const cfg = await aiConfig();
   if (!cfg) throw new Error(tr('No AI translator is chosen.'));
-  if (!cfg.model) throw new Error(tr('Choose a model in the extension popup.'));
+  if (!cfg.model) throw fail('no-model', tr('Choose a model in the extension popup.'));
   const lang = englishName(to);
   // ALL-CAPS captions confuse models the same way they confuse Google.
   lines = lines.map(SubLib.unshout);
@@ -1439,7 +1448,7 @@ async function aiTranslate(lines, before, to, signal, sheet, clean, doubt) {
   // Stuck on every try: these lines keep Google's (or their own) words and the
   // file goes on, since the next chunk has other lines and usually works.
   if (!best.some(Boolean) && looped) return { texts: lines.map(() => ''), model: cfg.model };
-  if (!best.some(Boolean)) throw new Error(tr('The model did not send back the translated lines.'));
+  if (!best.some(Boolean)) throw fail('no-lines', tr('The model did not send back the translated lines.'));
   return { texts: best, model: cfg.model };
 }
 
@@ -2242,7 +2251,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       translateTexts(msg.texts, msg.to, (done, total) => {
         // Only the frame that asked: its card shows the bar. The last batch is the answer itself.
         if (tabId != null && done < total) chrome.tabs.sendMessage(tabId, { type: 'translate-progress', to: msg.to, done, total }, { frameId: sender.frameId || 0 }).catch(() => {});
-      }).then((r) => reply({ ok: true, texts: r.texts, detected: r.detected }), (e) => reply({ ok: false, error: e.message }));
+      }).then((r) => reply({ ok: true, texts: r.texts, detected: r.detected }), (e) => reply({ ok: false, error: e.message, code: 'google-' + failOf(e) }));
       return true;
 
     case 'report-problem':
@@ -2423,6 +2432,10 @@ async function sendProblemReport(r) {
     // email only when the person ticked "Let me know when it's fixed" and wrote one.
     cc: String(r.cc || '').slice(0, 20), details: Array.isArray(r.details) ? r.details.slice(0, 10).map(String) : [],
     email: String(r.email || '').slice(0, 254),
+    // Shown in the form too: the chosen translator, its model (a known name or 'other'), the last
+    // error's code, and whether these are the site's automatic captions (null: not known).
+    translator: String(r.translator || ''), model: String(r.model || ''), error: String(r.error || ''),
+    autoCaptions: typeof r.autoCaptions === 'boolean' ? r.autoCaptions : null,
   };
   try {
     const res = await fetch(REPORT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

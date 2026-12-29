@@ -339,7 +339,7 @@
     let timer = 0;
     return Promise.race([
       chrome.runtime.sendMessage(msg).catch((e) => ({ ok: false, error: e.message })),
-      new Promise((r) => { timer = setTimeout(() => r({ ok: false, stalled: true, error: t('The translator didn’t answer.') }), STALL_MS); }),
+      new Promise((r) => { timer = setTimeout(() => r({ ok: false, stalled: true, code: 'timeout', error: t('The translator didn’t answer.') }), STALL_MS); }),
     ]).finally(() => clearTimeout(timer));
   }
   async function request(job, msg) {
@@ -478,7 +478,7 @@
             texts: src.slice(i, i + CHUNK), before: src.slice(Math.max(0, i - 4), i), sheet: job.sheet });
           // Paused, removed or overtaken while the model worked on it: this chunk is asked again later.
           if (res && res.stopped) { job.status = 'waiting'; return; }
-          if (!res || !res.ok) throw new Error((res && res.error) || t('Translation failed.'));
+          if (!res || !res.ok) throw Object.assign(new Error((res && res.error) || t('Translation failed.')), { fail: res && res.code });
           res.texts.forEach((text, k) => { job.out[i + k] = fromHtml(text) || null; });
           timed(job, Date.now() - t0);
           job.chunks.push(i);
@@ -492,7 +492,7 @@
         const res = await request(job, { type: 'translate', to: job.lang, texts: gaps.map((i) => src[i]) });
         if (res && res.stopped) { job.status = 'waiting'; return; }
         if (res && res.ok) gaps.forEach((i, n) => { if (res.texts[n]) job.out[i] = fromHtml(res.texts[n]); });
-        else if (!isAi()) throw new Error((res && res.error) || t('Translation failed.'));
+        else if (!isAi()) throw Object.assign(new Error((res && res.error) || t('Translation failed.')), { fail: res && res.code });
         // With a model, a line Google couldn't do either keeps its original text.
       }
       if (!jobs.includes(job)) return;
@@ -510,6 +510,7 @@
     } catch (e) {
       job.status = 'error';
       job.error = e.message;
+      job.code = e.fail || 'other'; // for the problem report on the video's page (content.js)
     } finally {
       current = null;
       if (job.ahead) letGoUntil = Date.now() + 2000;
