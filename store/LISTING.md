@@ -2,6 +2,24 @@
 
 Everything below in English is ready to copy into the Chrome Web Store form. The Czech notes explain each step.
 
+## Postup pro 1.4.4: opravy z feedbacku (příprava 30. 12. 2026)
+
+**Stav:** větev `release/1.4.4` spojuje tři větve (audio, reports, sites). Verze v `manifest.json`, karta Co je nového, popisy a balíček zatím nejsou. Vydat až po 1.4.3.
+
+**Co je nového proti 1.4.3:**
+- Model řeči po 3 minutách nečinnosti uvolní paměť a při dalším použití se zase načte.
+- Živé vysílání: okno rozšíření řekne, že titulky ze zvuku tam zatím nefungují, místo nabídky.
+- Hlášení problému obsahuje vybraný překladač (u AI známý název modelu), kód poslední chyby a u YouTube automatické titulky.
+- bilibili.tv: další epizoda dostane svoje titulky. DeepLearning.AI: správné jazyky souborů. Kshow123: karta "video nemá titulky".
+- Ztlumené video dostane titulky samo, jen když je na stránce jediné, delší než 5 minut a zabírá aspoň třetinu stránky.
+
+**Před odesláním, v tomto pořadí:**
+1. Server `~/extension-feedback`: sloučit větev `report-translator`, spustit migraci 0006, pak nasadit z čisté kopie (v hlavní složce jsou rozdělané úpravy pro meet-stage).
+2. Zásady soukromí na cleedek.com (EN + CS) podle `store/privacy-policy.html`, sjednotit datum.
+3. Rozhodnout o rozdělané opravě pro developer.apple.com (v hlavní složce, necommitnutá, v `content.js` se kříží s opravou webů).
+4. Ručně zkusit: skutečné živé vysílání, přepnutí epizody na Prima+, jedno hlášení na skutečném YouTube, Windows.
+5. Verze, karta, popisy, balíček, Dashboard.
+
 ## Postup pro 1.4.3: ukázka 30 sekund a odložený start (příprava 26. 12. 2026)
 
 **Stav 29. 12.:** 1.4.2 je v obchodě. Balíček `dist/subtitle-overlay-1.4.3.zip` je z commitu 130de1d (173 souborů) a je v konceptu v Dashboardu. Zásady soukromí jsou na cleedek.com (EN + CS, 29. 12.). Novinky jsou v 51 popisech (30 sekund ne v am, gu, ml, te: tam přepis zvuku není), nová videa z prosince v angličtině a češtině. Screenshoty beze změny. **30. 12.:** balíček sestaven znovu z commitu be0786c (173 souborů), navíc klávesa C zapíná a vypíná titulky na všech webech. **Zbývá Submit for review (Filip, plán 1. až 2. 1. 2027).** **30. 12. podruhé:** balíček sestaven z commitu b995dd8 (173 souborů): text o lokální AI už neslibuje, že nic neopustí počítač, protože řádky nejdřív překládá Google. **Nahráno do konceptu 30. 12.** a porovnáno: balíček stažený z konceptu, 51 popisů a texty Host permission, offscreen a power sedí se soubory. Starší `-built-*.zip` nenahrávat. Kratší texty novinek, než je návrh níž: jsou přidané jako vlastní řádky, původní odrážky zůstaly.
