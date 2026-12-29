@@ -1281,6 +1281,15 @@
     kick();
   }
 
+  // The player was swapped for another one. With another source at another address it's the next
+  // episode (bilibili.tv), however long. At the same address it may be an ad's own player: the
+  // subtitles stay, as do those you put on this page yourself.
+  function follow(v) {
+    const other = !!video && (v.currentSrc || v.src || '') !== lastSrc;
+    attach(v);
+    if (other && cues.length && putOn !== SubSettings.pageOf(location.href) && !samePlace(pageOfSubs(), location.href)) newVideo();
+  }
+
   function detachVideo() {
     if (!video) return;
     for (const ev of VIDEO_EVENTS) video.removeEventListener(ev, kick);
@@ -1306,11 +1315,7 @@
       // Gone, or hidden while another plays: Prima+'s ad has its own element, which stays on the page.
       if (!video || !video.isConnected || !area(video)) {
         const next = pickVideo();
-        if (next && next !== video) {
-          const sameSrc = (next.currentSrc || next.src) === lastSrc;
-          attach(next);
-          if (!sameSrc) onSourceChange();
-        }
+        if (next && next !== video) follow(next);
         return;
       }
       if ((video.currentSrc || video.src || '') !== lastSrc) onSourceChange();
@@ -5679,15 +5684,16 @@
   // watch with the sound off, and their subtitles must not wait for it.
   // Anyone else's muted video counts only when it's the main thing on the page (mainMuted).
   const audible = (v) => (!v.muted && v.volume > 0) || !!settings.forDeaf;
-  // Muted, but clearly what you're watching: a long video over at least half of
-  // the page (a film on Oneplay, which remembers that you muted it). Videos that
+  // Muted, but clearly what you're watching: a long video over at least a third
+  // of the page (a film on Oneplay, which remembers that you muted it; bilibili.tv starts every
+  // episode muted, on 36 to 57 % of the page depending on the window). Videos that
   // start muted by themselves in feeds, previews and trailers are small, short or
   // looped. Not in frames: a small player fills its whole frame too.
   const MUTED_MIN = 300; // seconds long at least
   const mainMuted = (v) => window === window.top && !smallPlayer(v)
     // The video YouTube's address names, however short.
     && ((!!addressVideo() && !!v.closest('#movie_player, #shorts-player'))
-      || (!v.loop && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN && area(v) >= window.innerWidth * window.innerHeight / 2));
+      || (!v.loop && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN && area(v) >= window.innerWidth * window.innerHeight / 3));
   const watched = () => {
     const playing = findVideos().filter((v) => isPlaying(v) && area(v) > 0);
     return playing.find(audible) || playing.find(mainMuted);
@@ -5750,7 +5756,7 @@
     const fresh = waiting.splice(0).filter((w) => Date.now() - w.t < WAIT_MS || w.video === v);
     if (!fresh.length) return;
     for (const w of fresh) shownIds.add(w.item.id);
-    if (!video || !area(video)) attach(v);
+    if (!video || !area(video)) follow(v);
     ensureHost();
     offered = fresh[fresh.length - 1].item;
     enableMouse(true);
@@ -5855,6 +5861,15 @@
     offerRestore(saved);
   }
 
+  // A site's own line at the start of a long video ("Bookmark & share…" on Kshow123):
+  // not subtitles, and it kept the "no subtitles" card away.
+  function onlyGreeting(b64) {
+    const v = liveVideo() || video;
+    if (!v || !(lengthOf(v) >= 300)) return false;
+    const list = SubLib.parse(SubLib.decode(SubLib.base64ToBytes(b64), 'auto').text);
+    return list.length > 0 && list.length <= 2 && list.every((c) => c.end <= 30000);
+  }
+
   // False when it failed.
   // No card here: the toast at the top says "Translating…" and then
   // "Translated to …". Only a failure opens the card, with its buttons.
@@ -5875,6 +5890,12 @@
       if (cues.length && !autoLoaded) return;
       if (!res || !res.ok) throw new Error(res ? res.error : t('Failed.'));
       let name = res.name, b64 = res.b64;
+      if (!item.yt && onlyGreeting(b64)) {
+        send({ type: 'not-subs', id: item.id });
+        if (offered === item) offered = null;
+        toastEl?.classList.remove('on');
+        return;
+      }
       // Deaf or hard of hearing: the site's captions for the deaf (SDH: sound
       // labels, who is speaking) instead of the ones the player shows. In your
       // language as they are, else in another one (English first), translated.
