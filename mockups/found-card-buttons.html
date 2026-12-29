@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karta nalezených titulků: 3 návrhy tlačítek</title>
+<!-- The popup's own colours and buttons come from popup.css; only the new parts are here. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  html, body { width: auto; max-width: none; height: auto; max-height: none; overflow: auto; }
+  body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 200px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .lead { margin: 0 0 16px; max-width: 70ch; color: var(--muted); font-size: 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .bar [aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 380px)); gap: 36px 32px; align-items: start; }
+  article h3 { margin: 0 0 4px; font-size: 16px; }
+  article > p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.45; min-height: 57px; }
+  .pop { border: 1px solid var(--line-strong); border-radius: 14px; padding: 14px 16px 8px; background: var(--bg); box-shadow: 0 12px 32px -12px var(--shadow); }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .acts > button, .acts .withv, .duo > button { padding: 5px 10px; font-size: 12.5px; }
+  .acts .grow { flex: 1; }
+  .acts svg { display: block; }
+  .acts .withv { display: inline-flex; align-items: center; gap: 6px; }
+  .sq { width: 32px; padding: 0 !important; display: grid; place-items: center; }
+  .duo { display: flex; gap: 0; }
+  .duo .menuwrap > button { height: 100%; border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start: 1px solid oklch(1 0 0 / .28); padding: 0 8px; }
+  .duo > :first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+  .menuwrap { position: relative; display: flex; }
+  .menu { position: absolute; z-index: 5; top: calc(100% + 5px); inset-inline-end: 0; min-width: 172px; padding: 5px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); box-shadow: 0 12px 28px -8px var(--shadow); }
+  .menu.start { inset-inline: 0 auto; }
+  .menu button { display: block; width: 100%; padding: 7px 9px; border: 0; background: none; text-align: start; font-size: 12.5px; }
+  .menu button:hover, .menu button:focus-visible { background: var(--panel-hover); }
+  .menu hr { margin: 4px 0; border: 0; border-top: 1px solid var(--line); }
+  .said { min-height: 18px; margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>Z pěti tlačítek méně</h1>
+<p class="lead">Všechno je klikací, pod kartou se napíše, co by se stalo. Přepni si jazyk překladu: v němčině a španělštině jsou popisky delší.</p>
+<div class="bar"><button data-to="0">EN, Vietnamese</button><button data-to="1">DE, dlouhé popisky</button><button data-to="2">Titulky už ve tvém jazyce</button><button id="theme">Světlý / tmavý</button></div>
+<main></main>
+<script>
+{
+  const T = [
+    { tr: 'Translate to Vietnamese', use: 'Use as overlay', dl: 'Download', q: 'Add to queue', lang: '🇬🇧 English' },
+    { tr: 'Übersetzen in Vietnamesisch', use: 'Als Overlay verwenden', dl: 'Herunterladen', q: 'Zur Warteschlange hinzufügen', lang: '🇬🇧 Englisch' },
+    { tr: '', use: 'Use as overlay', dl: 'Download', q: 'Add to queue', lang: '🇻🇳 Vietnamese' },
+  ];
+  let to = 0;
+  const svg = (d, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const DOWN = svg('M4 6l4 4 4-4', 11), DOTS = svg('M3 8h.01M8 8h.01M13 8h.01'), SAVE = svg('M8 2v8M4.8 7 8 10.2 11.2 7M3 13.5h10'), OVER = svg('M2 3h12v10H2zM4.5 10.2h7'), LIST = svg('M2.5 4h11M2.5 8h7M2.5 12h7M12.5 9.5v5M10 12h5');
+  const el = (tag, cls, html = '') => { const n = document.createElement(tag); if (cls) n.className = cls; n.innerHTML = html; return n; };
+  const closeAll = () => document.querySelectorAll('.menu').forEach((m) => { m.previousElementSibling?.setAttribute('aria-expanded', 'false'); m.remove(); });
+  document.addEventListener('click', closeAll);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  const act = (cls, html, name) => { const b = el('button', cls, html); b.title = name; b.setAttribute('aria-label', name); b.addEventListener('click', () => { b.closest('article').querySelector('.said').textContent = '→ ' + name; }); return b; };
+  const menu = (cls, html, name, items, start) => {
+    const w = el('div', 'menuwrap'), b = el('button', cls, html);
+    b.title = name; b.setAttribute('aria-label', name); b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', (e) => {
+      e.stopPropagation(); const was = b.getAttribute('aria-expanded') === 'true'; closeAll(); if (was) return;
+      const m = el('div', 'menu' + (start ? ' start' : '')); m.append(...items.map((x) => (x ? act('', x, x) : el('hr')))); w.append(m); b.setAttribute('aria-expanded', 'true');
+    });
+    w.append(b); return w;
+  };
+  const files = (s) => [s.dl + ' .srt', s.dl + ' .vtt'];
+  const designs = [
+    ['Dnes: pět tlačítek', 'Pro srovnání. Po dnešní úpravě je hlavní tlačítko první a fialové.', (s) => [
+      ...(s.tr ? [act('primary', s.tr, s.tr)] : []), act(s.tr ? '' : 'primary', s.use, s.use), ...files(s).map((x) => act('', x, x)), act('', s.q, s.q)]],
+    ['1. Sledovat a stáhnout', 'Dvě tlačítka s nápisem. Šipka u fialového schovává jiné způsoby (originál, fronta), Download nabídne .srt a .vtt.', (s) => {
+      const sp = el('div', 'duo'), main = s.tr || s.use;
+      sp.append(act('primary', main, main), menu('primary', DOWN, 'More', s.tr ? [s.use, s.q] : [s.q]));
+      return [sp, menu('withv', s.dl + DOWN, s.dl, files(s), true)];
+    }],
+    ['2. Jedno tlačítko a tři tečky', 'Nejklidnější. Všechno ostatní je pod ⋯, takže i stažení je na dvě kliknutí a na první pohled není vidět.', (s) => {
+      const main = s.tr || s.use;
+      return [act('primary grow', main, main), menu('sq', DOTS, 'More', [...(s.tr ? [s.use] : []), s.q, null, ...files(s)])];
+    }],
+    ['3. Jedno tlačítko a ikonky', 'Všechno na jednom řádku a na jeden klik, jen stažení se ptá na formát. Ikonky se ale musí člověk naučit.', (s) => {
+      const main = s.tr || s.use;
+      return [act('primary grow', main, main), ...(s.tr ? [act('sq', OVER, s.use)] : []), menu('sq', SAVE, s.dl, files(s)), act('sq', LIST, s.q)];
+    }],
+  ];
+  const main = document.querySelector('main');
+  function render() {
+    document.querySelectorAll('[data-to]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.to === to));
+    const s = T[to];
+    main.replaceChildren(...designs.map(([name, text, make]) => {
+      const a = el('article', '', `<h3>${name}</h3><p>${text}</p><div class="pop"><h2>Found on this page</h2><div class="item"><select aria-label="Language"><option>${s.lang}</option><option>🇫🇷 French</option><option>🇯🇵 Japanese</option></select><div class="item-meta">Streaming subtitles · 1298 lines</div><div class="acts"></div></div></div><p class="said"></p>`);
+      a.querySelector('.acts').append(...make(s)); return a;
+    }));
+  }
+  document.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => { to = +b.dataset.to; render(); }));
+  document.getElementById('theme').addEventListener('click', () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light'; });
+  render();
+}
+</script>
+</body>
+</html>

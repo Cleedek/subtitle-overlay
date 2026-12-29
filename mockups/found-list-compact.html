@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Found on this page: 3 kompaktní návrhy</title>
+<!-- The popup's own colours and buttons come from popup.css; only the new parts are here. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  html, body { width: auto; max-width: none; height: auto; max-height: none; overflow: auto; }
+  body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 56px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .lead { margin: 0 0 16px; max-width: 70ch; color: var(--muted); font-size: 14px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 24px; }
+  .bar span { color: var(--muted); margin-inline-end: 4px; }
+  .bar [aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 380px)); gap: 32px; align-items: start; }
+  article h3 { margin: 0 0 4px; font-size: 16px; }
+  article > p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.45; min-height: 57px; }
+  .height { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; }
+  .pop { border: 1px solid var(--line-strong); border-radius: 14px; padding: 0 16px 4px; background: var(--bg); box-shadow: 0 12px 32px -12px var(--shadow); }
+  .pop section:first-child { border-top: 0; }
+  .next { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+  .next + .next { margin-top: 8px; }
+  .next i { width: 36px; height: 22px; border-radius: 99px; background: var(--line-strong); }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .acts button { padding: 4px 9px; font-size: 12px; }
+  .meta { margin: 0 0 8px; color: var(--muted); font-size: 11.5px; }
+  .detail { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .detail b { display: block; margin-bottom: 2px; font-weight: 600; }
+  /* A */
+  .langs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .langs button { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; }
+  .langs [aria-expanded=true] { background: var(--accent-tint); border-color: var(--accent-line); color: var(--accent-text); }
+  .langs .more { background: none; border-color: transparent; color: var(--link); }
+  /* B */
+  .pick { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .pick select { flex: 1; }
+  .pick small { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  /* C */
+  .fold { width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; text-align: start; }
+  .fold .flags { flex: 1; text-align: end; letter-spacing: 2px; }
+  .chev { transition: transform .15s; color: var(--muted); }
+  [aria-expanded=true] > .chev { transform: rotate(180deg); }
+  .rows { margin-top: 6px; max-height: 236px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; scrollbar-width: thin; }
+  .rows > div + div { border-top: 1px solid var(--line); }
+  .rows .line { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border: 0; border-radius: 0; background: none; text-align: start; }
+  .rows .line:hover { background: var(--panel-hover); }
+  .rows .in { padding: 2px 12px 11px; }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+</style>
+</head>
+<body>
+<h1>Nalezené titulky, které nezaberou celé okno</h1>
+<p class="lead">Všechno je klikací. Přepni si počet jazyků a koukni, jak daleko je Translation a Second subtitles. Číslo pod každým návrhem je skutečná výška sekce. Dnešní podoba s 8 jazyky má přes 1 000 px.</p>
+<div class="bar"><span>Počet jazyků</span><button data-n="1">1</button><button data-n="3">3</button><button data-n="8">8</button><button data-n="30">30</button><button id="theme">Světlý / tmavý</button></div>
+<main></main>
+<script>
+{
+  const ALL = [['🇬🇧','English'],['🇫🇷','Français'],['🇨🇳','简体中文'],['🇰🇷','한국어'],['🇲🇽','Español (Latinoamérica)'],['🇧🇷','Português do Brasil'],['🇹🇷','Türkçe'],['🇯🇵','日本語'],['🇩🇪','Deutsch'],['🇮🇹','Italiano'],['🇵🇱','Polski'],['🇨🇿','Čeština'],['🇸🇰','Slovenčina'],['🇳🇱','Nederlands'],['🇸🇪','Svenska'],['🇳🇴','Norsk'],['🇩🇰','Dansk'],['🇫🇮','Suomi'],['🇭🇺','Magyar'],['🇷🇴','Română'],['🇧🇬','Български'],['🇬🇷','Ελληνικά'],['🇺🇦','Українська'],['🇹🇭','ไทย'],['🇮🇩','Bahasa Indonesia'],['🇲🇾','Bahasa Melayu'],['🇮🇳','हिन्दी'],['🇸🇦','العربية'],['🇮🇱','עברית'],['🇵🇹','Português']];
+  const el = (tag, cls, html = '') => { const n = document.createElement(tag); if (cls) n.className = cls; n.innerHTML = html; return n; };
+  const btn = (cls, html, fn) => { const b = el('button', cls, html); b.addEventListener('click', fn); return b; };
+  const CHEV = '<svg class="chev" width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const actions = () => el('div', 'acts', ['Translate to Vietnamese', 'Use as overlay', 'Download .srt', 'Download .vtt', 'Add to queue'].map((x, i) => `<button${i ? '' : ' class="primary"'}>${x}</button>`).join(''));
+  const detail = (l) => { const d = el('div', 'detail', `<b>${l[0]} ${l[1]}</b><p class="meta">Streaming subtitles · 1298 lines</p>`); d.append(actions()); return d; };
+  let n = 8;
+
+  const designs = [
+    ['A. Chipsy', 'Vlajka a název vedle sebe. Klik otevře jednu kartu s tlačítky, další klik ji zavře. Nad 8 jazyků je zbytek pod "+ N more".', (box) => {
+      let open = n === 1 ? 0 : -1, all = false;
+      const draw = () => {
+        const list = ALL.slice(0, n), row = el('div', 'langs');
+        list.slice(0, all ? n : 8).forEach((l, i) => { const b = btn('', l.join(' '), () => { open = open === i ? -1 : i; draw(); }); b.setAttribute('aria-expanded', open === i); row.append(b); });
+        if (n > 8) row.append(btn('more', all ? 'Show less' : `+ ${n - 8} more`, () => { all = !all; if (!all && open > 7) open = -1; draw(); }));
+        box.replaceChildren(row, ...(open < 0 ? [] : [detail(list[open])])); measure();
+      };
+      draw();
+    }],
+    ['B. Jedna karta s výběrem', 'Pořád stejně vysoká, i se 30 jazyky. Předvybraný je tvůj jazyk, jinak angličtina. Všechna tlačítka jsou hned po ruce.', (box) => {
+      const d = el('div', 'detail'), p = el('div', 'pick');
+      d.style.marginTop = 0;
+      if (n === 1) p.append(el('b', '', ALL[0].join(' ')));
+      else p.append(el('select', '', ALL.slice(0, n).map((l) => `<option>${l.join(' ')}</option>`).join('')), el('small', '', `${n} languages`));
+      p.querySelector('select')?.setAttribute('aria-label', 'Language');
+      d.append(p, el('p', 'meta', 'Streaming subtitles · 1298 lines'), actions());
+      box.replaceChildren(d); measure();
+    }],
+    ['C. Sbalený seznam', 'Zavřený má jediný řádek, takže zabere nejmíň. Po otevření je z něj seznam s vlastním posuvníkem, klik na jazyk ukáže tlačítka.', (box) => {
+      let shown = n === 1, open = n === 1 ? 0 : -1;
+      const draw = () => {
+        const list = ALL.slice(0, n);
+        const head = btn('fold', `<span>${n} ${n === 1 ? 'language' : 'languages'}</span><span class="flags">${list.slice(0, 5).map((l) => l[0]).join('')}${n > 5 ? ' +' + (n - 5) : ''}</span>${CHEV}`, () => { shown = !shown; draw(); });
+        head.setAttribute('aria-expanded', shown);
+        const rows = el('div', 'rows'), top = box.querySelector('.rows')?.scrollTop || 0;
+        list.forEach((l, i) => {
+          const d = el('div'), b = btn('line', `<span>${l.join(' ')}</span>${CHEV}`, () => { open = open === i ? -1 : i; draw(); });
+          b.setAttribute('aria-expanded', open === i); d.append(b);
+          if (open === i) { const x = el('div', 'in'); x.append(actions()); d.append(x); }
+          rows.append(d);
+        });
+        box.replaceChildren(head, ...(shown ? [rows] : [])); rows.scrollTop = top; measure();
+      };
+      draw();
+    }],
+  ];
+  const main = document.querySelector('main');
+  const measure = () => document.querySelectorAll('article').forEach((a) => { a.querySelector('.height').textContent = 'Výška sekce: ' + Math.round(a.querySelector('.found').getBoundingClientRect().height) + ' px'; });
+  function render() {
+    document.querySelectorAll('[data-n]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.n === n));
+    main.replaceChildren(...designs.map(([name, text]) => el('article', '', `<h3>${name}</h3><p>${text}</p><div class="pop"><section class="found"><h2>Found on this page</h2><div class="body"></div></section><section><h2>Translation</h2><div class="next">Translate to<span>🇻🇳 Vietnamese</span></div><div class="next">Improve with AI<i></i></div></section><section><h2>Second subtitles</h2><div class="next">Show second subtitles<i></i></div></section></div><p class="height"></p>`)));
+    designs.forEach(([, , make], i) => make(main.children[i].querySelector('.body')));
+  }
+  document.querySelectorAll('[data-n]').forEach((b) => b.addEventListener('click', () => { n = +b.dataset.n; render(); }));
+  document.getElementById('theme').addEventListener('click', () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light'; });
+  render();
+}
+</script>
+</body>
+</html>
