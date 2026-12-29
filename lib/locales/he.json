@@ -654,6 +654,7 @@
   "your local model": "המודל המקומי שלכם",
   "Stop and translate what’s done": "עצירה ותרגום של מה שהושלם",
   "Make subtitles from the audio": "יצירת כתוביות מהשמע",
+  "Subtitles from the audio don’t work for live streams yet.": "כתוביות מהשמע עדיין לא עובדות בשידורים חיים.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "מאזין, מושתק בשבילכם. השאירו את הכרטיסייה הזו פתוחה; אפשר לסגור את החלון הזה. אחר כך זה יתורגם ל: {lang} עם {model}.",
   "You’ll get a notification.": "תקבלו התראה.",
   "Could not listen to this tab.": "לא ניתן היה להאזין לכרטיסייה הזו.",

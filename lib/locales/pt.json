@@ -654,6 +654,7 @@
   "your local model": "seu modelo local",
   "Stop and translate what’s done": "Parar e traduzir o que está pronto",
   "Make subtitles from the audio": "Criar legendas a partir do áudio",
+  "Subtitles from the audio don’t work for live streams yet.": "As legendas a partir do áudio ainda não funcionam em transmissões ao vivo.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Ouvindo, sem som para você. Mantenha esta aba aberta; você pode fechar esta janela. Depois é traduzido com {model} ({lang}).",
   "You’ll get a notification.": "Você vai receber uma notificação.",
   "Could not listen to this tab.": "Não foi possível ouvir esta aba.",

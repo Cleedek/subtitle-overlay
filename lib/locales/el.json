@@ -654,6 +654,7 @@
   "your local model": "το τοπικό σου μοντέλο",
   "Stop and translate what’s done": "Διακοπή και μετάφραση του έτοιμου μέρους",
   "Make subtitles from the audio": "Δημιουργία υποτίτλων από τον ήχο",
+  "Subtitles from the audio don’t work for live streams yet.": "Οι υπότιτλοι από τον ήχο δεν λειτουργούν ακόμη σε ζωντανές μεταδόσεις.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Ακούει, χωρίς ήχο για σένα. Κράτα αυτή την καρτέλα ανοιχτή· μπορείς να κλείσεις αυτό το παράθυρο. Μετά μεταφράζεται με το {model} ({lang}).",
   "You’ll get a notification.": "Θα λάβεις ειδοποίηση.",
   "Could not listen to this tab.": "Δεν ήταν δυνατή η ακρόαση αυτής της καρτέλας.",

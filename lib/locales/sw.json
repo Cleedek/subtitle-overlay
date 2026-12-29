@@ -685,6 +685,7 @@
   "your local model": "modeli yako ya kwenye kompyuta",
   "Stop and translate what’s done": "Simamisha na utafsiri yaliyokamilika",
   "Make subtitles from the audio": "Tengeneza manukuu kutokana na sauti",
+  "Subtitles from the audio don’t work for live streams yet.": "Manukuu kutokana na sauti bado hayafanyi kazi kwa matangazo ya moja kwa moja.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Inasikiliza, lakini wewe husikii sauti. Acha kichupo hiki kikiwa wazi; unaweza kufunga dirisha hili. Kisha manukuu yatatafsiriwa kwa {lang} kwa kutumia {model}.",
   "You’ll get a notification.": "Utapata arifa.",
   "Could not listen to this tab.": "Imeshindwa kusikiliza kichupo hiki.",

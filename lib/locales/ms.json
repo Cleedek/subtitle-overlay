@@ -654,6 +654,7 @@
   "your local model": "model tempatan anda",
   "Stop and translate what’s done": "Henti dan terjemahkan bahagian yang siap",
   "Make subtitles from the audio": "Buat sari kata daripada audio",
+  "Subtitles from the audio don’t work for live streams yet.": "Sari kata daripada audio belum berfungsi untuk siaran langsung.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Sedang mendengar, disenyapkan untuk anda. Biarkan tab ini terbuka; tetingkap ini boleh ditutup. Kemudian diterjemah dengan {model} ({lang}).",
   "You’ll get a notification.": "Anda akan menerima pemberitahuan.",
   "Could not listen to this tab.": "Tidak dapat mendengar tab ini.",

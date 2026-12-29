@@ -654,6 +654,7 @@
   "your local model": "مدل محلی شما",
   "Stop and translate what’s done": "توقف و ترجمهٔ بخش آماده",
   "Make subtitles from the audio": "ساخت زیرنویس از صدا",
+  "Subtitles from the audio don’t work for live streams yet.": "زیرنویس از صدا هنوز برای پخش زنده کار نمی‌کند.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "در حال گوش دادن، بی‌صدا برای شما. این زبانه را باز نگه دارید؛ می‌توانید این پنجره را ببندید. سپس با {model} ترجمه می‌شود ({lang}).",
   "You’ll get a notification.": "یک اعلان دریافت خواهید کرد.",
   "Could not listen to this tab.": "گوش دادن به این زبانه ممکن نشد.",

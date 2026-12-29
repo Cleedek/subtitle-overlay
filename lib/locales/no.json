@@ -654,6 +654,7 @@
   "your local model": "din lokale modell",
   "Stop and translate what’s done": "Stopp og oversett det ferdige",
   "Make subtitles from the audio": "Lag undertekster fra lyden",
+  "Subtitles from the audio don’t work for live streams yet.": "Undertekster fra lyd fungerer ikke for direktesendinger ennå.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Lytter, uten lyd for deg. Hold denne fanen åpen; du kan lukke dette vinduet. Deretter oversettes det med {model} ({lang}).",
   "You’ll get a notification.": "Du får et varsel.",
   "Could not listen to this tab.": "Kunne ikke lytte til denne fanen.",

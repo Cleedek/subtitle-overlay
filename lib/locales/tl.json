@@ -654,6 +654,7 @@
   "your local model": "ang lokal mong model",
   "Stop and translate what’s done": "Ihinto at isalin ang tapos na",
   "Make subtitles from the audio": "Gumawa ng subtitle mula sa audio",
+  "Subtitles from the audio don’t work for live streams yet.": "Hindi pa gumagana ang subtitle mula sa audio para sa mga live stream.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Nakikinig, naka-mute para sa iyo. Panatilihing bukas ang tab na ito; puwede mong isara ang window na ito. Pagkatapos, isasalin ito gamit ang {model} ({lang}).",
   "You’ll get a notification.": "Makakatanggap ka ng notification.",
   "Could not listen to this tab.": "Hindi mapakinggan ang tab na ito.",

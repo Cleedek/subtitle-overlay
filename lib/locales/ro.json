@@ -654,6 +654,7 @@
   "your local model": "modelul tău local",
   "Stop and translate what’s done": "Oprește și tradu ce e gata",
   "Make subtitles from the audio": "Creează subtitrări din sunet",
+  "Subtitles from the audio don’t work for live streams yet.": "Subtitrările din sunet nu funcționează încă pentru transmisiunile în direct.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Ascult, fără sunet pentru tine. Ține fila deschisă; poți închide această fereastră. Apoi se traduce cu {model} ({lang}).",
   "You’ll get a notification.": "Vei primi o notificare.",
   "Could not listen to this tab.": "Nu s-a putut asculta această filă.",

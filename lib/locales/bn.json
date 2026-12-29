@@ -654,6 +654,7 @@
   "your local model": "আপনার লোকাল মডেল",
   "Stop and translate what’s done": "থামান এবং তৈরি অংশ অনুবাদ করুন",
   "Make subtitles from the audio": "অডিও থেকে সাবটাইটেল তৈরি করুন",
+  "Subtitles from the audio don’t work for live streams yet.": "অডিও থেকে সাবটাইটেল এখনও লাইভ স্ট্রিমে কাজ করে না।",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "শুনছে, আপনার জন্য মিউট। এই ট্যাবটি খোলা রাখুন; এই উইন্ডোটি বন্ধ করতে পারেন। তারপর {model} দিয়ে অনুবাদ হবে ({lang})।",
   "You’ll get a notification.": "আপনি একটি নোটিফিকেশন পাবেন।",
   "Could not listen to this tab.": "এই ট্যাবটি শোনা যায়নি।",

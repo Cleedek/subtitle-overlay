@@ -654,6 +654,7 @@
   "your local model": "你的本機模型",
   "Stop and translate what’s done": "停止並翻譯已完成部分",
   "Make subtitles from the audio": "從音訊產生字幕",
+  "Subtitles from the audio don’t work for live streams yet.": "音訊產生字幕目前還不支援直播。",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "正在聆聽，已為你靜音。請保持此分頁開啟；可以關閉此視窗。之後會用 {model} 翻譯（{lang}）。",
   "You’ll get a notification.": "你會收到一則通知。",
   "Could not listen to this tab.": "無法聆聽此分頁。",

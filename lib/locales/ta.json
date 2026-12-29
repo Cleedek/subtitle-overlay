@@ -685,6 +685,7 @@
   "your local model": "உங்கள் லோக்கல் மாடல்",
   "Stop and translate what’s done": "நிறுத்தி, முடிந்ததை மொழிபெயர்",
   "Make subtitles from the audio": "ஆடியோவிலிருந்து சப்டைட்டில் உருவாக்கு",
+  "Subtitles from the audio don’t work for live streams yet.": "ஆடியோவிலிருந்து சப்டைட்டில் நேரலைகளுக்கு இன்னும் வேலை செய்யாது.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "கேட்கிறது, உங்களுக்கு ஒலி வராது. இந்தத் தாவலை மூடாமல் வைத்திருக்கவும்; இந்தச் சாளரத்தை மூடலாம். பிறகு {model} மூலம் மொழிபெயர்க்கப்படும்: {lang}.",
   "You’ll get a notification.": "உங்களுக்கு அறிவிப்பு வரும்.",
   "Could not listen to this tab.": "இந்தத் தாவலின் ஒலியைக் கேட்க முடியவில்லை.",

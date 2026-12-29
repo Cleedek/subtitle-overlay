@@ -685,6 +685,7 @@
   "your local model": "የእርስዎ አካባቢያዊ ሞዴል",
   "Stop and translate what’s done": "አቁምና ያለቀውን ተርጉም",
   "Make subtitles from the audio": "ከድምፁ ሰብታይትል ፍጠር",
+  "Subtitles from the audio don’t work for live streams yet.": "ከድምፅ የሚሠሩ ሰብታይትሎች ለቀጥታ ስርጭቶች ገና አይሠሩም።",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "በማዳመጥ ላይ፣ ለእርስዎ ድምፁ ተዘግቷል። ይህን ትር ክፍት ያድርጉት፤ ይህን መስኮት መዝጋት ይችላሉ። ከዚያ በ{model} ወደ {lang} ይተረጎማል።",
   "You’ll get a notification.": "ማሳወቂያ ይደርስዎታል።",
   "Could not listen to this tab.": "ይህን ትር ማዳመጥ አልተቻለም።",

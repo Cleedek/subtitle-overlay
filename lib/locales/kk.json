@@ -681,6 +681,7 @@
   "your local model": "жергілікті моделіңіз",
   "Stop and translate what’s done": "Тоқтатып, дайынын аудару",
   "Make subtitles from the audio": "Дыбыстан субтитр жасау",
+  "Subtitles from the audio don’t work for live streams yet.": "Дыбыстан жасалатын субтитрлер тікелей эфирде әзірге жұмыс істемейді.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Тыңдап жатыр, сізге дыбыссыз. Бұл қойындыны ашық қалдырыңыз; бұл терезені жаба аласыз. Содан кейін {model} арқылы аударылады: {lang}.",
   "You’ll get a notification.": "Сізге хабарландыру келеді.",
   "Could not listen to this tab.": "Бұл қойындыны тыңдау мүмкін болмады.",

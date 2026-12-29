@@ -681,6 +681,7 @@
   "your local model": "lokal modelin",
   "Stop and translate what’s done": "Dayandır və hazır olanı tərcümə et",
   "Make subtitles from the audio": "Səsdən subtitr yarat",
+  "Subtitles from the audio don’t work for live streams yet.": "Səsdən subtitrlər canlı yayımlarda hələ işləmir.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Dinləyir, sənin üçün səssizdir. Bu tabı açıq saxla; bu pəncərəni bağlaya bilərsən. Sonra {model} ilə tərcümə olunur: {lang}.",
   "You’ll get a notification.": "Bildiriş alacaqsan.",
   "Could not listen to this tab.": "Bu tabı dinləmək olmadı.",

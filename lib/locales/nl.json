@@ -654,6 +654,7 @@
   "your local model": "je lokale model",
   "Stop and translate what’s done": "Stoppen en vertalen wat klaar is",
   "Make subtitles from the audio": "Ondertitels maken uit het geluid",
+  "Subtitles from the audio don’t work for live streams yet.": "Ondertitels uit geluid werken nog niet bij livestreams.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Luistert, voor jou gedempt. Laat dit tabblad open; dit venster mag je sluiten. Daarna wordt het vertaald met {model} ({lang}).",
   "You’ll get a notification.": "Je krijgt een melding.",
   "Could not listen to this tab.": "Kon niet naar dit tabblad luisteren.",

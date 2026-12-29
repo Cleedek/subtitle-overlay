@@ -654,6 +654,7 @@
   "your local model": "tvoj lokalni model",
   "Stop and translate what’s done": "Ustavi in prevedi, kar je narejeno",
   "Make subtitles from the audio": "Naredi podnapise iz zvoka",
+  "Subtitles from the audio don’t work for live streams yet.": "Podnapisi iz zvoka še ne delujejo pri prenosih v živo.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Poslušam, zate utišano. Ta zavihek pusti odprt; to okno lahko zapreš. Nato se prevede v: {lang} z {model}.",
   "You’ll get a notification.": "Dobil boš obvestilo.",
   "Could not listen to this tab.": "Tega zavihka ni bilo mogoče poslušati.",

@@ -654,6 +654,7 @@
   "your local model": "tvůj lokální model",
   "Stop and translate what’s done": "Zastavit a přeložit, co je hotové",
   "Make subtitles from the audio": "Vytvořit titulky ze zvuku",
+  "Subtitles from the audio don’t work for live streams yet.": "Titulky ze zvuku zatím nefungují u živého vysílání.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Poslouchám, ty zvuk neslyšíš. Nech tuhle záložku otevřenou, toto okno můžeš zavřít. Pak se to přeloží do jazyka {lang} pomocí {model}.",
   "You’ll get a notification.": "Dostaneš oznámení.",
   "Could not listen to this tab.": "Tuhle záložku se nepodařilo poslouchat.",

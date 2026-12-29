@@ -681,6 +681,7 @@
   "your local model": "lokal modelingiz",
   "Stop and translate what’s done": "Toʻxtatib, tayyorini tarjima qilish",
   "Make subtitles from the audio": "Ovozdan subtitr yaratish",
+  "Subtitles from the audio don’t work for live streams yet.": "Ovozdan subtitrlar jonli efirlarda hali ishlamaydi.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Tinglanmoqda, siz uchun ovozsiz. Bu varaqni ochiq qoldiring; bu oynani yopishingiz mumkin. Keyin {model} bilan tarjima qilinadi: {lang}.",
   "You’ll get a notification.": "Sizga bildirishnoma keladi.",
   "Could not listen to this tab.": "Bu varaqni tinglab boʻlmadi.",

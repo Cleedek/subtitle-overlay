@@ -1045,6 +1045,9 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 .nosubs-card .transcribe-btn { margin-top: 2px; }
 .nosubs-card.asked :is(.nosubs-lead, .nosubs-still) { display: none; } /* came from the card over the video, which said that */
 .nosubs-card.cc-only :is(.nosubs-still, .nosubs-text, .transcribe-btn, .nosubs-how) { display: none; } /* languages without subtitles from the audio */
+/* A live stream: one line instead of the offer. */
+.nosubs-card:not(.stream) .stream-no, .nosubs-card.cc-only .stream-no, .transcribe:not(.stream) > .stream-no { display: none; }
+.nosubs-card.stream :is(.nosubs-still, .nosubs-text, .transcribe-btn, .nosubs-how), .transcribe.stream > :is(.transcribe-btn, .transcribe-hint) { display: none; }
 .nosubs-how > summary { font-size: 12.5px; }
 .nosubs-facts { list-style: none; margin: 0; padding: 2px 12px 12px; display: flex; flex-direction: column; gap: 9px; font-size: 12px; line-height: 1.45; color: var(--muted); }
 .nosubs-facts li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; }

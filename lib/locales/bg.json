@@ -654,6 +654,7 @@
   "your local model": "твоят локален модел",
   "Stop and translate what’s done": "Спри и преведи готовото",
   "Make subtitles from the audio": "Направи субтитри от звука",
+  "Subtitles from the audio don’t work for live streams yet.": "Субтитрите от звука още не работят при предавания на живо.",
   "Listening, muted for you. Keep this tab open; you can close this window. Then it’s translated into {lang} with {model}.": "Слушам, без звук за теб. Остави този раздел отворен; този прозорец можеш да затвориш. После {model} ще го преведе на {lang}.",
   "You’ll get a notification.": "Ще получиш известие.",
   "Could not listen to this tab.": "Не успях да слушам този раздел.",
