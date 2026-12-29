@@ -1905,7 +1905,10 @@
       m.title = e.meta + (e.tip ? '\n' + e.tip : '');
       own = !!SubLib.langMatch(e.lang, lang);
       use.hidden = own;
-      main.dataset.label = own ? t('Use as overlay') : t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
+      // As they are, named by their language: "Show English", like on the card over the video.
+      const show = e.lang ? t('Show {lang}', { lang: SubSettings.languageName(e.lang) }) : t('Use as overlay');
+      use.setAttribute('aria-label', show);
+      main.dataset.label = own ? show : t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
       if (!main.disabled) main.textContent = main.dataset.label;
     };
     return { el: c, update };
@@ -1929,7 +1932,7 @@
         tipEl.setAttribute('aria-hidden', 'true'); // the button says its name itself
         document.body.append(tipEl);
       }
-      tipEl.textContent = name;
+      tipEl.textContent = b.getAttribute('aria-label');
       if (!tipEl.matches(':popover-open')) tipEl.showPopover();
       placeBy(tipEl, b);
     };
