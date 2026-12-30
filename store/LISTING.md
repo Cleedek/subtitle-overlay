@@ -13,6 +13,8 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 - bilibili.tv: další epizoda dostane svoje titulky. DeepLearning.AI: správné jazyky souborů. Kshow123: karta "video nemá titulky".
 - Ztlumené video dostane titulky samo, jen když je na stránce jediné, delší než 5 minut a zabírá aspoň třetinu stránky.
 - Reddit: tlačítko CC vypíná a zapíná naše titulky, titulky Redditu se pod nimi schovají a každé video ve feedu má svoje. Bez zvuku se zapnou na stránce příspěvku samy, ve feedu po kliknutí do videa nebo na CC.
+- Karta nad videem: šipka u každého jazyka ho přímo tam změní (naposledy použité, nebo všechny s hledáním). Výběr se uloží i do okna rozšíření; jazyk druhých titulků se s hlavním prohodí. Celý řádek dál titulky zapíná a vypíná.
+- Jazyk rozhraní: hledání, navrhované jazyky nahoře a vlajky.
 - Další video na téže stránce: titulky webu zůstanou schované pod našimi i v přehrávačích složených z vnořených částí (všechny weby).
 
 **Před odesláním, v tomto pořadí:**

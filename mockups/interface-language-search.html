@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface language: search, suggestions and flags</title>
+<!-- The rows are the popup's own (popup.css .lang-row). Languages from lib/i18n.js, flags and names from lib/settings.js. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  body { width: auto; max-width: none; padding: 28px; }
+  .intro { max-width: 720px; margin: 0 0 20px; }
+  .intro h1 { margin: 0 0 6px; font-size: 20px; }
+  .intro p, .try, .why { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .intro p { margin: 0; }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 24px; }
+  .opts button { font-size: 12.5px; padding: 5px 12px; color: var(--muted); }
+  .opts button[aria-pressed=true] { color: var(--text); background: var(--panel-hover); border-color: var(--line-strong); }
+  .cols { display: flex; flex-wrap: wrap; gap: 32px; }
+  .col { width: 360px; max-width: 100%; }
+  .col > h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--text); }
+  .try { margin: 0 0 12px; min-height: 58px; }
+  .why { margin: 12px 0 0; padding-inline-start: 18px; }
+  .why b { color: var(--text); }
+
+  .pop { position: relative; height: 580px; display: flex; flex-direction: column; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); overflow: hidden; }
+  .bar { flex: none; padding: 14px 14px 10px; }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 16px; font-weight: 700; }
+  .scroll { flex: 1; min-height: 0; overflow: auto; padding: 0 14px 14px; scrollbar-width: thin; }
+  .field { position: relative; display: block; }
+  .field svg { position: absolute; inset-inline-start: 11px; top: 50%; margin-top: -7px; color: var(--muted); pointer-events: none; }
+  .field input { box-sizing: border-box; width: 100%; height: 36px; margin: 0; padding: 0 12px 0 33px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); color: var(--text); font: inherit; font-size: 13.5px; }
+  .field input::placeholder { color: var(--muted); }
+  .field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+  .sec { margin: 14px 2px 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .sec:first-child { margin-top: 2px; }
+  .none { padding: 24px 12px; text-align: center; color: var(--muted); }
+  .flag { flex: none; width: 22px; display: grid; place-items: center; font-size: 17px; line-height: 1; color: var(--muted); }
+  .noflags .flag { display: none; }
+  .noflags .flag.globe { display: grid; }
+
+  /* B: big suggestions, then one line per language */
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .picks .lang-row { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); min-height: 54px; }
+  .picks .lang-row + .lang-row { border-top: 1px solid var(--line); }
+  .picks .lang-row[aria-checked=true] { background: var(--accent-tint); border-color: var(--accent-line); }
+  .picks .lang-row .lang-check { display: none; }
+  .picks .lang-text { overflow: hidden; }
+  .picks .lang-own, .picks .lang-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .picks .lang-row:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tight .lang-row { min-height: 34px; padding-block: 5px; }
+  .tight .lang-text { flex-direction: row; align-items: baseline; gap: 10px; }
+  .tight .lang-own { flex: 1; }
+
+  /* C: the popup's footer, the list opens right on it */
+  .rest { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; }
+  .ghost { flex: 1; border-radius: 10px; background: linear-gradient(var(--panel), transparent); margin-bottom: 14px; }
+  .drop { position: absolute; left: 14px; right: 14px; bottom: 62px; max-height: 420px; display: flex; flex-direction: column; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); box-shadow: 0 16px 40px -8px rgba(0,0,0,.7); overflow: hidden; }
+  .drop[hidden] { display: none; }
+  .drop .bar { padding: 10px 10px 8px; }
+  .drop .scroll { padding: 0 10px 10px; }
+  .drop .lang-list { border: 0; background: none; }
+  .drop .lang-row { border: 0 !important; border-radius: 8px; }
+  @media (prefers-reduced-motion: no-preference) { .drop:not([hidden]) { animation: up .14s ease-out; } }
+  @keyframes up { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="intro"><h1>Interface language: three designs</h1><p>All three work: search, scroll and pick. Suggested holds the language in use, the browser's own, your subtitle language and English. Here the browser is Czech and the subtitles Vietnamese.</p></div>
+<div class="opts" id="opts"></div>
+<div class="cols" id="cols"></div>
+<script src="../lib/settings.js"></script>
+<script src="../lib/i18n.js"></script>
+<script>
+const BROWSER = 'cs', SUBS = 'vi';
+const ALL = SubI18n.LOCALES.filter(([c]) => c !== 'auto').sort((a, b) => new Intl.Collator('en', { sensitivity: 'base' }).compare(a[1], b[1]));
+const own = (c) => ALL.find((l) => l[0] === c)[1];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const CHECK = '<svg class="lang-check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GLOBE = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c4 4 4 8 0 12M8 2c-4 4-4 8 0 12"/></svg>';
+const LENS = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.4 3.4"/></svg>';
+let flags = true;
+
+const DESIGNS = [
+  { kind: 'A', title: 'A. One list, search on top', text: 'Today\'s screen with a search that stays in place, a Suggested group and flags.',
+    why: ['<b>Good:</b> closest to what people know, big rows.', '<b>Watch out:</b> only about eight languages fit without scrolling.'] },
+  { kind: 'B', title: 'B. Suggestions as tiles, short rows', text: 'The likely languages are big tiles. The rest is one line each, so more fits.',
+    why: ['<b>Good:</b> the likely answer is one big click, and the rest is quick to scan.', '<b>Watch out:</b> two looks on one screen, and long names get cut in the tiles.'] },
+  { kind: 'C', title: 'C. Opens right on the row', text: 'No separate screen: the list opens above the Interface language row, like the menu in the card over the video.',
+    why: ['<b>Good:</b> fastest, and the same idea as the new card.', '<b>Watch out:</b> less room for the list, and the row sits at the very bottom of the popup.'] },
+];
+
+function row(code, chosen, pick) {
+  const b = el('button', 'lang-row');
+  b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(code === chosen));
+  const auto = code === 'auto';
+  const f = el('span', 'flag' + (auto ? ' globe' : ''));
+  if (auto) f.innerHTML = GLOBE; else f.textContent = SubSettings.flag(code);
+  const text = el('span', 'lang-text');
+  const top = el('span', 'lang-own', auto ? 'Same as browser' : own(code));
+  if (!auto) top.lang = code;
+  text.append(top);
+  const sub = auto ? own(BROWSER) : cap(SubSettings.languageName(code));
+  if (sub !== top.textContent) text.append(el('span', 'lang-sub', sub));
+  b.append(f, text);
+  b.insertAdjacentHTML('beforeend', CHECK);
+  b.addEventListener('click', () => pick(code));
+  return b;
+}
+
+function build(d) {
+  const col = el('div', 'col'), pop = el('div', 'pop');
+  const why = el('ul', 'why');
+  for (const w of d.why) { const li = el('li'); li.innerHTML = w; why.append(li); }
+  col.append(el('h3', '', d.title), el('p', 'try', d.text), pop, why);
+  let chosen = 'en';
+  const bar = el('div', 'bar'), scroll = el('div', 'scroll');
+  const field = el('label', 'field'), input = el('input');
+  input.type = 'text'; input.placeholder = 'Search'; input.setAttribute('aria-label', 'Search languages');
+  field.innerHTML = LENS; field.append(input);
+  const list = (codes, cls) => { const l = el('div', cls || 'lang-list'); l.setAttribute('role', 'radiogroup'); l.append(...codes.map((c) => row(c, chosen, pick))); return l; };
+  const suggested = () => [...new Set([chosen, 'auto', SUBS, 'en'])];
+  function fill() {
+    const q = plain(input.value.trim()), keep = scroll.scrollTop;
+    const small = d.kind === 'B' ? 'lang-list tight' : 'lang-list';
+    if (q) {
+      const hits = ALL.filter(([c, n]) => [n, SubSettings.languageName(c), c].some((x) => plain(x).startsWith(q) || plain(x).split(/[\s(]+/).some((w) => w.startsWith(q)))).map((l) => l[0]);
+      scroll.replaceChildren(hits.length ? list(hits, small) : el('div', 'none', 'No language found'));
+    } else {
+      const top = suggested();
+      scroll.replaceChildren(el('div', 'sec', 'Suggested'), list(top, d.kind === 'B' ? 'picks' : ''), el('div', 'sec', 'All languages'), list(ALL.map((l) => l[0]).filter((c) => !top.includes(c)), small));
+      scroll.scrollTop = keep;
+    }
+  }
+  let now, drop;
+  function pick(code) {
+    chosen = code; input.value = ''; scroll.scrollTop = 0; fill();
+    if (d.kind === 'C') { now.textContent = code === 'auto' ? 'Same as browser' : own(code); drop.hidden = true; }
+  }
+  input.addEventListener('input', () => { scroll.scrollTop = 0; fill(); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && input.value.trim()) { const r = scroll.querySelector('.lang-row'); if (r) r.click(); } });
+  if (d.kind !== 'C') {
+    const head = el('div', 'head');
+    head.innerHTML = '<span class="round-btn" style="display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Interface language';
+    bar.append(head, field);
+    pop.append(bar, scroll);
+  } else {
+    const rest = el('div', 'rest'), foot = el('div', 'foot-list');
+    const line = (icon, name, val) => { const b = el('button', 'foot-row'); b.type = 'button'; b.innerHTML = icon; const v = el('span', 'foot-now', val); b.append(el('span', 'foot-text', name), v); b.insertAdjacentHTML('beforeend', '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg>'); return [b, v]; };
+    const [a] = line('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11Z" fill="currentColor"/></svg>', 'Theme & color', 'Dark');
+    const [b, v] = line(GLOBE, 'Interface language', 'English');
+    now = v;
+    foot.append(a, b);
+    rest.append(el('div', 'ghost'), foot);
+    drop = el('div', 'drop');
+    bar.append(field); drop.append(bar, scroll);
+    b.addEventListener('click', () => { drop.hidden = !drop.hidden; if (!drop.hidden) input.focus({ preventScroll: true }); });
+    pop.append(rest, drop);
+  }
+  fill();
+  return col;
+}
+document.getElementById('cols').append(...DESIGNS.map(build));
+function opts() {
+  document.getElementById('opts').replaceChildren(...[['With flags', true], ['Without flags', false]].map(([n, v]) => {
+    const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', String(flags === v));
+    b.addEventListener('click', () => { flags = v; document.getElementById('cols').classList.toggle('noflags', !v); opts(); });
+    return b;
+  }));
+}
+opts();
+</script>
+</body>
+</html>

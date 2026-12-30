@@ -39,6 +39,7 @@
   let dualVisible = true; // the second subtitles, switched apart in the language panel over the video
   let shownBefore = null; // which of the two were on before everything was hidden at once
   let shortcuts = SubSettings.defaultShortcuts(); // every shortcut, changeable in the popup
+  let recentLangs = [];   // the languages you picked lately (the card's language menu)
   let origLang = '';      // the original's language: from the site, the file, Chrome on this computer, or Google
   let langPending = null; // while Chrome is still recognising it (findOrigLang)
   let tabHasSubs = false; // some frame in this tab has subtitles (for shortcut forwarding)
@@ -67,10 +68,12 @@
   // ---------- storage ----------
 
   SubSettings.load().then((s) => { settings = s; refreshStyle(); });
+  SubSettings.loadRecentLangs().then((l) => { recentLangs = l; });
   const prefsReady = SubSettings.loadTranslation().then((p) => { prefs = p; prefsLoaded = true; });
   SubSettings.loadShortcuts().then((k) => { shortcuts = k; refreshFsKey(); });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && (changes.shortcuts || changes.toggleKey || changes.keyLayout)) SubSettings.loadShortcuts(!!changes.keyLayout).then((k) => { shortcuts = k; refreshFsKey(); });
+    if (area === 'local' && changes.recentLangs) recentLangs = changes.recentLangs.newValue || [];
     if (area === 'local' && changes.offSites) setOff(SubSettings.isOff(changes.offSites.newValue, site));
     if (area === 'local') {
       for (const k of Object.keys(SubSettings.TRANSLATION)) {
@@ -517,9 +520,39 @@
       .langs .sw::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
       .langs button[aria-checked=true] .sw { background: var(--so-acc); }
       .langs button[aria-checked=true] .sw::after { transform: translateX(12px); }
+      /* The whole row is the on/off switch; the arrow lies on it, before the switch, and opens the languages. */
+      .lang-row { position: relative; display: flex; }
+      .lang-row > button[role=switch] { flex: 1; min-width: 0; }
+      .lang-row:has(.lang-arrow) .sw { margin-inline-start: 24px; }
+      .langs .lang-arrow { position: absolute; inset-block: 0; inset-inline-end: 38px; width: 28px; padding: 0; justify-content: center; color: rgba(255,255,255,.7); }
+      .langs .lang-arrow:hover, .langs .lang-arrow[aria-expanded=true] { color: #fff; background: rgba(255,255,255,.14); }
+      .lang-arrow svg { transition: transform .15s ease-out; }
+      .lang-arrow[aria-expanded=true] svg { transform: rotate(180deg); }
+      .langs svg { flex: none; display: block; }
+      .langs :is(button, input):focus-visible { outline: 2px solid var(--so-focus); outline-offset: -2px; }
+      .langs:has(.lang-menu, .lang-all) { min-width: 216px; box-sizing: border-box; }
+      .lang-menu { display: flex; flex-direction: column; margin-bottom: 4px; padding: 3px; border-radius: 9px; background: rgba(255,255,255,.07); }
+      .lang-menu, .lang-all { animation: lang-in .14s ease-out; }
+      @keyframes lang-in { from { opacity: 0; } }
+      .langs .lang-item { flex: none; font-weight: 500; }
+      .lang-item .tick { flex: none; width: 12px; }
+      .lang-item .why { flex: none; font-size: 11px; color: rgba(255,255,255,.65); }
+      .langs .lang-more { font-weight: 500; color: rgba(255,255,255,.75); padding-inline-start: 30px; }
+      .langs .lang-more:hover { color: #fff; }
+      /* All languages, in place of the switches. On a low video the list gives way, so the card stays on it. */
+      .langs:has(.lang-all) { width: 230px; max-height: max(calc(100% - var(--so-corner, 12px) - 12px), 170px); }
+      .lang-all { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+      .langs .lang-back { flex: none; padding-inline-start: 6px; }
+      :host([data-rtl]) .lang-back svg { transform: scaleX(-1); }
+      .lang-all input { flex: none; box-sizing: border-box; width: 100%; margin: 0; padding: 7px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font: inherit; font-weight: 500; }
+      .lang-all input::placeholder { color: rgba(255,255,255,.65); }
+      .lang-list { display: flex; flex-direction: column; flex: 0 1 232px; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+      .lang-list .sec { flex: none; padding: 7px 10px 3px; font-size: 11px; color: rgba(255,255,255,.65); }
+      .lang-list .none { padding: 10px; font-weight: 500; color: rgba(255,255,255,.75); }
+      @media (prefers-reduced-motion: reduce) { .lang-menu, .lang-all { animation: none; } .lang-arrow svg { transition: none; } }
       /* How far the AI pass got: model and share, a bar, then the line count or what stopped it. */
       .langs .ai { display: flex; flex-direction: column; gap: 5px; padding: 6px 10px 7px; max-width: 240px; }
-      .langs button + .ai { border-top: 1px solid rgba(255,255,255,.12); margin-top: 2px; padding-top: 8px; }
+      .langs :is(button, .lang-row, .lang-menu) + .ai { border-top: 1px solid rgba(255,255,255,.12); margin-top: 2px; padding-top: 8px; }
       /* The report link at the bottom, set apart by a line: it isn't part of any language.
          (Here, not in the wizard's styles, which load only once the wizard opens.) */
       .langs .report { justify-content: center; font-size: 11.5px; font-weight: 500; opacity: .7; padding-block: 7px 5px; border-top: 1px solid rgba(255,255,255,.12); border-radius: 0 0 8px 8px; margin-top: 2px; }
@@ -722,6 +755,9 @@
     noteClose.addEventListener('click', () => { siteDismissed = true; setSiteNote(siteSeen); });
     siteNoteEl.append(noteText, noteClose);
     langsEl = el('div', 'langs');
+    langsEl.addEventListener('keydown', langKeys);
+    // Typing in the language search is not for the player's own shortcuts.
+    for (const type of ['keydown', 'keyup', 'keypress']) langsEl.addEventListener(type, (e) => { if (langMenu) e.stopPropagation(); });
     askEl = el('div', 'ask'); // filled the first time it shows (fillAsk)
     askEl.setAttribute('role', 'dialog');
     shareEl = el('div', 'ask share'); // filled each time it shows (fillShareAsk)
@@ -3016,9 +3052,10 @@
   // on the video: it changes right here, without a reload. Subtitles shown as they
   // are get translated only in automatic mode. A translation already made comes back at once.
   let wentBack = null; // the original shown only because its own language was picked
-  async function relanguage(to) {
+  // asked: picked right in the card, so subtitles shown as they are get translated too.
+  async function relanguage(to, asked) {
     if (off || !cues.length || (file && file.live)) return { ok: true }; // live lines: liveRelanguage
-    if (!original && !translating && file !== wentBack && !(prefs.autoTranslate && autoLoaded)) return { ok: true };
+    if (!asked && !original && !translating && file !== wentBack && !(prefs.autoTranslate && autoLoaded)) return { ok: true };
     if (translating && translating.to === to) return translating.answer;
     if (original ? file.translatedTo === to : origLang && sameLanguage(origLang, to)) {
       // Back to what is on screen while another one was on its way.
@@ -5071,12 +5108,137 @@
     return { main: langLabel(mainLang), second: langLabel(secondLang) };
   }
 
+  // ---------- the language menu in that card ----------
+  // The arrow in a row: the languages you used lately, or all of them with a search
+  // when there are fewer than three. A pick is saved, so the popup shows it too.
+  // Design: mockups/language-switch-on-video.html, 1D.
+  let langMenu = null; // { second, all, keys, drawn }: whose menu is open; keys: opened from the keyboard
+
+  // The codes on screen, as the list of languages has them ("en-US" -> "en"). said: the second ones are what was said.
+  function langCodes(hasSecond) {
+    const known = (code) => (SubSettings.LANGUAGES.find((l) => l[0] === code) || (code && SubSettings.LANGUAGES.find((l) => sameLanguage(code, l[0]))) || [''])[0];
+    const orig = known(origLang);
+    return {
+      orig, main: original ? known(file.translatedTo) : orig,
+      second: !hasSecond ? '' : secondWanted() === 'orig' ? orig || 'orig' : secondWanted(),
+      said: !!original && fromAudio(original) && prefs.audioSecond !== false,
+    };
+  }
+  // By name, so each keeps its place in the menu. The ones on screen, yours and the original's are always there.
+  function langsKnown(names) {
+    const must = [names.main, names.second, prefs.translateTo, names.orig].filter((c) => c && c !== 'orig');
+    return [...new Set(must.concat(recentLangs))].slice(0, 5).sort(byLangName);
+  }
+  const byLangName = (a, b) => SubSettings.languageName(a).localeCompare(SubSettings.languageName(b), SubI18n.lang);
+  function langIcon(path) {
+    const box = el('span');
+    box.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+    return box.firstChild;
+  }
+
+  function openLangMenu(menu) {
+    const was = langMenu;
+    langMenu = menu && { second: menu.second, all: menu.all, keys: menu.keys };
+    showLangs();
+    if (!langMenu) {
+      // Back to the arrow only for the keyboard: after a click Space should still pause the video.
+      const arrow = was && was.keys && langsEl.querySelector('.lang-arrow[data-second=' + was.second + ']');
+      if (arrow) arrow.focus({ preventScroll: true });
+      return;
+    }
+    const first = langMenu.all ? langsEl.querySelector('.lang-all input') : langMenu.keys && langsEl.querySelector('.lang-item');
+    if (first) first.focus({ preventScroll: true });
+  }
+  // A click anywhere else closes it.
+  window.addEventListener('pointerdown', (e) => { if (langMenu && e.target !== host && !e.composedPath().includes(host)) openLangMenu(null); }, true);
+
+  function langItem(names, code) {
+    const second = langMenu.second;
+    const now = code === (second ? names.second : names.main);
+    const swap = !now && !names.said && !!names.main && code === (second ? names.main : names.second);
+    const b = button('lang-item', '', () => pickLang(names, code));
+    if (now) b.setAttribute('aria-current', 'true');
+    const tick = el('span', 'tick');
+    if (now) tick.append(langIcon('M2 6.5 4.8 9 10 3.5'));
+    b.append(tick, el('span', 'name', langLabel(code === 'orig' ? '' : code)));
+    if (swap) b.append(el('span', 'why', t('Swap')));
+    else if (code === names.orig) b.append(el('span', 'why', t('Original')));
+    return b;
+  }
+
+  // All languages in place of the switches: the known ones first, then the rest by name.
+  function langAll(names, label) {
+    const wrap = el('div', 'lang-all');
+    const known = langsKnown(names), short = known.length > 2;
+    const back = button('lang-back', '', () => openLangMenu(short ? Object.assign({}, langMenu, { all: false }) : null));
+    back.setAttribute('aria-label', t('Back'));
+    back.append(langIcon('M7.5 2.5 4 6l3.5 3.5'), el('span', 'name', label));
+    const find = el('input');
+    find.type = 'text';
+    find.placeholder = t('Search');
+    find.setAttribute('aria-label', t('Search'));
+    const list = el('div', 'lang-list');
+    // The original in a language we don't know (or don't have) can still be the second one.
+    const top = langMenu.second && !names.orig ? ['orig'].concat(known) : known;
+    const plain = (s) => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const own = (code) => { try { return new Intl.DisplayNames([code], { type: 'language' }).of(code); } catch (e) { return ''; } };
+    const rest = SubSettings.LANGUAGES.map((l) => l[0]).sort(byLangName);
+    const fill = () => {
+      const q = plain(find.value.trim());
+      // Found by its name in the interface's language, in its own, in English, or by its code.
+      const hits = q && rest.filter((c) => [SubSettings.languageName(c), own(c), SubSettings.LANGUAGES.find((l) => l[0] === c)[1], c]
+        .some((n) => plain(n).startsWith(q) || plain(n).split(/[\s(]+/).some((w) => w.startsWith(q))));
+      if (hits) list.replaceChildren(...(hits.length ? hits.map((c) => langItem(names, c)) : [el('div', 'none', t('No language found'))]));
+      else list.replaceChildren(el('div', 'sec', t(short ? 'Recent' : 'Suggested')), ...top.map((c) => langItem(names, c)),
+        el('div', 'sec', t('All languages')), ...rest.filter((c) => !known.includes(c)).map((c) => langItem(names, c)));
+      list.scrollTop = 0;
+    };
+    find.addEventListener('input', () => { fill(); keepLangs(8000); });
+    fill();
+    wrap.append(back, find, list);
+    return wrap;
+  }
+
+  function langKeys(e) {
+    if (!langMenu) return;
+    keepLangs(8000); // the mouse may rest elsewhere while you type
+    const items = [...langsEl.querySelectorAll('.lang-item, .lang-more')];
+    const at = items.indexOf(shadow.activeElement);
+    if (e.key === 'Escape') openLangMenu(null);
+    else if (e.key === 'Enter' && !e.isComposing && shadow.activeElement && shadow.activeElement.tagName === 'INPUT') { if (shadow.activeElement.value.trim() && items[0]) items[0].click(); }
+    else if (e.key === 'ArrowDown' && items.length) items[Math.min(at + 1, items.length - 1)].focus();
+    else if (e.key === 'ArrowUp' && items.length) items[Math.max(at - 1, 0)].focus();
+    else return;
+    e.preventDefault();
+  }
+
+  // Saved like a pick in the popup; what is on the video changes right away.
+  // The other row's language: the two swap.
+  async function pickLang(names, code) {
+    const { second } = langMenu;
+    const now = second ? names.second : names.main, other = second ? names.main : names.second;
+    openLangMenu(null);
+    // A language picked is one you want to see.
+    if (!(second ? dualVisible : visible)) { if (names.second) flipLang(second); else runAction(ACTIONS.toggle); }
+    if (code === now) return showLangs();
+    const swap = !names.said && !!other && code === other;
+    // The original's language is kept as "original", so the next film has its own there.
+    const patch = !second ? { translateTo: code } : { secondLang: code === names.orig ? 'orig' : code };
+    if (swap) Object.assign(patch, second ? { translateTo: now } : { secondLang: now === names.orig ? 'orig' : now });
+    if (patch.translateTo === 'orig') return showLangs(); // the original's language isn't known: nothing to swap it with
+    Object.assign(prefs, await SubSettings.saveTranslation(patch));
+    if (patch.translateTo) await relanguage(patch.translateTo, true);
+    else ensureSecond();
+    showLangs();
+  }
+
   // One switch per language while dual subtitles are on in the settings, even
   // with one of them hidden, so it can be switched back on. Below them, for each
   // translation on screen (not the original): how far the AI got with it, or
   // its Improve button. The top one first. False when there is nothing to show.
   function fillLangs() {
     if (!cues.length) {
+      langMenu = null;
       // Nothing on the video, but the site has subtitles (the card went away, or
       // you removed them): one click brings them, the way the card would.
       const item = offered;
@@ -5091,6 +5253,7 @@
       langsEl.replaceChildren(b);
       return true;
     }
+    if (langMenu && langMenu.drawn) return true; // open: progress doesn't redraw it under your hand
     const second = secondCues();
     // Switched off before it was ever translated, the second language still gets its switch.
     const hasSecond = !!second || (!dualVisible && !!secondLanguage());
@@ -5099,16 +5262,40 @@
     const dual = { label: labels.second, lang: secondWanted(), list: second, on: dualVisible, second: true };
     // With one language the card is its on/off switch: no shortcut to remember.
     const rows = !hasSecond ? [main] : settings.place === 'top' ? [main, dual] : [dual, main];
-    const switches = rows.map((row) => {
+    if (langMenu && !rows.some((row) => row.second === langMenu.second)) langMenu = null;
+    if (langMenu) langMenu.drawn = true;
+    const names = langCodes(hasSecond);
+    if (langMenu && langMenu.all) {
+      langsEl.replaceChildren(langAll(names, rows.find((row) => row.second === langMenu.second).label));
+      return true;
+    }
+    const switches = rows.flatMap((row) => {
       const b = el('button');
       b.setAttribute('role', 'switch');
       b.setAttribute('aria-checked', String(row.on));
       b.append(el('span', 'name', row.label), el('span', 'sw'));
       b.addEventListener('click', () => {
+        langMenu = null;
         if (hasSecond) flipLang(row.second); else runAction(ACTIONS.toggle);
         showLangs();
       });
-      return b;
+      const box = el('div', 'lang-row');
+      box.append(b);
+      // What was said, under subtitles made from the sound: always the video's own language.
+      if (row.second && names.said) return [box];
+      const open = !!langMenu && langMenu.second === row.second;
+      const arrow = button('lang-arrow', '', (e) => openLangMenu(open ? null : { second: row.second, all: langsKnown(names).length < 3, keys: !e.detail }));
+      arrow.append(langIcon('M2.5 4.5 6 8l3.5-3.5'));
+      arrow.dataset.second = String(row.second);
+      arrow.title = t('Change language');
+      arrow.setAttribute('aria-label', t('Change language') + ': ' + row.label);
+      arrow.setAttribute('aria-expanded', String(open));
+      box.append(arrow);
+      if (!open) return [box];
+      const menu = el('div', 'lang-menu');
+      menu.append(...langsKnown(names).map((code) => langItem(names, code)),
+        button('lang-more', t('More languages…'), () => openLangMenu(Object.assign({}, langMenu, { all: true }))));
+      return [box, menu];
     });
     const progress = rows.filter((row) => row.list && row.lang && row.lang !== 'orig' && !nativeSite.has(row.list) && (aiState.has(row.list) || aiReady() || sharedOffer.has(row.list) || queueJobFor(row.lang)))
       .map((row) => aiRow(row.lang, row.list));
@@ -5568,6 +5755,7 @@
 
   function showLangs(ms) {
     if (!langsEl) return;
+    if (!langsEl.classList.contains('on') && langMenu && langMenu.drawn) langMenu = null; // the card went away with it open
     if (!fillLangs()) { langsEl.classList.remove('on'); return; }
     langsEl.classList.add('on');
     keepLangs(ms);
