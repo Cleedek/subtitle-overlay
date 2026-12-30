@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Prova {cc} i spelaren först. Händer inget? Jag kan skriva dem från ljudet. Prova 30 sekunder och se om de är bra nog.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Inga undertexter? **Prova 30 sekunder**: ett prov gjort från ljudet, direkt över videon",
   "**Start later**: the translation queue starts at the time you pick": "**Starta senare**: översättningskön startar vid den tid du väljer",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup-fönstret visar din oavslutade översättningskö, och **Återuppta** startar den igen"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup-fönstret visar din oavslutade översättningskö, och **Återuppta** startar den igen",
+  "New local AI model: {model}": "Ny lokal AI-modell: {model}",
+  "We test new models every month.": "Vi testar nya modeller varje månad.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "På ditt språk är den mer exakt än din {old} och ungefär {n}× snabbare.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "På ditt språk är den lika exakt som din {old} och ungefär {n}× snabbare.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB laddas ner. {old} raderas först när den nya fungerar.",
+  "Replace the model": "Ersätt modellen",
+  "The model wasn’t replaced": "Modellen ersattes inte",
+  "Trying out {model}…": "Provar {model}…",
+  "You can close this card.": "Du kan stänga det här kortet.",
+  "more accurate": "mer exakt",
+  "There isn’t enough space on the disk. Free some and try again.": "Det finns inte tillräckligt med plats på disken. Frigör lite och försök igen."
 }

@@ -999,5 +999,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Proovi kõigepealt mängijas nuppu {cc}. Ikka mitte midagi? Võin need heli järgi kirja panna. Proovi 30 sekundit ja vaata, kas need on piisavalt head.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Subtiitreid pole? **Proovi 30 sekundit**: helist tehtud näidis otse video kohal",
   "**Start later**: the translation queue starts at the time you pick": "**Alusta hiljem**: tõlkejärjekord algab sinu valitud ajal",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Laienduse aken näitab pooleli tõlkejärjekorda ja **Jätka** käivitab selle uuesti"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Laienduse aken näitab pooleli tõlkejärjekorda ja **Jätka** käivitab selle uuesti",
+  "New local AI model: {model}": "Uus kohalik AI-mudel: {model}",
+  "We test new models every month.": "Testime uusi mudeleid iga kuu.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Sinu keeles on see täpsem kui {old} ja umbes {n}× kiirem.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Sinu keeles on see sama täpne kui {old} ja umbes {n}× kiirem.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Alla laaditakse {size} GB. {old} kustutatakse alles siis, kui uus töötab.",
+  "Replace the model": "Asenda mudel",
+  "The model wasn’t replaced": "Mudelit ei asendatud",
+  "Trying out {model}…": "Proovin mudelit {model}…",
+  "You can close this card.": "Võid selle kaardi sulgeda.",
+  "more accurate": "täpsem",
+  "There isn’t enough space on the disk. Free some and try again.": "Kettal pole piisavalt ruumi. Vabasta seda ja proovi uuesti."
 }

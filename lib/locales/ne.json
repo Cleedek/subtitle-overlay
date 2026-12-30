@@ -1098,5 +1098,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "पहिले प्लेयरमा {cc} प्रयास गर्नुहोस्। त्यहाँ केही छैन? म तिनलाई आवाजबाट लेख्न सक्छु। 30 सेकेन्ड प्रयास गर्नुहोस् र पर्याप्त राम्रा छन् कि हेर्नुहोस्।",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "सबटाइटल छैन? **30 सेकेन्ड प्रयास गर्नुहोस्**: आवाजबाट बनाइएको नमुना, सीधै भिडियोमाथि",
   "**Start later**: the translation queue starts at the time you pick": "**पछि सुरु गर्नुहोस्**: अनुवादको लाम तपाईंले छानेको समयमा सुरु हुन्छ",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "पपअपले तपाईंको अधुरो अनुवादको लाम देखाउँछ, र **जारी राख्नुहोस्** ले त्यसलाई फेरि सुरु गर्छ"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "पपअपले तपाईंको अधुरो अनुवादको लाम देखाउँछ, र **जारी राख्नुहोस्** ले त्यसलाई फेरि सुरु गर्छ",
+  "New local AI model: {model}": "नयाँ लोकल AI मोडेल: {model}",
+  "We test new models every month.": "हामी हरेक महिना नयाँ मोडेल जाँच्छौँ।",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "तपाईंको भाषामा यो {old} भन्दा बढी सटीक र करिब {n}× छिटो छ।",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "तपाईंको भाषामा यो {old} जत्तिकै सटीक र करिब {n}× छिटो छ।",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB डाउनलोड हुन्छ। नयाँले काम गरेपछि मात्र {old} मेटाइन्छ।",
+  "Replace the model": "मोडेल बदल्नुहोस्",
+  "The model wasn’t replaced": "मोडेल बदलिएन",
+  "Trying out {model}…": "{model} जाँचिँदै छ…",
+  "You can close this card.": "यो कार्ड बन्द गर्न सक्नुहुन्छ।",
+  "more accurate": "बढी सटीक",
+  "There isn’t enough space on the disk. Free some and try again.": "डिस्कमा पर्याप्त ठाउँ छैन। केही ठाउँ खाली गरेर फेरि प्रयास गर्नुहोस्।"
 }

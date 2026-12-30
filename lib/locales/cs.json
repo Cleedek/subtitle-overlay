@@ -1014,5 +1014,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Zkus nejdřív {cc} v přehrávači. Nic? Můžu je napsat ze zvuku. Zkus 30 sekund a uvidíš, jestli ti stačí.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Žádné titulky? **Zkusit 30 sekund**: ukázka vytvořená ze zvuku, rovnou nad videem",
   "**Start later**: the translation queue starts at the time you pick": "**Odložený start**: fronta překladů se spustí v čase, který si vybereš",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okno rozšíření ukazuje nedokončenou frontu překladů a tlačítkem **Pokračovat** ji zase rozjedeš"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okno rozšíření ukazuje nedokončenou frontu překladů a tlačítkem **Pokračovat** ji zase rozjedeš",
+  "New local AI model: {model}": "Nový model lokální AI: {model}",
+  "We test new models every month.": "Nové modely testujeme každý měsíc.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Do tvého jazyka překládá přesněji než tvůj {old} a je asi {n}× rychlejší.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Do tvého jazyka překládá stejně přesně jako tvůj {old} a je asi {n}× rychlejší.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Stáhne se {size} GB. {old} se smaže, až když nový model funguje.",
+  "Replace the model": "Nahradit model",
+  "The model wasn’t replaced": "Model se nepodařilo nahradit",
+  "Trying out {model}…": "Zkouším {model}…",
+  "You can close this card.": "Kartu můžeš zavřít.",
+  "more accurate": "přesnější",
+  "There isn’t enough space on the disk. Free some and try again.": "Na disku není dost místa. Uvolni ho a zkus to znovu."
 }

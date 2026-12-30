@@ -999,5 +999,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Primer prova {cc} al reproductor. No surt res? Els puc escriure a partir de l'àudio. Prova 30 segons i mira si són prou bons.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "No hi ha subtítols? **Prova 30 segons**: una mostra feta a partir de l'àudio, directament sobre el vídeo",
   "**Start later**: the translation queue starts at the time you pick": "**Comença més tard**: la cua de traducció comença a l'hora que triïs",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "La finestra mostra la cua de traduccions sense acabar, i **Reprèn** la torna a engegar"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "La finestra mostra la cua de traduccions sense acabar, i **Reprèn** la torna a engegar",
+  "New local AI model: {model}": "Nou model d’IA local: {model}",
+  "We test new models every month.": "Cada mes provem models nous.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "En la teva llengua, aquest és més precís que el teu {old} i unes {n}× més ràpid.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "En la teva llengua, aquest és igual de precís que el teu {old} i unes {n}× més ràpid.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Es baixen {size} GB. {old} només se suprimeix quan el nou funciona.",
+  "Replace the model": "Substitueix el model",
+  "The model wasn’t replaced": "No s’ha substituït el model",
+  "Trying out {model}…": "S’està provant {model}…",
+  "You can close this card.": "Pots tancar aquesta targeta.",
+  "more accurate": "més precís",
+  "There isn’t enough space on the disk. Free some and try again.": "No hi ha prou espai al disc. Allibera’n una mica i torna-ho a provar."
 }

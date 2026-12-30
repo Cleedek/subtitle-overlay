@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Először próbáld a lejátszó {cc} gombját. Semmi? Le tudom írni a hang alapján. Próbálj ki 30 másodpercet, és nézd meg, elég jó-e.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nincs felirat? **Próbálj ki 30 másodpercet**: a hangból készült minta, közvetlenül a videó fölött",
   "**Start later**: the translation queue starts at the time you pick": "**Indítás később**: a fordítási várólista a választott időpontban indul",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "A felugró ablak mutatja a befejezetlen fordítási várólistát, a **Folytatás** pedig újra elindítja"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "A felugró ablak mutatja a befejezetlen fordítási várólistát, a **Folytatás** pedig újra elindítja",
+  "New local AI model: {model}": "Új helyi MI-modell: {model}",
+  "We test new models every month.": "Minden hónapban új modelleket tesztelünk.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "A te nyelveden pontosabb, mint a(z) {old}, és körülbelül {n}× gyorsabb.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "A te nyelveden ugyanolyan pontos, mint a(z) {old}, és körülbelül {n}× gyorsabb.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB letöltés. A(z) {old} csak akkor törlődik, ha az új már működik.",
+  "Replace the model": "Modell cseréje",
+  "The model wasn’t replaced": "A modellt nem sikerült lecserélni",
+  "Trying out {model}…": "A(z) {model} kipróbálása…",
+  "You can close this card.": "Ezt a kártyát bezárhatod.",
+  "more accurate": "pontosabb",
+  "There isn’t enough space on the disk. Free some and try again.": "Nincs elég hely a lemezen. Szabadíts fel egy keveset, és próbáld újra."
 }

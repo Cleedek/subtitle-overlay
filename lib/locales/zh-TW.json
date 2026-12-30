@@ -1000,5 +1000,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "先試試播放器裡的 {cc}。還是沒有？我可以根據音訊寫出字幕。先試 30 秒，看看夠不夠好。",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "沒有字幕？**試試 30 秒**：用音訊產生的範例，直接顯示在影片上",
   "**Start later**: the translation queue starts at the time you pick": "**稍後開始**：翻譯佇列會在你選的時間開始",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "彈出視窗會顯示未完成的翻譯佇列，點選**繼續**即可重新開始"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "彈出視窗會顯示未完成的翻譯佇列，點選**繼續**即可重新開始",
+  "New local AI model: {model}": "新的本機 AI 模型：{model}",
+  "We test new models every month.": "我們每月測試新模型。",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "對你的語言來說，它比你現在的 {old} 更準確，速度約為其 {n} 倍。",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "對你的語言來說，它和你現在的 {old} 同樣準確，速度約為其 {n} 倍。",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "需下載 {size} GB。新模型能正常運作後才會刪除 {old}。",
+  "Replace the model": "取代模型",
+  "The model wasn’t replaced": "模型未取代",
+  "Trying out {model}…": "正在試用 {model}…",
+  "You can close this card.": "你可以關閉這張卡片。",
+  "more accurate": "更準確",
+  "There isn’t enough space on the disk. Free some and try again.": "磁碟空間不足。請騰出一些空間後再試一次。"
 }

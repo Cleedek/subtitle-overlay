@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Probeer eerst {cc} in de speler. Niets te zien? Ik kan ze uit het geluid opschrijven. Probeer 30 seconden en kijk of ze goed genoeg zijn.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Geen ondertitels? **Probeer 30 seconden**: een voorbeeld uit het geluid, direct boven de video",
   "**Start later**: the translation queue starts at the time you pick": "**Later starten**: de vertaalwachtrij start op de tijd die je kiest",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "De pop-up toont je onvoltooide vertaalwachtrij, en **Hervatten** start hem weer"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "De pop-up toont je onvoltooide vertaalwachtrij, en **Hervatten** start hem weer",
+  "New local AI model: {model}": "Nieuw lokaal AI-model: {model}",
+  "We test new models every month.": "We testen elke maand nieuwe modellen.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "In jouw taal is dit nauwkeuriger dan je {old} en ongeveer {n}× sneller.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "In jouw taal is dit even nauwkeurig als je {old} en ongeveer {n}× sneller.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Er wordt {size} GB gedownload. {old} wordt pas verwijderd als het nieuwe werkt.",
+  "Replace the model": "Model vervangen",
+  "The model wasn’t replaced": "Het model is niet vervangen",
+  "Trying out {model}…": "{model} wordt geprobeerd…",
+  "You can close this card.": "Je kunt deze kaart sluiten.",
+  "more accurate": "nauwkeuriger",
+  "There isn’t enough space on the disk. Free some and try again.": "Er is niet genoeg ruimte op de schijf. Maak wat vrij en probeer het opnieuw."
 }

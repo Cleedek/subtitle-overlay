@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "جرّب {cc} في المشغّل أولًا. لم يظهر شيء؟ يمكنني كتابتها من الصوت. جرّب 30 ثانية وانظر إن كانت جيدة بما يكفي.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "لا توجد ترجمة؟ **جرّب 30 ثانية**: عيّنة مأخوذة من الصوت، مباشرةً فوق الفيديو",
   "**Start later**: the translation queue starts at the time you pick": "**البدء لاحقًا**: تبدأ قائمة انتظار الترجمة في الوقت الذي تختاره",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "تعرض النافذة المنبثقة قائمة انتظار الترجمة غير المكتملة، و**استئناف** يشغّلها من جديد"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "تعرض النافذة المنبثقة قائمة انتظار الترجمة غير المكتملة، و**استئناف** يشغّلها من جديد",
+  "New local AI model: {model}": "نموذج جديد للذكاء الاصطناعي المحلي: {model}",
+  "We test new models every month.": "نختبر نماذج جديدة كل شهر.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "في لغتك هذا النموذج أدق من {old} لديك، وأسرع بنحو {n} مرة.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "في لغتك هذا النموذج بدقة {old} لديك نفسها، وأسرع بنحو {n} مرة.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "يتم تنزيل {size} GB. لا يُحذف {old} إلا بعد أن يعمل النموذج الجديد.",
+  "Replace the model": "استبدال النموذج",
+  "The model wasn’t replaced": "لم يتم استبدال النموذج",
+  "Trying out {model}…": "جارٍ تجربة {model}…",
+  "You can close this card.": "يمكنك إغلاق هذه البطاقة.",
+  "more accurate": "أكثر دقة",
+  "There isn’t enough space on the disk. Free some and try again.": "لا توجد مساحة كافية على القرص. حرّر بعض المساحة وحاول مرة أخرى."
 }

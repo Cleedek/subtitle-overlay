@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Subukan muna ang {cc} sa player. Wala pa rin? Kaya kong isulat ang mga ito mula sa audio. Subukan ang 30 segundo at tingnan kung ayos na.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Walang subtitle? **Subukan ang 30 segundo**: sample na gawa mula sa audio, sa ibabaw mismo ng video",
   "**Start later**: the translation queue starts at the time you pick": "**Simulan mamaya**: magsisimula ang pila ng pagsasalin sa oras na pipiliin mo",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ipinapakita ng popup ang hindi pa tapos na pila ng pagsasalin, at sinisimulan ulit ito ng **Ituloy**"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ipinapakita ng popup ang hindi pa tapos na pila ng pagsasalin, at sinisimulan ulit ito ng **Ituloy**",
+  "New local AI model: {model}": "Bagong lokal na AI model: {model}",
+  "We test new models every month.": "Sumusubok kami ng mga bagong model bawat buwan.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Sa wika mo, mas tumpak ito kaysa sa {old} mo at humigit-kumulang {n}× na mas mabilis.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Sa wika mo, kasingtumpak ito ng {old} mo at humigit-kumulang {n}× na mas mabilis.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Magda-download ng {size} GB. Buburahin lang ang {old} kapag gumagana na ang bago.",
+  "Replace the model": "Palitan ang model",
+  "The model wasn’t replaced": "Hindi napalitan ang model",
+  "Trying out {model}…": "Sinusubukan ang {model}…",
+  "You can close this card.": "Puwede mong isara ang card na ito.",
+  "more accurate": "mas tumpak",
+  "There isn’t enough space on the disk. Free some and try again.": "Kulang ang espasyo sa disk. Magbakante nang kaunti at subukan ulit."
 }

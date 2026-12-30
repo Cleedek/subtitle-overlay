@@ -999,5 +999,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Vispirms pamēģini {cc} atskaņotājā. Nekā nav? Varu tos pierakstīt no skaņas. Izmēģini 30 sekundes un paskaties, vai tie ir pietiekami labi.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nav subtitru? **Izmēģināt 30 sekundes**: no skaņas izveidots paraugs tieši virs video",
   "**Start later**: the translation queue starts at the time you pick": "**Sākt vēlāk**: tulkošanas rinda sākas tevis izvēlētajā laikā",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Paplašinājuma logā redzama nepabeigtā tulkošanas rinda, un **Atsākt** to atkal palaiž"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Paplašinājuma logā redzama nepabeigtā tulkošanas rinda, un **Atsākt** to atkal palaiž",
+  "New local AI model: {model}": "Jauns lokālā MI modelis: {model}",
+  "We test new models every month.": "Katru mēnesi pārbaudām jaunus modeļus.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Tavā valodā tas ir precīzāks nekā {old} un aptuveni {n}× ātrāks.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Tavā valodā tas ir tikpat precīzs kā {old} un aptuveni {n}× ātrāks.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Tiek lejupielādēti {size} GB. {old} tiek izdzēsts tikai tad, kad jaunais darbojas.",
+  "Replace the model": "Aizstāt modeli",
+  "The model wasn’t replaced": "Modelis netika aizstāts",
+  "Trying out {model}…": "Izmēģina {model}…",
+  "You can close this card.": "Šo kartīti vari aizvērt.",
+  "more accurate": "precīzāks",
+  "There isn’t enough space on the disk. Free some and try again.": "Diskā nepietiek vietas. Atbrīvo to un mēģini vēlreiz."
 }

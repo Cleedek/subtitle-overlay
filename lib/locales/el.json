@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Δοκίμασε πρώτα το {cc} στο πρόγραμμα αναπαραγωγής. Τίποτα; Μπορώ να τους γράψω από τον ήχο. Δοκίμασε 30 δευτερόλεπτα και δες αν είναι αρκετά καλοί.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Δεν υπάρχουν υπότιτλοι; **Δοκίμασε 30 δευτερόλεπτα**: ένα δείγμα από τον ήχο, κατευθείαν πάνω στο βίντεο",
   "**Start later**: the translation queue starts at the time you pick": "**Έναρξη αργότερα**: η ουρά μεταφράσεων ξεκινά την ώρα που θα διαλέξεις",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Το παράθυρο δείχνει την ημιτελή ουρά μετάφρασης και το **Συνέχιση** την ξεκινά ξανά"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Το παράθυρο δείχνει την ημιτελή ουρά μετάφρασης και το **Συνέχιση** την ξεκινά ξανά",
+  "New local AI model: {model}": "Νέο μοντέλο τοπικής AI: {model}",
+  "We test new models every month.": "Δοκιμάζουμε νέα μοντέλα κάθε μήνα.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Στη γλώσσα σου είναι πιο ακριβές από το {old} και περίπου {n}× ταχύτερο.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Στη γλώσσα σου είναι εξίσου ακριβές με το {old} και περίπου {n}× ταχύτερο.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Λήψη {size} GB. Το {old} διαγράφεται μόνο αφού λειτουργήσει το νέο.",
+  "Replace the model": "Αντικατάσταση μοντέλου",
+  "The model wasn’t replaced": "Το μοντέλο δεν αντικαταστάθηκε",
+  "Trying out {model}…": "Δοκιμή του {model}…",
+  "You can close this card.": "Μπορείς να κλείσεις αυτή την κάρτα.",
+  "more accurate": "πιο ακριβές",
+  "There isn’t enough space on the disk. Free some and try again.": "Δεν υπάρχει αρκετός χώρος στον δίσκο. Ελευθέρωσε λίγο και δοκίμασε ξανά."
 }

@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Prueba primero {cc} en el reproductor. ¿No sale nada? Puedo escribirlos a partir del audio. Prueba 30 segundos y mira si te sirven.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "¿Sin subtítulos? **Probar 30 segundos**: una muestra creada a partir del audio, directamente sobre el vídeo",
   "**Start later**: the translation queue starts at the time you pick": "**Empezar más tarde**: la cola de traducción empieza a la hora que elijas",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "La ventana muestra tu cola de traducción sin terminar, y **Reanudar** la pone en marcha de nuevo"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "La ventana muestra tu cola de traducción sin terminar, y **Reanudar** la pone en marcha de nuevo",
+  "New local AI model: {model}": "Nuevo modelo de IA local: {model}",
+  "We test new models every month.": "Probamos modelos nuevos cada mes.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "En tu idioma, este es más preciso que tu {old} y unas {n}× más rápido.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "En tu idioma, este es igual de preciso que tu {old} y unas {n}× más rápido.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Se descargan {size} GB. {old} solo se elimina cuando el nuevo funciona.",
+  "Replace the model": "Reemplazar el modelo",
+  "The model wasn’t replaced": "No se reemplazó el modelo",
+  "Trying out {model}…": "Probando {model}…",
+  "You can close this card.": "Puedes cerrar esta tarjeta.",
+  "more accurate": "más preciso",
+  "There isn’t enough space on the disk. Free some and try again.": "No hay suficiente espacio en el disco. Libera un poco e inténtalo de nuevo."
 }

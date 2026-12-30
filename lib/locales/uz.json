@@ -1098,5 +1098,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Avval pleyerda {cc} ni sinab koʻring. U yerda hech narsa yoʻqmi? Ularni ovozdan yoza olaman. 30 soniya sinab, yetarlicha yaxshi ekanini koʻring.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Subtitr yoʻqmi? **30 soniya sinab koʻrish**: ovozdan yaratilgan namuna, bevosita video ustida",
   "**Start later**: the translation queue starts at the time you pick": "**Keyinroq boshlash**: tarjima navbati siz tanlagan vaqtda boshlanadi",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Oyna tugallanmagan tarjima navbatini koʻrsatadi, **Davom etish** esa uni qayta ishga tushiradi"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Oyna tugallanmagan tarjima navbatini koʻrsatadi, **Davom etish** esa uni qayta ishga tushiradi",
+  "New local AI model: {model}": "Yangi lokal AI modeli: {model}",
+  "We test new models every month.": "Har oy yangi modellarni sinab koʻramiz.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Sizning tilingizda bu {old} modelidan aniqroq va taxminan {n}× tezroq.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Sizning tilingizda bu {old} bilan bir xil aniqlikda va taxminan {n}× tezroq.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB yuklab olinadi. {old} faqat yangisi ishlagandan keyin oʻchiriladi.",
+  "Replace the model": "Modelni almashtirish",
+  "The model wasn’t replaced": "Model almashtirilmadi",
+  "Trying out {model}…": "{model} sinab koʻrilmoqda…",
+  "You can close this card.": "Bu kartani yopishingiz mumkin.",
+  "more accurate": "aniqroq",
+  "There isn’t enough space on the disk. Free some and try again.": "Diskda joy yetarli emas. Biroz joy boʻshating va qayta urinib koʻring."
 }

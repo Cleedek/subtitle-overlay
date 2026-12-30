@@ -1041,5 +1041,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "መጀመሪያ በማጫወቻው ውስጥ {cc} ይሞክሩ። እዚያ ምንም የለም? ከድምፁ ልጽፋቸው እችላለሁ። 30 ሰከንድ ይሞክሩና በቂ ጥራት እንዳላቸው ይመልከቱ።",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "ሰብታይትል የለም? **30 ሰከንድ ይሞክሩ**: ከድምፁ የተሠራ ናሙና፣ በቀጥታ ቪዲዮው ላይ",
   "**Start later**: the translation queue starts at the time you pick": "**በኋላ ጀምር**: የትርጉም ወረፋው በመረጡት ሰዓት ይጀምራል",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ብቅ ባይ መስኮቱ ያላለቀውን የትርጉም ወረፋዎን ያሳያል፣ **ቀጥል** ደግሞ እንደገና ያስጀምረዋል"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ብቅ ባይ መስኮቱ ያላለቀውን የትርጉም ወረፋዎን ያሳያል፣ **ቀጥል** ደግሞ እንደገና ያስጀምረዋል",
+  "New local AI model: {model}": "አዲስ የአካባቢ AI ሞዴል፦ {model}",
+  "We test new models every month.": "በየወሩ አዳዲስ ሞዴሎችን እንፈትሻለን።",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "በቋንቋዎ ይህ ከ{old} የበለጠ ትክክለኛ እና ወደ {n}× ፈጣን ነው።",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "በቋንቋዎ ይህ ከ{old} ጋር እኩል ትክክለኛ እና ወደ {n}× ፈጣን ነው።",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ያወርዳል። {old} የሚሰረዘው አዲሱ መሥራቱ ከተረጋገጠ በኋላ ብቻ ነው።",
+  "Replace the model": "ሞዴሉን ተካ",
+  "The model wasn’t replaced": "ሞዴሉ አልተተካም",
+  "Trying out {model}…": "{model} በመሞከር ላይ…",
+  "You can close this card.": "ይህን ካርድ መዝጋት ይችላሉ።",
+  "more accurate": "የበለጠ ትክክለኛ",
+  "There isn’t enough space on the disk. Free some and try again.": "በዲስኩ ላይ በቂ ቦታ የለም። ቦታ ያስለቅቁና እንደገና ይሞክሩ።"
 }

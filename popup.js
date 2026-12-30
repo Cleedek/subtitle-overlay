@@ -676,7 +676,7 @@
     const r = b.secs / a.secs;
     if (r >= 1.3) parts.push(t('{n}× faster', { n: num(r) }));
     else if (r <= 0.77) parts.push(t('{n}× slower', { n: num(1 / r) }));
-    if (q && baseQ) parts.push(t(q >= baseQ ? 'as accurate' : q === baseQ - 1 ? 'a few more small mistakes' : 'more mistakes'));
+    if (q && baseQ) parts.push(t(q > baseQ ? 'more accurate' : q >= baseQ ? 'as accurate' : q === baseQ - 1 ? 'a few more small mistakes' : 'more mistakes'));
     try { return new Intl.ListFormat(SubI18n.lang, { type: 'conjunction' }).format(parts); } catch (e) { return parts.join(', '); }
   }
   // The box under the switch: name, quality, speed, memory, and how it
@@ -740,7 +740,7 @@
     $('lsPullRun').hidden = !running;
     if (running) {
       sizeButtons($('lsSizesLocked'), picks, sizeOf(picks, pull.model) || setupSize, null);
-      $('lsPullName').textContent = t('Downloading {model}', { model: nameOf(pull.model) });
+      $('lsPullName').textContent = t(pull.checking ? 'Trying out {model}…' : 'Downloading {model}', { model: nameOf(pull.model) });
       $('lsPullBar').style.width = (pull.total ? Math.min(100, pull.completed / pull.total * 100) : 0) + '%';
       $('lsPullText').textContent = pull.total
         ? t('{done} of {total} GB', { done: gb(pull.completed), total: gb(pull.total) })
@@ -988,7 +988,7 @@
     bar.append(fill);
     if (pullRunning()) {
       fill.style.width = (pull.total ? Math.min(100, pull.completed / pull.total * 100) : 0) + '%';
-      wrap.append(h('b', '', t('Downloading {model}', { model: nameOf(model) })), bar,
+      wrap.append(h('b', '', t(pull.checking ? 'Trying out {model}…' : 'Downloading {model}', { model: nameOf(model) })), bar,
         h('p', 'ls-d', (pull.total ? t('{done} of {total} GB', { done: gb(pull.completed), total: gb(pull.total) }) : t('Starting the download…'))
           + (LM[from] ? ' · ' + t('{model} keeps working meanwhile.', { model: nameOf(from) }) : '')));
       box.replaceChildren(wrap);
@@ -1074,8 +1074,10 @@
       : t('New pick: {model}', { model: nameOf(want.model) })), pill);
     text.append(head);
     const yours = picks[sizeOf(picks, current)];
+    const upgrade = SubSettings.modelUpgrade(lang, current);
     text.append(h('p', '', warn ? t('We recommend {size} ({gb}) for it.', { size: SIZE_NAMES[wantSize], gb: modelGb(LM[want.model]) })
-      : t('Compared with yours: {diff}.', { diff: diffText(want.model, want.q, current, yours && yours.q) })));
+      : t('Compared with yours: {diff}.', { diff: diffText(want.model, want.q, current, yours ? yours.q : upgrade && (upgrade.better ? want.q - 1 : want.q)) })
+        + (upgrade ? ' ' + t('We test new models every month.') : '')));
     const go = Object.assign(h('button', 'primary', have ? t('Switch') : (warn ? t('Download · {size}', { size: modelGb(LM[want.model]) }) : t('Switch · {size}', { size: modelGb(LM[want.model]) }))), { type: 'button' });
     go.addEventListener('click', () => switchTo(want.model, wantSize, box));
     const acts = h('div', 'acts');
@@ -1088,7 +1090,7 @@
       const cmp = Object.assign(h('button', '', t('Compare')), { type: 'button' });
       cmp.setAttribute('aria-expanded', 'false');
       cmp.addEventListener('click', () => {
-        const table = compareTable(current, yours && yours.q, want);
+        const table = compareTable(current, yours ? yours.q : upgrade && (upgrade.better ? want.q - 1 : want.q), want);
         text.after(table);
         cmp.remove();
         acts.classList.add('one');

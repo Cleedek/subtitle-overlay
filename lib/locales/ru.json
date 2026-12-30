@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Сначала попробуй {cc} в плеере. Ничего нет? Я могу записать их по звуку. Попробуй 30 секунд и посмотри, подходят ли они.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Нет субтитров? **Попробовать 30 секунд**: образец, созданный по звуку, прямо поверх видео",
   "**Start later**: the translation queue starts at the time you pick": "**Начать позже**: очередь перевода начнётся в выбранное время",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Окно показывает незаконченную очередь переводов, а **Продолжить** снова её запускает"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Окно показывает незаконченную очередь переводов, а **Продолжить** снова её запускает",
+  "New local AI model: {model}": "Новая модель локального ИИ: {model}",
+  "We test new models every month.": "Мы проверяем новые модели каждый месяц.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "На вашем языке она точнее, чем {old}, и примерно в {n} раза быстрее.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "На вашем языке она так же точна, как {old}, и примерно в {n} раза быстрее.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Скачается {size} GB. {old} удалится только после того, как новая заработает.",
+  "Replace the model": "Заменить модель",
+  "The model wasn’t replaced": "Модель не заменена",
+  "Trying out {model}…": "Проверяем {model}…",
+  "You can close this card.": "Эту карточку можно закрыть.",
+  "more accurate": "точнее",
+  "There isn’t enough space on the disk. Free some and try again.": "На диске не хватает места. Освободите немного и попробуйте снова."
 }

@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "먼저 플레이어에서 {cc}를 눌러 보세요. 아무것도 안 나오나요? 오디오를 듣고 자막을 적을 수 있어요. 30초만 해 보고 괜찮은지 확인하세요.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "자막이 없나요? **30초 해 보기**: 오디오로 만든 샘플을 동영상 위에서 바로 볼 수 있어요",
   "**Start later**: the translation queue starts at the time you pick": "**나중에 시작**: 선택한 시간에 번역 대기열이 시작돼요",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "팝업에 끝나지 않은 번역 대기열이 표시되고, **재개** 버튼으로 다시 시작할 수 있습니다"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "팝업에 끝나지 않은 번역 대기열이 표시되고, **재개** 버튼으로 다시 시작할 수 있습니다",
+  "New local AI model: {model}": "새 로컬 AI 모델: {model}",
+  "We test new models every month.": "매달 새 모델을 테스트해요.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "내 언어에서는 지금 쓰는 {old}보다 더 정확하고 약 {n}배 빨라요.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "내 언어에서는 지금 쓰는 {old}만큼 정확하고 약 {n}배 빨라요.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB를 다운로드해요. {old}은 새 모델이 작동한 뒤에만 삭제돼요.",
+  "Replace the model": "모델 교체",
+  "The model wasn’t replaced": "모델이 교체되지 않았어요",
+  "Trying out {model}…": "{model} 시험 중…",
+  "You can close this card.": "이 카드는 닫아도 돼요.",
+  "more accurate": "더 정확함",
+  "There isn’t enough space on the disk. Free some and try again.": "디스크 공간이 부족해요. 공간을 비우고 다시 시도해 주세요."
 }

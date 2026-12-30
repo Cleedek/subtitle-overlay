@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Coba {cc} di pemutar dulu. Tidak ada apa-apa? Aku bisa menuliskannya dari audio. Coba 30 detik dan lihat apakah cukup bagus.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Tidak ada subtitle? **Coba 30 detik**: contoh yang dibuat dari audio, langsung di atas video",
   "**Start later**: the translation queue starts at the time you pick": "**Mulai nanti**: antrean terjemahan dimulai pada waktu yang kamu pilih",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup menampilkan antrean terjemahan yang belum selesai, dan **Lanjutkan** menjalankannya lagi"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup menampilkan antrean terjemahan yang belum selesai, dan **Lanjutkan** menjalankannya lagi",
+  "New local AI model: {model}": "Model AI lokal baru: {model}",
+  "We test new models every month.": "Kami menguji model baru setiap bulan.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Dalam bahasamu, model ini lebih akurat daripada {old} dan sekitar {n}× lebih cepat.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Dalam bahasamu, model ini sama akuratnya dengan {old} dan sekitar {n}× lebih cepat.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Mengunduh {size} GB. {old} baru dihapus setelah yang baru berfungsi.",
+  "Replace the model": "Ganti model",
+  "The model wasn’t replaced": "Model tidak diganti",
+  "Trying out {model}…": "Mencoba {model}…",
+  "You can close this card.": "Kamu bisa menutup kartu ini.",
+  "more accurate": "lebih akurat",
+  "There isn’t enough space on the disk. Free some and try again.": "Ruang di disk tidak cukup. Kosongkan sebagian lalu coba lagi."
 }

@@ -1041,5 +1041,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "પહેલાં પ્લેયરમાં {cc} અજમાવો. ત્યાં કંઈ નથી? હું ઑડિયો પરથી તે લખી શકું છું. 30 સેકન્ડ અજમાવો અને જુઓ કે તે પૂરતાં સારાં છે કે નહીં.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "સબટાઇટલ નથી? **30 સેકન્ડ અજમાવો**: ઑડિયો પરથી બનાવેલો નમૂનો, સીધો વીડિયો પર",
   "**Start later**: the translation queue starts at the time you pick": "**પછી શરૂ કરો**: અનુવાદની કતાર તમે પસંદ કરેલા સમયે શરૂ થાય છે",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "પૉપઅપ તમારી અધૂરી અનુવાદની કતાર બતાવે છે, અને **ફરી ચાલુ કરો** તેને ફરી શરૂ કરે છે"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "પૉપઅપ તમારી અધૂરી અનુવાદની કતાર બતાવે છે, અને **ફરી ચાલુ કરો** તેને ફરી શરૂ કરે છે",
+  "New local AI model: {model}": "નવું લોકલ AI મોડલ: {model}",
+  "We test new models every month.": "અમે દર મહિને નવાં મોડલ ચકાસીએ છીએ.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "તમારી ભાષામાં આ તમારા {old} કરતાં વધુ સચોટ અને આશરે {n}× ઝડપી છે.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "તમારી ભાષામાં આ તમારા {old} જેટલું જ સચોટ અને આશરે {n}× ઝડપી છે.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ડાઉનલોડ થશે. નવું મોડલ કામ કરે પછી જ {old} ડિલીટ થાય છે.",
+  "Replace the model": "મોડલ બદલો",
+  "The model wasn’t replaced": "મોડલ બદલાયું નથી",
+  "Trying out {model}…": "{model} અજમાવી રહ્યા છીએ…",
+  "You can close this card.": "તમે આ કાર્ડ બંધ કરી શકો છો.",
+  "more accurate": "વધુ સચોટ",
+  "There isn’t enough space on the disk. Free some and try again.": "ડિસ્ક પર પૂરતી જગ્યા નથી. થોડી જગ્યા ખાલી કરો અને ફરી પ્રયાસ કરો."
 }

@@ -1041,5 +1041,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Jaribu kwanza {cc} kwenye kichezaji. Hakuna kitu? Ninaweza kuyaandika kutokana na sauti. Jaribu sekunde 30 uone kama yanatosha.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Hakuna manukuu? **Jaribu sekunde 30**: sampuli iliyotengenezwa kutokana na sauti, moja kwa moja juu ya video",
   "**Start later**: the translation queue starts at the time you pick": "**Anza baadaye**: foleni ya tafsiri huanza wakati unaochagua",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Dirisha linaonyesha foleni yako ya tafsiri ambayo haijakamilika, na **Endelea** huianzisha tena"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Dirisha linaonyesha foleni yako ya tafsiri ambayo haijakamilika, na **Endelea** huianzisha tena",
+  "New local AI model: {model}": "Modeli mpya ya AI ya kompyuta yako: {model}",
+  "We test new models every month.": "Tunajaribu modeli mpya kila mwezi.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Katika lugha yako, hii ni sahihi zaidi kuliko {old} yako na ina kasi zaidi takriban mara {n}.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Katika lugha yako, hii ni sahihi sawa na {old} yako na ina kasi zaidi takriban mara {n}.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Inapakua {size} GB. {old} inafutwa tu baada ya mpya kufanya kazi.",
+  "Replace the model": "Badilisha modeli",
+  "The model wasn’t replaced": "Modeli haikubadilishwa",
+  "Trying out {model}…": "Inajaribu {model}…",
+  "You can close this card.": "Unaweza kufunga kadi hii.",
+  "more accurate": "sahihi zaidi",
+  "There isn’t enough space on the disk. Free some and try again.": "Hakuna nafasi ya kutosha kwenye diski. Futa baadhi ya vitu na ujaribu tena."
 }

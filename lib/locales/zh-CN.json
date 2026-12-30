@@ -1000,5 +1000,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "先试试播放器里的 {cc}。还是没有？我可以根据音频写出字幕。先试 30 秒，看看够不够好。",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "没有字幕？**试试 30 秒**：用音频生成的样例，直接显示在视频上",
   "**Start later**: the translation queue starts at the time you pick": "**稍后开始**：翻译队列会在你选的时间开始",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "弹出窗口会显示未完成的翻译队列，点击**继续**即可重新开始"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "弹出窗口会显示未完成的翻译队列，点击**继续**即可重新开始",
+  "New local AI model: {model}": "新的本地 AI 模型：{model}",
+  "We test new models every month.": "我们每月测试新模型。",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "对你的语言来说，它比你现在的 {old} 更准确，速度约为其 {n} 倍。",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "对你的语言来说，它和你现在的 {old} 同样准确，速度约为其 {n} 倍。",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "需下载 {size} GB。新模型能正常工作后才会删除 {old}。",
+  "Replace the model": "替换模型",
+  "The model wasn’t replaced": "模型未替换",
+  "Trying out {model}…": "正在试用 {model}…",
+  "You can close this card.": "你可以关闭这张卡片。",
+  "more accurate": "更准确",
+  "There isn’t enough space on the disk. Free some and try again.": "磁盘空间不足。请腾出一些空间后重试。"
 }

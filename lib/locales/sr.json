@@ -999,5 +999,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Прво пробај {cc} у плејеру. Нема ничега? Могу да их напишем из звука. Пробај 30 секунди и погледај да ли су довољно добри.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Нема титлова? **Пробај 30 секунди**: узорак направљен из звука, одмах изнад видеа",
   "**Start later**: the translation queue starts at the time you pick": "**Покрени касније**: ред за превођење креће у време које изабереш",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозор приказује недовршен ред за превођење, а **Настави** га поново покреће"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозор приказује недовршен ред за превођење, а **Настави** га поново покреће",
+  "New local AI model: {model}": "Нови модел локалне AI: {model}",
+  "We test new models every month.": "Сваког месеца тестирамо нове моделе.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "На твом језику овај је тачнији од модела {old} и око {n}× бржи.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "На твом језику овај је једнако тачан као {old} и око {n}× бржи.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Преузима се {size} GB. {old} се брише тек кад нови проради.",
+  "Replace the model": "Замени модел",
+  "The model wasn’t replaced": "Модел није замењен",
+  "Trying out {model}…": "Испробава се {model}…",
+  "You can close this card.": "Ову картицу можеш да затвориш.",
+  "more accurate": "тачнији",
+  "There isn’t enough space on the disk. Free some and try again.": "На диску нема довољно места. Ослободи мало и покушај поново."
 }

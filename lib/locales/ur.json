@@ -1038,5 +1038,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "پہلے پلیئر میں {cc} آزمائیں۔ وہاں کچھ نہیں؟ میں انہیں آواز سے لکھ سکتا ہوں۔ 30 سیکنڈ آزمائیں اور دیکھیں کہ یہ کافی اچھے ہیں یا نہیں۔",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "سب ٹائٹلز نہیں؟ **30 سیکنڈ آزمائیں**: آواز سے بنایا گیا نمونہ، سیدھا ویڈیو پر",
   "**Start later**: the translation queue starts at the time you pick": "**بعد میں شروع کریں**: ترجمے کی قطار آپ کے چنے ہوئے وقت پر شروع ہوتی ہے",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پاپ اپ آپ کی نامکمل ترجمے کی قطار دکھاتا ہے، اور **جاری رکھیں** اسے دوبارہ شروع کرتا ہے"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پاپ اپ آپ کی نامکمل ترجمے کی قطار دکھاتا ہے، اور **جاری رکھیں** اسے دوبارہ شروع کرتا ہے",
+  "New local AI model: {model}": "نیا لوکل AI ماڈل: {model}",
+  "We test new models every month.": "ہم ہر مہینے نئے ماڈل آزماتے ہیں۔",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "آپ کی زبان میں یہ آپ کے {old} سے زیادہ درست اور تقریباً {n} گنا تیز ہے۔",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "آپ کی زبان میں یہ آپ کے {old} جتنا ہی درست اور تقریباً {n} گنا تیز ہے۔",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ڈاؤن لوڈ ہوگا۔ نیا ماڈل چلنے کے بعد ہی {old} حذف ہوتا ہے۔",
+  "Replace the model": "ماڈل بدلیں",
+  "The model wasn’t replaced": "ماڈل نہیں بدلا گیا",
+  "Trying out {model}…": "{model} آزمایا جا رہا ہے…",
+  "You can close this card.": "آپ یہ کارڈ بند کر سکتے ہیں۔",
+  "more accurate": "زیادہ درست",
+  "There isn’t enough space on the disk. Free some and try again.": "ڈسک پر کافی جگہ نہیں ہے۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔"
 }

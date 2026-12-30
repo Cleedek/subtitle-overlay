@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "اول {cc} را در پخش‌کننده امتحان کن. چیزی نیامد؟ می‌توانم آن را از روی صدا بنویسم. ۳۰ ثانیه امتحان کن و ببین به‌اندازهٔ کافی خوب است یا نه.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "زیرنویس ندارد؟ **۳۰ ثانیه امتحان کن**: نمونه‌ای ساخته‌شده از روی صدا، درست روی ویدیو",
   "**Start later**: the translation queue starts at the time you pick": "**شروع در زمانی دیگر**: صف ترجمه در زمانی که انتخاب می‌کنی شروع می‌شود",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پنجره افزونه صف ترجمه ناتمامت را نشان می‌دهد و **ادامه** دوباره آن را راه می‌اندازد"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پنجره افزونه صف ترجمه ناتمامت را نشان می‌دهد و **ادامه** دوباره آن را راه می‌اندازد",
+  "New local AI model: {model}": "مدل تازهٔ هوش مصنوعی محلی: {model}",
+  "We test new models every month.": "هر ماه مدل‌های تازه را آزمایش می‌کنیم.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "در زبان شما این مدل از {old} دقیق‌تر و حدود {n} برابر سریع‌تر است.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "در زبان شما این مدل به دقت {old} و حدود {n} برابر سریع‌تر است.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB دانلود می‌شود. {old} فقط وقتی پاک می‌شود که مدل جدید کار کند.",
+  "Replace the model": "جایگزینی مدل",
+  "The model wasn’t replaced": "مدل جایگزین نشد",
+  "Trying out {model}…": "در حال امتحان {model}…",
+  "You can close this card.": "می‌توانید این کارت را ببندید.",
+  "more accurate": "دقیق‌تر",
+  "There isn’t enough space on the disk. Free some and try again.": "فضای کافی روی دیسک نیست. کمی فضا آزاد کنید و دوباره امتحان کنید."
 }

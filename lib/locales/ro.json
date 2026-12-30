@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Încearcă mai întâi {cc} în player. Nu apare nimic? Le pot scrie din sunet. Încearcă 30 de secunde și vezi dacă sunt destul de bune.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nu există subtitrări? **Încearcă 30 de secunde**: o mostră creată din sunet, direct deasupra videoclipului",
   "**Start later**: the translation queue starts at the time you pick": "**Pornește mai târziu**: coada de traducere pornește la ora aleasă de tine",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Fereastra arată coada de traducere neterminată, iar **Reia** o pornește din nou"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Fereastra arată coada de traducere neterminată, iar **Reia** o pornește din nou",
+  "New local AI model: {model}": "Model nou de AI local: {model}",
+  "We test new models every month.": "Testăm modele noi în fiecare lună.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "În limba ta, acesta e mai precis decât {old} și de aproximativ {n}× mai rapid.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "În limba ta, acesta e la fel de precis ca {old} și de aproximativ {n}× mai rapid.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Se descarcă {size} GB. {old} se șterge abia după ce funcționează cel nou.",
+  "Replace the model": "Înlocuiește modelul",
+  "The model wasn’t replaced": "Modelul nu a fost înlocuit",
+  "Trying out {model}…": "Se încearcă {model}…",
+  "You can close this card.": "Poți închide acest card.",
+  "more accurate": "mai precis",
+  "There isn’t enough space on the disk. Free some and try again.": "Nu e destul spațiu pe disc. Eliberează puțin și încearcă din nou."
 }

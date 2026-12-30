@@ -1041,5 +1041,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ಮೊದಲು ಪ್ಲೇಯರ್‌ನಲ್ಲಿ {cc} ಪ್ರಯತ್ನಿಸಿ. ಅಲ್ಲಿ ಏನೂ ಇಲ್ಲವೇ? ನಾನು ಆಡಿಯೋದಿಂದ ಅವುಗಳನ್ನು ಬರೆಯಬಲ್ಲೆ. 30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ, ಅವು ಸಾಕಷ್ಟು ಚೆನ್ನಾಗಿವೆಯೇ ನೋಡಿ.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "ಸಬ್‌ಟೈಟಲ್‌ಗಳಿಲ್ಲವೇ? **30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ**: ಆಡಿಯೋದಿಂದ ರಚಿಸಿದ ಮಾದರಿ, ನೇರವಾಗಿ ವೀಡಿಯೊ ಮೇಲೆ",
   "**Start later**: the translation queue starts at the time you pick": "**ನಂತರ ಪ್ರಾರಂಭಿಸಿ**: ಅನುವಾದದ ಕ್ಯೂ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಸಮಯಕ್ಕೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ಪಾಪ್‌ಅಪ್ ನಿಮ್ಮ ಅಪೂರ್ಣ ಅನುವಾದ ಕ್ಯೂ ತೋರಿಸುತ್ತದೆ, **ಮುಂದುವರಿಸಿ** ಅದನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ಪಾಪ್‌ಅಪ್ ನಿಮ್ಮ ಅಪೂರ್ಣ ಅನುವಾದ ಕ್ಯೂ ತೋರಿಸುತ್ತದೆ, **ಮುಂದುವರಿಸಿ** ಅದನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ",
+  "New local AI model: {model}": "ಹೊಸ ಲೋಕಲ್ AI ಮಾಡೆಲ್: {model}",
+  "We test new models every month.": "ನಾವು ಪ್ರತಿ ತಿಂಗಳು ಹೊಸ ಮಾಡೆಲ್‌ಗಳನ್ನು ಪರೀಕ್ಷಿಸುತ್ತೇವೆ.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಇದು ನಿಮ್ಮ {old} ಗಿಂತ ಹೆಚ್ಚು ನಿಖರ ಮತ್ತು ಸುಮಾರು {n}× ವೇಗ.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಇದು ನಿಮ್ಮ {old} ನಷ್ಟೇ ನಿಖರ ಮತ್ತು ಸುಮಾರು {n}× ವೇಗ.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ. ಹೊಸದು ಕೆಲಸ ಮಾಡಿದ ನಂತರವೇ {old} ಅಳಿಸಲಾಗುತ್ತದೆ.",
+  "Replace the model": "ಮಾಡೆಲ್ ಬದಲಿಸಿ",
+  "The model wasn’t replaced": "ಮಾಡೆಲ್ ಬದಲಾಗಲಿಲ್ಲ",
+  "Trying out {model}…": "{model} ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ…",
+  "You can close this card.": "ನೀವು ಈ ಕಾರ್ಡ್ ಮುಚ್ಚಬಹುದು.",
+  "more accurate": "ಹೆಚ್ಚು ನಿಖರ",
+  "There isn’t enough space on the disk. Free some and try again.": "ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ. ಸ್ವಲ್ಪ ಜಾಗ ಖಾಲಿ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 }

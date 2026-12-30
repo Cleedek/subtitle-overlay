@@ -56,6 +56,7 @@
   let ownFullscreen = null; // { container, videoStyle } while our own fullscreen is on
   let off = false;        // turned off on this site from the popup: offer, show and restore nothing
   let askEl = null;       // the one-time support card under the language switches
+  let modelEl = null;     // the card about a better local AI model near the end of a video
   let rateEl = null;      // the one-time "write a review" card near the end of a video
   let shareEl = null;     // the one-time "share it with others?" card, in the same place
 
@@ -616,6 +617,12 @@
       .ask.rate .count b { color: #fff; font-weight: 700; }
       .ask.rate .quiet { align-self: center; padding: 2px 4px; border: 0; border-radius: 5px; background: none; color: rgba(255,255,255,.7); font-size: 12px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
       .ask.rate .quiet:hover { color: #fff; text-decoration-color: currentColor; }
+      .ask.model .facts { margin: 0; font-size: 12px; color: rgba(255,255,255,.72); line-height: 1.45; }
+      .ask.model .who strong { text-wrap: balance; }
+      .ask.model .main { border: 0; }
+      .ask.model .track { height: 5px; border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; }
+      .ask.model .track i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--so-acc); transition: width .4s linear; }
+      :host([data-rtl]) .ask.model { direction: rtl; }
       .ask.rate.thanks { padding-block: 10px; padding-inline: 10px 36px; }
       .ask.rate.thanks .timer { animation-duration: 6s; }
       .ask .compact { display: none; }
@@ -706,10 +713,12 @@
     shareEl.setAttribute('role', 'dialog');
     rateEl = el('div', 'ask rate'); // filled when it shows (fillRate)
     rateEl.setAttribute('role', 'dialog');
-    for (const node of [langsEl, askEl, shareEl, rateEl]) {
+    modelEl = el('div', 'ask rate model'); // filled when it shows (fillModel)
+    modelEl.setAttribute('role', 'dialog');
+    for (const node of [langsEl, askEl, shareEl, rateEl, modelEl]) {
       for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick']) node.addEventListener(type, (e) => e.stopPropagation());
     }
-    shadow.append(style, picEl, toastEl, hintEl, restoreEl, fsBtn, dropEl, foundEl, siteNoteEl, langsEl, askEl, shareEl, rateEl);
+    shadow.append(style, picEl, toastEl, hintEl, restoreEl, fsBtn, dropEl, foundEl, siteNoteEl, langsEl, askEl, shareEl, rateEl, modelEl);
     placeHost();
     useFont();
   }
@@ -1236,7 +1245,7 @@
   function checkCovered() {
     if (!host || !video || !host.isConnected) return;
     coverAt = performance.now();
-    for (const el of [subsEl, dualEl, langsEl, askEl, shareEl, rateEl, fsBtn, foundEl, hintEl, restoreEl, siteNoteEl, toastEl, helpEl, noSubsEl]) {
+    for (const el of [subsEl, dualEl, langsEl, askEl, shareEl, rateEl, modelEl, fsBtn, foundEl, hintEl, restoreEl, siteNoteEl, toastEl, helpEl, noSubsEl]) {
       // The notice only fades out and keeps its size: testing it while gone costs as much as shown.
       if (!el || (el === toastEl && !el.classList.contains('on'))) continue;
       el.classList.toggle('covered', !document.fullscreenElement && covered(el));
@@ -1256,6 +1265,7 @@
     render(false);
     checkCoveredSoon();
     rateSoon();
+    modelSoon();
     if (video && cues.length && !video.paused && !video.ended) raf = requestAnimationFrame(tick);
   }
 
@@ -3423,7 +3433,7 @@
   // translations (supportAsk) and after subtitles from the audio (supportAskAudio).
   // Each comes as 'full' (the other one never ended) or 'short' (it ended without
   // a tip: only the tip part). After a tip neither comes (tipped, see supportAskPick).
-  const ASK_KEYS = ['stats', 'installedAt', 'supportAsk', 'supportAskAudio', 'rateAsk', 'askLast', 'tipped'];
+  const ASK_KEYS = ['stats', 'installedAt', 'supportAsk', 'supportAskAudio', 'rateAsk', 'askLast', 'tipped', 'modelAsk'];
   let askData = null; // those keys from storage
   let askNow = null;  // { key, look } the card is filled for
   let askHold = false; // "Copied" on screen: the language switches stay until the card ends
@@ -3659,6 +3669,7 @@
       trouble: rateTrouble === page,
     });
     if (!due || !SubSettings.askAllowed(askData, 'rateAsk')) return false;
+    if (modelShown === page || modelEl.classList.contains('on')) return false; // one card a video
     // The support card or "Share it with others?" on this video go first.
     if (askEl.classList.contains('on') || shareAsking || SubSettings.supportAskPick(askData, { main: !!original, audio: false })) return false;
     return stageOf(video).getBoundingClientRect().height >= 300;
@@ -3738,6 +3749,117 @@
     bar.addEventListener('animationend', () => rateEl.classList.remove('on'));
     rateEl.replaceChildren(close, img, text, bar);
   }
+
+  // ---------- a better local AI model ----------
+
+  // For people who translate with the model that was our pick before (SubSettings.modelUpgrade)
+  // and have it in Ollama: near the end of a video, 3 videos at most. Replace downloads the new
+  // one, tries it, and only then deletes the old one (background.js pullModel), also with this
+  // page closed. The cross ends it for good; the popup keeps its own "New pick" card.
+  // Stored as modelAsk. Progress: storage.session localPull.
+  let modelShown = '';     // the page the card is on
+  let modelAskedPage = ''; // the page Ollama was asked on
+  let modelNews = null;    // { from, to, better }
+  let modelCheckAt = 0;
+  async function modelSoon() {
+    const now = performance.now();
+    if (now - modelCheckAt < 1000) return;
+    modelCheckAt = now;
+    if (!video || !modelEl || !askData) return;
+    const page = SubSettings.fingerprint(String(pageOfSubs()));
+    if (modelShown === page) { placeModel(); return; }
+    if (modelShown) { modelShown = ''; modelEl.classList.remove('on'); } // another video now
+    const a = askData.modelAsk || {};
+    const pages = a.pages || [];
+    if (a.done || modelAskedPage === page || (pages.length >= 3 && !pages.includes(page))) return;
+    const d = lengthOf(video);
+    const { endShare, endMs } = SubSettings.RATE_ASK;
+    if (!original || !visible || !cues.length || !Number.isFinite(d) || d - timeOf(video) > Math.max(d * endShare, endMs / 1000)) return;
+    if (stageOf(video).getBoundingClientRect().height < 300) return;
+    if ([askEl, rateEl].some((e) => e.classList.contains('on')) || shareAsking) return; // one card a video
+    modelAskedPage = page;
+    const p = await SubSettings.loadTranslation();
+    const news = p.translator === 'local' && SubSettings.modelUpgrade(p.translateTo, p.localModel);
+    if (!news) return;
+    const { localPull } = await chrome.storage.session.get('localPull');
+    const info = await chrome.runtime.sendMessage({ type: 'local-model' }).catch(() => null);
+    if (!info || !info.ok || !info.models[news.from] || (localPull && localPull.state === 'running')) return;
+    if (page !== SubSettings.fingerprint(String(pageOfSubs())) || rateEl.classList.contains('on')) return;
+    modelNews = news;
+    modelShown = page;
+    if (!pages.includes(page)) {
+      askData.modelAsk = Object.assign({}, a, { pages: pages.concat(page) });
+      send({ type: 'support-ask', key: 'modelAsk', page });
+    }
+    fillModel();
+    placeModel();
+  }
+  function placeModel() {
+    if (!modelEl.classList.contains('on')) return;
+    const under = [langsEl, askEl, shareEl].filter((e) => e && e.classList.contains('on') && getComputedStyle(e).display !== 'none');
+    modelEl.style.top = under.reduce((y, e) => Math.max(y, e.offsetTop + e.offsetHeight + 8), cornerTop()) + 'px';
+  }
+  function endModel(via) {
+    askData.modelAsk = Object.assign({}, askData.modelAsk, { done: true, via, doneAt: Date.now() });
+    send({ type: 'support-ask', key: 'modelAsk', done: true, via });
+  }
+  // pull: storage.session localPull once Replace was clicked.
+  function fillModel(pull) {
+    const M = SubSettings.LOCAL_MODELS;
+    const from = M[modelNews.from], to = M[modelNews.to];
+    const gb = (n) => n.toLocaleString(SubI18n.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const says = (title, text) => {
+      const who = el('div', 'who'), words = el('div');
+      words.append(el('strong', '', title));
+      if (text) words.append(el('span', '', text));
+      who.append(words);
+      return who;
+    };
+    const hide = () => modelEl.classList.remove('on');
+    const close = el('button', 'x');
+    close.innerHTML = ICON.close;
+    close.title = close.ariaLabel = pull ? t('Dismiss') : t('Close (it won’t come back)');
+    close.addEventListener('click', () => { if (!pull) endModel('close'); hide(); });
+    const replace = (label) => {
+      const b = el('button', 'main', label);
+      b.addEventListener('click', () => {
+        if (!pull) endModel('replace');
+        fillModel({ state: 'running', completed: 0, total: 0 });
+        send({ type: 'ai-pull', model: modelNews.to, replace: modelNews.from });
+      });
+      return b;
+    };
+    const parts = [close];
+    if (!pull) {
+      const n = (from.secs / to.secs).toLocaleString(SubI18n.lang, { maximumFractionDigits: 1 });
+      const later = el('button', 'quiet', t('Not now'));
+      later.addEventListener('click', hide);
+      parts.push(says(t('New local AI model: {model}', { model: to.name }), t('We test new models every month.') + ' ' + t(modelNews.better
+        ? 'In your language this one is more accurate than your {old}, and about {n}× faster.'
+        : 'In your language this one is as accurate as your {old}, and about {n}× faster.', { old: from.name, n })),
+      el('p', 'facts', t('Downloads {size} GB. {old} is deleted only once the new one works.', { size: gb(to.gb), old: from.name })),
+      replace(t('Replace the model')), later);
+    } else if (pull.state === 'done') {
+      parts.push(says('✓ ' + t('Now translating with {model}.', { model: to.name }),
+        pull.freed ? t('Deleted, {size} free.', { size: gb(pull.freed / 1e9) + ' GB' }) : ''));
+    } else if (pull.state === 'error') {
+      parts.push(says(t('The model wasn’t replaced'), pull.error), el('p', 'facts', t('{model} keeps working meanwhile.', { model: from.name })), replace(t('Try again')));
+    } else {
+      const track = el('div', 'track'), bar = el('i');
+      bar.style.width = (pull.total ? Math.min(100, pull.completed / pull.total * 100) : 0) + '%';
+      track.append(bar);
+      parts.push(says(pull.checking ? t('Trying out {model}…', { model: to.name }) : t('Downloading {model}', { model: to.name }),
+        pull.checking || !pull.total ? (pull.checking ? '' : t('Starting the download…')) : t('{done} of {total} GB', { done: gb(pull.completed / 1e9), total: gb(pull.total / 1e9) })),
+      track, el('p', 'facts', t('You can close this card.') + ' ' + t('{model} keeps working meanwhile.', { model: from.name })));
+    }
+    modelEl.setAttribute('aria-label', t('New local AI model: {model}', { model: to.name }));
+    modelEl.replaceChildren(...parts);
+    if (!pull) modelEl.classList.add('on');
+  }
+  chrome.storage.onChanged.addListener((changes, area) => {
+    const pull = area === 'session' && changes.localPull && changes.localPull.newValue;
+    if (pull && pull.replace && modelNews && pull.model === modelNews.to && modelEl && modelEl.classList.contains('on')) fillModel(pull);
+  });
 
   // ---------- help: "turn the site's subtitles on" and "report a problem" ----------
 

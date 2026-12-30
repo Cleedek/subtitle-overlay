@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "まずプレーヤーの {cc} を試してください。出てきませんか？音声から書き起こせます。30 秒試して、十分かどうか確かめてください。",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "字幕がない? **30 秒試す**：音声から作ったサンプルを動画の上ですぐに確認できます",
   "**Start later**: the translation queue starts at the time you pick": "**あとで開始**：選んだ時刻に翻訳キューが始まります",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ポップアップに未完了の翻訳キューが表示され、**再開** で続きから始められます"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ポップアップに未完了の翻訳キューが表示され、**再開** で続きから始められます",
+  "New local AI model: {model}": "新しいローカル AI モデル：{model}",
+  "We test new models every month.": "新しいモデルを毎月テストしています。",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "あなたの言語では、今の {old} より正確で、約 {n} 倍速いモデルです。",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "あなたの言語では、今の {old} と同じくらい正確で、約 {n} 倍速いモデルです。",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB をダウンロードします。{old} は、新しいモデルが動いてから削除されます。",
+  "Replace the model": "モデルを置き換える",
+  "The model wasn’t replaced": "モデルは置き換えられませんでした",
+  "Trying out {model}…": "{model} を試しています…",
+  "You can close this card.": "このカードは閉じてもかまいません。",
+  "more accurate": "より正確",
+  "There isn’t enough space on the disk. Free some and try again.": "ディスクの空き容量が足りません。空きを増やしてもう一度お試しください。"
 }

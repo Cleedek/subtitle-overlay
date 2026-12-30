@@ -1041,5 +1041,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "முதலில் பிளேயரில் {cc} முயற்சிக்கவும். அங்கே எதுவும் இல்லையா? ஆடியோவிலிருந்து நான் அவற்றை எழுத முடியும். 30 வினாடிகள் முயற்சித்து, போதுமான அளவு நன்றாக உள்ளனவா என்று பார்க்கவும்.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "சப்டைட்டில் இல்லையா? **30 வினாடிகள் முயற்சி செய்**: ஆடியோவிலிருந்து உருவாக்கிய மாதிரி, நேரடியாக வீடியோவின் மேல்",
   "**Start later**: the translation queue starts at the time you pick": "**பிறகு தொடங்கு**: மொழிபெயர்ப்பு வரிசை நீங்கள் தேர்ந்தெடுக்கும் நேரத்தில் தொடங்கும்",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "முடிக்கப்படாத மொழிபெயர்ப்பு வரிசையைப் பாப்-அப் காட்டும், **மீண்டும் தொடர்** அதை மீண்டும் தொடங்கும்"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "முடிக்கப்படாத மொழிபெயர்ப்பு வரிசையைப் பாப்-அப் காட்டும், **மீண்டும் தொடர்** அதை மீண்டும் தொடங்கும்",
+  "New local AI model: {model}": "புதிய உள்ளூர் AI மாடல்: {model}",
+  "We test new models every month.": "ஒவ்வொரு மாதமும் புதிய மாடல்களைச் சோதிக்கிறோம்.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "உங்கள் மொழியில் இது உங்கள் {old}-ஐ விடத் துல்லியமானது, சுமார் {n}× வேகமானது.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "உங்கள் மொழியில் இது உங்கள் {old} அளவுக்கே துல்லியமானது, சுமார் {n}× வேகமானது.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB பதிவிறக்கப்படும். புதியது வேலை செய்த பிறகே {old} நீக்கப்படும்.",
+  "Replace the model": "மாடலை மாற்று",
+  "The model wasn’t replaced": "மாடல் மாற்றப்படவில்லை",
+  "Trying out {model}…": "{model} சோதிக்கப்படுகிறது…",
+  "You can close this card.": "இந்த அட்டையை மூடலாம்.",
+  "more accurate": "கூடுதல் துல்லியம்",
+  "There isn’t enough space on the disk. Free some and try again.": "வட்டில் போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்."
 }

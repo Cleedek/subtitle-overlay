@@ -1041,5 +1041,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ముందుగా ప్లేయర్‌లో {cc} ప్రయత్నించండి. అక్కడ ఏమీ లేదా? నేను ఆడియో నుండి వాటిని రాయగలను. 30 సెకన్లు ప్రయత్నించి, అవి సరిపడా బాగున్నాయో లేదో చూడండి.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "సబ్‌టైటిల్స్ లేవా? **30 సెకన్లు ప్రయత్నించండి**: ఆడియో నుండి తయారైన నమూనా, నేరుగా వీడియోపైనే",
   "**Start later**: the translation queue starts at the time you pick": "**తర్వాత ప్రారంభించండి**: అనువాద క్యూ మీరు ఎంచుకున్న సమయానికి ప్రారంభమవుతుంది",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "పూర్తికాని అనువాద క్యూను పాప్‌అప్ చూపిస్తుంది, **కొనసాగించండి** దాన్ని మళ్లీ ప్రారంభిస్తుంది"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "పూర్తికాని అనువాద క్యూను పాప్‌అప్ చూపిస్తుంది, **కొనసాగించండి** దాన్ని మళ్లీ ప్రారంభిస్తుంది",
+  "New local AI model: {model}": "కొత్త లోకల్ AI మోడల్: {model}",
+  "We test new models every month.": "మేము ప్రతి నెలా కొత్త మోడల్స్‌ను పరీక్షిస్తాం.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "మీ భాషలో ఇది మీ {old} కంటే ఎక్కువ ఖచ్చితమైనది, సుమారు {n}× వేగవంతమైనది.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "మీ భాషలో ఇది మీ {old} అంతే ఖచ్చితమైనది, సుమారు {n}× వేగవంతమైనది.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB డౌన్‌లోడ్ అవుతుంది. కొత్తది పనిచేసిన తర్వాతే {old} తొలగించబడుతుంది.",
+  "Replace the model": "మోడల్‌ను మార్చండి",
+  "The model wasn’t replaced": "మోడల్ మారలేదు",
+  "Trying out {model}…": "{model}‌ను పరీక్షిస్తోంది…",
+  "You can close this card.": "మీరు ఈ కార్డ్‌ను మూసివేయవచ్చు.",
+  "more accurate": "మరింత ఖచ్చితమైనది",
+  "There isn’t enough space on the disk. Free some and try again.": "డిస్క్‌లో తగినంత స్థలం లేదు. కొంత ఖాళీ చేసి మళ్లీ ప్రయత్నించండి."
 }

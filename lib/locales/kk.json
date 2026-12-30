@@ -1098,5 +1098,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Алдымен ойнатқыштағы {cc} басып көріңіз. Онда ештеңе жоқ па? Оларды дыбыстан жаза аламын. 30 секунд байқап, жеткілікті жақсы ма, көріңіз.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Субтитр жоқ па? **30 секунд байқап көру**: дыбыстан жасалған үлгі, тікелей бейне үстінде",
   "**Start later**: the translation queue starts at the time you pick": "**Кейін бастау**: аударма кезегі сен таңдаған уақытта басталады",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Терезеде аяқталмаған аударма кезегі көрінеді, ал **Жалғастыру** оны қайта іске қосады"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Терезеде аяқталмаған аударма кезегі көрінеді, ал **Жалғастыру** оны қайта іске қосады",
+  "New local AI model: {model}": "Жаңа жергілікті AI моделі: {model}",
+  "We test new models every month.": "Біз ай сайын жаңа модельдерді сынаймыз.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Сіздің тіліңізде бұл {old} моделінен дәлірек әрі шамамен {n}× жылдамырақ.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Сіздің тіліңізде бұл {old} сияқты дәл әрі шамамен {n}× жылдамырақ.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB жүктеледі. {old} жаңасы жұмыс істегеннен кейін ғана жойылады.",
+  "Replace the model": "Модельді ауыстыру",
+  "The model wasn’t replaced": "Модель ауыстырылмады",
+  "Trying out {model}…": "{model} сыналуда…",
+  "You can close this card.": "Бұл картаны жаба аласыз.",
+  "more accurate": "дәлірек",
+  "There isn’t enough space on the disk. Free some and try again.": "Дискіде орын жеткіліксіз. Орын босатып, қайталап көріңіз."
 }

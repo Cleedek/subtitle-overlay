@@ -1084,5 +1084,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "အရင်ဆုံး ပလေယာတွင် {cc} ကို စမ်းကြည့်ပါ။ ဘာမျှ မရှိဘူးလား။ အသံမှ ရေးပေးနိုင်သည်။ 30 စက္ကန့် စမ်းပြီး လုံလောက်အောင် ကောင်းမကောင်း ကြည့်ပါ။",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "စာတန်းထိုး မရှိဘူးလား။ **30 စက္ကန့် စမ်းကြည့်ရန်**: အသံမှ ဖန်တီးထားသော နမူနာကို ဗီဒီယိုပေါ်တွင် တိုက်ရိုက်ပြသည်",
   "**Start later**: the translation queue starts at the time you pick": "**နောက်မှ စတင်ရန်**: ဘာသာပြန်တန်းစီသည် သင်ရွေးထားသော အချိန်တွင် စတင်သည်",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "မပြီးသေးသော ဘာသာပြန်တန်းစီကို ပေါ့ပ်အပ်တွင် ပြပြီး **ဆက်လုပ်ရန်** က ပြန်စပေးသည်"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "မပြီးသေးသော ဘာသာပြန်တန်းစီကို ပေါ့ပ်အပ်တွင် ပြပြီး **ဆက်လုပ်ရန်** က ပြန်စပေးသည်",
+  "New local AI model: {model}": "စက်တွင်းသုံး AI မော်ဒယ်အသစ်: {model}",
+  "We test new models every month.": "လစဉ် မော်ဒယ်အသစ်များကို စမ်းသပ်ပါသည်။",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "သင့်ဘာသာစကားတွင် ၎င်းသည် {old} ထက် ပိုတိကျပြီး {n}× ခန့် ပိုမြန်သည်။",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "သင့်ဘာသာစကားတွင် ၎င်းသည် {old} နှင့် တိကျမှုတူညီပြီး {n}× ခန့် ပိုမြန်သည်။",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ဒေါင်းလုဒ်လုပ်မည်။ အသစ် အလုပ်လုပ်မှသာ {old} ကို ဖျက်မည်။",
+  "Replace the model": "မော်ဒယ် အစားထိုးရန်",
+  "The model wasn’t replaced": "မော်ဒယ်ကို အစားမထိုးနိုင်ခဲ့ပါ",
+  "Trying out {model}…": "{model} ကို စမ်းနေသည်…",
+  "You can close this card.": "ဤကတ်ကို ပိတ်နိုင်သည်။",
+  "more accurate": "ပိုတိကျ",
+  "There isn’t enough space on the disk. Free some and try again.": "ဒစ်တွင် နေရာမလုံလောက်ပါ။ နေရာအနည်းငယ် ရှင်းပြီး ထပ်ကြိုးစားပါ။"
 }

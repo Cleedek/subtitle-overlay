@@ -1041,5 +1041,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ആദ്യം പ്ലെയറിലെ {cc} പരീക്ഷിക്കുക. അവിടെ ഒന്നുമില്ലേ? ഓഡിയോയിൽ നിന്ന് അവ എഴുതാൻ എനിക്ക് കഴിയും. 30 സെക്കൻഡ് പരീക്ഷിച്ച് അവ ആവശ്യത്തിന് നല്ലതാണോ എന്ന് നോക്കുക.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "സബ്ടൈറ്റിലുകൾ ഇല്ലേ? **30 സെക്കൻഡ് പരീക്ഷിക്കുക**: ഓഡിയോയിൽ നിന്ന് ഉണ്ടാക്കിയ സാമ്പിൾ, നേരെ വീഡിയോയ്ക്ക് മുകളിൽ",
   "**Start later**: the translation queue starts at the time you pick": "**പിന്നീട് തുടങ്ങുക**: വിവർത്തന ക്യൂ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സമയത്ത് തുടങ്ങും",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "പൂർത്തിയാകാത്ത വിവർത്തന ക്യൂ പോപ്പപ്പിൽ കാണാം, **പുനരാരംഭിക്കുക** അത് വീണ്ടും തുടങ്ങും"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "പൂർത്തിയാകാത്ത വിവർത്തന ക്യൂ പോപ്പപ്പിൽ കാണാം, **പുനരാരംഭിക്കുക** അത് വീണ്ടും തുടങ്ങും",
+  "New local AI model: {model}": "പുതിയ ലോക്കൽ AI മോഡൽ: {model}",
+  "We test new models every month.": "എല്ലാ മാസവും ഞങ്ങൾ പുതിയ മോഡലുകൾ പരീക്ഷിക്കുന്നു.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "നിങ്ങളുടെ ഭാഷയിൽ ഇത് {old}-നേക്കാൾ കൃത്യവും ഏകദേശം {n}× വേഗം കൂടിയതുമാണ്.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "നിങ്ങളുടെ ഭാഷയിൽ ഇത് {old}-ന്റെ അത്രതന്നെ കൃത്യവും ഏകദേശം {n}× വേഗം കൂടിയതുമാണ്.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ഡൗൺലോഡ് ചെയ്യും. പുതിയത് പ്രവർത്തിച്ച ശേഷം മാത്രമേ {old} ഇല്ലാതാക്കൂ.",
+  "Replace the model": "മോഡൽ മാറ്റുക",
+  "The model wasn’t replaced": "മോഡൽ മാറ്റിയില്ല",
+  "Trying out {model}…": "{model} പരീക്ഷിക്കുന്നു…",
+  "You can close this card.": "ഈ കാർഡ് അടയ്ക്കാം.",
+  "more accurate": "കൂടുതൽ കൃത്യം",
+  "There isn’t enough space on the disk. Free some and try again.": "ഡിസ്കിൽ മതിയായ ഇടമില്ല. കുറച്ച് ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക."
 }

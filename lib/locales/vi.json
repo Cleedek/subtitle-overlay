@@ -998,5 +998,16 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Hãy thử nút {cc} trong trình phát trước. Vẫn không có gì? Mình có thể chép phụ đề từ âm thanh. Hãy thử 30 giây xem có đủ tốt không.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Không có phụ đề? **Thử 30 giây**: bản mẫu tạo từ âm thanh, ngay trên video",
   "**Start later**: the translation queue starts at the time you pick": "**Bắt đầu sau**: hàng đợi dịch bắt đầu vào giờ bạn chọn",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Cửa sổ bật lên hiện hàng đợi dịch chưa xong, và **Tiếp tục** chạy tiếp hàng đợi đó"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Cửa sổ bật lên hiện hàng đợi dịch chưa xong, và **Tiếp tục** chạy tiếp hàng đợi đó",
+  "New local AI model: {model}": "Mô hình AI cục bộ mới: {model}",
+  "We test new models every month.": "Chúng tôi thử các mô hình mới mỗi tháng.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Với ngôn ngữ của bạn, mô hình này chính xác hơn {old} và nhanh hơn khoảng {n} lần.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Với ngôn ngữ của bạn, mô hình này chính xác như {old} và nhanh hơn khoảng {n} lần.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Tải xuống {size} GB. {old} chỉ bị xóa khi mô hình mới hoạt động.",
+  "Replace the model": "Thay mô hình",
+  "The model wasn’t replaced": "Chưa thay được mô hình",
+  "Trying out {model}…": "Đang thử {model}…",
+  "You can close this card.": "Bạn có thể đóng thẻ này.",
+  "more accurate": "chính xác hơn",
+  "There isn’t enough space on the disk. Free some and try again.": "Ổ đĩa không đủ chỗ trống. Hãy giải phóng bớt rồi thử lại."
 }
