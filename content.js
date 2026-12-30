@@ -2227,8 +2227,8 @@
   // The nearest ancestor of the video that is about as big as the video.
   function playerOf(v) {
     const vr = v.getBoundingClientRect();
-    // Out of a web component too: its captions may be drawn beside it.
-    const up = (n) => n.parentElement || (n.getRootNode() instanceof ShadowRoot ? n.getRootNode().host : null);
+    // On Reddit out of a web component too: its captions may be drawn beside it.
+    const up = (n) => n.parentElement || (onReddit && n.getRootNode() instanceof ShadowRoot ? n.getRootNode().host : null);
     let player = up(v);
     for (let i = 0; i < 6 && player && up(player); i++) {
       const r = up(player).getBoundingClientRect();
@@ -2250,7 +2250,7 @@
     if (!player) return;
     // Mutation callbacks run before the next paint, so a line hidden here never shows.
     siteObs = new MutationObserver(checkSiteText);
-    watchedRoots = new WeakSet();
+    watchedRoots = new WeakSet(); // the last watcher is gone: parts of the player it knew are watched anew
     siteObs.observe(player, SITE_WATCH);
   }
   // Text changes, new elements, and boxes shown by switching a class or style.
@@ -2360,13 +2360,13 @@
   function deepElements(player) {
     const out = [];
     const walk = (node) => {
-      for (const el of node.querySelectorAll('*')) { out.push(el); if (el.shadowRoot) inside(el.shadowRoot); }
+      for (const el of node.querySelectorAll('*')) { if (el.shadowRoot) inside(el.shadowRoot); out.push(el); }
     };
     const inside = (root) => {
       if (siteObs && !watchedRoots.has(root)) { watchedRoots.add(root); siteObs.observe(root, SITE_WATCH); }
       walk(root);
     };
-    if (player.shadowRoot) inside(player.shadowRoot);
+    if (onReddit && player.shadowRoot) inside(player.shadowRoot);
     walk(player);
     return out;
   }
@@ -4206,7 +4206,7 @@
   }
   const CC_KINDS = 'button, a, [role=button], [role=switch], [role=menuitemcheckbox], media-captions-button';
   function isCcButton(b) {
-    const icon = b.querySelector('[icon-name]'); // Reddit names its icons, also where the label is translated
+    const icon = onReddit && b.querySelector('[icon-name]'); // Reddit names its icons, also where the label is translated
     return !b.disabled && b.getAttribute('aria-disabled') !== 'true'
       && CC_WORDS.test([b.localName, b.getAttribute('aria-label'), b.title, b.getAttribute('data-testid'), b.getAttribute('data-plyr'), b.getAttribute('class'), icon && icon.getAttribute('icon-name'), (b.textContent || '').length < 25 ? b.textContent : ''].join(' '));
   }
