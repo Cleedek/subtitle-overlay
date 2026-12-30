@@ -12,12 +12,13 @@ Everything below in English is ready to copy into the Chrome Web Store form. The
 - Hlášení problému obsahuje vybraný překladač (u AI známý název modelu), kód poslední chyby a u YouTube automatické titulky.
 - bilibili.tv: další epizoda dostane svoje titulky. DeepLearning.AI: správné jazyky souborů. Kshow123: karta "video nemá titulky".
 - Ztlumené video dostane titulky samo, jen když je na stránce jediné, delší než 5 minut a zabírá aspoň třetinu stránky.
+- Reddit: tlačítko CC vypíná a zapíná naše titulky, titulky Redditu se pod nimi schovají a každé video ve feedu má svoje. Bez zvuku se zapnou na stránce příspěvku samy, ve feedu po kliknutí do videa nebo na CC.
 
 **Před odesláním, v tomto pořadí:**
 1. Server `~/extension-feedback`: sloučit větev `report-translator`, spustit migraci 0006, pak nasadit z čisté kopie (v hlavní složce jsou rozdělané úpravy pro meet-stage).
 2. Zásady soukromí na cleedek.com (EN + CS) podle `store/privacy-policy.html`, sjednotit datum.
 3. Rozhodnout o rozdělané opravě pro developer.apple.com (v hlavní složce, necommitnutá, v `content.js` se kříží s opravou webů).
-4. Ručně zkusit: skutečné živé vysílání, přepnutí epizody na Prima+, jedno hlášení na skutečném YouTube, Windows.
+4. Ručně zkusit: skutečné živé vysílání, přepnutí epizody na Prima+, jedno hlášení na skutečném YouTube, Windows; Netflix, Disney+ a YouTube (změnilo se hledání titulků webu v přehrávači).
 5. Verze, karta, popisy, balíček, Dashboard.
 
 ## Postup pro 1.4.3: ukázka 30 sekund a odložený start (příprava 26. 12. 2026)

@@ -214,9 +214,9 @@ function tellListed(tabId, frameId, attempt = 0) {
 // first. { own: true } when yours is spoken (or may be: one of several sounds,
 // and it isn't known which one plays), or when it's live: nothing to show.
 // Deaf or hard of hearing: yours is shown too.
-async function listedTrack(tabId, dur) {
+async function listedTrack(tabId, dur, reddit) {
   const t = await getTab(tabId);
-  const items = visibleItems(t);
+  const items = visibleItems(t).filter((i) => !reddit || SubLib.redditId(i.url) === reddit);
   // The player loads its own: see offer(). One that came a while ago and still shows nothing didn't work.
   if (items.some((i) => (i.kind === 'file' || i.segments) && Date.now() - (i.loadedAt || i.time) < 10000)) return null;
   const to = (await SubSettings.loadTranslation()).translateTo;
@@ -657,7 +657,8 @@ async function loadItem(tabId, item) {
 
 function fileName(item) {
   if (item.yt) return ('youtube-' + item.yt + (item.lang ? '.' + item.lang : '')).replace(/[^\w.\-]+/g, '_');
-  const base = stripQuery(item.url).split('/').pop().replace(SubLib.SUB_FILE, '').replace(/\.(m3u8|json)$/i, '') || 'subtitles';
+  const reddit = SubLib.redditId(item.url); // its files have the same name for every video
+  const base = (reddit ? 'reddit-' + reddit + '.' : '') + stripQuery(item.url).split('/').pop().replace(SubLib.SUB_FILE, '').replace(/\.(m3u8|json)$/i, '') || 'subtitles';
   return (base + (item.lang && !base.includes(item.lang) ? '.' + item.lang : '')).replace(/[^\w.\-]+/g, '_');
 }
 
@@ -2124,7 +2125,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       return;
 
     case 'listed-track':
-      listedTrack(tabId, msg.dur).then(reply, () => reply(null));
+      listedTrack(tabId, msg.dur, msg.reddit).then(reply, () => reply(null));
       return true;
 
     case 'no-subs-check':

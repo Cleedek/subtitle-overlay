@@ -288,6 +288,26 @@
   // The film or episode an address of Disney+ plays ("/en-gb/play/<id>"), or ''.
   const disneyId = (url) => (/^https:\/\/[^/]+\/(?:[^/?#]+\/)?(?:play|video)\/([^/?#]+)/.exec(url) || [])[1] || '';
 
+  // Reddit: a feed holds many videos at one address. The id of this one, as its player or the
+  // post around it names it in an address, or '' when none (or more than one) is named.
+  var onReddit = /(^|\.)reddit\.com$/.test(location.hostname);
+  function redditOf(v) {
+    if (!onReddit || !v) return '';
+    const direct = SubLib.redditId(v.currentSrc || v.src || '');
+    if (direct) return direct;
+    for (let n = v, i = 0; n && n !== document.body && i < 40; i++) {
+      const ids = new Set([...n.attributes].map((a) => SubLib.redditId(a.value)).filter(Boolean));
+      if (ids.size) return ids.size === 1 ? [...ids][0] : '';
+      n = n.parentElement || (n.getRootNode() instanceof ShadowRoot ? n.getRootNode().host : null);
+    }
+    return '';
+  }
+  // The video a caption file is for, from the name background.js gives it.
+  const redditFile = (name) => (onReddit && (/^reddit-([a-z0-9]+)\./.exec(name || '') || [])[1]) || '';
+  const nameOfSubs = () => (baseOf().file || {}).name;
+  // These captions are for another video than this one (false when it can't be told).
+  const notRedditOf = (name, v) => { const id = redditFile(name), on = id && redditOf(v); return !!on && on !== id; };
+
   // The video the subtitles are on, unless it went away or hides (an ad that ended).
   const liveVideo = () => (video && video.isConnected && area(video) ? video : pickVideo());
   const isPlaying = (v) => !v.paused && !v.ended && v.readyState > 2;
@@ -1287,6 +1307,7 @@
   function follow(v) {
     const other = !!video && (v.currentSrc || v.src || '') !== lastSrc;
     attach(v);
+    if (cues.length && notRedditOf(nameOfSubs(), v)) return clearSubs();
     if (other && cues.length && putOn !== SubSettings.pageOf(location.href) && !samePlace(pageOfSubs(), location.href)) newVideo();
   }
 
@@ -1984,6 +2005,11 @@
   function tryRestore() {
     if (!restorePending) return;
     if (cues.length || liveOn) { restorePending = null; return; } // something else loaded first
+    if (onReddit) {
+      // Saved in a feed: only for the video they name, never for whichever one plays now.
+      const { record } = restorePending, name = (record.original || record).name;
+      if (redditFile(name) ? notRedditOf(name, watched() || pickVideo()) : !location.pathname.includes('/comments/')) { restorePending = null; return; }
+    }
     // The site went to another page before its video came (Prima+ opens an
     // episode from the series page without loading a new page): those were the
     // other page's subtitles. This page's own are looked up instead. Only the
@@ -2170,7 +2196,8 @@
         (document.head || document.documentElement).append(siteStyle);
       }
       // Tracks the browser draws itself: "hidden" still loads their lines (players keep working).
-      for (const v of findVideos()) {
+      // (In Reddit's feed the other videos keep theirs.)
+      for (const v of onReddit && video ? [video] : findVideos()) {
         for (const t of v.textTracks) if (t.mode === 'showing') { t.mode = 'hidden'; hiddenTracks.push(t); }
       }
     } else {
@@ -2200,11 +2227,13 @@
   // The nearest ancestor of the video that is about as big as the video.
   function playerOf(v) {
     const vr = v.getBoundingClientRect();
-    let player = v.parentElement;
-    for (let i = 0; i < 6 && player && player.parentElement; i++) {
-      const r = player.parentElement.getBoundingClientRect();
+    // Out of a web component too: its captions may be drawn beside it.
+    const up = (n) => n.parentElement || (n.getRootNode() instanceof ShadowRoot ? n.getRootNode().host : null);
+    let player = up(v);
+    for (let i = 0; i < 6 && player && up(player); i++) {
+      const r = up(player).getBoundingClientRect();
       if (r.width > vr.width * 1.3 || r.height > vr.height * 1.6) break;
-      player = player.parentElement;
+      player = up(player);
     }
     return player;
   }
@@ -2221,11 +2250,12 @@
     if (!player) return;
     // Mutation callbacks run before the next paint, so a line hidden here never shows.
     siteObs = new MutationObserver(checkSiteText);
+    watchedRoots = new WeakSet();
     siteObs.observe(player, SITE_WATCH);
   }
   // Text changes, new elements, and boxes shown by switching a class or style.
   const SITE_WATCH = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] };
-  const watchedRoots = new WeakSet(); // shadow roots inside the player already watched
+  let watchedRoots = new WeakSet(); // shadow roots inside the player already watched
   const siteHiddenLog = []; // what was hidden, shown in the popup
 
   function stopSiteWatch() {
@@ -2272,6 +2302,7 @@
 
   function checkSiteText() {
     if (!video || !cues.length || !siteStyle || knownPlayer()) return setSiteNote(false);
+    if (onReddit) hideRedditCaptions();
     const source = original ? original.cues : cues;
     // The site's own timing, without our sync offset; also the line just
     // starting, since the site may switch a moment before our clock says so.
@@ -2308,6 +2339,38 @@
     setSiteNote(visible);
   }
 
+  // Reddit's own captions, found by what their box is called: also when they say something
+  // else than ours (another wording, or lines joined differently).
+  function hideRedditCaptions() {
+    const player = sitePlayer || playerOf(video);
+    if (!player) return;
+    const controls = 'button, input, select, a[href], video, [role=button], [role=slider], [role=menu]';
+    const r = video.getBoundingClientRect();
+    for (const el of deepElements(player)) {
+      if (el === host || !/caption|subtitle|\bcues?\b|text-?track/i.test([el.localName, el.id, el.getAttribute('class'), el.getAttribute('part'), el.getAttribute('data-testid'), el.getAttribute('data-part')].join(' '))) continue;
+      const text = (el.textContent || '') + (el.shadowRoot ? [...el.shadowRoot.children].filter((c) => c.localName !== 'style').map((c) => c.textContent).join('') : '');
+      if (!text.trim() || el.closest('button, a, [role=button], [role=menu]') || el.querySelector(controls)
+        || (el.shadowRoot && el.shadowRoot.querySelector(controls)) || containsDeep(el, video) || (host && containsDeep(el, host))) continue;
+      const b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+      if (x > r.left && x < r.right && y > r.top && y < r.bottom && getComputedStyle(el).visibility !== 'hidden') hideBox(el);
+    }
+  }
+
+  // Everything inside the player, also in open shadow roots, which get watched as well.
+  function deepElements(player) {
+    const out = [];
+    const walk = (node) => {
+      for (const el of node.querySelectorAll('*')) { out.push(el); if (el.shadowRoot) inside(el.shadowRoot); }
+    };
+    const inside = (root) => {
+      if (siteObs && !watchedRoots.has(root)) { watchedRoots.add(root); siteObs.observe(root, SITE_WATCH); }
+      walk(root);
+    };
+    if (player.shadowRoot) inside(player.shadowRoot);
+    walk(player);
+    return out;
+  }
+
   function setSiteNote(on) {
     siteSeen = on;
     if (!siteNoteEl) return;
@@ -2317,24 +2380,17 @@
   // Smallest elements whose text contains one of the needles, also inside open shadow roots.
   function textHolders(root, needles) {
     const out = [];
-    const walk = (node) => {
-      for (const el of node.querySelectorAll('*')) {
-        if (el === host || el === video) continue;
-        if (el.shadowRoot) {
-          // Changes inside a web component don't reach the player's watcher: watch it too.
-          if (siteObs && !watchedRoots.has(el.shadowRoot)) { watchedRoots.add(el.shadowRoot); siteObs.observe(el.shadowRoot, SITE_WATCH); }
-          walk(el.shadowRoot);
-        }
-        if (el.childElementCount > 8) continue;
-        const text = squash(el.textContent);
-        const held = needles.filter((n) => text.includes(n));
-        if (!held.length) continue;
-        const inside = [...el.children].map((c) => squash(c.textContent));
-        if (held.every((n) => inside.some((c) => c.includes(n)))) continue; // its children hold them more tightly
-        out.push(el);
-      }
-    };
-    walk(root);
+    // Changes inside a web component don't reach the player's watcher: deepElements watches those too.
+    for (const el of deepElements(root)) {
+      if (el === host || el === video) continue;
+      if (el.childElementCount > 8) continue;
+      const text = squash(el.textContent);
+      const held = needles.filter((n) => text.includes(n));
+      if (!held.length) continue;
+      const inside = [...el.children].map((c) => squash(c.textContent));
+      if (held.every((n) => inside.some((c) => c.includes(n)))) continue; // its children hold them more tightly
+      out.push(el);
+    }
     return out.slice(0, 4 * needles.length);
   }
 
@@ -4148,10 +4204,15 @@
     walk(document);
     return hits;
   }
+  const CC_KINDS = 'button, a, [role=button], [role=switch], [role=menuitemcheckbox], media-captions-button';
+  function isCcButton(b) {
+    const icon = b.querySelector('[icon-name]'); // Reddit names its icons, also where the label is translated
+    return !b.disabled && b.getAttribute('aria-disabled') !== 'true'
+      && CC_WORDS.test([b.localName, b.getAttribute('aria-label'), b.title, b.getAttribute('data-testid'), b.getAttribute('data-plyr'), b.getAttribute('class'), icon && icon.getAttribute('icon-name'), (b.textContent || '').length < 25 ? b.textContent : ''].join(' '));
+  }
   function hasCcButton(v) {
     if (v.controls && [...v.textTracks].some((x) => /subtitles|captions/.test(x.kind))) return true; // the browser's own player
-    return onPlayer(v, 'button, a, [role=button], [role=switch], [role=menuitemcheckbox], media-captions-button').some((b) => !b.disabled && b.getAttribute('aria-disabled') !== 'true'
-      && CC_WORDS.test([b.localName, b.getAttribute('aria-label'), b.title, b.getAttribute('data-testid'), b.getAttribute('data-plyr'), b.getAttribute('class'), (b.textContent || '').length < 25 ? b.textContent : ''].join(' ')));
+    return onPlayer(v, CC_KINDS).some(isCcButton);
   }
 
   // '' (no card), 'audio', or 'cc': the player's button first, then the audio.
@@ -5743,9 +5804,14 @@
     // The video YouTube's address names, however short.
     && ((!!addressVideo() && !!v.closest('#movie_player, #shorts-player'))
       || (!v.loop && onlyVideo(v) && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN && area(v) >= window.innerWidth * window.innerHeight / 3));
+  // Reddit starts every video muted, and many watch them so. In a feed only the one you clicked
+  // in (play, CC, full screen…) counts, not each that plays while you scroll; on a post's own
+  // page its video does right away.
+  let redditTouched = null;
+  const redditChosen = (v) => onReddit && (v === redditTouched || (location.pathname.includes('/comments/') && v === pickVideo()));
   const watched = () => {
     const playing = findVideos().filter((v) => isPlaying(v) && area(v) > 0);
-    return playing.find(audible) || playing.find(mainMuted);
+    return playing.find(audible) || playing.find(mainMuted) || playing.find(redditChosen);
   };
 
   const shownIds = new Set(); // found files already offered or used here, so retries don't repeat them
@@ -5757,6 +5823,10 @@
   function showFound(item, asked) {
     if (off) return true; // "shown" so nobody keeps retrying
     if (!findVideos().length) return false;
+    if (redditFile(item.file)) {
+      redditFound.set(redditFile(item.file), item);
+      if (notRedditOf(item.file, watched())) return true; // for a post you haven't got to yet (redditTurn)
+    }
     if (shownIds.has(item.id) && !asked) return true;
     const w = waiting.find((x) => x.item.id === item.id);
     if (w) w.asked = w.asked || !!asked;
@@ -5788,6 +5858,23 @@
     return rank(a) > rank(b);
   }
 
+  // Reddit loads captions of posts further down ahead of time. Each file waits here for its own
+  // video, and once you watch another one, that one's take over.
+  const redditFound = new Map(); // video id -> found file
+  let redditNow = '';
+  function redditTurn() {
+    if (off || !prefsLoaded || liveOn) return;
+    const v = watched(), id = redditOf(v);
+    if (!id) return;
+    if (cues.length && notRedditOf(nameOfSubs(), v)) { clearSubs(); offered = null; }
+    if (video !== v && (!cues.length || redditFile(nameOfSubs()) === id)) attach(v);
+    const item = redditFound.get(id);
+    if (id === redditNow || !item || autoBusy) return;
+    redditNow = id; // once each time you come to it: taken off by you, they stay off
+    if (!cues.length && offered !== item) showFound(item, true);
+  }
+  if (onReddit) setInterval(redditTurn, 1000);
+
   function flushFound() {
     if (!waiting.length) return;
     // Automatic mode decides below: not before we know whether it's on.
@@ -5802,6 +5889,8 @@
     }
     const v = watched() || (waiting.some((w) => w.asked) && biggest);
     if (!v) return;
+    for (const w of waiting.splice(0)) if (!notRedditOf(w.item.file, v)) waiting.push(w); // the others: redditTurn
+    if (!waiting.length) return;
     const fresh = waiting.splice(0).filter((w) => Date.now() - w.t < WAIT_MS || w.video === v);
     if (!fresh.length) return;
     for (const w of fresh) shownIds.add(w.item.id);
@@ -5869,7 +5958,7 @@
     if (listedFor.key !== keys[1]) listedFor = { key: keys[1], ticks: 0 };
     const n = ++listedFor.ticks;
     if (n * 1000 < SETTLE_MS || n % 5) return;
-    const item = await send({ type: 'listed-track', dur: lengthOf(v) });
+    const item = await send({ type: 'listed-track', dur: lengthOf(v), reddit: redditOf(v) });
     // Nothing fits this video: the list may still be on its way, so a few more tries.
     if (!item && n < 30) return;
     if (cues.length || autoBusy || !isPlaying(v)) return;
@@ -6687,6 +6776,29 @@
       syncCcButton();
       if (ccBefore !== null) keepCcMemory();
     }, 1000);
+  }
+
+  // Reddit's CC button also switches our subtitles, like YouTube's. Its own captions stay
+  // hidden under ours, so each press simply switches ours. With none of ours on
+  // that video yet, a press asks for them.
+  if (onReddit) {
+    document.addEventListener('click', (e) => {
+      if (!e.isTrusted || off) return;
+      const path = e.composedPath();
+      const v = findVideos().find((x) => area(x) && path.includes(playerOf(x)));
+      if (!v) return;
+      redditTouched = v; // from now on this one is being watched, also muted
+      const b = path.find((n) => n.matches && n.matches(CC_KINDS));
+      if (!b || !isCcButton(b) || !onPlayer(v, CC_KINDS).includes(b)) return;
+      if (cues.length && v === video) return runAction({ kind: 'toggle', soft: true });
+      // None of ours on this video yet: its captions are asked for, also when offered before.
+      if (autoBusy) return;
+      const id = redditOf(v), item = id ? redditFound.get(id) : [...redditFound.values()].pop();
+      redditNow = '';
+      offered = null;
+      if (id) redditTurn();
+      else if (item && !cues.length) showFound(item, true);
+    }, true);
   }
 
   // Bilibili.tv and Oneplay: the bar shows and hides by a class on the player (see bilibiliBar, oneplayBar).
