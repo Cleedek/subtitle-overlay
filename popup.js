@@ -1611,12 +1611,13 @@
 
   async function refreshCaptured() {
     capturedItems = await chrome.runtime.sendMessage({ type: 'get-captured', tabId: tab.id }).catch(() => []) || [];
+    // Known from before (this window opened again, or the file was just downloaded): shown at once.
+    for (const item of capturedItems) if (item.details) details.set(item.id, item.details);
     renderCaptured();
     for (const item of capturedItems) {
       if (details.has(item.id)) continue;
-      details.set(item.id, item.details || null);
-      if (item.details) continue;
-      chrome.runtime.sendMessage({ type: 'item-details', tabId: tab.id, id: item.id }).then((res) => {
+      details.set(item.id, null);
+      chrome.runtime.sendMessage({ type: 'item-details', tabId: tab.id, id: item.id }).catch(() => null).then((res) => {
         details.set(item.id, res && res.ok ? res.details : { error: res ? res.error : t('Failed.') });
         if (res && res.lang) item.lang = res.lang;
         renderCaptured();
@@ -1740,108 +1741,222 @@
   // The same start as the button under "Your own subtitles" (still this click, so Chrome allows it).
   $('noSubsStart').addEventListener('click', () => $('transcribeBtn').click());
 
+  // One card, however many languages the site has: a picker, and the buttons of
+  // the one picked. It starts with the most useful one: your language, else
+  // English, else the newest. It stays on the one you pick.
+  let foundPick = ''; // key of the one you picked
+  const foundBodies = new Map(); // key -> { el, update }: kept, so a download goes on while others arrive or are picked
   function renderCaptured() {
     renderGuide();
-    const box = $('captured');
-    const cards = [];
-    const episode = episodeTitle();
+    const found = foundEntries();
+    // Nothing found: the section stays hidden. "Translate automatically" already says
+    // to turn on the site's subtitles, so an empty box would only repeat it.
+    $('foundSection').hidden = !found.length;
+    for (const key of foundBodies.keys()) if (!found.some((e) => e.key === key)) foundBodies.delete(key);
+    if (!found.length) return $('captured').replaceChildren();
+    const picked = found.find((e) => e.key === foundPick) || found[0];
+    let card = $('captured').firstElementChild;
+    if (!card) {
+      card = document.createElement('div');
+      card.className = 'item';
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', t('Language'));
+      select.addEventListener('change', () => { foundPick = select.value; renderCaptured(); });
+      const only = document.createElement('div');
+      only.className = 'item-title';
+      card.append(select, only, document.createElement('div'));
+      $('captured').append(card);
+    }
+    // Touched only when something changed: the list may be open.
+    const [select, only, body] = card.children;
+    const names = JSON.stringify(found.map((e) => [e.key, e.label]));
+    if (select.dataset.names !== names) {
+      select.dataset.names = names;
+      select.replaceChildren(...found.map((e) => new Option(e.label, e.key)));
+    }
+    select.value = picked.key;
+    select.hidden = found.length < 2;
+    only.hidden = found.length > 1;
+    only.textContent = picked.label;
+    if (!foundBodies.has(picked.key)) foundBodies.set(picked.key, foundBody());
+    const shown = foundBodies.get(picked.key);
+    shown.update(picked);
+    if (body !== shown.el) body.replaceWith(shown.el);
+  }
+
+  // Everything found, the most useful first, then by name:
+  // [{ key, lang, label, meta, tip, getFile }]
+  function foundEntries() {
+    const list = [];
     for (const item of capturedItems) {
       const d = details.get(item.id);
       const file = item.name || decodeURIComponent(item.url.split(/[?#]/)[0].split('/').pop() || item.url);
+      const stream = item.kind === 'hls' || item.kind === 'dash';
+      const start = d && d.preview ? ' · "' + d.preview + '"' : '';
       let meta;
-      if (!d) meta = t('Checking…');
-      else if (d.error) meta = d.error;
-      else if (item.kind === 'hls' || item.kind === 'dash') meta = t('Streaming subtitles') + (d.count ? ' · ' + t('{n} lines', { n: d.count }) : d.pieces ? ' · ' + t('{n} pieces', { n: d.pieces }) : '') + (d.preview ? ' · "' + d.preview + '"' : '');
-      else meta = t('{n} lines', { n: d.count }) + (d.preview ? ' · "' + d.preview + '"' : '');
-      if (episode) meta = file + ' · ' + meta;
-      cards.push(card(item.lang, episode || file, meta, item.url, () => fetchNetworkItem(item)));
+      if (d && d.error) meta = d.error;
+      else if (stream) meta = t('Streaming subtitles') + (d && d.count ? ' · ' + t('{n} lines', { n: d.count }) : d && d.pieces ? ' · ' + t('{n} pieces', { n: d.pieces }) : '') + start;
+      else meta = file + ' · ' + (d ? t('{n} lines', { n: d.count }) + start : t('Checking…'));
+      list.push({ key: item.id, lang: item.lang, file, meta, tip: item.url, less: item.forced ? 3 : item.asr || !!item.cc !== !!settings.forDeaf ? 1 : 0,
+        getFile: (onProgress) => fetchNetworkItem(item, onProgress) });
     }
+    const streamed = [...list];
     for (const v of allVideos()) {
       for (const tr of v.tracks) {
-        const meta = t('{n} lines', { n: tr.count }) + (tr.preview ? ' · "' + tr.preview + '"' : '') + ' · ' + t('from the player');
-        cards.push(card(tr.language, tr.label || t('Player track {n}', { n: tr.index + 1 }), meta, '', async () => {
-          const res = await chrome.tabs.sendMessage(tab.id, { type: 'track-vtt', videoIndex: v.index, trackIndex: tr.index }, { frameId: v.frameId }).catch(() => null);
-          if (!res || !res.text) return { ok: false, error: t('The track has no lines yet.') };
-          return { ok: true, name: (tr.label || tr.language || 'track') + '.vtt', b64: SubLib.bytesToBase64(new TextEncoder().encode(res.text)) };
-        }));
+        // The player's own copy of a file listed above, often only the part it has read so far.
+        if (tr.language && streamed.some((e) => e.lang && SubLib.langMatch(e.lang, tr.language))) continue;
+        list.push({ key: [v.frameId, v.index, tr.index].join(':'), lang: tr.language, file: tr.label || t('Player track {n}', { n: tr.index + 1 }), less: 0,
+          meta: t('{n} lines', { n: tr.count }) + (tr.preview ? ' · "' + tr.preview + '"' : '') + ' · ' + t('from the player'),
+          getFile: async () => {
+            const res = await chrome.tabs.sendMessage(tab.id, { type: 'track-vtt', videoIndex: v.index, trackIndex: tr.index }, { frameId: v.frameId }).catch(() => null);
+            if (!res || !res.text) return { ok: false, error: t('The track has no lines yet.') };
+            return { ok: true, name: (tr.label || tr.language || 'track') + '.vtt', b64: SubLib.bytesToBase64(new TextEncoder().encode(res.text)) };
+          } });
       }
     }
-    // Nothing found: the section stays hidden. "Translate automatically" already says
-    // to turn on the site's subtitles, so an empty box would only repeat it.
-    $('foundSection').hidden = !cards.length;
-    box.replaceChildren(...cards);
+    const count = (label) => list.filter((e) => e.label === label).length;
+    for (const e of list) e.label = e.lang ? (SubSettings.flag(e.lang) + ' ' + SubSettings.languageName(e.lang)).trim() : e.file;
+    // Two in one language: the file's name tells them apart, else a number.
+    for (const e of list.filter((x) => count(x.label) > 1)) e.twin = true;
+    for (const e of list) if (e.twin && e.lang) e.label += ' · ' + e.file;
+    const seen = {};
+    for (const e of list) { const n = seen[e.label] = (seen[e.label] || 0) + 1; if (n > 1) e.label += ' (' + n + ')'; }
+    const rank = (e) => (SubLib.langMatch(e.lang, lang) ? 8 : SubLib.langMatch(e.lang, 'en') ? 4 : 0) - e.less;
+    const name = (e) => (e.lang ? SubSettings.languageName(e.lang) : '');
+    return list.sort((x, y) => rank(y) - rank(x) || name(x).localeCompare(name(y), SubI18n.lang));
   }
 
-  function fetchNetworkItem(item) {
+  // onProgress(percent): a stream's subtitles can come in hundreds of pieces.
+  const itemProgress = new Map(); // item id -> its button's onProgress
+  function fetchNetworkItem(item, onProgress) {
+    itemProgress.set(item.id, onProgress);
     return chrome.runtime.sendMessage({ type: 'fetch-item', tabId: tab.id, id: item.id })
       .catch((e) => ({ ok: false, error: e.message }));
   }
 
-  // One found file: language, title, line count + preview, and three actions.
-  function card(badgeText, title, meta, url, getFile) {
+  // Under the picker: line count + preview, and what to do with that file.
+  function foundBody() {
+    let entry = null;
     const c = document.createElement('div');
-    c.className = 'item';
-    const head = document.createElement('div');
-    head.className = 'item-head';
-    if (badgeText) {
-      const b = document.createElement('span');
-      b.className = 'badge';
-      b.textContent = (SubSettings.flag(badgeText) + ' ' + badgeText).trim();
-      head.append(b);
-    }
-    const name = document.createElement('span');
-    name.className = 'item-title';
-    name.textContent = title;
-    if (url) name.title = url;
-    head.append(name);
     const m = document.createElement('div');
     m.className = 'item-meta';
-    m.textContent = meta;
-    m.title = meta;
     const row = document.createElement('div');
     row.className = 'row';
     const err = document.createElement('div');
     err.className = 'error';
 
-    const run = (label, fn) => {
-      const b = document.createElement('button');
-      b.textContent = label;
-      b.addEventListener('click', async () => {
-        err.textContent = '';
-        b.disabled = true;
-        const old = b.textContent;
-        b.textContent = '…';
-        try {
-          const file = await getFile();
-          if (!file || !file.ok) throw new Error(file ? file.error : t('Failed.'));
-          await fn(file);
-        } catch (e) {
-          err.textContent = e.message;
-        }
-        b.disabled = false;
-        b.textContent = old;
-      });
-      return b;
+    // Runs `fn` with the file; meanwhile the button shows how much of it is here.
+    const run = async (b, fn) => {
+      const shows = b.firstElementChild;
+      const face = (text) => { if (shows) b.replaceChildren(text); else b.textContent = text; };
+      err.textContent = '';
+      b.disabled = true;
+      face('…');
+      try {
+        const file = await entry.getFile((pct) => { if (b.disabled) face(new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(pct / 100)); });
+        if (!file || !file.ok) throw new Error(file ? file.error : t('Failed.'));
+        await fn(file);
+      } catch (e) {
+        err.textContent = e.message;
+      }
+      b.disabled = false;
+      face(shows || b.dataset.label); // the language may have changed meanwhile (update)
+    };
+    const overlay = async (file) => {
+      const res = await loadIntoPage(file.name, file.b64, file.asr);
+      if (!res.ok) throw new Error(res.error);
+    };
+    const translated = async (file) => {
+      await overlay(file);
+      const lf = loadedFrame();
+      const tr = lf ? await translateLoaded(lf.frameId) : { ok: false, error: t('The subtitles didn’t reach the video.') };
+      if (!tr || !tr.ok) throw new Error(tr ? tr.error : t('Translation failed.'));
     };
 
-    row.append(
-      run(t('Use as overlay'), async (file) => {
-        const res = await loadIntoPage(file.name, file.b64, file.asr);
-        if (!res.ok) throw new Error(res.error);
-      }),
-      run(t('Download .vtt'), async (file) => { await download(file, 'vtt'); c.append(translateNote()); }),
-      run(t('Download .srt'), async (file) => { await download(file, 'srt'); c.append(translateNote()); }),
-      run(t('Translate to {lang}', { lang: SubSettings.languageName(lang) }), async (file) => {
-        const res = await loadIntoPage(file.name, file.b64, file.asr);
-        if (!res.ok) throw new Error(res.error);
-        const lf = loadedFrame();
-        const tr = lf ? await translateLoaded(lf.frameId) : { ok: false, error: t('The subtitles didn’t reach the video.') };
-        if (!tr || !tr.ok) throw new Error(tr ? tr.error : t('Translation failed.'));
-      }),
-      run(t('Add to queue'), async (file) => { await addToQueue(file); c.append(queueNote()); }),
-    );
-    c.append(head, m, row, err);
-    return c;
+    let own = false; // already in your language: nothing to translate, they go on the video as they are
+    const main = document.createElement('button');
+    main.className = 'primary';
+    main.addEventListener('click', () => run(main, own ? overlay : translated));
+    const use = iconButton(t('Use as overlay'), 'M2 3h12v10H2zM4.5 10.2h7');
+    use.addEventListener('click', () => run(use, overlay));
+    const save = iconButton(t('Download'), 'M8 2v8M4.8 7 8 10.2 11.2 7M3 13.5h10');
+    const queue = iconButton(t('Add to queue'), 'M2.5 4h11M2.5 8h7M2.5 12h5M12 9.5v5M9.5 12h5');
+    queue.addEventListener('click', () => run(queue, async (file) => { await addToQueue(file); c.append(queueNote()); }));
+
+    const formats = document.createElement('div');
+    formats.className = 'formats';
+    formats.popover = 'auto';
+    for (const format of ['srt', 'vtt']) {
+      const b = document.createElement('button');
+      b.textContent = t('Download .' + format);
+      b.autofocus = format === 'srt';
+      b.addEventListener('click', () => {
+        formats.hidePopover();
+        run(save, async (file) => { await download(file, format); c.append(translateNote()); });
+      });
+      formats.append(b);
+    }
+    formats.addEventListener('toggle', (e) => save.setAttribute('aria-expanded', String(e.newState === 'open')));
+    save.setAttribute('aria-expanded', 'false');
+    save.popoverTargetElement = formats;
+    save.addEventListener('click', () => requestAnimationFrame(() => { if (formats.matches(':popover-open')) placeBy(formats, save); }));
+
+    row.append(main, use, save, queue, formats);
+    c.append(m, row, err);
+    const update = (e) => {
+      entry = e;
+      m.textContent = e.meta;
+      m.title = e.meta + (e.tip ? '\n' + e.tip : '');
+      own = !!SubLib.langMatch(e.lang, lang);
+      use.hidden = own;
+      // As they are, named by their language: "Show English", like on the card over the video.
+      const show = e.lang ? t('Show {lang}', { lang: SubSettings.languageName(e.lang) }) : t('Use as overlay');
+      use.setAttribute('aria-label', show);
+      main.dataset.label = own ? show : t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
+      if (!main.disabled) main.textContent = main.dataset.label;
+    };
+    return { el: c, update };
+  }
+
+  // A button with only a picture: its name shows after half a second under the
+  // mouse (at once when another one was just up, or for the keyboard).
+  const TIP_WAIT_MS = 500;
+  let tipEl = null, tipTimer = 0, tipGone = 0;
+  function iconButton(name, path) {
+    const b = document.createElement('button');
+    b.className = 'icon';
+    b.setAttribute('aria-label', name);
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const show = () => {
+      if (!b.isConnected || b.getAttribute('aria-expanded') === 'true') return;
+      if (!tipEl) {
+        tipEl = document.createElement('div');
+        tipEl.className = 'tip';
+        tipEl.popover = 'manual';
+        tipEl.setAttribute('aria-hidden', 'true'); // the button says its name itself
+        document.body.append(tipEl);
+      }
+      tipEl.textContent = b.getAttribute('aria-label');
+      if (!tipEl.matches(':popover-open')) tipEl.showPopover();
+      placeBy(tipEl, b);
+    };
+    b.addEventListener('pointerenter', () => { clearTimeout(tipTimer); tipTimer = setTimeout(show, Date.now() - tipGone < 300 ? 0 : TIP_WAIT_MS); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(); });
+    for (const ev of ['pointerleave', 'pointerdown', 'click', 'blur']) b.addEventListener(ev, hideTip);
+    return b;
+  }
+  function hideTip() {
+    clearTimeout(tipTimer);
+    if (!tipEl || !tipEl.matches(':popover-open')) return;
+    tipEl.hidePopover();
+    tipGone = Date.now();
+  }
+  window.addEventListener('scroll', hideTip, { capture: true, passive: true });
+  // Centred under the button, above it when there is no room, never past the window's edge.
+  function placeBy(box, b) {
+    const r = b.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, wide = document.documentElement.clientWidth;
+    box.style.left = Math.max(8, Math.min(wide - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    box.style.top = (r.bottom + 6 + h > window.innerHeight - 4 ? r.top - 6 - h : r.bottom + 6) + 'px';
   }
 
   // The translation queue translates the file in its own tab while you watch
@@ -1912,6 +2027,7 @@
   }
 
   chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.type === 'item-progress') itemProgress.get(msg.id)?.(msg.pct);
     if (msg.type === 'captured-changed' && msg.tabId === tab.id) refreshCaptured();
   });
 

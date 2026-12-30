@@ -279,11 +279,20 @@
   var onDisney = /(^|\.)disneyplus\.com$/.test(location.hostname);
   let disneyClock = null;
   // Where the film is, and how long, in seconds. Everything about lines asks here, not the video.
-  const timeOf = (v) => v.currentTime + (disneyClock ? disneyClock.shift : 0);
-  const lengthOf = (v) => (disneyClock && disneyClock.length) || v.duration;
+  // Ads inside the stream itself (SubLib.streamAds): the film's clock stops for them.
+  // Only while the video is as long as that playlist says, ads included.
+  let adsInside = null; // { list: [{ at, len }], total, v, src }
+  const adsOn = (v) => (adsInside && adsInside.v === v && adsInside.src === (v.currentSrc || v.src || '')
+    && Math.abs(v.duration - adsInside.total) <= 3 ? adsInside.list : []);
+  const adNow = (v) => adsOn(v).some((a) => v.currentTime >= a.at && v.currentTime < a.at + a.len);
+  const timeOf = (v) => {
+    if (disneyClock) return v.currentTime + disneyClock.shift;
+    return adsOn(v).reduce((t, a) => t - Math.min(a.len, Math.max(0, v.currentTime - a.at)), v.currentTime);
+  };
+  const lengthOf = (v) => (disneyClock && disneyClock.length) || adsOn(v).reduce((d, a) => d - a.len, v.duration);
   function jumpTo(v, seconds) {
     if (disneyClock) document.dispatchEvent(new CustomEvent('subtitle-overlay-disney-seek', { detail: seconds }));
-    else v.currentTime = seconds;
+    else v.currentTime = adsOn(v).reduce((t, a) => (t >= a.at ? t + a.len : t), seconds);
   }
   // The film or episode an address of Disney+ plays ("/en-gb/play/<id>"), or ''.
   const disneyId = (url) => (/^https:\/\/[^/]+\/(?:[^/?#]+\/)?(?:play|video)\/([^/?#]+)/.exec(url) || [])[1] || '';
@@ -1086,7 +1095,7 @@
   }
   function inAd() {
     const yt = !!(video && video.closest && video.closest('.ad-showing'));
-    const ad = yt || shortForSubs() || !!(disneyClock && disneyClock.held);
+    const ad = yt || shortForSubs() || !!(disneyClock && disneyClock.held) || !!(video && adNow(video));
     if (ad) lastAdAt = Date.now();
     if (yt) afterAd = true;
     else if (video && !video.paused && video.currentTime > 0) afterAd = false; // the video itself plays
@@ -5045,6 +5054,7 @@
       // you removed them): one click brings them, the way the card would.
       const item = offered;
       if (!item || foundEl.classList.contains('on')) return false;
+      if (fetching) { langsEl.replaceChildren(fetchingRow(fetching)); return true; }
       const b = el('button', 'offer', foundLabel(item));
       b.addEventListener('click', async () => {
         b.disabled = true;
@@ -5158,6 +5168,22 @@
     const foot = el('div', 'ai-foot');
     foot.append(el('div', 'ai-note', t('Translating') + ' · ' + (job.done ? job.done + ' / ' + lines : lines)));
     row.append(head, bar, foot);
+    return row;
+  }
+
+  const percent = (pct) => new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(pct / 100);
+
+  // "🇻🇳 Vietnamese 37 %", a bar, and "Getting the subtitles…": before there are lines to translate.
+  function fetchingRow(job) {
+    const row = el('div', 'ai running' + (job.pct ? '' : ' waiting'));
+    const head = el('div', 'ai-head');
+    head.append(el('span', 'name', langLabel(job.to)));
+    if (job.pct) head.append(el('span', 'pct', percent(job.pct)));
+    const bar = el('div', 'ai-bar');
+    const fill = el('span');
+    if (job.pct) fill.style.width = job.pct + '%';
+    bar.append(fill);
+    row.append(head, bar, el('div', 'ai-note', t('Getting the subtitles…')));
     return row;
   }
 
@@ -5796,14 +5822,18 @@
   // episode muted, on 36 to 57 % of the page depending on the window). Videos that
   // start muted by themselves in feeds, previews and trailers are small, short or
   // looped. Not in frames: a small player fills its whole frame too.
+  // Or a wide one (Apple's developer talks: always
+  // 929 px, so on a big screen far from half of it; videos in feeds are narrower).
   const MUTED_MIN = 300; // seconds long at least
+  const MUTED_WIDE = 800; // px
   // And only when it's the page's one video: with more of them (a feed, a wall of clips),
   // playing or not, turning subtitles on is left to you. Tiny ones don't count.
   const onlyVideo = (v) => !findVideos().some((o) => o !== v && area(o) >= 200 * 120);
   const mainMuted = (v) => window === window.top && !smallPlayer(v)
     // The video YouTube's address names, however short.
     && ((!!addressVideo() && !!v.closest('#movie_player, #shorts-player'))
-      || (!v.loop && onlyVideo(v) && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN && area(v) >= window.innerWidth * window.innerHeight / 3));
+      || (!v.loop && onlyVideo(v) && Number.isFinite(lengthOf(v)) && lengthOf(v) >= MUTED_MIN
+        && (area(v) >= window.innerWidth * window.innerHeight / 3 || v.getBoundingClientRect().width >= MUTED_WIDE)));
   // Reddit starts every video muted, and many watch them so. In a feed only the one you clicked
   // in (play, CC, full screen…) counts, not each that plays while you scroll; on a post's own
   // page its video does right away.
@@ -5851,6 +5881,9 @@
   const TOGETHER_MS = 3000;
   let lastAuto = null; // the file automatic mode took last
   let autoBusy = false; // it is being loaded and translated now
+  // The file on its way from the site, for the card over the video: some come in
+  // hundreds of pieces (Apple's), and nothing said why the video had no subtitles yet.
+  let fetching = null; // { id, to, pct }
   function betterFile(item, than) {
     const a = (item.lang || '').toLowerCase(), b = (than.lang || '').toLowerCase();
     if (item.yt || !a || !b || a === b || Math.abs((item.t || 0) - (than.t || 0)) > TOGETHER_MS) return true;
@@ -5905,7 +5938,7 @@
     // on screen (brought back after a reload) aren't offered again: the card
     // would only cover the language switches for a while.
     const item = fresh.map((w) => w.item).reduce((a, b) => (betterFile(b, a) ? b : a));
-    if (showing(item)) return;
+    if (showing(item)) { if (!(video && adsOn(video).length)) send({ type: 'find-ads', id: item.id }); return; }
     // Our own press made the player download its default captions: not news,
     // and they must not replace the ones on screen.
     if (item.yt && cues.length && Date.now() - ccPressedAt < 5000) return;
@@ -6022,7 +6055,13 @@
     let message, mine = null;
     try {
       const saved = await savedFor(item);
-      const res = await chrome.runtime.sendMessage({ type: 'fetch-item', id: item.id });
+      const job = fetching = { id: item.id, to: prefs.translateTo, pct: 0 };
+      setTimeout(() => { if (fetching === job) showLangs(6000); }, 1000); // a quick one needs no bar
+      const res = await chrome.runtime.sendMessage({ type: 'fetch-item', id: item.id })
+        .finally(() => {
+          if (fetching === job) { fetching = null; refreshLangs(); }
+          if (foundCard && foundCard.busy) drawFound(); // "Translating…" from here on
+        });
       // A reload brought this page's subtitles back meanwhile (checkRestore):
       // loading them again would only translate the second language twice.
       if (cues.length && !autoLoaded) return;
@@ -6198,7 +6237,7 @@
     const pill = c.look === 'pill';
     const main = button('main', c.busy ? t('Translating…') : c.look === 'fail' ? t('Try again') : c.look === 'ask' ? t('Yes') : foundLabel(c.item), c.look === 'ask' ? foundAuto : useFromCard);
     main.disabled = !!c.busy;
-    if (c.busy) main.prepend(el('span', 'found-spin'));
+    if (c.busy) { main.prepend(el('span', 'found-spin')); main.dataset.doing = t('Getting the subtitles…'); }
     const close = closeButton(() => {
       if (pill) saveFoundMem({ quiet: [site, ...(foundMem.quiet || []).filter((s) => s !== site)].slice(0, 100) });
       hideFound();
@@ -6227,7 +6266,10 @@
           more.insertAdjacentHTML('beforeend', '<svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
           links.append(more);
         }
-        links.append(button('', c.saved ? t('Saved to Downloads') : t('Download'), saveFound));
+        const save = button('', c.saved ? t('Saved to Downloads') : c.saving ? t('Download') + ' ' + percent(c.pct || 0) : t('Download'), saveFound);
+        save.disabled = !!c.saving;
+        if (c.saving) save.dataset.doing = t('Download');
+        links.append(save);
       }
       nodes.push(main, links);
       if (c.open && c.others.length > 1 && c.look !== 'ask') {
@@ -6244,7 +6286,7 @@
   // Goes away after a while, but never under the mouse or while it works.
   function keepFound(ms) {
     clearTimeout(foundTimer);
-    foundTimer = setTimeout(() => (foundCard && foundCard.busy || hovered(foundEl) || foundEl.matches(':focus-within') ? keepFound(2500) : hideFound()), ms);
+    foundTimer = setTimeout(() => (foundCard && (foundCard.busy || foundCard.saving) || hovered(foundEl) || foundEl.matches(':focus-within') ? keepFound(2500) : hideFound()), ms);
   }
 
   // The same way as automatic mode: this page's subtitles from last time, the site's own
@@ -6296,15 +6338,19 @@
 
   async function saveFound() {
     const card = foundCard;
+    card.saving = true;
+    card.pct = 0;
+    drawFound();
     try {
       const res = await chrome.runtime.sendMessage({ type: 'convert-item', id: card.item.id, format: 'srt' });
       if (!res || !res.ok) throw new Error(res ? res.error : t('Failed.'));
       SubLib.saveText(res.text, res.filename);
       card.saved = true;
-      if (foundCard === card) drawFound();
     } catch (e) {
       toast(t('Didn’t work: {error}', { error: e.message }), 5000);
     }
+    card.saving = false;
+    if (foundCard === card) drawFound();
   }
 
   function hideFound() {
@@ -6419,6 +6465,13 @@
         reply(loadBytes(msg.name, msg.b64, msg.encoding, v, msg.asr, msg.made));
         return;
       }
+      case 'stream-ads': {
+        const v = liveVideo();
+        if (!v) return;
+        adsInside = Object.assign({ v, src: v.currentSrc || v.src || '' }, msg.ads);
+        kick();
+        return;
+      }
       case 'set-encoding': {
         if (!file) return reply({ ok: false, error: t('Nothing loaded.') });
         const src = original ? original.file : file; // a new encoding starts again from the original
@@ -6446,6 +6499,14 @@
         if (translating && translating.to === msg.to && msg.done > translating.done) {
           translating.done = msg.done;
           refreshLangs();
+        }
+        return;
+      case 'item-progress':
+        if (fetching && fetching.id === msg.id) { fetching.pct = msg.pct; refreshLangs(); }
+        if (foundCard && foundCard.item.id === msg.id && (foundCard.busy || foundCard.saving)) {
+          // Only the number changes: a card built again under the mouse would lose clicks.
+          foundCard.pct = msg.pct;
+          for (const b of foundEl.querySelectorAll('[data-doing]')) b.lastChild.data = b.dataset.doing + ' ' + percent(msg.pct);
         }
         return;
       case 'show-original':

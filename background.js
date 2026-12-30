@@ -556,7 +556,7 @@ function samePrefix(a, b) {
 }
 const dashItemUrl = (mpd, tr) => stripQuery(mpd).replace(/\.mpd$/i, '') + '/subtitles-' + (tr.lang || 'x') + '-' + tr.key.replace(/[^\w.-]+/g, '_');
 
-async function loadDash(tabId, item) {
+async function loadDash(tabId, item, onProgress) {
   const text = await fetchText(item.mpd, tabId, item.frameId);
   const track = SubLib.dashTracks(text, item.mpd).find((x) => x.key === item.track);
   if (!track) throw new Error(tr('No subtitle track in this playlist.'));
@@ -564,7 +564,7 @@ async function loadDash(tabId, item) {
     const cues = SubLib.parse(SubLib.decode(await fetchBytes(track.file, tabId, item.frameId), 'auto').text);
     return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues };
   }
-  const texts = await mapLimit(track.parts, PIECES_AT_ONCE, (s) => fetchText(s, tabId, item.frameId));
+  const texts = await mapLimit(track.parts, PIECES_AT_ONCE, (s) => fetchText(s, tabId, item.frameId, 'low'), onProgress);
   const cues = SubLib.stitchSegments(texts);
   if (!cues.length) throw new Error(tr('The pieces are not plain WebVTT text.'));
   return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues };
@@ -590,9 +590,11 @@ async function inspectXml(tabId, frameId, url) {
 
 // Download from the worker first; if the site refuses (cookies, CORS),
 // ask the content script in the frame that loaded it to fetch from inside the page.
-async function fetchBytes(url, tabId, frameId) {
+// priority 'low': pieces of a long track, so that everything else asked of the same server
+// (the popup's list of languages) goes before the hundreds still waiting.
+async function fetchBytes(url, tabId, frameId, priority = 'auto') {
   try {
-    const r = await fetch(url, { credentials: 'include' });
+    const r = await fetch(url, { credentials: 'include', priority });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const bytes = new Uint8Array(await r.arrayBuffer());
     // Some sites (YouTube) answer an outside request with an empty file.
@@ -605,28 +607,77 @@ async function fetchBytes(url, tabId, frameId) {
   }
 }
 
-async function fetchText(url, tabId, frameId) {
-  return SubLib.decode(await fetchBytes(url, tabId, frameId), 'utf-8').text;
+async function fetchText(url, tabId, frameId, priority) {
+  return SubLib.decode(await fetchBytes(url, tabId, frameId, priority), 'utf-8').text;
 }
 
 // Small text files, and a long video has hundreds (Apple's: one for every 6 seconds).
 const PIECES_AT_ONCE = 16;
-async function mapLimit(list, limit, fn) {
+async function mapLimit(list, limit, fn, onProgress) {
   const out = new Array(list.length);
-  let next = 0;
+  let next = 0, done = 0;
   async function worker() {
     while (next < list.length) {
       const i = next++;
       out[i] = await fn(list[i], i);
+      if (onProgress) onProgress(++done, list.length);
     }
   }
   await Promise.all(Array.from({ length: Math.min(limit, list.length) }, worker));
   return out;
 }
 
-// Returns { bytes, cues } for an item. HLS playlists are stitched into one file.
-async function loadItem(tabId, item) {
-  if (item.kind === 'dash') return loadDash(tabId, item);
+// Hundreds of pieces can take most of a minute (Apple's server hands out six at a
+// time). So the video, a download and the popup asking for the same track share one
+// load, and the last few finished ones are kept.
+const LOADS_KEPT = 3;
+const loads = new Map(); // item id -> { answer, heard: the onProgress of everyone waiting }
+function loadItem(tabId, item, onProgress) {
+  if (item.kind !== 'hls' && item.kind !== 'dash') return readItem(tabId, item);
+  let load = loads.get(item.id);
+  if (!load) {
+    load = { heard: new Set() };
+    loads.set(item.id, load);
+    load.answer = readItem(tabId, item, (done, total) => load.heard.forEach((f) => f(done, total)));
+    load.answer.then((r) => {
+      load.whole = !!r.whole;
+      if (!load.whole) loads.delete(item.id); // a live stream's list grows: read again next time
+      const kept = [...loads].filter(([, l]) => l.whole);
+      kept.slice(0, -LOADS_KEPT).forEach(([id]) => loads.delete(id));
+    }, () => loads.delete(item.id));
+  }
+  if (onProgress) load.heard.add(onProgress);
+  return load.answer.then(async (r) => {
+    // Before the lines themselves get there.
+    if (r.ads) await chrome.tabs.sendMessage(tabId, { type: 'stream-ads', ads: r.ads }).catch(() => {});
+    return r;
+  });
+}
+
+// Subtitles brought back from last time are on the video before the stream's own are read:
+// its ads are looked up then. Only the playlist is read, unless it has cuts in it.
+async function findAds(tabId, id) {
+  const item = (await getTab(tabId)).items.find((i) => i.id === id);
+  if (!item || item.kind !== 'hls') return;
+  if (/^#EXT-X-DISCONTINUITY\s*$/m.test(await fetchText(item.url, tabId, item.frameId))) await loadItem(tabId, item);
+}
+
+// Tells whoever asked for a track (a page or the popup) how much of it is here, in whole percents.
+function tellProgress(msg, sender) {
+  let last = 0;
+  return (done, total) => {
+    const pct = Math.floor(done / total * 100);
+    if (pct === last || done === total) return; // all of it: the answer itself follows
+    last = pct;
+    const news = { type: 'item-progress', id: msg.id, pct };
+    (sender.tab && msg.tabId == null ? chrome.tabs.sendMessage(sender.tab.id, news, { frameId: sender.frameId || 0 }) : chrome.runtime.sendMessage(news)).catch(() => {});
+  };
+}
+
+// Returns { bytes, cues } for an item. HLS playlists are stitched into one file
+// (whole: a finished one, nothing will be added to it).
+async function readItem(tabId, item, onProgress) {
+  if (item.kind === 'dash') return loadDash(tabId, item, onProgress);
   if (item.kind !== 'hls') {
     const bytes = item.body ? new TextEncoder().encode(item.body) : await fetchBytes(item.url, tabId, item.frameId);
     const text = SubLib.decode(bytes, 'auto').text;
@@ -649,10 +700,14 @@ async function loadItem(tabId, item) {
   if (!segs.length) throw new Error(tr('The subtitle playlist is empty.'));
   // Pieces the page itself has to download (fetchBytes) aren't new finds.
   if (!item.segmentPrefix) item.segmentPrefix = samePrefix(stripQuery(segs[0]), stripQuery(segs[segs.length - 1]));
-  const texts = await mapLimit(segs, PIECES_AT_ONCE, (s) => fetchText(s, tabId, item.frameId));
-  const cues = SubLib.stitchSegments(texts);
+  const texts = await mapLimit(segs, PIECES_AT_ONCE, (s) => fetchText(s, tabId, item.frameId, 'low'), onProgress);
+  const whole = /#EXT-X-ENDLIST|PLAYLIST-TYPE:VOD/.test(text);
+  const found = whole ? SubLib.streamAds(text, texts) : null;
+  const cues = SubLib.stitchSegments(found ? texts.filter((x, i) => found.content[i]) : texts);
   if (!cues.length) throw new Error(tr('The pieces are not plain WebVTT text.'));
-  return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues };
+  // The lines keep the film's own time (saved and shared translations fit any ads): the page counts the ads.
+  const ads = found ? { list: found.ads, total: found.total } : null;
+  return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues, whole, ads };
 }
 
 function fileName(item) {
@@ -2194,13 +2249,17 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       })();
       return true;
 
+    case 'find-ads':
+      findAds(tabId, msg.id).catch(() => {});
+      return;
+
     case 'fetch-item':
       (async () => {
         const t = await getTab(tabId);
         const item = t.items.find((i) => i.id === msg.id);
         if (!item) return reply({ ok: false, error: tr('This file is gone. Reload the page.') });
         try {
-          const { bytes, cues } = await loadItem(tabId, item);
+          const { bytes, cues } = await loadItem(tabId, item, tellProgress(msg, sender));
           if (!cues.length) throw new Error(tr('No subtitle lines found.'));
           if (item.kind === 'hls' || item.kind === 'dash') {
             item.details = Object.assign({}, item.details, { count: cues.length, preview: SubLib.preview(cues) });
@@ -2371,7 +2430,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
         const item = t.items.find((i) => i.id === msg.id);
         if (!item) return reply({ ok: false, error: tr('This file is gone. Reload the page.') });
         try {
-          const { cues } = await loadItem(tabId, item);
+          const { cues } = await loadItem(tabId, item, tellProgress(msg, sender));
           if (!cues.length) throw new Error(tr('No subtitle lines found.'));
           const format = msg.format === 'vtt' ? 'vtt' : 'srt';
           reply({ ok: true, count: cues.length, filename: fileName(item) + '.' + format,
