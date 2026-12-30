@@ -279,11 +279,20 @@
   var onDisney = /(^|\.)disneyplus\.com$/.test(location.hostname);
   let disneyClock = null;
   // Where the film is, and how long, in seconds. Everything about lines asks here, not the video.
-  const timeOf = (v) => v.currentTime + (disneyClock ? disneyClock.shift : 0);
-  const lengthOf = (v) => (disneyClock && disneyClock.length) || v.duration;
+  // Ads inside the stream itself (SubLib.streamAds): the film's clock stops for them.
+  // Only while the video is as long as that playlist says, ads included.
+  let adsInside = null; // { list: [{ at, len }], total, v, src }
+  const adsOn = (v) => (adsInside && adsInside.v === v && adsInside.src === (v.currentSrc || v.src || '')
+    && Math.abs(v.duration - adsInside.total) <= 3 ? adsInside.list : []);
+  const adNow = (v) => adsOn(v).some((a) => v.currentTime >= a.at && v.currentTime < a.at + a.len);
+  const timeOf = (v) => {
+    if (disneyClock) return v.currentTime + disneyClock.shift;
+    return adsOn(v).reduce((t, a) => t - Math.min(a.len, Math.max(0, v.currentTime - a.at)), v.currentTime);
+  };
+  const lengthOf = (v) => (disneyClock && disneyClock.length) || adsOn(v).reduce((d, a) => d - a.len, v.duration);
   function jumpTo(v, seconds) {
     if (disneyClock) document.dispatchEvent(new CustomEvent('subtitle-overlay-disney-seek', { detail: seconds }));
-    else v.currentTime = seconds;
+    else v.currentTime = adsOn(v).reduce((t, a) => (t >= a.at ? t + a.len : t), seconds);
   }
   // The film or episode an address of Disney+ plays ("/en-gb/play/<id>"), or ''.
   const disneyId = (url) => (/^https:\/\/[^/]+\/(?:[^/?#]+\/)?(?:play|video)\/([^/?#]+)/.exec(url) || [])[1] || '';
@@ -1066,7 +1075,7 @@
   }
   function inAd() {
     const yt = !!(video && video.closest && video.closest('.ad-showing'));
-    const ad = yt || shortForSubs() || !!(disneyClock && disneyClock.held);
+    const ad = yt || shortForSubs() || !!(disneyClock && disneyClock.held) || !!(video && adNow(video));
     if (ad) lastAdAt = Date.now();
     if (yt) afterAd = true;
     else if (video && !video.paused && video.currentTime > 0) afterAd = false; // the video itself plays
@@ -5787,7 +5796,7 @@
     // on screen (brought back after a reload) aren't offered again: the card
     // would only cover the language switches for a while.
     const item = fresh.map((w) => w.item).reduce((a, b) => (betterFile(b, a) ? b : a));
-    if (showing(item)) return;
+    if (showing(item)) { if (!(video && adsOn(video).length)) send({ type: 'find-ads', id: item.id }); return; }
     // Our own press made the player download its default captions: not news,
     // and they must not replace the ones on screen.
     if (item.yt && cues.length && Date.now() - ccPressedAt < 5000) return;
@@ -6282,6 +6291,13 @@
           return;
         }
         reply(loadBytes(msg.name, msg.b64, msg.encoding, v, msg.asr, msg.made));
+        return;
+      }
+      case 'stream-ads': {
+        const v = liveVideo();
+        if (!v) return;
+        adsInside = Object.assign({ v, src: v.currentSrc || v.src || '' }, msg.ads);
+        kick();
         return;
       }
       case 'set-encoding': {

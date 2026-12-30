@@ -647,7 +647,19 @@ function loadItem(tabId, item, onProgress) {
     }, () => loads.delete(item.id));
   }
   if (onProgress) load.heard.add(onProgress);
-  return load.answer;
+  return load.answer.then(async (r) => {
+    // Before the lines themselves get there.
+    if (r.ads) await chrome.tabs.sendMessage(tabId, { type: 'stream-ads', ads: r.ads }).catch(() => {});
+    return r;
+  });
+}
+
+// Subtitles brought back from last time are on the video before the stream's own are read:
+// its ads are looked up then. Only the playlist is read, unless it has cuts in it.
+async function findAds(tabId, id) {
+  const item = (await getTab(tabId)).items.find((i) => i.id === id);
+  if (!item || item.kind !== 'hls') return;
+  if (/^#EXT-X-DISCONTINUITY\s*$/m.test(await fetchText(item.url, tabId, item.frameId))) await loadItem(tabId, item);
 }
 
 // Tells whoever asked for a track (a page or the popup) how much of it is here, in whole percents.
@@ -689,9 +701,13 @@ async function readItem(tabId, item, onProgress) {
   // Pieces the page itself has to download (fetchBytes) aren't new finds.
   if (!item.segmentPrefix) item.segmentPrefix = samePrefix(stripQuery(segs[0]), stripQuery(segs[segs.length - 1]));
   const texts = await mapLimit(segs, PIECES_AT_ONCE, (s) => fetchText(s, tabId, item.frameId, 'low'), onProgress);
-  const cues = SubLib.stitchSegments(texts);
+  const whole = /#EXT-X-ENDLIST|PLAYLIST-TYPE:VOD/.test(text);
+  const found = whole ? SubLib.streamAds(text, texts) : null;
+  const cues = SubLib.stitchSegments(found ? texts.filter((x, i) => found.content[i]) : texts);
   if (!cues.length) throw new Error(tr('The pieces are not plain WebVTT text.'));
-  return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues, whole: /#EXT-X-ENDLIST|PLAYLIST-TYPE:VOD/.test(text) };
+  // The lines keep the film's own time (saved and shared translations fit any ads): the page counts the ads.
+  const ads = found ? { list: found.ads, total: found.total } : null;
+  return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues, whole, ads };
 }
 
 function fileName(item) {
@@ -2209,6 +2225,10 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
         }
       })();
       return true;
+
+    case 'find-ads':
+      findAds(tabId, msg.id).catch(() => {});
+      return;
 
     case 'fetch-item':
       (async () => {
