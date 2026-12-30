@@ -2216,11 +2216,12 @@
     if (!player) return;
     // Mutation callbacks run before the next paint, so a line hidden here never shows.
     siteObs = new MutationObserver(checkSiteText);
+    watchedRoots = new WeakSet(); // the last watcher is gone: parts of the player it knew are watched anew
     siteObs.observe(player, SITE_WATCH);
   }
   // Text changes, new elements, and boxes shown by switching a class or style.
   const SITE_WATCH = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] };
-  const watchedRoots = new WeakSet(); // shadow roots inside the player already watched
+  let watchedRoots = new WeakSet(); // shadow roots inside the player already watched
   const siteHiddenLog = []; // what was hidden, shown in the popup
 
   function stopSiteWatch() {
