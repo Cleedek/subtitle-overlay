@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change the language from the card over the video</title>
+<!-- The card copies content.js (.langs) on release/1.4.4. Languages, names and flags come from lib/settings.js. -->
+<style>
+  /* Not popup.css: its .toggle, .sub and .row would restyle the card. */
+  :root { color-scheme: dark; --panel-hover: #26242b; --line: #302e36; --line-strong: #4a4752; --text: #eeedf2; --muted: #a5a2ad; }
+  body { margin: 0; padding: 28px; background: #141317; color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .states button { font: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .states button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+  .intro { max-width: 720px; margin: 0 0 16px; }
+  .intro h1 { margin: 0 0 6px; font-size: 20px; }
+  .intro p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .states { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 20px; }
+  .states div { display: flex; gap: 6px; }
+  .states button { font-size: 12.5px; padding: 5px 12px; color: var(--muted); }
+  .states button[aria-pressed=true] { color: var(--text); background: var(--panel-hover); border-color: var(--line-strong); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 20px; max-width: 1500px; }
+  .grid h2 { margin: 0 0 4px; font-size: 15px; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .grid .try { margin: 0 0 10px; min-height: 38px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .grid ul { margin: 12px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .grid li b { color: var(--text); }
+
+  .player { position: relative; height: 420px; overflow: hidden; border-radius: 12px; background: linear-gradient(160deg, #47606f, #26343f 55%, #12181d); color: #fff; }
+  .ctl { position: absolute; inset: auto 0 0; height: 44px; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: linear-gradient(transparent, rgba(0,0,0,.75)); font: 500 12.5px system-ui, sans-serif; }
+  .ctl::before { content: ""; position: absolute; inset: 0 14px auto; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #f03 32%, rgba(255,255,255,.35) 32%); }
+  .sub { position: absolute; left: 16px; right: 16px; bottom: 60px; text-align: center; font: 600 20px/1.3 system-ui, sans-serif; text-shadow: 0 0 3px #000, 0 1px 3px #000, 0 0 6px #000; }
+  .sub.second { bottom: auto; top: 16px; right: 250px; text-align: start; font-size: 16px; }
+
+  /* ---- the card, as in content.js ---- */
+  .langs { --so-acc: #7a41e4; --so-focus: #a78bfa; position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 2px; background: rgba(20,20,20,.92); padding: 4px; border-radius: 12px; font: 600 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; width: 216px; box-sizing: border-box; }
+  .langs button { display: flex; align-items: center; gap: 8px; font: inherit; color: inherit; background: transparent; border: 0; border-radius: 8px; padding: 6px 8px 6px 10px; cursor: pointer; text-align: start; min-width: 0; }
+  .langs button:hover { background: rgba(255,255,255,.12); }
+  .langs :is(button, input):focus-visible { outline: 2px solid var(--so-focus); outline-offset: -2px; }
+  .langs .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .langs [aria-checked=false] .name { opacity: .55; }
+  .langs .sw { position: relative; flex: none; width: 28px; height: 16px; border-radius: 999px; background: rgba(255,255,255,.28); transition: background .15s; }
+  .langs .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .langs [aria-checked=true] .sw { background: var(--so-acc); }
+  .langs [aria-checked=true] .sw::after { transform: translateX(12px); }
+  .langs .ai { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px 7px; border-top: 1px solid rgba(255,255,255,.12); margin-top: 2px; }
+  .ai-head { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+  .ai-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .ai-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--so-acc); }
+  .ai-note { font-weight: 500; font-size: 11.5px; opacity: .7; font-variant-numeric: tabular-nums; }
+  .langs .report { justify-content: center; font-size: 11.5px; font-weight: 500; opacity: .7; padding-block: 7px 5px; border-top: 1px solid rgba(255,255,255,.12); border-radius: 0 0 8px 8px; margin-top: 2px; }
+  .langs .report:hover { opacity: 1; }
+
+  /* ---- new: the arrow and the menus ---- */
+  .row { display: flex; gap: 2px; }
+  .row .toggle { flex: 1; }
+  .langs .arrow { flex: none; width: 28px; padding: 0; justify-content: center; color: rgba(255,255,255,.7); }
+  .langs .arrow:hover, .langs .arrow[aria-expanded=true] { color: #fff; background: rgba(255,255,255,.12); }
+  .arrow svg { transition: transform .15s ease-out; }
+  .arrow[aria-expanded=true] svg { transform: rotate(180deg); }
+  .menu { display: flex; flex-direction: column; margin: 0 0 4px; padding: 3px; border-radius: 9px; background: rgba(255,255,255,.07); }
+  .menu.enter, .full.enter { animation: in .14s ease-out; }
+  @keyframes in { from { opacity: 0; } }
+  .langs .item { font-weight: 500; flex: none; }
+  .item .tick { flex: none; width: 12px; }
+  .item .why { flex: none; font-size: 11px; color: rgba(255,255,255,.6); }
+  .langs .more { font-weight: 500; color: rgba(255,255,255,.7); padding-inline-start: 30px; }
+  .langs .more:hover { color: #fff; }
+  .full { display: flex; flex-direction: column; gap: 4px; }
+  .full .top { display: flex; align-items: center; }
+  .langs .back { flex: 1; padding-inline-start: 6px; }
+  .langs .find { box-sizing: border-box; width: 100%; padding: 7px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font: 500 13px/1.3 system-ui, sans-serif; }
+  .find::placeholder { color: rgba(255,255,255,.6); }
+  .list { display: flex; flex-direction: column; height: 232px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+  .list .sec { padding: 7px 10px 3px; font-size: 11px; color: rgba(255,255,255,.6); }
+  .list .none { padding: 10px; font-weight: 500; color: rgba(255,255,255,.7); }
+
+  /* Version 4: pointing at a row puts the languages where its name was. The row keeps its size. */
+  .quick { height: 30px; align-items: center; border-radius: 8px; }
+  .quick .label { flex: 1; min-width: 0; padding-inline-start: 10px; }
+  .quick.dim .label { opacity: .55; }
+  .quick .chips { display: none; flex: 1; gap: 2px; padding-inline-start: 2px; }
+  .quick:is(:hover, .open, :has(:focus-visible)) .chips { display: flex; }
+  .quick:is(:hover, .open, :has(:focus-visible)) .label { display: none; }
+  .langs .chip { justify-content: center; padding: 5px 7px; font-size: 12px; }
+  .langs .chip[aria-current=true] { background: var(--so-acc); }
+  .langs .only { flex: none; padding: 0 8px; align-self: stretch; }
+  .pick { flex: 1; }
+  .langs .pick { padding-inline-end: 6px; }
+  .langs .pick[aria-expanded=true] { background: rgba(255,255,255,.12); }
+  .pick svg { color: rgba(255,255,255,.7); transition: transform .15s ease-out; }
+  .pick[aria-expanded=true] svg { transform: rotate(180deg); }
+  .row.dim .name { opacity: .55; }
+  /* 1D: the row is one on/off button, the arrow lies on top of it, before the switch. */
+  .row.over { position: relative; }
+  .row.over .toggle .sw { margin-inline-start: 28px; }
+  .row.over .arrow { position: absolute; inset-block: 0; inset-inline-end: 40px; }
+  /* The flag lines up with the flags in the menu below it. */
+  .row.start .toggle { padding-inline-start: 3px; }
+  @media (prefers-reduced-motion: reduce) { .menu.enter, .full.enter { animation: none; } .arrow svg, .pick svg, .langs .sw, .langs .sw::after { transition: none; } }
+</style>
+</head>
+<body>
+<div class="intro"><h1>Recent languages: where should the arrow go?</h1><p>Everything works: pick languages, switch them off, search. The film is in English. The real card appears when the mouse moves; here it stays up. For a new user the arrow opens the full list at once; after a third language it opens the short menu.</p></div>
+<div class="states" id="states"></div>
+<div class="grid" id="grid"></div>
+
+<script src="../lib/settings.js"></script>
+<script>
+const S = window.SubSettings;
+const LINES = {
+  en: 'The last train leaves in ten minutes.', cs: 'Poslední vlak jede za deset minut.', vi: 'Chuyến tàu cuối cùng khởi hành sau mười phút nữa.',
+  de: 'Der letzte Zug fährt in zehn Minuten.', es: 'El último tren sale en diez minutos.', fr: 'Le dernier train part dans dix minutes.',
+  sk: 'Posledný vlak odchádza o desať minút.', pl: 'Ostatni pociąg odjeżdża za dziesięć minut.',
+};
+const FILM = 'en', TOTAL = 640;
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const nameOf = (c) => cap(S.languageName(c));
+const label = (c) => (S.flag(c) + ' ' + nameOf(c)).trim();
+const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; };
+const svg = (d) => { const s = el('span'); s.style.display = 'grid'; s.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; return s; };
+const DOWN = 'M2.5 4.5 6 8l3.5-3.5', LEFT = 'M7.5 2.5 4 6l3.5 3.5', TICK = 'M2 6.5 4.8 9 10 3.5';
+
+const VERSIONS = [
+  { kind: 'recent', at: 'over', title: '1D. Looks like 1B, clicks like 1A', tryIt: 'The whole row turns subtitles on or off. Only the arrow opens the menu.',
+    notes: ['<b>Good:</b> the switch stays at the end, and on/off has the biggest click area.', '<b>Watch out:</b> the arrow is a small target inside the row. A miss turns subtitles off; a second click brings them back.'] },
+  { kind: 'recent', at: 'end', title: '1A. Arrow at the end', tryIt: 'The first version. The name and the switch turn subtitles on or off, the arrow opens the menu.',
+    notes: ['<b>Good:</b> the name stays an on/off button, as in the extension now.', '<b>Watch out:</b> the switch is no longer at the edge, and the arrow looks as if it belongs to the switch.'] },
+  { kind: 'recent', at: 'start', title: '1C. Arrow on the left, before the flag', tryIt: 'The arrow opens the menu. The name and the switch turn subtitles on or off.',
+    notes: ['<b>Good:</b> the switch stays at the end and the name works as it does now.', '<b>Watch out:</b> an arrow on the left often means "unfold this section", and it comes before the language it changes.'] },
+  { kind: 'recent', at: 'mid', title: 'Earlier: 1B. Arrow before the switch', tryIt: 'The name and the arrow are one button that opens the menu. Only the switch turns subtitles on or off.',
+    notes: ['<b>Good:</b> it reads like a normal dropdown, has a big click area, and the switch stays at the end.', '<b>Watch out:</b> clicking the name now opens the menu, where today it turns subtitles off.'] },
+  { kind: 'full', title: 'Earlier: 2. Full list with search', tryIt: 'Click the arrow, then scroll or type, for example "viet".',
+    notes: ['<b>Best for</b> someone who changes to a new language often.', '<b>Watch out:</b> it covers the most film, even for a simple switch.'] },
+  { kind: 'hover', title: 'Earlier: 4. Languages on hover', tryIt: 'Point at a language name. The three dots open the full list.',
+    notes: ['<b>Best for</b> speed: one click, and the card keeps its size.', '<b>Watch out:</b> nothing shows that it is there until you point at it, and only the switch turns subtitles off, not the name. Touch screens have no hover.'] },
+];
+const look = { dual: false, fresh: false };
+
+function demo(v) {
+  const box = el('section');
+  const player = el('div', 'player'), second = el('div', 'sub second'), main = el('div', 'sub'), ctl = el('div', 'ctl'), card = el('div', 'langs');
+  ctl.append(el('span', '', '▶'), el('span', '', '31:06 / 1:37:12'));
+  player.append(second, main, ctl, card);
+  const ul = el('ul');
+  for (const n of v.notes) { const li = el('li'); li.innerHTML = n; ul.append(li); }
+  box.append(el('h2', '', v.title), el('p', 'try', v.tryIt), player, ul);
+
+  let st, timer;
+  function reset() {
+    clearInterval(timer);
+    st = { lang: { main: 'cs', second: 'en' }, on: { main: true, second: true }, recent: look.fresh ? ['cs', 'en'] : ['cs', 'en', 'vi', 'de'], ready: new Set(['cs', FILM]), open: '', full: false, job: null };
+    draw();
+  }
+
+  // Newest first, but the ones already in the menu keep their place, so they can be clicked by habit.
+  function remember(code) { if (!st.recent.includes(code)) st.recent = [code].concat(st.recent).slice(0, 4); }
+
+  // With only two languages so far the short menu would be a needless step: the full list opens at once.
+  const shortMenu = () => v.kind === 'recent' && st.recent.length > 2;
+
+  function pick(which, code) {
+    clearInterval(timer);
+    st.job = null; st.open = ''; st.full = false;
+    st.on[which] = true;
+    const other = which === 'main' ? 'second' : 'main';
+    if (code === st.lang[which]) return draw(which);
+    if (look.dual && code === st.lang[other]) { // the two swap, as in the popup
+      st.lang[other] = st.lang[which]; st.lang[which] = code;
+      return draw(which);
+    }
+    remember(code);
+    if (st.ready.has(code)) { st.lang[which] = code; return draw(which); }
+    const job = st.job = { code, done: 0 };
+    draw(which);
+    timer = setInterval(() => {
+      job.done = Math.min(TOTAL, job.done + 40);
+      if (job.done < TOTAL) return paintJob();
+      clearInterval(timer);
+      st.ready.add(code); st.lang[which] = code; st.job = null;
+      draw();
+    }, 160);
+  }
+
+  function paintJob() {
+    const share = Math.floor(st.job.done / TOTAL * 100);
+    card.querySelector('.pct').textContent = share + '%';
+    card.querySelector('.ai-bar span').style.width = share + '%';
+    card.querySelector('.ai-note').textContent = 'Translating · ' + st.job.done + ' / ' + TOTAL + ' lines';
+  }
+
+  function item(which, code) {
+    const now = code === st.lang[which], swap = look.dual && code === st.lang[which === 'main' ? 'second' : 'main'];
+    const b = btn('item', null, () => pick(which, code));
+    b.dataset.item = code;
+    if (now) b.setAttribute('aria-current', 'true');
+    const tick = el('span', 'tick');
+    if (now) tick.append(svg(TICK));
+    b.append(tick, el('span', 'name', label(code)));
+    if (swap) b.append(el('span', 'why', 'swap'));
+    else if (code === FILM) b.append(el('span', 'why', 'original'));
+    return b;
+  }
+
+  function fullList(which) {
+    const wrap = el('div', 'full enter');
+    const top = el('div', 'top');
+    const back = btn('back', null, () => { st.full = false; if (!shortMenu()) st.open = ''; draw(which); });
+    back.append(svg(LEFT), el('span', 'name', look.dual ? (which === 'main' ? 'Main subtitles' : 'Second subtitles') : 'Subtitle language'));
+    top.append(back);
+    const find = el('input', 'find');
+    find.type = 'text'; find.placeholder = 'Search'; find.setAttribute('aria-label', 'Search languages');
+    const list = el('div', 'list');
+    const all = S.LANGUAGES.map((l) => l[0]).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+    const fill = () => {
+      const q = plain(find.value.trim());
+      list.scrollTop = 0;
+      if (!q) return list.replaceChildren(el('div', 'sec', st.recent.length > 2 ? 'Recent' : 'Suggested'), ...st.recent.map((c) => item(which, c)), el('div', 'sec', 'All languages'), ...all.filter((c) => !st.recent.includes(c)).map((c) => item(which, c)));
+      const own = (c) => { try { return new Intl.DisplayNames([c], { type: 'language' }).of(c); } catch (e) { return ''; } };
+      const hits = all.filter((c) => [nameOf(c), own(c), c].some((n) => plain(n).split(/[\s(]+/).some((w) => w.startsWith(q)) || plain(n).startsWith(q)));
+      list.replaceChildren(...(hits.length ? hits.map((c) => item(which, c)) : [el('div', 'none', 'No language found')]));
+    };
+    find.addEventListener('input', fill);
+    find.addEventListener('keydown', (e) => { if (e.key === 'Enter' && find.value.trim()) { const first = list.querySelector('.item'); if (first) first.click(); } });
+    fill();
+    wrap.append(top, find, list);
+    return wrap;
+  }
+
+  function sw(which, cls) {
+    const b = btn(cls, null, () => { st.on[which] = !st.on[which]; draw(which, 'switch'); });
+    b.setAttribute('role', 'switch');
+    b.setAttribute('aria-checked', String(st.on[which]));
+    b.dataset.switch = which;
+    return b;
+  }
+
+  function row(which) {
+    const code = st.lang[which];
+    if (v.kind === 'hover') {
+      const r = el('div', 'row quick' + (st.on[which] ? '' : ' dim'));
+      const chips = el('div', 'chips');
+      const shown = [code].concat(st.recent.filter((c) => c !== code)).slice(0, 3).sort((a, b) => st.recent.indexOf(a) - st.recent.indexOf(b));
+      for (const c of shown) {
+        const b = btn('chip', c.split('-')[0].toUpperCase(), () => pick(which, c));
+        b.title = nameOf(c); b.setAttribute('aria-label', nameOf(c));
+        if (c === code) b.setAttribute('aria-current', 'true');
+        chips.append(b);
+      }
+      const dots = btn('chip', '…', () => { st.open = which; st.full = true; draw(); });
+      dots.title = 'More languages'; dots.setAttribute('aria-label', 'More languages'); dots.dataset.arrow = which;
+      chips.append(dots);
+      const s = sw(which, 'only');
+      s.setAttribute('aria-label', nameOf(code));
+      s.append(el('span', 'sw'));
+      r.append(el('span', 'name label', label(code)), chips, s);
+      // Touch: a tap on the name does what pointing does with a mouse.
+      r.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') r.classList.add('open'); });
+      return [r];
+    }
+    const mid = v.at === 'mid', open = st.open === which;
+    const r = el('div', 'row ' + (v.at || '') + (mid && !st.on[which] ? ' dim' : ''));
+    const t = sw(which, mid ? 'only' : 'toggle');
+    if (mid) t.setAttribute('aria-label', nameOf(code)); else t.append(el('span', 'name', label(code)));
+    t.append(el('span', 'sw'));
+    const a = btn(mid ? 'pick' : 'arrow', null, () => { st.open = open ? '' : which; st.full = !open && !shortMenu(); draw(which); });
+    a.dataset.arrow = which;
+    a.title = 'Change language'; a.setAttribute('aria-label', mid ? nameOf(code) + ', change language' : 'Change language'); a.setAttribute('aria-expanded', String(open));
+    if (mid) a.append(el('span', 'name', label(code)));
+    a.append(svg(DOWN));
+    r.append(...(v.at !== 'mid' && v.at !== 'start' ? [t, a] : [a, t]));
+    if (!open || v.kind !== 'recent') return [r];
+    const menu = el('div', 'menu enter');
+    menu.append(...st.recent.map((c) => item(which, c)), btn('more', 'More languages…', () => { st.full = true; draw(); }));
+    return [r, menu];
+  }
+
+  // focus: whose control gets the keyboard focus back after the card was drawn again.
+  function draw(focus, what) {
+    const hadFocus = card.contains(document.activeElement);
+    if (st.full) card.replaceChildren(fullList(st.open));
+    else {
+      const parts = (look.dual ? ['second', 'main'] : ['main']).flatMap(row);
+      if (st.job) {
+        const j = el('div', 'ai'), head = el('div', 'ai-head'), bar = el('div', 'ai-bar');
+        head.append(el('span', '', S.flag(st.job.code) + ' ' + nameOf(st.job.code)), el('span', 'pct'));
+        bar.append(el('span'));
+        j.append(head, bar, el('div', 'ai-note'));
+        parts.push(j);
+      }
+      card.replaceChildren(...parts, btn('report', 'Report a problem', () => {}));
+      if (st.job) paintJob();
+    }
+    const text = (c) => LINES[c] || '[The same line in ' + nameOf(c) + ']';
+    main.textContent = st.on.main ? text(st.lang.main) : '';
+    second.textContent = look.dual && st.on.second ? text(st.lang.second) : '';
+    if (st.full) card.querySelector('.find').focus({ preventScroll: true });
+    else if (hadFocus && focus) { const f = card.querySelector('[data-' + (what || 'arrow') + '=' + focus + ']'); if (f) f.focus({ preventScroll: true }); }
+  }
+
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && st.open) { const w = st.open; st.open = ''; st.full = false; draw(w); }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const items = [...card.querySelectorAll('.item, .more')];
+    if (!items.length) return;
+    e.preventDefault();
+    const i = items.indexOf(document.activeElement);
+    items[e.key === 'ArrowDown' ? Math.min(i + 1, items.length - 1) : Math.max(i - 1, 0)].focus();
+  });
+  // A click elsewhere closes the menu. (composedPath: the clicked button may already be redrawn.)
+  document.addEventListener('click', (e) => { if (st.open && !e.composedPath().includes(card)) { st.open = ''; st.full = false; draw(); } });
+  reset();
+  return { box, reset };
+}
+
+const demos = VERSIONS.map(demo);
+document.getElementById('grid').append(...demos.map((d) => d.box));
+function drawStates() {
+  const group = (key, names) => {
+    const g = el('div');
+    names.forEach((n, i) => { const b = btn('', n, () => { look[key] = !!i; drawStates(); demos.forEach((d) => d.reset()); }); b.setAttribute('aria-pressed', String(look[key] === !!i)); g.append(b); });
+    return g;
+  };
+  document.getElementById('states').replaceChildren(group('dual', ['One subtitle', 'Two subtitles']), group('fresh', ['Used for a while', 'New user']), btn('', 'Start over', () => demos.forEach((d) => d.reset())));
+}
+drawStates();
+</script>
+</body>
+</html>
