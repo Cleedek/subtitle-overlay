@@ -742,7 +742,7 @@
       sizeButtons($('lsSizesLocked'), picks, sizeOf(picks, pull.model) || setupSize, null);
       $('lsPullName').textContent = t(pull.checking ? 'Trying out {model}…' : 'Downloading {model}', { model: nameOf(pull.model) });
       $('lsPullBar').style.width = (pull.total ? Math.min(100, pull.completed / pull.total * 100) : 0) + '%';
-      $('lsPullText').textContent = pull.total
+      $('lsPullText').textContent = pull.checking ? '' : pull.total
         ? t('{done} of {total} GB', { done: gb(pull.completed), total: gb(pull.total) })
         : t('Starting the download…');
     }
@@ -989,8 +989,8 @@
     if (pullRunning()) {
       fill.style.width = (pull.total ? Math.min(100, pull.completed / pull.total * 100) : 0) + '%';
       wrap.append(h('b', '', t(pull.checking ? 'Trying out {model}…' : 'Downloading {model}', { model: nameOf(model) })), bar,
-        h('p', 'ls-d', (pull.total ? t('{done} of {total} GB', { done: gb(pull.completed), total: gb(pull.total) }) : t('Starting the download…'))
-          + (LM[from] ? ' · ' + t('{model} keeps working meanwhile.', { model: nameOf(from) }) : '')));
+        h('p', 'ls-d', [pull.checking ? '' : pull.total ? t('{done} of {total} GB', { done: gb(pull.completed), total: gb(pull.total) }) : t('Starting the download…'),
+          LM[from] ? t('{model} keeps working meanwhile.', { model: nameOf(from) }) : ''].filter(Boolean).join(' · ')));
       box.replaceChildren(wrap);
     } else {
       fill.style.width = (pull.total ? Math.min(100, pull.completed / pull.total * 100) : 0) + '%';
