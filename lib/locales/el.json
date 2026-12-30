@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Δοκίμασε πρώτα το {cc} στο πρόγραμμα αναπαραγωγής. Τίποτα; Μπορώ να τους γράψω από τον ήχο. Δοκίμασε 30 δευτερόλεπτα και δες αν είναι αρκετά καλοί.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Δεν υπάρχουν υπότιτλοι; **Δοκίμασε 30 δευτερόλεπτα**: ένα δείγμα από τον ήχο, κατευθείαν πάνω στο βίντεο",
   "**Start later**: the translation queue starts at the time you pick": "**Έναρξη αργότερα**: η ουρά μεταφράσεων ξεκινά την ώρα που θα διαλέξεις",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Το παράθυρο δείχνει την ημιτελή ουρά μετάφρασης και το **Συνέχιση** την ξεκινά ξανά"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Το παράθυρο δείχνει την ημιτελή ουρά μετάφρασης και το **Συνέχιση** την ξεκινά ξανά",
+  "Remember for the next videos": "Να θυμάται για τα επόμενα βίντεο",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Χρήσιμο για καθυστέρηση που είναι πάντα ίδια, όπως με ακουστικά Bluetooth. Ανενεργό: κάθε νέο βίντεο ξεκινά από το 0.",
+  "Click the picture to swap which ones are on top.": "Κάνε κλικ στην εικόνα για να αλλάξεις ποιοι είναι πάνω."
 }

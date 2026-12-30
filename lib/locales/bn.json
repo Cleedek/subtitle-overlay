@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "আগে প্লেয়ারে {cc} চেষ্টা করুন। কিছুই এল না? আমি অডিও শুনে সেগুলো লিখতে পারি। ৩০ সেকেন্ড চেষ্টা করে দেখুন যথেষ্ট ভালো কি না।",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "সাবটাইটেল নেই? **৩০ সেকেন্ড চেষ্টা করুন**: অডিও থেকে তৈরি একটি নমুনা, সরাসরি ভিডিওর ওপরে",
   "**Start later**: the translation queue starts at the time you pick": "**পরে শুরু করুন**: অনুবাদের সারি আপনার বেছে নেওয়া সময়ে শুরু হয়",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "পপআপে আপনার অসমাপ্ত অনুবাদের সারি দেখা যায়, আর **আবার চালু** তা আবার শুরু করে"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "পপআপে আপনার অসমাপ্ত অনুবাদের সারি দেখা যায়, আর **আবার চালু** তা আবার শুরু করে",
+  "Remember for the next videos": "পরের ভিডিওগুলোর জন্য মনে রাখো",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "সবসময় একই থাকে এমন বিলম্বের জন্য ভালো, যেমন ব্লুটুথ হেডফোনে। বন্ধ থাকলে: প্রতিটি নতুন ভিডিও 0 থেকে শুরু হয়।",
+  "Click the picture to swap which ones are on top.": "কোনগুলো উপরে থাকবে তা বদলাতে ছবিতে ক্লিক করো।"
 }

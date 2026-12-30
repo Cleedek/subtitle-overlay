@@ -1055,5 +1055,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ముందుగా ప్లేయర్‌లో {cc} ప్రయత్నించండి. అక్కడ ఏమీ లేదా? నేను ఆడియో నుండి వాటిని రాయగలను. 30 సెకన్లు ప్రయత్నించి, అవి సరిపడా బాగున్నాయో లేదో చూడండి.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "సబ్‌టైటిల్స్ లేవా? **30 సెకన్లు ప్రయత్నించండి**: ఆడియో నుండి తయారైన నమూనా, నేరుగా వీడియోపైనే",
   "**Start later**: the translation queue starts at the time you pick": "**తర్వాత ప్రారంభించండి**: అనువాద క్యూ మీరు ఎంచుకున్న సమయానికి ప్రారంభమవుతుంది",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "పూర్తికాని అనువాద క్యూను పాప్‌అప్ చూపిస్తుంది, **కొనసాగించండి** దాన్ని మళ్లీ ప్రారంభిస్తుంది"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "పూర్తికాని అనువాద క్యూను పాప్‌అప్ చూపిస్తుంది, **కొనసాగించండి** దాన్ని మళ్లీ ప్రారంభిస్తుంది",
+  "Remember for the next videos": "తర్వాతి వీడియోలకు గుర్తుంచుకో",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ఎప్పుడూ ఒకేలా ఉండే ఆలస్యానికి మంచిది, ఉదాహరణకు బ్లూటూత్ హెడ్‌ఫోన్‌లు. ఆఫ్: ప్రతి కొత్త వీడియో 0 నుంచి మొదలవుతుంది.",
+  "Click the picture to swap which ones are on top.": "పైన ఏవి ఉండాలో మార్చడానికి చిత్రంపై క్లిక్ చేయి."
 }

@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Cuba {cc} dalam pemain dahulu. Tiada apa-apa? Saya boleh menulisnya daripada audio. Cuba 30 saat dan lihat sama ada cukup baik.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Tiada sari kata? **Cuba 30 saat**: contoh yang dibuat daripada audio, terus di atas video",
   "**Start later**: the translation queue starts at the time you pick": "**Mula kemudian**: baris gilir terjemahan bermula pada masa yang anda pilih",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Tetingkap timbul menunjukkan baris gilir terjemahan yang belum siap, dan **Sambung** memulakannya semula"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Tetingkap timbul menunjukkan baris gilir terjemahan yang belum siap, dan **Sambung** memulakannya semula",
+  "Remember for the next videos": "Ingat untuk video seterusnya",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Sesuai untuk kelewatan yang sentiasa sama, contohnya dengan fon kepala Bluetooth. Mati: setiap video baharu bermula dari 0.",
+  "Click the picture to swap which ones are on top.": "Klik gambar untuk menukar yang mana di atas."
 }

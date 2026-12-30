@@ -1098,5 +1098,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "အရင်ဆုံး ပလေယာတွင် {cc} ကို စမ်းကြည့်ပါ။ ဘာမျှ မရှိဘူးလား။ အသံမှ ရေးပေးနိုင်သည်။ 30 စက္ကန့် စမ်းပြီး လုံလောက်အောင် ကောင်းမကောင်း ကြည့်ပါ။",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "စာတန်းထိုး မရှိဘူးလား။ **30 စက္ကန့် စမ်းကြည့်ရန်**: အသံမှ ဖန်တီးထားသော နမူနာကို ဗီဒီယိုပေါ်တွင် တိုက်ရိုက်ပြသည်",
   "**Start later**: the translation queue starts at the time you pick": "**နောက်မှ စတင်ရန်**: ဘာသာပြန်တန်းစီသည် သင်ရွေးထားသော အချိန်တွင် စတင်သည်",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "မပြီးသေးသော ဘာသာပြန်တန်းစီကို ပေါ့ပ်အပ်တွင် ပြပြီး **ဆက်လုပ်ရန်** က ပြန်စပေးသည်"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "မပြီးသေးသော ဘာသာပြန်တန်းစီကို ပေါ့ပ်အပ်တွင် ပြပြီး **ဆက်လုပ်ရန်** က ပြန်စပေးသည်",
+  "Remember for the next videos": "နောက်ဗီဒီယိုများအတွက် မှတ်ထားရန်",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ဘလူးတုသ်နားကြပ်ကဲ့သို့ အမြဲတူညီသော နောက်ကျမှုအတွက် ကောင်းသည်။ ပိတ်ထားလျှင် ဗီဒီယိုအသစ်တိုင်း 0 မှ စမည်။",
+  "Click the picture to swap which ones are on top.": "အပေါ်တွင် ဘယ်ဟာရှိမည်ကို လဲရန် ပုံကို နှိပ်ပါ။"
 }

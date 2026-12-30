@@ -1098,5 +1098,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "សាក {cc} ក្នុងកម្មវិធីចាក់ជាមុនសិន។ គ្មានអ្វីនៅទីនោះឬ? ខ្ញុំអាចសរសេរវាពីសំឡេង។ សាក 30 វិនាទី ហើយមើលថាវាល្អគ្រប់គ្រាន់ឬអត់។",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "គ្មានអក្សររត់ឬ? **សាក 30 វិនាទី**: គំរូដែលបង្កើតពីសំឡេង នៅលើវីដេអូផ្ទាល់",
   "**Start later**: the translation queue starts at the time you pick": "**ចាប់ផ្ដើមពេលក្រោយ**: ជួរបកប្រែចាប់ផ្ដើមនៅម៉ោងដែលអ្នកជ្រើស",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ផ្ទាំងលេចឡើងបង្ហាញជួរបកប្រែដែលមិនទាន់ចប់ ហើយ **បន្ត** ចាប់ផ្ដើមវាឡើងវិញ"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ផ្ទាំងលេចឡើងបង្ហាញជួរបកប្រែដែលមិនទាន់ចប់ ហើយ **បន្ត** ចាប់ផ្ដើមវាឡើងវិញ",
+  "Remember for the next videos": "ចងចាំសម្រាប់វីដេអូបន្ទាប់",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ល្អសម្រាប់ការយឺតដែលដូចគ្នាជានិច្ច ដូចជាកាសប៊្លូធូស។ បិទ៖ វីដេអូថ្មីនីមួយៗចាប់ផ្ដើមពី 0។",
+  "Click the picture to swap which ones are on top.": "ចុចលើរូបភាព ដើម្បីប្ដូរថាមួយណានៅខាងលើ។"
 }

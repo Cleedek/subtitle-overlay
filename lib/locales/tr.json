@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Önce oynatıcıdaki {cc} düğmesini dene. Bir şey çıkmadı mı? Sesten yazabilirim. 30 saniye dene ve yeterince iyi mi, gör.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Altyazı yok mu? **30 saniye dene**: sesten oluşturulan bir örnek, doğrudan videonun üstünde",
   "**Start later**: the translation queue starts at the time you pick": "**Sonra başlat**: çeviri kuyruğu seçtiğin saatte başlar",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Açılır pencere bitmemiş çeviri kuyruğunu gösterir, **Sürdür** onu yeniden başlatır"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Açılır pencere bitmemiş çeviri kuyruğunu gösterir, **Sürdür** onu yeniden başlatır",
+  "Remember for the next videos": "Sonraki videolar için hatırla",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bluetooth kulaklık gibi hep aynı kalan bir gecikme için iyidir. Kapalı: her yeni video 0’dan başlar.",
+  "Click the picture to swap which ones are on top.": "Hangilerinin üstte olduğunu değiştirmek için resme tıkla."
 }

@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Kokeile ensin soittimen {cc}-painiketta. Eikö mitään näy? Voin kirjoittaa sen äänestä. Kokeile 30 sekuntia ja katso, onko se riittävän hyvä.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Ei tekstitystä? **Kokeile 30 sekuntia**: äänestä tehty näyte suoraan videon päällä",
   "**Start later**: the translation queue starts at the time you pick": "**Aloita myöhemmin**: käännösjono alkaa valitsemaasi aikaan",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ponnahdusikkuna näyttää keskeneräisen käännösjonon, ja **Jatka** käynnistää sen uudelleen"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ponnahdusikkuna näyttää keskeneräisen käännösjonon, ja **Jatka** käynnistää sen uudelleen",
+  "Remember for the next videos": "Muista seuraavissa videoissa",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Sopii viiveelle, joka on aina sama, esimerkiksi Bluetooth-kuulokkeilla. Pois: jokainen uusi video alkaa nollasta.",
+  "Click the picture to swap which ones are on top.": "Klikkaa kuvaa, niin ylä- ja alatekstit vaihtavat paikkaa."
 }

@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "먼저 플레이어에서 {cc}를 눌러 보세요. 아무것도 안 나오나요? 오디오를 듣고 자막을 적을 수 있어요. 30초만 해 보고 괜찮은지 확인하세요.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "자막이 없나요? **30초 해 보기**: 오디오로 만든 샘플을 동영상 위에서 바로 볼 수 있어요",
   "**Start later**: the translation queue starts at the time you pick": "**나중에 시작**: 선택한 시간에 번역 대기열이 시작돼요",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "팝업에 끝나지 않은 번역 대기열이 표시되고, **재개** 버튼으로 다시 시작할 수 있습니다"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "팝업에 끝나지 않은 번역 대기열이 표시되고, **재개** 버튼으로 다시 시작할 수 있습니다",
+  "Remember for the next videos": "다음 동영상에도 기억하기",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "블루투스 헤드폰처럼 지연이 늘 같을 때 좋습니다. 끔: 새 동영상은 항상 0부터 시작합니다.",
+  "Click the picture to swap which ones are on top.": "이미지를 클릭하면 위아래가 서로 바뀝니다."
 }

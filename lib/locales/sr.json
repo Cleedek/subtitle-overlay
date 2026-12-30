@@ -1013,5 +1013,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Прво пробај {cc} у плејеру. Нема ничега? Могу да их напишем из звука. Пробај 30 секунди и погледај да ли су довољно добри.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Нема титлова? **Пробај 30 секунди**: узорак направљен из звука, одмах изнад видеа",
   "**Start later**: the translation queue starts at the time you pick": "**Покрени касније**: ред за превођење креће у време које изабереш",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозор приказује недовршен ред за превођење, а **Настави** га поново покреће"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозор приказује недовршен ред за превођење, а **Настави** га поново покреће",
+  "Remember for the next videos": "Запамти за следеће видее",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Добро за кашњење које је увек исто, на пример са Bluetooth слушалицама. Искључено: сваки нови видео почиње од 0.",
+  "Click the picture to swap which ones are on top.": "Кликни на слику да замениш који су горе."
 }

@@ -1055,5 +1055,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "आधी प्लेअरमध्ये {cc} वापरून पाहा. तिथे काही नाही? मी ती ऑडिओवरून लिहू शकतो. 30 सेकंद वापरून पाहा आणि ती पुरेशी चांगली आहेत का ते बघा.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "सबटायटल्स नाहीत? **30 सेकंद वापरून पाहा**: ऑडिओवरून तयार केलेला नमुना, थेट व्हिडिओवर",
   "**Start later**: the translation queue starts at the time you pick": "**नंतर सुरू करा**: भाषांतराची रांग तुम्ही निवडलेल्या वेळी सुरू होते",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "पॉपअपमध्ये तुमची अपूर्ण भाषांतराची रांग दिसते, आणि **पुन्हा सुरू करा** ती पुन्हा चालू करते"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "पॉपअपमध्ये तुमची अपूर्ण भाषांतराची रांग दिसते, आणि **पुन्हा सुरू करा** ती पुन्हा चालू करते",
+  "Remember for the next videos": "पुढच्या व्हिडिओंसाठी लक्षात ठेवा",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "नेहमी सारख्याच असणाऱ्या उशिरासाठी चांगले, जसे ब्लूटूथ हेडफोन. बंद: प्रत्येक नवीन व्हिडिओ 0 पासून सुरू होतो.",
+  "Click the picture to swap which ones are on top.": "वर कोणती असावीत हे बदलण्यासाठी चित्रावर क्लिक करा."
 }

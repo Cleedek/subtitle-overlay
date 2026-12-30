@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Prøv {cc} i spilleren først. Skjer det ingenting? Jeg kan skrive dem ned fra lyden. Prøv 30 sekunder og se om de er gode nok.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Ingen undertekster? **Prøv 30 sekunder**: en prøve laget fra lyden, rett over videoen",
   "**Start later**: the translation queue starts at the time you pick": "**Start senere**: oversettelseskøen starter på tidspunktet du velger",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup-vinduet viser den uferdige oversettelseskøen din, og **Gjenoppta** starter den igjen"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup-vinduet viser den uferdige oversettelseskøen din, og **Gjenoppta** starter den igjen",
+  "Remember for the next videos": "Husk for de neste videoene",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bra for en forsinkelse som alltid er den samme, for eksempel med Bluetooth-hodetelefoner. Av: hver nye video starter fra 0.",
+  "Click the picture to swap which ones are on top.": "Klikk på bildet for å bytte hvilke som er øverst."
 }

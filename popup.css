@@ -663,6 +663,19 @@ body.support #supportView { display: block !important; }
 /* Second subtitles: Off / For learning / Together, and Above / Below main. */
 .segmented.three { grid-template-columns: repeat(3, 1fr); margin: 0; }
 .segmented.two { grid-template-columns: repeat(2, 1fr); margin: 0; }
+/* The picture under Second subtitles: which ones are on top. A click swaps them. */
+.dual-view { position: relative; display: block; width: 100%; aspect-ratio: 12 / 5; padding: 0; border-radius: 10px; overflow: hidden; background: #000; }
+.dual-view[hidden] { display: none; }
+.dual-view:hover { border-color: var(--accent-line); }
+.dual-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Darkened evenly, so the languages stand out on any picture. */
+.dual-view::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, .5); }
+.dual-view > :not(img) { z-index: 1; }
+.dual-line { position: absolute; left: 50%; top: var(--at); max-width: 76%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 14px; line-height: 20px; padding: 0 4px; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); transform: translate(-50%, var(--shift)); transition: top .25s cubic-bezier(.25, 1, .5, 1), transform .25s cubic-bezier(.25, 1, .5, 1); }
+.dual-view svg { position: absolute; inset-inline-end: 8px; top: 50%; box-sizing: content-box; margin-top: -14px; padding: 6px; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; }
+.dual-view:hover svg { background: var(--accent); }
+.dual-view small { position: absolute; left: 0; right: 0; bottom: 1px; font-size: 7.5px; line-height: 10px; color: rgba(255, 255, 255, .75); }
+@media (prefers-reduced-motion: reduce) { .dual-line { transition: none; } }
 #dualGroup { margin: 0; }
 #dualGroup[hidden], #dualGroup [hidden] { display: none; }
 /* The distance row is hidden while stacked: no line right under the group's name. */

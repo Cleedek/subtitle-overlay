@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Probeer eerst {cc} in de speler. Niets te zien? Ik kan ze uit het geluid opschrijven. Probeer 30 seconden en kijk of ze goed genoeg zijn.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Geen ondertitels? **Probeer 30 seconden**: een voorbeeld uit het geluid, direct boven de video",
   "**Start later**: the translation queue starts at the time you pick": "**Later starten**: de vertaalwachtrij start op de tijd die je kiest",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "De pop-up toont je onvoltooide vertaalwachtrij, en **Hervatten** start hem weer"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "De pop-up toont je onvoltooide vertaalwachtrij, en **Hervatten** start hem weer",
+  "Remember for the next videos": "Onthouden voor de volgende video’s",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Handig bij een vertraging die altijd hetzelfde is, zoals met een Bluetooth-koptelefoon. Uit: elke nieuwe video begint bij 0.",
+  "Click the picture to swap which ones are on top.": "Klik op de afbeelding om te wisselen welke bovenaan staan."
 }

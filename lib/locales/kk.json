@@ -1112,5 +1112,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Алдымен ойнатқыштағы {cc} басып көріңіз. Онда ештеңе жоқ па? Оларды дыбыстан жаза аламын. 30 секунд байқап, жеткілікті жақсы ма, көріңіз.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Субтитр жоқ па? **30 секунд байқап көру**: дыбыстан жасалған үлгі, тікелей бейне үстінде",
   "**Start later**: the translation queue starts at the time you pick": "**Кейін бастау**: аударма кезегі сен таңдаған уақытта басталады",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Терезеде аяқталмаған аударма кезегі көрінеді, ал **Жалғастыру** оны қайта іске қосады"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Терезеде аяқталмаған аударма кезегі көрінеді, ал **Жалғастыру** оны қайта іске қосады",
+  "Remember for the next videos": "Келесі видеоларға есте сақтау",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Әрқашан бірдей кідіріске ыңғайлы, мысалы Bluetooth құлаққабымен. Өшірулі: әр жаңа видео 0-ден басталады.",
+  "Click the picture to swap which ones are on top.": "Қайсысы жоғарыда тұратынын ауыстыру үшін суретті бас."
 }

@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Subukan muna ang {cc} sa player. Wala pa rin? Kaya kong isulat ang mga ito mula sa audio. Subukan ang 30 segundo at tingnan kung ayos na.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Walang subtitle? **Subukan ang 30 segundo**: sample na gawa mula sa audio, sa ibabaw mismo ng video",
   "**Start later**: the translation queue starts at the time you pick": "**Simulan mamaya**: magsisimula ang pila ng pagsasalin sa oras na pipiliin mo",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ipinapakita ng popup ang hindi pa tapos na pila ng pagsasalin, at sinisimulan ulit ito ng **Ituloy**"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ipinapakita ng popup ang hindi pa tapos na pila ng pagsasalin, at sinisimulan ulit ito ng **Ituloy**",
+  "Remember for the next videos": "Tandaan para sa mga susunod na video",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Maganda para sa pagkaantalang palaging pareho, gaya ng sa Bluetooth headphones. Off: nagsisimula sa 0 ang bawat bagong video.",
+  "Click the picture to swap which ones are on top.": "I-click ang larawan para pagpalitin kung alin ang nasa itaas."
 }

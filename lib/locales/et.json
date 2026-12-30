@@ -1013,5 +1013,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Proovi kõigepealt mängijas nuppu {cc}. Ikka mitte midagi? Võin need heli järgi kirja panna. Proovi 30 sekundit ja vaata, kas need on piisavalt head.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Subtiitreid pole? **Proovi 30 sekundit**: helist tehtud näidis otse video kohal",
   "**Start later**: the translation queue starts at the time you pick": "**Alusta hiljem**: tõlkejärjekord algab sinu valitud ajal",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Laienduse aken näitab pooleli tõlkejärjekorda ja **Jätka** käivitab selle uuesti"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Laienduse aken näitab pooleli tõlkejärjekorda ja **Jätka** käivitab selle uuesti",
+  "Remember for the next videos": "Jäta järgmiste videote jaoks meelde",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Sobib viivituse jaoks, mis on alati sama, näiteks Bluetooth-kõrvaklappidega. Väljas: iga uus video algab nullist.",
+  "Click the picture to swap which ones are on top.": "Klõpsa pildil, et vahetada, kumb on üleval."
 }

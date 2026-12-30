@@ -1013,5 +1013,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Primer prova {cc} al reproductor. No surt res? Els puc escriure a partir de l'àudio. Prova 30 segons i mira si són prou bons.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "No hi ha subtítols? **Prova 30 segons**: una mostra feta a partir de l'àudio, directament sobre el vídeo",
   "**Start later**: the translation queue starts at the time you pick": "**Comença més tard**: la cua de traducció comença a l'hora que triïs",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "La finestra mostra la cua de traduccions sense acabar, i **Reprèn** la torna a engegar"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "La finestra mostra la cua de traduccions sense acabar, i **Reprèn** la torna a engegar",
+  "Remember for the next videos": "Recorda-ho per als vídeos següents",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Útil per a un retard que sempre és igual, com el d’uns auriculars Bluetooth. Desactivat: cada vídeo nou comença de 0.",
+  "Click the picture to swap which ones are on top.": "Fes clic a la imatge per canviar quins van a dalt."
 }

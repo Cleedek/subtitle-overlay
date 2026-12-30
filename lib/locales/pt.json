@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Tente primeiro {cc} no player. Não apareceu nada? Posso escrevê-las a partir do áudio. Teste 30 segundos e veja se estão boas o bastante.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Sem legendas? **Testar 30 segundos**: uma amostra criada a partir do áudio, diretamente sobre o vídeo",
   "**Start later**: the translation queue starts at the time you pick": "**Começar mais tarde**: a fila de tradução começa na hora que você escolher",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "A janela mostra sua fila de tradução inacabada, e **Retomar** a coloca para rodar de novo"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "A janela mostra sua fila de tradução inacabada, e **Retomar** a coloca para rodar de novo",
+  "Remember for the next videos": "Lembrar para os próximos vídeos",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bom para um atraso que é sempre igual, como com fones Bluetooth. Desativado: cada vídeo novo começa do 0.",
+  "Click the picture to swap which ones are on top.": "Clique na imagem para trocar quais ficam em cima."
 }

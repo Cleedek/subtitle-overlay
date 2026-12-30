@@ -1013,5 +1013,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Pirmiausia pabandyk {cc} grotuve. Nieko nėra? Galiu juos užrašyti iš garso. Išbandyk 30 sekundžių ir pažiūrėk, ar jie pakankamai geri.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nėra subtitrų? **Išbandyti 30 sekundžių**: iš garso sukurtas pavyzdys tiesiai virš vaizdo įrašo",
   "**Start later**: the translation queue starts at the time you pick": "**Pradėti vėliau**: vertimo eilė prasideda tavo pasirinktu laiku",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Plėtinio lange matai nebaigtą vertimų eilę, o **Tęsti** ją vėl paleidžia"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Plėtinio lange matai nebaigtą vertimų eilę, o **Tęsti** ją vėl paleidžia",
+  "Remember for the next videos": "Prisiminti kitiems vaizdo įrašams",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Tinka, kai vėlavimas visada toks pat, pavyzdžiui, su „Bluetooth“ ausinėmis. Išjungta: kiekvienas naujas vaizdo įrašas prasideda nuo 0.",
+  "Click the picture to swap which ones are on top.": "Spustelėk paveikslėlį, kad sukeistum, kurie yra viršuje."
 }

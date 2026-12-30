@@ -1052,5 +1052,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "پہلے پلیئر میں {cc} آزمائیں۔ وہاں کچھ نہیں؟ میں انہیں آواز سے لکھ سکتا ہوں۔ 30 سیکنڈ آزمائیں اور دیکھیں کہ یہ کافی اچھے ہیں یا نہیں۔",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "سب ٹائٹلز نہیں؟ **30 سیکنڈ آزمائیں**: آواز سے بنایا گیا نمونہ، سیدھا ویڈیو پر",
   "**Start later**: the translation queue starts at the time you pick": "**بعد میں شروع کریں**: ترجمے کی قطار آپ کے چنے ہوئے وقت پر شروع ہوتی ہے",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پاپ اپ آپ کی نامکمل ترجمے کی قطار دکھاتا ہے، اور **جاری رکھیں** اسے دوبارہ شروع کرتا ہے"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پاپ اپ آپ کی نامکمل ترجمے کی قطار دکھاتا ہے، اور **جاری رکھیں** اسے دوبارہ شروع کرتا ہے",
+  "Remember for the next videos": "اگلی ویڈیوز کے لیے یاد رکھیں",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ہمیشہ ایک جیسی رہنے والی تاخیر کے لیے اچھا، جیسے بلوٹوتھ ہیڈ فون میں۔ بند: ہر نئی ویڈیو 0 سے شروع ہوتی ہے۔",
+  "Click the picture to swap which ones are on top.": "اوپر کون سے ہوں، یہ بدلنے کے لیے تصویر پر کلک کریں۔"
 }

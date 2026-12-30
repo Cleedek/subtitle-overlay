@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Először próbáld a lejátszó {cc} gombját. Semmi? Le tudom írni a hang alapján. Próbálj ki 30 másodpercet, és nézd meg, elég jó-e.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nincs felirat? **Próbálj ki 30 másodpercet**: a hangból készült minta, közvetlenül a videó fölött",
   "**Start later**: the translation queue starts at the time you pick": "**Indítás később**: a fordítási várólista a választott időpontban indul",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "A felugró ablak mutatja a befejezetlen fordítási várólistát, a **Folytatás** pedig újra elindítja"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "A felugró ablak mutatja a befejezetlen fordítási várólistát, a **Folytatás** pedig újra elindítja",
+  "Remember for the next videos": "Megjegyzés a következő videókhoz",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Jó a mindig azonos késéshez, például Bluetooth-fejhallgatónál. Kikapcsolva: minden új videó 0-ról indul.",
+  "Click the picture to swap which ones are on top.": "Kattints a képre, hogy felcseréld, melyik legyen felül."
 }

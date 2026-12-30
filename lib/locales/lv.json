@@ -1013,5 +1013,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Vispirms pamēģini {cc} atskaņotājā. Nekā nav? Varu tos pierakstīt no skaņas. Izmēģini 30 sekundes un paskaties, vai tie ir pietiekami labi.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nav subtitru? **Izmēģināt 30 sekundes**: no skaņas izveidots paraugs tieši virs video",
   "**Start later**: the translation queue starts at the time you pick": "**Sākt vēlāk**: tulkošanas rinda sākas tevis izvēlētajā laikā",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Paplašinājuma logā redzama nepabeigtā tulkošanas rinda, un **Atsākt** to atkal palaiž"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Paplašinājuma logā redzama nepabeigtā tulkošanas rinda, un **Atsākt** to atkal palaiž",
+  "Remember for the next videos": "Atcerēties nākamajiem video",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Noder, ja aizkave vienmēr ir vienāda, piemēram, ar Bluetooth austiņām. Izslēgts: katrs jauns video sākas no 0.",
+  "Click the picture to swap which ones are on top.": "Noklikšķini uz attēla, lai samainītu, kuri ir augšā."
 }

@@ -1112,5 +1112,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Avval pleyerda {cc} ni sinab koʻring. U yerda hech narsa yoʻqmi? Ularni ovozdan yoza olaman. 30 soniya sinab, yetarlicha yaxshi ekanini koʻring.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Subtitr yoʻqmi? **30 soniya sinab koʻrish**: ovozdan yaratilgan namuna, bevosita video ustida",
   "**Start later**: the translation queue starts at the time you pick": "**Keyinroq boshlash**: tarjima navbati siz tanlagan vaqtda boshlanadi",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Oyna tugallanmagan tarjima navbatini koʻrsatadi, **Davom etish** esa uni qayta ishga tushiradi"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Oyna tugallanmagan tarjima navbatini koʻrsatadi, **Davom etish** esa uni qayta ishga tushiradi",
+  "Remember for the next videos": "Keyingi videolar uchun eslab qolish",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Doim bir xil boʻladigan kechikish uchun qulay, masalan, Bluetooth quloqchinda. Oʻchirilgan: har bir yangi video 0 dan boshlanadi.",
+  "Click the picture to swap which ones are on top.": "Qaysi biri tepada turishini almashtirish uchun rasmni bos."
 }

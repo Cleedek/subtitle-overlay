@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prohození titulků: 3 návrhy</title>
+<!-- The popup's own colours and buttons come from popup.css; the card over the video copies content.js. -->
+<link rel="stylesheet" href="../popup.css">
+<style>
+  html, body { width: auto; max-width: none; height: auto; max-height: none; overflow: auto; }
+  body { margin: 0; padding: 32px clamp(16px, 4vw, 48px) 56px; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .lead { margin: 0 0 16px; max-width: 72ch; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 28px; }
+  .bar span { color: var(--muted); margin-inline-end: 4px; }
+  .bar [aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 40px 32px; max-width: 1240px; }
+  article h3 { margin: 0 0 4px; font-size: 17px; }
+  article h3 em { margin-inline-start: 8px; padding: 2px 8px; border-radius: 99px; background: var(--accent-tint); color: var(--accent-text); font: 600 11.5px system-ui; vertical-align: 2px; }
+  article > p { margin: 0 0 12px; max-width: 60ch; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  article ul { margin: 12px 0 0; padding-inline-start: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; user-select: none;
+    background: radial-gradient(circle at 72% 34%, #ffe1a8 0 5%, transparent 6%), linear-gradient(#24365e, #6d5a86 45%, #d98f6b 68%, #1d2233 68.5%, #10131d); }
+  .video::before { content: ""; position: absolute; inset: 46% 0 30%; background: #1a2036; clip-path: polygon(0 70%, 14% 25%, 27% 62%, 44% 8%, 60% 66%, 76% 30%, 100% 74%, 100% 100%, 0 100%); }
+  .cap { position: absolute; left: 50%; top: 0; width: max-content; max-width: 88%; padding: 3px 8px; border-radius: 7px; font: 600 19px/1.3 system-ui; color: #fff; text-align: center;
+    text-shadow: 0 0 3px #000, 0 1px 3px #000; transform: translate(-50%, var(--y)); transition: transform .32s cubic-bezier(.25, 1, .5, 1); }
+  .cap.b { color: #ffe08a; }
+
+  .card { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; padding: 4px; border-radius: 12px; background: rgba(20,20,20,.92); font: 600 13px/1.3 system-ui; color: #fff; }
+  .card .rows { position: relative; height: 62px; width: 176px; }
+  .card .lang { position: absolute; inset: 0 0 auto; height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 10px; border-radius: 8px; box-sizing: border-box; transform: translateY(calc(var(--row) * 32px)); transition: transform .32s cubic-bezier(.25, 1, .5, 1); }
+  .card .lang span { flex: 1; }
+  .card .lang i { width: 28px; height: 16px; border-radius: 99px; background: var(--accent); position: relative; }
+  .card .lang i::after { content: ""; position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+  .card .foot { border-top: 1px solid rgba(255,255,255,.12); margin-top: 3px; padding: 7px 0 5px; text-align: center; font-size: 11.5px; font-weight: 500; opacity: .7; }
+  .card.a .rows { margin-inline-end: 38px; }
+  .swap { display: grid; place-items: center; padding: 0; border: 0; color: #fff; background: rgba(255,255,255,.14); cursor: pointer; }
+  .swap:hover { background: rgba(255,255,255,.26); }
+  .swap:active { transform: scale(.96); }
+  .swap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .card .swap { position: absolute; top: 4px; right: 4px; width: 34px; height: 62px; border-radius: 9px; }
+  .swap svg { transition: transform .32s cubic-bezier(.25, 1, .5, 1); transform: rotate(var(--turn, 0deg)); }
+
+  /* B: over the lines themselves */
+  .near { position: absolute; left: 50%; top: 0; width: 30px; height: 30px; border-radius: 50%; background: rgba(20,20,20,.88); opacity: 0; transition: opacity .15s, transform .32s cubic-bezier(.25, 1, .5, 1); }
+  .video:hover .near, .near:focus-visible, .demo .near { opacity: 1; }
+  .near:hover { background: var(--accent); }
+
+  /* C: in the popup */
+  .pop { width: 348px; border: 1px solid var(--line-strong); border-radius: 14px; padding: 16px; background: var(--bg); }
+  .pop h2 { margin: 0 0 10px; }
+  .pop .mini { position: relative; display: block; width: 100%; height: 116px; margin-top: 12px; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; cursor: pointer; background: linear-gradient(#26314d, #171b28); }
+  .pop .mini:hover { border-color: var(--accent-line); }
+  .pop .line { position: absolute; left: 0; right: 0; top: 0; margin: auto; width: max-content; padding: 3px 10px; border-radius: 6px; font: 600 12.5px/1.4 system-ui; color: #fff; background: rgba(0,0,0,.45); transform: translateY(var(--m)); transition: transform .32s cubic-bezier(.25, 1, .5, 1); }
+  .pop .line.b { color: #ffe08a; }
+  .pop .mini svg { position: absolute; right: 10px; top: 50%; margin-top: -9px; color: #fff; opacity: .75; }
+  .pop .hint { margin: 8px 0 0; font-size: 11.5px; color: var(--faint); }
+  .wide { grid-column: 1 / -1; }
+  .pair { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; }
+  .pair .video { flex: 1 1 340px; max-width: 576px; }
+  .pop { box-sizing: border-box; max-width: 100%; }
+  @media (prefers-reduced-motion: reduce) { .cap, .card .lang, .swap svg, .near, .pop .line { transition-duration: 0s; } }
+</style>
+</head>
+<body>
+<h1>Prohodit, které titulky jsou nahoře a které dole</h1>
+<p class="lead">Všechno je klikací. Hlavní jsou bílé, druhé žluté. Prohodí se jen místo: jazyk, barva i velikost každých zůstanou. Přepni si i rozložení, protože prohození musí fungovat v obou.</p>
+<div class="bar"><span>Rozložení</span><button data-l="apart" aria-pressed="true">Společně (nahoře a dole)</button><button data-l="stacked" aria-pressed="false">Na učení (pod sebou)</button></div>
+<main>
+  <article>
+    <h3>A: tlačítko v kartě nad videem <em>doporučuju</em></h3>
+    <p>Karta s jazyky už dnes ukazuje řádky ve stejném pořadí jako na videu. Přibude u nich jedno tlačítko se šipkami. Klik: řádky v kartě i titulky si vymění místo naráz.</p>
+    <div class="video"><div class="cap a">Kam jdeš tak pozdě?</div><div class="cap b">Where are you going so late?</div>
+      <div class="card a"><div class="rows"><div class="lang" data-w="a"><span>🇨🇿 Čeština</span><i></i></div><div class="lang" data-w="b"><span>🇬🇧 English</span><i></i></div></div><div class="foot">Nahlásit problém</div>
+      <button class="swap" title="Prohodit nahoře a dole" aria-label="Prohodit nahoře a dole"></button></div></div>
+    <ul><li>Je tam, kde se jazyky už dnes zapínají, a hned vidíš výsledek.</li><li>Ukáže se jen se dvěma jazyky, jinak nepřekáží.</li><li>Nevýhoda: kartu musíš vyvolat pohybem myši.</li></ul>
+  </article>
+  <article>
+    <h3>B: tlačítko přímo u titulků</h3>
+    <p>Když najedeš na video, u druhých titulků se objeví malé kulaté tlačítko. Klik: vymění se.</p>
+    <div class="video demo"><div class="cap a">Kam jdeš tak pozdě?</div><div class="cap b">Where are you going so late?</div>
+      <button class="swap near" title="Prohodit nahoře a dole" aria-label="Prohodit nahoře a dole"></button></div>
+    <ul><li>Nejpřímější: ovládání je u toho, co mění.</li><li>Nevýhoda: další věc přes obraz. U titulků už je klik na kopírování a oprava řádku, takže by se to tam tlačilo.</li><li>Když zrovna nikdo nemluví, není se u čeho ukázat.</li></ul>
+  </article>
+  <article class="wide">
+    <h3>C: malý náhled v okně rozšíření</h3>
+    <p>Pod "Druhé titulky" přibude malé video se dvěma řádky. Ukazuje, co kde bude, a kliknutím na něj se prohodí.</p>
+    <div class="pair"><div class="pop"><h2>Druhé titulky</h2>
+      <div class="segmented three" role="group"><button type="button" aria-selected="false">Vypnuto</button><button type="button" data-l="stacked">Na učení</button><button type="button" data-l="apart">Společně</button></div>
+      <button class="mini" aria-label="Prohodit nahoře a dole"><span class="line a">🇨🇿 Hlavní</span><span class="line b">🇬🇧 Druhé</span></button>
+      <p class="hint">Klikni na náhled a prohodí se.</p></div>
+    <div class="video"><div class="cap a">Kam jdeš tak pozdě?</div><div class="cap b">Where are you going so late?</div></div></div>
+    <ul><li>Nejlíp vysvětlí, co jsou hlavní a co druhé titulky, i dřív, než něco pustíš.</li><li>Dá se použít i v úvodním nastavení a ve videu s návodem.</li><li>Nevýhoda: při sledování je to dál, musíš otevřít okno.</li></ul>
+  </article>
+</main>
+<script>
+{
+  const icon = '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5"/></svg>';
+  document.querySelectorAll('.swap, .mini').forEach((b) => b.insertAdjacentHTML('beforeend', icon));
+  let layout = 'apart', mainTop = false, turn = 0;
+  function draw() {
+    document.querySelectorAll('[data-l]').forEach((b) => { const on = b.dataset.l === layout; b.setAttribute(b.closest('.bar') ? 'aria-pressed' : 'aria-selected', on); });
+    for (const v of document.querySelectorAll('.video')) {
+      const h = v.clientHeight, a = v.querySelector('.cap.a'), b = v.querySelector('.cap.b'), lh = a.offsetHeight;
+      const low = h - lh - 18, high = layout === 'apart' ? 18 : low - lh - 2;
+      a.style.setProperty('--y', (mainTop ? high : low) + 'px');
+      b.style.setProperty('--y', (mainTop ? low : high) + 'px');
+      const n = v.querySelector('.near');
+      if (n) n.style.transform = `translate(${b.offsetWidth / 2 + 8}px, ${(mainTop ? low : high) + (lh - 30) / 2}px)`;
+    }
+    document.querySelectorAll('.card .lang').forEach((r) => r.style.setProperty('--row', (r.dataset.w === 'a') === mainTop ? 0 : 1));
+    const [up, down] = layout === 'apart' ? [9, 82] : [54, 82];
+    document.querySelectorAll('.mini .line').forEach((l) => l.style.setProperty('--m', (l.classList.contains('a') === mainTop ? up : down) + 'px'));
+    document.querySelectorAll('.swap').forEach((s) => s.style.setProperty('--turn', turn + 'deg'));
+  }
+  document.querySelectorAll('[data-l]').forEach((b) => b.addEventListener('click', () => { layout = b.dataset.l; draw(); }));
+  document.querySelectorAll('.swap, .mini').forEach((b) => b.addEventListener('click', () => { mainTop = !mainTop; turn += 180; draw(); }));
+  addEventListener('resize', draw);
+  draw();
+}
+</script>
+</body>
+</html>

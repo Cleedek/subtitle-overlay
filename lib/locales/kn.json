@@ -1055,5 +1055,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ಮೊದಲು ಪ್ಲೇಯರ್‌ನಲ್ಲಿ {cc} ಪ್ರಯತ್ನಿಸಿ. ಅಲ್ಲಿ ಏನೂ ಇಲ್ಲವೇ? ನಾನು ಆಡಿಯೋದಿಂದ ಅವುಗಳನ್ನು ಬರೆಯಬಲ್ಲೆ. 30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ, ಅವು ಸಾಕಷ್ಟು ಚೆನ್ನಾಗಿವೆಯೇ ನೋಡಿ.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "ಸಬ್‌ಟೈಟಲ್‌ಗಳಿಲ್ಲವೇ? **30 ಸೆಕೆಂಡು ಪ್ರಯತ್ನಿಸಿ**: ಆಡಿಯೋದಿಂದ ರಚಿಸಿದ ಮಾದರಿ, ನೇರವಾಗಿ ವೀಡಿಯೊ ಮೇಲೆ",
   "**Start later**: the translation queue starts at the time you pick": "**ನಂತರ ಪ್ರಾರಂಭಿಸಿ**: ಅನುವಾದದ ಕ್ಯೂ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಸಮಯಕ್ಕೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ಪಾಪ್‌ಅಪ್ ನಿಮ್ಮ ಅಪೂರ್ಣ ಅನುವಾದ ಕ್ಯೂ ತೋರಿಸುತ್ತದೆ, **ಮುಂದುವರಿಸಿ** ಅದನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "ಪಾಪ್‌ಅಪ್ ನಿಮ್ಮ ಅಪೂರ್ಣ ಅನುವಾದ ಕ್ಯೂ ತೋರಿಸುತ್ತದೆ, **ಮುಂದುವರಿಸಿ** ಅದನ್ನು ಮತ್ತೆ ಪ್ರಾರಂಭಿಸುತ್ತದೆ",
+  "Remember for the next videos": "ಮುಂದಿನ ವೀಡಿಯೊಗಳಿಗೂ ನೆನಪಿಡಿ",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ಯಾವಾಗಲೂ ಒಂದೇ ಆಗಿರುವ ವಿಳಂಬಕ್ಕೆ ಒಳ್ಳೆಯದು, ಉದಾಹರಣೆಗೆ ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಫೋನ್. ಆಫ್: ಪ್ರತಿ ಹೊಸ ವೀಡಿಯೊ 0 ಯಿಂದ ಶುರುವಾಗುತ್ತದೆ.",
+  "Click the picture to swap which ones are on top.": "ಯಾವುದು ಮೇಲೆ ಇರಬೇಕು ಎಂದು ಬದಲಾಯಿಸಲು ಚಿತ್ರದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ."
 }

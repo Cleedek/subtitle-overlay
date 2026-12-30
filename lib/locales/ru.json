@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Сначала попробуй {cc} в плеере. Ничего нет? Я могу записать их по звуку. Попробуй 30 секунд и посмотри, подходят ли они.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Нет субтитров? **Попробовать 30 секунд**: образец, созданный по звуку, прямо поверх видео",
   "**Start later**: the translation queue starts at the time you pick": "**Начать позже**: очередь перевода начнётся в выбранное время",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Окно показывает незаконченную очередь переводов, а **Продолжить** снова её запускает"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Окно показывает незаконченную очередь переводов, а **Продолжить** снова её запускает",
+  "Remember for the next videos": "Запомнить для следующих видео",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Удобно, если задержка всегда одинаковая, например с Bluetooth-наушниками. Выкл.: каждое новое видео начинается с 0.",
+  "Click the picture to swap which ones are on top.": "Нажми на картинку, чтобы поменять местами верхние и нижние."
 }

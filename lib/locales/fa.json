@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "اول {cc} را در پخش‌کننده امتحان کن. چیزی نیامد؟ می‌توانم آن را از روی صدا بنویسم. ۳۰ ثانیه امتحان کن و ببین به‌اندازهٔ کافی خوب است یا نه.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "زیرنویس ندارد؟ **۳۰ ثانیه امتحان کن**: نمونه‌ای ساخته‌شده از روی صدا، درست روی ویدیو",
   "**Start later**: the translation queue starts at the time you pick": "**شروع در زمانی دیگر**: صف ترجمه در زمانی که انتخاب می‌کنی شروع می‌شود",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پنجره افزونه صف ترجمه ناتمامت را نشان می‌دهد و **ادامه** دوباره آن را راه می‌اندازد"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "پنجره افزونه صف ترجمه ناتمامت را نشان می‌دهد و **ادامه** دوباره آن را راه می‌اندازد",
+  "Remember for the next videos": "برای ویدیوهای بعدی به خاطر بسپار",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "برای تأخیری که همیشه یکسان است خوب است، مثلاً با هدفون بلوتوث. خاموش: هر ویدیوی جدید از 0 شروع می‌شود.",
+  "Click the picture to swap which ones are on top.": "برای عوض کردن اینکه کدام بالا باشد، روی تصویر کلیک کن."
 }

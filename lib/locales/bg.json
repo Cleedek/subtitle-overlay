@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Първо опитай {cc} в плейъра. Нищо ли няма? Мога да ги напиша от звука. Пробвай 30 секунди и виж дали са достатъчно добри.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Няма субтитри? **Пробвай 30 секунди**: проба, направена от звука, направо върху видеото",
   "**Start later**: the translation queue starts at the time you pick": "**Старт по-късно**: опашката за превод тръгва в избрания от теб час",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозорецът показва недовършената опашка за превод, а **Продължи** я пуска отново"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозорецът показва недовършената опашка за превод, а **Продължи** я пуска отново",
+  "Remember for the next videos": "Запомни за следващите видеа",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Полезно при закъснение, което е винаги същото, например с Bluetooth слушалки. Изключено: всяко ново видео започва от 0.",
+  "Click the picture to swap which ones are on top.": "Кликни върху картинката, за да размениш кои са горе."
 }

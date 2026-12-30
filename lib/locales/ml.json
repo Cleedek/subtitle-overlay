@@ -1055,5 +1055,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "ആദ്യം പ്ലെയറിലെ {cc} പരീക്ഷിക്കുക. അവിടെ ഒന്നുമില്ലേ? ഓഡിയോയിൽ നിന്ന് അവ എഴുതാൻ എനിക്ക് കഴിയും. 30 സെക്കൻഡ് പരീക്ഷിച്ച് അവ ആവശ്യത്തിന് നല്ലതാണോ എന്ന് നോക്കുക.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "സബ്ടൈറ്റിലുകൾ ഇല്ലേ? **30 സെക്കൻഡ് പരീക്ഷിക്കുക**: ഓഡിയോയിൽ നിന്ന് ഉണ്ടാക്കിയ സാമ്പിൾ, നേരെ വീഡിയോയ്ക്ക് മുകളിൽ",
   "**Start later**: the translation queue starts at the time you pick": "**പിന്നീട് തുടങ്ങുക**: വിവർത്തന ക്യൂ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സമയത്ത് തുടങ്ങും",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "പൂർത്തിയാകാത്ത വിവർത്തന ക്യൂ പോപ്പപ്പിൽ കാണാം, **പുനരാരംഭിക്കുക** അത് വീണ്ടും തുടങ്ങും"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "പൂർത്തിയാകാത്ത വിവർത്തന ക്യൂ പോപ്പപ്പിൽ കാണാം, **പുനരാരംഭിക്കുക** അത് വീണ്ടും തുടങ്ങും",
+  "Remember for the next videos": "അടുത്ത വീഡിയോകൾക്കും ഓർമ്മിക്കുക",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "എപ്പോഴും ഒരുപോലെയുള്ള താമസത്തിന് നല്ലത്, ഉദാഹരണത്തിന് ബ്ലൂടൂത്ത് ഹെഡ്‌ഫോൺ. ഓഫ്: ഓരോ പുതിയ വീഡിയോയും 0-ൽ നിന്ന് തുടങ്ങും.",
+  "Click the picture to swap which ones are on top.": "മുകളിൽ ഏതാണെന്ന് മാറ്റാൻ ചിത്രത്തിൽ ക്ലിക്ക് ചെയ്യുക."
 }

@@ -1013,5 +1013,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "כדאי לנסות קודם את {cc} בנגן. לא הופיע כלום? אפשר לכתוב אותן מהשמע. נסו 30 שניות ובדקו אם הן מספיק טובות.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "אין כתוביות? **לנסות 30 שניות**: דוגמה שנוצרת מהשמע, ישירות מעל הסרטון",
   "**Start later**: the translation queue starts at the time you pick": "**התחלה מאוחר יותר**: תור התרגום מתחיל בשעה שבוחרים",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "חלון התוסף מציג את תור התרגום שלא הסתיים, ו-**המשך** מפעיל אותו שוב"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "חלון התוסף מציג את תור התרגום שלא הסתיים, ו-**המשך** מפעיל אותו שוב",
+  "Remember for the next videos": "לזכור לסרטונים הבאים",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "מתאים לעיכוב שתמיד זהה, למשל עם אוזניות בלוטות׳. כבוי: כל סרטון חדש מתחיל מ-0.",
+  "Click the picture to swap which ones are on top.": "לחיצה על התמונה מחליפה בין הכתוביות שלמעלה לאלו שלמטה."
 }

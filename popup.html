@@ -350,6 +350,10 @@
       <button id="offsetReset" class="icon-btn" title="Reset to 0" aria-label="Reset to 0"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.5A5 5 0 1 1 3 9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.6 2.8v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <p class="muted small">Positive = subtitles appear later.</p>
+    <div class="setting sync-keep">
+      <div class="setting-head"><span class="setting-label">Remember for the next videos</span><label class="toggle"><input type="checkbox" role="switch" data-key="offsetKeep" aria-label="Remember for the next videos"><span></span></label></div>
+      <p class="hint">Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.</p>
+    </div>
   </section>
 
   <section id="foundSection" hidden>
@@ -537,6 +541,14 @@
           <button type="button" role="radio" data-mode="apart">Together</button>
         </div>
         <p class="hint" id="dualHint"></p>
+        <!-- Which ones are where, on a picture from the video (or our film still); a click swaps them. -->
+        <button type="button" class="dual-view" id="dualView" aria-describedby="dualSwapHint" hidden>
+          <img id="dualPic" src="welcome/demo.jpg" alt="">
+          <span class="dual-line" id="dualLineMain"></span><span class="dual-line" id="dualLineSecond"></span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5"/></svg>
+          <small id="dualCredit" translate="no">Tears of Steel © Blender Foundation, CC BY 3.0</small>
+        </button>
+        <p class="hint" id="dualSwapHint" hidden>Click the picture to swap which ones are on top.</p>
       </div>
       <div class="setting" id="secondLangSetting">
         <div class="setting-head">

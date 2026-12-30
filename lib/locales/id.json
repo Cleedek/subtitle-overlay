@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Coba {cc} di pemutar dulu. Tidak ada apa-apa? Aku bisa menuliskannya dari audio. Coba 30 detik dan lihat apakah cukup bagus.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Tidak ada subtitle? **Coba 30 detik**: contoh yang dibuat dari audio, langsung di atas video",
   "**Start later**: the translation queue starts at the time you pick": "**Mulai nanti**: antrean terjemahan dimulai pada waktu yang kamu pilih",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup menampilkan antrean terjemahan yang belum selesai, dan **Lanjutkan** menjalankannya lagi"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup menampilkan antrean terjemahan yang belum selesai, dan **Lanjutkan** menjalankannya lagi",
+  "Remember for the next videos": "Ingat untuk video berikutnya",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Cocok untuk jeda yang selalu sama, misalnya dengan headphone Bluetooth. Nonaktif: setiap video baru mulai dari 0.",
+  "Click the picture to swap which ones are on top.": "Klik gambar untuk menukar mana yang di atas."
 }

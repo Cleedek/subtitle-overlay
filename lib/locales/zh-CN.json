@@ -1014,5 +1014,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "先试试播放器里的 {cc}。还是没有？我可以根据音频写出字幕。先试 30 秒，看看够不够好。",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "没有字幕？**试试 30 秒**：用音频生成的样例，直接显示在视频上",
   "**Start later**: the translation queue starts at the time you pick": "**稍后开始**：翻译队列会在你选的时间开始",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "弹出窗口会显示未完成的翻译队列，点击**继续**即可重新开始"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "弹出窗口会显示未完成的翻译队列，点击**继续**即可重新开始",
+  "Remember for the next videos": "后续视频也记住",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "适合始终不变的延迟，例如使用蓝牙耳机时。关闭：每个新视频都从 0 开始。",
+  "Click the picture to swap which ones are on top.": "点击图片即可互换上下位置。"
 }

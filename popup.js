@@ -270,6 +270,7 @@
     $('loadSection').hidden = !lf && vids.length < 2;
     $('clear').hidden = !lf;
     $('syncSection').hidden = !lf; // nothing on the video, nothing to sync
+    if (settings.dual) loadDualPic();
     renderRate(lf && lf.report.loaded);
     $('pickText').textContent = t(lf ? 'Load a different file' : 'Load subtitle file');
     if (lf) {
@@ -369,6 +370,7 @@
   // remembered as your favourite and used by every Translate button.
   const prefs = await SubSettings.loadTranslation();
   let lang = prefs.translateTo;
+  let dualPicAsked = false; // the picture under Second subtitles, asked for once
   for (const key of ['autoTranslate', 'ytCaptions', 'aiNotices', 'aiSaveFile', 'fixLines']) {
     $(key).checked = prefs[key];
     $(key).addEventListener('change', () => SubSettings.saveTranslation({ [key]: $(key).checked }));
@@ -445,9 +447,10 @@
   const showSecondLang = (second) => {
     SubSettings.lockMain($('secondLang'), lang, (name) => t('{lang} (main subtitles)', { lang: name }));
     $('secondLang').value = second;
+    showDual();
   };
   showSecondLang(prefs.secondLang);
-  $('secondLang').addEventListener('change', () => SubSettings.saveTranslation({ secondLang: $('secondLang').value }));
+  $('secondLang').addEventListener('change', () => { SubSettings.saveTranslation({ secondLang: $('secondLang').value }); showDual(); });
 
   // Translator: Google alone, or Google first and then, when you click Improve,
   // Gemini, Claude, OpenAI or a local model rewrites the lines (slower, but reads more
@@ -2146,8 +2149,49 @@
     }
     const stacked = mode === 'stacked';
     $('dualSetting').hidden = stacked;
+    showDualView(mode);
     for (const row of document.querySelectorAll('[data-stacked]')) row.hidden = !stacked;
   }
+  // The picture under the switch shows where each language is; a click swaps them.
+  function showDualView(mode) {
+    $('dualView').hidden = $('dualSwapHint').hidden = mode === 'off';
+    if (mode === 'off') return;
+    loadDualPic();
+    const name = (code) => (code === 'orig' ? t('Original') : (SubSettings.flag(code) + ' ' + cap(SubSettings.languageName(code))).trim());
+    $('dualLineMain').textContent = name(lang);
+    $('dualLineSecond').textContent = name($('secondLang').value);
+    $('dualLineMain').style.color = settings.color;
+    $('dualLineSecond').style.color = settings.dualColor || settings.color;
+    const put = (id, at, shift) => { $(id).style.setProperty('--at', at); $(id).style.setProperty('--shift', shift); };
+    if (mode === 'stacked') {
+      // The two as one block, at the edge the main ones are set to.
+      const [upper, lower] = settings.dualAbove ? ['dualLineSecond', 'dualLineMain'] : ['dualLineMain', 'dualLineSecond'];
+      const [at, up, low] = { top: ['8%', '0px', '21px'], middle: ['50%', '-21px', '0px'] }[settings.place] || ['88%', '-41px', '-20px'];
+      put(upper, at, up);
+      put(lower, at, low);
+    } else {
+      const spot = { top: ['8%', '0px'], middle: ['50%', '-10px'], bottom: ['88%', '-20px'] };
+      put('dualLineMain', ...spot[settings.place]);
+      put('dualLineSecond', ...spot[settings.place === 'top' ? 'bottom' : 'top']);
+    }
+  }
+  $('dualView').addEventListener('click', () => {
+    if (settings.dualLayout === 'stacked') return queueSave({ dualAbove: !settings.dualAbove });
+    if (settings.place === 'middle') return queueSave({ place: 'top' });
+    // Each takes the other's edge and its distance from it.
+    queueSave({ place: settings.place === 'top' ? 'bottom' : 'top', bottom: settings.dualDistance, dualDistance: settings.bottom });
+  });
+  // What the video shows right now, if the site lets us read it; else the still stays.
+  async function loadDualPic() {
+    const v = !dualPicAsked && tab && targetVideo();
+    if (!v) return;
+    dualPicAsked = true;
+    const pic = await chrome.tabs.sendMessage(tab.id, { type: 'video-picture', index: v.index }, { frameId: v.frameId }).catch(() => null);
+    if (!pic || !/^data:image\/jpeg;base64,/.test(pic.src || '')) return;
+    $('dualPic').src = pic.src;
+    $('dualCredit').hidden = true;
+  }
+
   for (const b of $('dualMode').querySelectorAll('button')) {
     b.addEventListener('click', () => queueSave(b.dataset.mode === 'off' ? { dual: false } : { dual: true, dualLayout: b.dataset.mode }));
   }

@@ -1028,5 +1028,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Zkus nejdřív {cc} v přehrávači. Nic? Můžu je napsat ze zvuku. Zkus 30 sekund a uvidíš, jestli ti stačí.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Žádné titulky? **Zkusit 30 sekund**: ukázka vytvořená ze zvuku, rovnou nad videem",
   "**Start later**: the translation queue starts at the time you pick": "**Odložený start**: fronta překladů se spustí v čase, který si vybereš",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okno rozšíření ukazuje nedokončenou frontu překladů a tlačítkem **Pokračovat** ji zase rozjedeš"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okno rozšíření ukazuje nedokončenou frontu překladů a tlačítkem **Pokračovat** ji zase rozjedeš",
+  "Remember for the next videos": "Zapamatovat pro další videa",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Hodí se na zpoždění, které je pořád stejné, třeba u Bluetooth sluchátek. Vypnuto: každé nové video začíná od 0.",
+  "Click the picture to swap which ones are on top.": "Kliknutím na obrázek prohodíš, které jsou nahoře."
 }

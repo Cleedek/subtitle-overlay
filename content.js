@@ -84,6 +84,8 @@
     if (area !== 'local' || !changes.settings) return;
     const offsetBefore = settings.offset, dualBefore = settings.dual;
     settings = SubSettings.withDefaults(changes.settings.newValue);
+    // Another tab's video started from 0, or was shifted: the one here keeps its own.
+    if (file && document.hidden && !settings.offsetKeep) settings.offset = offsetBefore;
     if (file && settings.offset !== offsetBefore) rememberSoon();
     if (settings.dual && !dualBefore && cues.length) wantSecond();
     if (!settings.dual && dualBefore && cues.length) wantMain();
@@ -1494,6 +1496,27 @@
   // made: { lang, model, from: 'queue' | 'saved' } for a file that is already a
   // finished translation (the queue's Show on… or Play of Saved subtitles), so the
   // card over the video says so.
+  // The sync offset belongs to the video it was set on: another one starts from 0, unless
+  // you want it kept. Other subtitles for the same video keep it.
+  let offsetFor = null; // { page, src, dur } of that video
+  function offsetHere(v, own) {
+    const now = { page: SubSettings.pageOf(location.href), src: v.currentSrc || v.src || '', dur: v.duration };
+    const was = offsetFor;
+    offsetFor = now;
+    if (own || settings.offsetKeep || !settings.offset) return;
+    if (was && was.page === now.page && (was.src === now.src || Math.abs(was.dur - now.dur) <= 2)) return;
+    setOffset(0);
+  }
+  function setOffset(ms) {
+    settings.offset = SubSettings.clamp('offset', ms);
+    SubSettings.save({ offset: settings.offset });
+  }
+  // The popup shows and changes the offset of the video you're looking at.
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || !file || settings.offsetKeep) return;
+    if ((await SubSettings.load()).offset !== settings.offset && !document.hidden) setOffset(settings.offset);
+  });
+
   function loadBytes(name, b64, encoding, targetVideo, asr, made) {
     const bytes = SubLib.base64ToBytes(b64);
     const { text, encoding: used } = SubLib.decode(bytes, encoding || 'auto');
@@ -1501,6 +1524,7 @@
     if (!parsed.length) return { ok: false, error: t('No subtitle lines found in this file.') };
     const v = targetVideo || pickVideo();
     if (!v) return { ok: false, error: t('No video found on this page.') };
+    offsetHere(v, offsetGiven);
     cues = parsed;
     file = { name, b64, encoding: encoding || 'auto', usedEncoding: used };
     if (typeof asr === 'boolean') file.asr = asr; // missing: not known (a file from the queue)
@@ -2065,10 +2089,13 @@
   }
 
   function restoreRecord(f, v) {
-    if (typeof f.offset === 'number' && f.offset !== settings.offset) {
-      settings.offset = SubSettings.clamp('offset', f.offset);
-      SubSettings.save({ offset: settings.offset });
-    }
+    // Its own offset comes back with it, unless one is kept for all videos.
+    offsetGiven = typeof f.offset === 'number' && !settings.offsetKeep;
+    if (offsetGiven && f.offset !== settings.offset) setOffset(f.offset);
+    try { return bringBack(f, v); } finally { offsetGiven = false; }
+  }
+  let offsetGiven = false; // while a saved record with its own offset is being loaded
+  function bringBack(f, v) {
     if (f.show) shownFor = SubSettings.pageOf(location.href);
     offAfterLoad = f.off || null;
     if (!f.original) {
@@ -5668,8 +5695,7 @@
   async function runAction(a) {
     if (a.kind === 'offset' || a.kind === 'offset-reset') {
       // Update locally first so fast repeated presses add up before the save lands.
-      settings.offset = SubSettings.clamp('offset', a.kind === 'offset' ? settings.offset + a.delta : 0);
-      SubSettings.save({ offset: settings.offset });
+      setOffset(a.kind === 'offset' ? settings.offset + a.delta : 0);
       rememberSoon();
       toast(t('Sync: {offset}', { offset: fmtOffset(settings.offset) }));
       render(true);
@@ -6419,6 +6445,24 @@
     return parts.join(' \u00b7 ').replace(/\s+/g, ' ').trim().slice(0, 120);
   }
 
+  // A small picture of what the video shows, for the popup, or null: protected films and
+  // videos from another site can't be read. It stays in the browser.
+  function videoPicture(v) {
+    if (!v || v.readyState < 2 || !v.videoWidth || v.mediaKeys) return null;
+    try {
+      const c = document.createElement('canvas');
+      c.width = 720;
+      c.height = Math.round(720 * v.videoHeight / v.videoWidth);
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(v, 0, 0, c.width, c.height);
+      // All dark (a fade, a protected film): nothing to see.
+      const d = x.getImageData(0, 0, c.width, c.height).data;
+      let sum = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4 * 97) { sum += d[i] + d[i + 1] + d[i + 2]; n += 3; }
+      return sum / n < 16 ? null : c.toDataURL('image/jpeg', 0.75);
+    } catch (e) { return null; }
+  }
+
   function report() {
     return {
       title: pageTitle(),
@@ -6472,6 +6516,9 @@
         kick();
         return;
       }
+      case 'video-picture':
+        reply({ src: videoPicture(findVideos()[msg.index]) });
+        return;
       case 'set-encoding': {
         if (!file) return reply({ ok: false, error: t('Nothing loaded.') });
         const src = original ? original.file : file; // a new encoding starts again from the original

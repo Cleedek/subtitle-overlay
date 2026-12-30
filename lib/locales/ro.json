@@ -1012,5 +1012,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Încearcă mai întâi {cc} în player. Nu apare nimic? Le pot scrie din sunet. Încearcă 30 de secunde și vezi dacă sunt destul de bune.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Nu există subtitrări? **Încearcă 30 de secunde**: o mostră creată din sunet, direct deasupra videoclipului",
   "**Start later**: the translation queue starts at the time you pick": "**Pornește mai târziu**: coada de traducere pornește la ora aleasă de tine",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Fereastra arată coada de traducere neterminată, iar **Reia** o pornește din nou"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Fereastra arată coada de traducere neterminată, iar **Reia** o pornește din nou",
+  "Remember for the next videos": "Reține pentru următoarele videoclipuri",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bun pentru o întârziere mereu la fel, de exemplu cu căști Bluetooth. Dezactivat: fiecare videoclip nou începe de la 0.",
+  "Click the picture to swap which ones are on top.": "Dă clic pe imagine ca să schimbi care sunt sus."
 }

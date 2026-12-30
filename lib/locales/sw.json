@@ -1055,5 +1055,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "Jaribu kwanza {cc} kwenye kichezaji. Hakuna kitu? Ninaweza kuyaandika kutokana na sauti. Jaribu sekunde 30 uone kama yanatosha.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "Hakuna manukuu? **Jaribu sekunde 30**: sampuli iliyotengenezwa kutokana na sauti, moja kwa moja juu ya video",
   "**Start later**: the translation queue starts at the time you pick": "**Anza baadaye**: foleni ya tafsiri huanza wakati unaochagua",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Dirisha linaonyesha foleni yako ya tafsiri ambayo haijakamilika, na **Endelea** huianzisha tena"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "Dirisha linaonyesha foleni yako ya tafsiri ambayo haijakamilika, na **Endelea** huianzisha tena",
+  "Remember for the next videos": "Kumbuka kwa video zinazofuata",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Inafaa kwa ucheleweshaji ambao huwa sawa kila mara, kama kwa vipokea sauti vya Bluetooth. Imezimwa: kila video mpya huanza kutoka 0.",
+  "Click the picture to swap which ones are on top.": "Bofya picha ili kubadilisha yapi yawe juu."
 }

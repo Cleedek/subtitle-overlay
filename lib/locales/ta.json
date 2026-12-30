@@ -1055,5 +1055,8 @@
   "Try {cc} in the player first. Nothing there? I can write them from the sound. Try 30 seconds and see if they’re good enough.": "முதலில் பிளேயரில் {cc} முயற்சிக்கவும். அங்கே எதுவும் இல்லையா? ஆடியோவிலிருந்து நான் அவற்றை எழுத முடியும். 30 வினாடிகள் முயற்சித்து, போதுமான அளவு நன்றாக உள்ளனவா என்று பார்க்கவும்.",
   "No subtitles? **Try 30 seconds**: a sample made from the sound, right over the video": "சப்டைட்டில் இல்லையா? **30 வினாடிகள் முயற்சி செய்**: ஆடியோவிலிருந்து உருவாக்கிய மாதிரி, நேரடியாக வீடியோவின் மேல்",
   "**Start later**: the translation queue starts at the time you pick": "**பிறகு தொடங்கு**: மொழிபெயர்ப்பு வரிசை நீங்கள் தேர்ந்தெடுக்கும் நேரத்தில் தொடங்கும்",
-  "The popup shows your unfinished translation queue, and **Resume** starts it again": "முடிக்கப்படாத மொழிபெயர்ப்பு வரிசையைப் பாப்-அப் காட்டும், **மீண்டும் தொடர்** அதை மீண்டும் தொடங்கும்"
+  "The popup shows your unfinished translation queue, and **Resume** starts it again": "முடிக்கப்படாத மொழிபெயர்ப்பு வரிசையைப் பாப்-அப் காட்டும், **மீண்டும் தொடர்** அதை மீண்டும் தொடங்கும்",
+  "Remember for the next videos": "அடுத்த வீடியோக்களுக்கும் நினைவில் வை",
+  "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "எப்போதும் ஒரே அளவாக இருக்கும் தாமதத்துக்கு நல்லது, எ.கா. புளூடூத் ஹெட்ஃபோன். ஆஃப்: ஒவ்வொரு புதிய வீடியோவும் 0-இலிருந்து தொடங்கும்.",
+  "Click the picture to swap which ones are on top.": "மேலே எது இருக்க வேண்டும் என்பதை மாற்ற படத்தைக் கிளிக் செய்."
 }
