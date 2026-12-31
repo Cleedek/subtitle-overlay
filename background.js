@@ -132,6 +132,24 @@ function itemKey(url) {
 }
 
 const guessLanguage = SubLib.guessLanguage;
+// The language as the address hints at it: "It.Chapter.vtt" or a ".pl" site can hint wrong, so
+// the lines themselves are checked once they're here (checkGuess). A file named only by its
+// language ("captions/hr.vtt") is believed: close languages are easy to mix up in the text.
+const guessed = (url) => {
+  const lang = guessLanguage(url), name = stripQuery(url).split('/').pop().replace(/\.[^.]*$/, '').toLowerCase();
+  return lang ? { lang, guess: name !== lang } : { lang };
+};
+// Chrome recognises the language on this computer. Unsure: the guess stays.
+async function checkGuess(item, cues) {
+  if (!item.guess || !item.lang || !cues.length) return;
+  const step = Math.max(1, Math.floor(cues.length / 80));
+  const sample = SubLib.noTags(cues.filter((c, i) => i % step === 0).slice(0, 80).map((c) => c.text).join('\n'));
+  const r = await chrome.i18n.detectLanguage(sample).catch(() => null);
+  const best = r && r.isReliable && r.languages && r.languages[0];
+  if (!best || best.language === 'und' || best.percentage < 60) return;
+  item.guess = false;
+  if (!SubLib.langMatch(best.language, item.lang) && !SubLib.langMatch(item.lang, best.language)) item.lang = best.language;
+}
 
 const NETFLIX_PAGE = /^https:\/\/www\.netflix\.com\/(?:[a-z-]+\/)?watch\/(\d+)/;
 // How the card over the video names a site whose address says less.
@@ -428,16 +446,16 @@ chrome.webRequest.onCompleted.addListener((d) => {
   } else if (PICTURES_URL.test(path) || CHAPTERS_URL.test(path)) {
     // Not subtitles: see PICTURES_URL and CHAPTERS_URL.
   } else if (VTT_URL.test(path) || ctype.includes('text/vtt') || SRT_URL.test(path) || ctype.includes('x-subrip') || ASS_URL.test(path) || /x-(ssa|ass)\b/.test(ctype)) {
-    addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, lang: guessLanguage(d.url) });
+    addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, ...guessed(d.url) });
   } else if (BILI_SUB_URL.test(d.url) && !/image|video|audio/.test(ctype)) {
-    addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, lang: guessLanguage(d.url) });
+    addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, ...guessed(d.url) });
   } else if (M3U8_URL.test(path) || ctype.includes('mpegurl')) {
     inspectPlaylist(d.tabId, d.frameId, d.url);
   } else if (MPD_URL.test(path) || ctype.includes('dash+xml')) {
     inspectManifest(d.tabId, d.frameId, d.url);
   } else {
     const ttml = SubLib.ttmlHint(d.url, ctype);
-    if (ttml === 'sure') addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, lang: guessLanguage(d.url) });
+    if (ttml === 'sure') addItem(d.tabId, { kind: 'file', url: d.url, frameId: d.frameId, ...guessed(d.url) });
     else if (ttml === 'check') inspectXml(d.tabId, d.frameId, d.url);
   }
 }, { urls: ['<all_urls>'], types: ['xmlhttprequest', 'media', 'other'] }, ['responseHeaders']);
@@ -507,7 +525,7 @@ async function inspectPlaylist(tabId, frameId, url) {
     if (segs.length && segs.every((s) => VTT_URL.test(stripQuery(s)))) {
       const first = stripQuery(segs[0]);
       addItem(tabId, {
-        kind: 'hls', url, frameId, lang: guessLanguage(url), segments: segs.length,
+        kind: 'hls', url, frameId, ...guessed(url), segments: segs.length,
         segmentPrefix: first.slice(0, first.lastIndexOf('/') + 1),
       });
     }
@@ -583,7 +601,7 @@ async function inspectXml(tabId, frameId, url) {
     text = SubLib.decode(await fetchBytes(url, tabId, frameId), 'auto').text;
   } catch (e) { return; }
   const cues = SubLib.parseTTML(text);
-  if (cues && cues.length) addItem(tabId, { kind: 'file', url, frameId, lang: guessLanguage(url) || SubLib.headerLanguage(text) });
+  if (cues && cues.length) addItem(tabId, { kind: 'file', url, frameId, ...(guessLanguage(url) ? guessed(url) : { lang: SubLib.headerLanguage(text) }) });
 }
 
 // ---------- downloading ----------
@@ -683,6 +701,7 @@ async function readItem(tabId, item, onProgress) {
     const text = SubLib.decode(bytes, 'auto').text;
     const cues = SubLib.parse(text);
     if (!item.lang) item.lang = SubLib.headerLanguage(text);
+    await checkGuess(item, cues);
     // YouTube's own format and TTML become WebVTT, so everything after this sees a normal file.
     if (item.yt || SubLib.isTTML(text)) return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues };
     return { bytes, cues };
@@ -705,6 +724,7 @@ async function readItem(tabId, item, onProgress) {
   const found = whole ? SubLib.streamAds(text, texts) : null;
   const cues = SubLib.stitchSegments(found ? texts.filter((x, i) => found.content[i]) : texts);
   if (!cues.length) throw new Error(tr('The pieces are not plain WebVTT text.'));
+  await checkGuess(item, cues);
   // The lines keep the film's own time (saved and shared translations fit any ads): the page counts the ads.
   const ads = found ? { list: found.ads, total: found.total } : null;
   return { bytes: new TextEncoder().encode(SubLib.toVTT(cues)), cues, whole, ads };
@@ -2288,7 +2308,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
             item.details = Object.assign({}, item.details, { count: cues.length, preview: SubLib.preview(cues) });
             saveTab(tabId);
           }
-          reply({ ok: true, b64: SubLib.bytesToBase64(bytes), name: fileName(item), count: cues.length, asr: !!item.asr });
+          reply({ ok: true, b64: SubLib.bytesToBase64(bytes), name: fileName(item), lang: item.lang || '', count: cues.length, asr: !!item.asr });
         } catch (e) {
           reply({ ok: false, error: e.message });
         }
