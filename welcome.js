@@ -18,12 +18,13 @@
 
   // ---------- the sample ----------
 
-  // English lines of our own (the clip has no sound), in ms like the overlay's cues.
+  // English lines of our own (the clip has no sound), in ms like the overlay's cues. `ja` is the
+  // original for people who read English: it leaves something to translate for them too.
   const CUES = [
-    { start: 400, end: 2900, text: 'Subtitles show up right here.' },
-    { start: 3200, end: 5900, text: 'Translated into your language.' },
-    { start: 6200, end: 8700, text: 'On any video, on any website.' },
-    { start: 9000, end: 11200, text: 'Don’t wait. Try it now.' },
+    { start: 400, end: 2900, text: 'Subtitles show up right here.', ja: '字幕はここに表示されます。' },
+    { start: 3200, end: 5900, text: 'Translated into your language.', ja: 'あなたの言語に翻訳済み。' },
+    { start: 6200, end: 8700, text: 'On any video, on any website.', ja: 'どんな動画でも、どのウェブサイトでも。' },
+    { start: 9000, end: 11200, text: 'Don’t wait. Try it now.', ja: '待たないで。今すぐ試そう。' },
   ];
   const video = $('video'), player = $('player'), subs = $('subs'), subs2 = $('subs2');
   const translated = new Map(); // language -> the four lines
@@ -48,8 +49,10 @@
   new ResizeObserver(restyle).observe(player);
   SubRender.ensureFont(document, settings.font).catch(() => {});
 
-  // The lines in a language once they arrived; 'orig' is the English we wrote.
-  const linesIn = (code) => (code === 'orig' ? CUES.map((c) => c.text) : translated.get(code));
+  // The original for a target language: English, or Japanese when the target is English.
+  const sourceFor = (to) => CUES.map((c) => (to === 'en' ? c.ja : c.text));
+  // The lines in a language once they arrived; 'orig' is what the main subtitles come from.
+  const linesIn = (code) => (code === 'orig' ? sourceFor(prefs.translateTo) : translated.get(code));
   const secondOn = () => !!settings.dual;
 
   function draw() {
@@ -59,14 +62,15 @@
     const key = [i, lines ? prefs.translateTo : '', lines2 ? prefs.secondLang : '', secondOn()].join('|');
     if (key === shown) return;
     shown = key;
-    const text = i < 0 ? '' : lines ? lines[i] : CUES[i].text;
+    const original = i < 0 ? '' : sourceFor(prefs.translateTo)[i];
+    const text = i < 0 ? '' : lines ? lines[i] : original;
     SubRender.renderCues(subs, text ? [{ text }] : []);
     SubRender.renderCues(subs2, i >= 0 && lines2 ? [{ text: lines2[i] }] : []);
     // The original in the corner only when the line below it differs from it,
     // and not with a second set: that one has the top of the picture.
-    const differs = !!text && text !== CUES[i].text && !secondOn();
+    const differs = !!text && text !== original && !secondOn();
     $('orig').hidden = !differs;
-    if (differs) $('origText').textContent = CUES[i].text;
+    if (differs) $('origText').textContent = original;
   }
   function loop() {
     draw();
@@ -95,7 +99,7 @@
     let failed = false;
     await Promise.all(asked.filter((to) => !translated.has(to)).map(async (to) => {
       let res = null;
-      try { res = await chrome.runtime.sendMessage({ type: 'translate', to, texts: CUES.map((c) => c.text) }); } catch (e) { /* the worker is asleep or gone */ }
+      try { res = await chrome.runtime.sendMessage({ type: 'translate', to, texts: sourceFor(to) }); } catch (e) { /* the worker is asleep or gone */ }
       if (res && res.ok && Array.isArray(res.texts) && res.texts.length === CUES.length) translated.set(to, res.texts.map((s) => String(s).trim()));
       else failed = true;
     }));
