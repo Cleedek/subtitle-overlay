@@ -575,10 +575,10 @@
       .ask.thanks span { font-size: 12px; color: rgba(255,255,255,.72); line-height: 1.4; }
       .ask.thanks .again { align-self: flex-start; margin-top: 3px; color: rgba(255,255,255,.75); font-size: 11.5px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 3px; }
       .ask.thanks .again:hover { color: #fff; text-decoration-color: currentColor; }
-      .ask.thanks .timer { position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; width: 100%; background: rgba(255,255,255,.35); transform-origin: left; animation: ask-timer 12s linear both; }
-      :host([data-rtl]) .ask.thanks .timer { transform-origin: right; }
+      /* Never seen: its animation only times the closing, so it can wait under the mouse. */
+      .ask.thanks .timer { position: absolute; width: 0; height: 0; animation: ask-timer 6s linear both; }
       .ask.thanks:hover .timer { animation-play-state: paused; }
-      @keyframes ask-timer { to { transform: scaleX(0); } }
+      @keyframes ask-timer { to { opacity: 0; } }
       .ask .who div { display: flex; flex-direction: column; gap: 1px; line-height: 1.3; }
       .ask .who strong { font-weight: 650; font-size: 13.5px; }
       .ask .who span { font-size: 11.5px; color: rgba(255,255,255,.65); }
@@ -624,7 +624,6 @@
       .ask.model .track i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--so-acc); transition: width .4s linear; }
       :host([data-rtl]) .ask.model { direction: rtl; }
       .ask.rate.thanks { padding-block: 10px; padding-inline: 10px 36px; }
-      .ask.rate.thanks .timer { animation-duration: 6s; }
       .ask .compact { display: none; }
       /* A smaller video (under 500 px tall): the photo, one sentence, the button and small links. */
       .ask.compact { width: 280px; padding: 10px; gap: 8px; }
@@ -3736,7 +3735,7 @@
     rateEl.classList.add('on');
   }
 
-  // A thank-you in the card's place; its bar runs out in 6 s (it waits under the mouse).
+  // A thank-you in the card's place; it closes by itself after 6 s (it waits under the mouse).
   function rateThanks(img) {
     rateEl.className = 'ask rate thanks on';
     const close = el('button', 'x');
