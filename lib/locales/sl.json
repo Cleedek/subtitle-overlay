@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Izboljšane podnapise shrani v mapo Prenosi.",
   "Save improved subtitles": "Shrani izboljšane podnapise",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Ko UI konča, gre izboljšana datoteka .srt v mapo Prenosi.",
-  "Translate files in the background…": "Prevajaj datoteke v ozadju…",
   "Saved subtitles": "Shranjeni podnapisi",
   "Keep improved subtitles": "Obdrži izboljšane podnapise",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Shrani jih v razširitev, pod Shranjeni podnapisi. Nič se ne prenese.",
@@ -1036,5 +1035,6 @@
   "Audio settings": "Nastavitve zvoka",
   "Already in {lang}, shown as they are": "So že v tem jeziku ({lang}), prikazani takšni, kot so",
   "Showing {lang}": "Prikazano: {lang}",
+  "Translate files in the background": "Prevajaj datoteke v ozadju",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izbrani govorni model se na tem računalniku ni mogel zagnati. Izberi manjšega pod Nastavitve zvoka."
 }

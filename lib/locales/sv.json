@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Sparar de förbättrade undertexterna i mappen Hämtade filer.",
   "Save improved subtitles": "Spara förbättrade undertexter",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "När AI:n är klar hamnar den förbättrade .srt-filen i mappen Hämtade filer.",
-  "Translate files in the background…": "Översätt filer i bakgrunden…",
   "Saved subtitles": "Sparade undertexter",
   "Keep improved subtitles": "Behåll förbättrade undertexter",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Lagrar dem i tillägget, under Sparade undertexter. Inget laddas ner.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Ljudinställningar",
   "Already in {lang}, shown as they are": "Är redan på det här språket ({lang}), visas som de är",
   "Showing {lang}": "Visas: {lang}",
+  "Translate files in the background": "Översätt filer i bakgrunden",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Den valda talmodellen kunde inte starta på den här datorn. Välj en mindre under \"Ljudinställningar\"."
 }

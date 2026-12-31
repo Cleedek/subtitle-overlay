@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Desa els subtítols millorats a la carpeta Baixades.",
   "Save improved subtitles": "Desa els subtítols millorats",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Quan la IA acabi, el .srt millorat anirà a la carpeta Baixades.",
-  "Translate files in the background…": "Tradueix fitxers en segon pla…",
   "Saved subtitles": "Subtítols desats",
   "Keep improved subtitles": "Conserva els subtítols millorats",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Els guarda a l'extensió, a Subtítols desats. No es baixa res.",
@@ -1036,5 +1035,6 @@
   "Audio settings": "Configuració de l'àudio",
   "Already in {lang}, shown as they are": "Ja són en aquest idioma ({lang}), es mostren tal com són",
   "Showing {lang}": "Es mostra: {lang}",
+  "Translate files in the background": "Tradueix fitxers en segon pla",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "El model de veu triat no s'ha pogut iniciar en aquest ordinador. Tria'n un de més petit a Configuració de l'àudio."
 }

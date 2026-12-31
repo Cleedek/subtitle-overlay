@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "మెరుగుపరిచిన సబ్‌టైటిల్స్‌ను మీ డౌన్‌లోడ్‌ల ఫోల్డర్‌లో సేవ్ చేస్తుంది.",
   "Save improved subtitles": "మెరుగుపరిచిన సబ్‌టైటిల్స్‌ను సేవ్ చేయండి",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI పూర్తి చేయగానే, మెరుగుపరిచిన .srt మీ డౌన్‌లోడ్‌ల ఫోల్డర్‌లోకి వెళుతుంది.",
-  "Translate files in the background…": "ఫైల్స్‌ను బ్యాక్‌గ్రౌండ్‌లో అనువదించండి…",
   "Saved subtitles": "సేవ్ చేసిన సబ్‌టైటిల్స్",
   "Keep improved subtitles": "మెరుగుపరిచిన సబ్‌టైటిల్స్‌ను ఉంచండి",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "వాటిని ఎక్స్‌టెన్షన్‌లోనే \"సేవ్ చేసిన సబ్‌టైటిల్స్\" కింద ఉంచుతుంది. ఏదీ డౌన్‌లోడ్ కాదు.",
@@ -1078,5 +1077,6 @@
   "Audio settings": "ఆడియో సెట్టింగ్‌లు",
   "Already in {lang}, shown as they are": "ఇప్పటికే ఈ భాషలో ఉన్నాయి ({lang}), ఉన్నవి ఉన్నట్టే చూపిస్తోంది",
   "Showing {lang}": "చూపిస్తున్నది: {lang}",
+  "Translate files in the background": "ఫైల్స్‌ను బ్యాక్‌గ్రౌండ్‌లో అనువదించండి",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ఎంచుకున్న స్పీచ్ మోడల్ ఈ కంప్యూటర్‌లో స్టార్ట్ కాలేదు. \"ఆడియో సెట్టింగ్‌లు\" కింద చిన్నదాన్ని ఎంచుకోండి."
 }

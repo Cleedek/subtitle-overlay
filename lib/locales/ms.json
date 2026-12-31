@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Menyimpan sari kata yang ditambah baik ke folder Muat Turun.",
   "Save improved subtitles": "Simpan sari kata yang ditambah baik",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Apabila AI selesai, .srt yang ditambah baik masuk ke folder Muat Turun.",
-  "Translate files in the background…": "Terjemah fail di latar belakang…",
   "Saved subtitles": "Sari kata tersimpan",
   "Keep improved subtitles": "Kekalkan sari kata yang ditambah baik",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Menyimpannya dalam sambungan, di bawah Sari kata tersimpan. Tiada apa-apa dimuat turun.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Tetapan audio",
   "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), dipaparkan seadanya",
   "Showing {lang}": "Dipaparkan: {lang}",
+  "Translate files in the background": "Terjemah fail di latar belakang",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model pertuturan yang dipilih tidak dapat dimulakan pada komputer ini. Pilih yang lebih kecil di bawah \"Tetapan audio\"."
 }

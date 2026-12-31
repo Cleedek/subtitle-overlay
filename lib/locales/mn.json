@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Сайжруулсан хадмалыг Downloads хавтаст хадгална.",
   "Save improved subtitles": "Сайжруулсан хадмалыг файлаар хадгалах",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI дуусахад сайжруулсан .srt файл Downloads хавтаст орно.",
-  "Translate files in the background…": "Файлуудыг ар талд орчуулах…",
   "Saved subtitles": "Хадгалсан хадмал",
   "Keep improved subtitles": "Сайжруулсан хадмалыг өргөтгөлд үлдээх",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Өргөтгөлийн «Хадгалсан хадмал» хэсэгт хадгална. Юу ч татаж авахгүй.",
@@ -1139,5 +1138,6 @@
   "Audio settings": "Дууны тохиргоо",
   "Already in {lang}, shown as they are": "Аль хэдийн энэ хэл дээр байна ({lang}), байгаагаар нь харуулж байна",
   "Showing {lang}": "Харуулж буй: {lang}",
+  "Translate files in the background": "Файлуудыг ар талд орчуулах",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Сонгосон ярианы модель энэ компьютер дээр ажиллаж чадсангүй. Дууны тохиргоо хэсгээс илүү жижиг модель сонгоно уу."
 }

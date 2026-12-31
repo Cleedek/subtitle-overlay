@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "İyileştirilmiş altyazıları İndirilenler klasörüne kaydeder.",
   "Save improved subtitles": "İyileştirilmiş altyazıları kaydet",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Yapay zekâ bitirince iyileştirilmiş .srt, İndirilenler klasörüne gider.",
-  "Translate files in the background…": "Dosyaları arka planda çevir…",
   "Saved subtitles": "Kaydedilen altyazılar",
   "Keep improved subtitles": "İyileştirilmiş altyazıları sakla",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Bunları uzantıda, Kaydedilen altyazılar altında saklar. Hiçbir şey indirilmez.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Ses ayarları",
   "Already in {lang}, shown as they are": "Zaten bu dilde ({lang}), olduğu gibi gösteriliyor",
   "Showing {lang}": "Gösterilen: {lang}",
+  "Translate files in the background": "Dosyaları arka planda çevir",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilen konuşma modeli bu bilgisayarda başlatılamadı. \"Ses ayarları\" bölümünden daha küçük birini seç."
 }

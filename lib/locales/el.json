@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Αποθηκεύει τους βελτιωμένους υπότιτλους στον φάκελο Λήψεις.",
   "Save improved subtitles": "Αποθήκευση βελτιωμένων υποτίτλων",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Όταν το AI τελειώσει, το βελτιωμένο .srt πηγαίνει στον φάκελο Λήψεις.",
-  "Translate files in the background…": "Μετάφραση αρχείων στο παρασκήνιο…",
   "Saved subtitles": "Αποθηκευμένοι υπότιτλοι",
   "Keep improved subtitles": "Διατήρηση βελτιωμένων υποτίτλων",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Τους αποθηκεύει στην επέκταση, στους Αποθηκευμένους υπότιτλους. Δεν γίνεται καμία λήψη.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Ρυθμίσεις ήχου",
   "Already in {lang}, shown as they are": "Είναι ήδη σε αυτή τη γλώσσα ({lang}), εμφανίζονται όπως είναι",
   "Showing {lang}": "Εμφανίζεται: {lang}",
+  "Translate files in the background": "Μετάφραση αρχείων στο παρασκήνιο",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Το επιλεγμένο μοντέλο ομιλίας δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή. Διάλεξε μικρότερο στο \"Ρυθμίσεις ήχου\"."
 }

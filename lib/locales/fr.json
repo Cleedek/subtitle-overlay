@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Enregistre les sous-titres améliorés dans ton dossier Téléchargements.",
   "Save improved subtitles": "Enregistrer les sous-titres améliorés",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Quand l’IA a fini, le .srt amélioré va dans ton dossier Téléchargements.",
-  "Translate files in the background…": "Traduire des fichiers en arrière-plan…",
   "Saved subtitles": "Sous-titres enregistrés",
   "Keep improved subtitles": "Garder les sous-titres améliorés",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Les garde dans l’extension, sous Sous-titres enregistrés. Rien n’est téléchargé.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Réglages audio",
   "Already in {lang}, shown as they are": "Déjà dans cette langue ({lang}), affichés tels quels",
   "Showing {lang}": "Affiché : {lang}",
+  "Translate files in the background": "Traduire des fichiers en arrière-plan",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Le modèle vocal choisi n’a pas pu démarrer sur cet ordinateur. Choisissez-en un plus petit dans \"Réglages audio\"."
 }

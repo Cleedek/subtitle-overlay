@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "सुधारिएका सबटाइटल डाउनलोडमा सुरक्षित गर्छ।",
   "Save improved subtitles": "सुधारिएका सबटाइटल सुरक्षित गर्नुहोस्",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI ले सकेपछि सुधारिएको .srt डाउनलोडमा पुग्छ।",
-  "Translate files in the background…": "पृष्ठभूमिमा फाइल अनुवाद गर्नुहोस्…",
   "Saved subtitles": "राखिएका सबटाइटल",
   "Keep improved subtitles": "सुधारिएका सबटाइटल राख्नुहोस्",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "तिनलाई एक्सटेन्सनभित्र, राखिएका सबटाइटलमा राख्छ। केही डाउनलोड हुँदैन।",
@@ -1135,5 +1134,6 @@
   "Audio settings": "आवाजका सेटिङ",
   "Already in {lang}, shown as they are": "पहिलेदेखि नै यही भाषामा छन् ({lang}), जस्ताको तस्तै देखाइँदै छ",
   "Showing {lang}": "देखाइँदै छ: {lang}",
+  "Translate files in the background": "पृष्ठभूमिमा फाइल अनुवाद गर्नुहोस्",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "छानिएको बोली मोडेल यस कम्प्युटरमा सुरु हुन सकेन। आवाजका सेटिङ मुनि सानो मोडेल छान्नुहोस्।"
 }

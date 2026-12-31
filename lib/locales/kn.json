@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "ಸುಧಾರಿಸಿದ ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ನಿಮ್ಮ ಡೌನ್‌ಲೋಡ್‌ಗಳ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಸೇವ್ ಮಾಡುತ್ತದೆ.",
   "Save improved subtitles": "ಸುಧಾರಿಸಿದ ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ಸೇವ್ ಮಾಡಿ",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI ಮುಗಿಸಿದಾಗ, ಸುಧಾರಿಸಿದ .srt ನಿಮ್ಮ ಡೌನ್‌ಲೋಡ್‌ಗಳ ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗುತ್ತದೆ.",
-  "Translate files in the background…": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಫೈಲ್‌ಗಳನ್ನು ಅನುವಾದಿಸಿ…",
   "Saved subtitles": "ಸೇವ್ ಮಾಡಿದ ಸಬ್‌ಟೈಟಲ್‌ಗಳು",
   "Keep improved subtitles": "ಸುಧಾರಿಸಿದ ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "ಅವುಗಳನ್ನು ಎಕ್ಸ್‌ಟೆನ್ಷನ್‌ನಲ್ಲೇ, \"ಸೇವ್ ಮಾಡಿದ ಸಬ್‌ಟೈಟಲ್‌ಗಳು\" ಅಡಿಯಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ. ಏನೂ ಡೌನ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.",
@@ -1078,5 +1077,6 @@
   "Audio settings": "ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "Already in {lang}, shown as they are": "ಈಗಾಗಲೇ ಈ ಭಾಷೆಯಲ್ಲಿವೆ ({lang}), ಇದ್ದಂತೆಯೇ ತೋರಿಸಲಾಗುತ್ತಿದೆ",
   "Showing {lang}": "ತೋರಿಸುತ್ತಿರುವುದು: {lang}",
+  "Translate files in the background": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಫೈಲ್‌ಗಳನ್ನು ಅನುವಾದಿಸಿ",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಪೀಚ್ ಮಾಡೆಲ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಶುರುವಾಗಲಿಲ್ಲ. \"ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು\" ಅಡಿಯಲ್ಲಿ ಚಿಕ್ಕದೊಂದನ್ನು ಆರಿಸಿ."
 }

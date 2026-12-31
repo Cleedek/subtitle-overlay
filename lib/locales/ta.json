@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "மேம்படுத்திய சப்டைட்டில்களை உங்கள் பதிவிறக்கங்கள் ஃபோல்டரில் சேமிக்கும்.",
   "Save improved subtitles": "மேம்படுத்திய சப்டைட்டில்களைச் சேமி",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI முடித்ததும், மேம்படுத்திய .srt உங்கள் பதிவிறக்கங்கள் ஃபோல்டருக்குச் செல்லும்.",
-  "Translate files in the background…": "ஃபைல்களைப் பின்னணியில் மொழிபெயர்…",
   "Saved subtitles": "சேமித்த சப்டைட்டில்கள்",
   "Keep improved subtitles": "மேம்படுத்திய சப்டைட்டில்களை வைத்திரு",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "நீட்டிப்பில், சேமித்த சப்டைட்டில்கள் என்பதன் கீழ் வைத்திருக்கும். எதுவும் பதிவிறக்கப்படாது.",
@@ -1078,5 +1077,6 @@
   "Audio settings": "ஆடியோ அமைப்புகள்",
   "Already in {lang}, shown as they are": "ஏற்கனவே இந்த மொழியில் உள்ளது ({lang}), அப்படியே காட்டப்படுகிறது",
   "Showing {lang}": "காட்டப்படுவது: {lang}",
+  "Translate files in the background": "ஃபைல்களைப் பின்னணியில் மொழிபெயர்",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "தேர்ந்தெடுத்த பேச்சு மாடலை இந்தக் கணினியில் தொடங்க முடியவில்லை. ஆடியோ அமைப்புகள் என்பதன் கீழ் சிறிய மாடலைத் தேர்வுசெய்யவும்."
 }

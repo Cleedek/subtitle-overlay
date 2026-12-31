@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Saglabā uzlabotos subtitrus mapē Lejupielādes.",
   "Save improved subtitles": "Saglabāt uzlabotos subtitrus",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Kad MI pabeigs, uzlabotais .srt nonāks mapē Lejupielādes.",
-  "Translate files in the background…": "Tulkot failus fonā…",
   "Saved subtitles": "Saglabātie subtitri",
   "Keep improved subtitles": "Paturēt uzlabotos subtitrus",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Glabā tos paplašinājumā, sadaļā Saglabātie subtitri. Nekas netiek lejupielādēts.",
@@ -1036,5 +1035,6 @@
   "Audio settings": "Skaņas iestatījumi",
   "Already in {lang}, shown as they are": "Jau ir šajā valodā ({lang}), rāda, kā ir",
   "Showing {lang}": "Rāda: {lang}",
+  "Translate files in the background": "Tulkot failus fonā",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izvēlētais runas modelis šajā datorā nevarēja startēt. Izvēlies mazāku sadaļā Skaņas iestatījumi."
 }

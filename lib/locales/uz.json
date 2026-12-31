@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Yaxshilangan subtitrlarni Yuklanmalar jildiga saqlaydi.",
   "Save improved subtitles": "Yaxshilangan subtitrlarni saqlash",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI tugatgach, yaxshilangan .srt Yuklanmalar jildiga tushadi.",
-  "Translate files in the background…": "Fayllarni orqa fonda tarjima qilish…",
   "Saved subtitles": "Saqlangan subtitrlar",
   "Keep improved subtitles": "Yaxshilangan subtitrlarni saqlab turish",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Ularni kengaytmada, Saqlangan subtitrlar boʻlimida saqlaydi. Hech narsa yuklab olinmaydi.",
@@ -1135,5 +1134,6 @@
   "Audio settings": "Audio sozlamalari",
   "Already in {lang}, shown as they are": "Allaqachon shu tilda ({lang}), oʻz holicha koʻrsatilmoqda",
   "Showing {lang}": "Koʻrsatilmoqda: {lang}",
+  "Translate files in the background": "Fayllarni orqa fonda tarjima qilish",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Tanlangan nutq modeli bu kompyuterda ishga tushmadi. Audio sozlamalari boʻlimida kichikrogʻini tanlang."
 }

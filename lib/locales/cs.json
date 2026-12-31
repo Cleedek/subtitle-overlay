@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Uloží vylepšené titulky do složky Stažené.",
   "Save improved subtitles": "Ukládat vylepšené titulky",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Když AI skončí, vylepšené .srt se uloží do složky Stažené.",
-  "Translate files in the background…": "Přeložit soubory na pozadí…",
   "Saved subtitles": "Uložené titulky",
   "Keep improved subtitles": "Uchovávat vylepšené titulky",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Uloží je v rozšíření, v části Uložené titulky. Nic se nestahuje.",
@@ -1051,5 +1050,6 @@
   "Audio settings": "Nastavení zvuku",
   "Already in {lang}, shown as they are": "Už jsou v tomto jazyce ({lang}), zobrazené beze změny",
   "Showing {lang}": "Zobrazeno: {lang}",
+  "Translate files in the background": "Přeložit soubory na pozadí",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Vybraný model řeči se na tomto počítači nepodařilo spustit. Vyber menší v části Nastavení zvuku."
 }

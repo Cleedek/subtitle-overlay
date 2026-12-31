@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "উন্নত সাবটাইটেল আপনার Downloads ফোল্ডারে সেভ করে।",
   "Save improved subtitles": "উন্নত সাবটাইটেল সেভ করুন",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI শেষ করলে উন্নত .srt আপনার Downloads ফোল্ডারে যাবে।",
-  "Translate files in the background…": "ব্যাকগ্রাউন্ডে ফাইল অনুবাদ করুন…",
   "Saved subtitles": "সেভ করা সাবটাইটেল",
   "Keep improved subtitles": "উন্নত সাবটাইটেল রেখে দিন",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "এক্সটেনশনের ভেতরে, সেভ করা সাবটাইটেল অংশে রাখে। কিছু ডাউনলোড হয় না।",
@@ -1035,5 +1034,6 @@
   "Audio settings": "অডিও সেটিংস",
   "Already in {lang}, shown as they are": "আগে থেকেই {lang} ভাষায় আছে, যেমন আছে তেমনই দেখানো হচ্ছে",
   "Showing {lang}": "দেখানো হচ্ছে: {lang}",
+  "Translate files in the background": "ব্যাকগ্রাউন্ডে ফাইল অনুবাদ করুন",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "বেছে নেওয়া স্পিচ মডেলটি এই কম্পিউটারে চালু হতে পারেনি। \"অডিও সেটিংস\"-এ একটি ছোট মডেল বেছে নিন।"
 }

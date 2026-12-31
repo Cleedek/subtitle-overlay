@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "زیرنویس بهبودیافته را در پوشهٔ Downloads ذخیره می‌کند.",
   "Save improved subtitles": "ذخیرهٔ زیرنویس بهبودیافته",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "وقتی هوش مصنوعی تمام کند، فایل ‎.srt بهبودیافته به پوشهٔ Downloads می‌رود.",
-  "Translate files in the background…": "ترجمهٔ فایل‌ها در پس‌زمینه…",
   "Saved subtitles": "زیرنویس‌های ذخیره‌شده",
   "Keep improved subtitles": "نگه داشتن زیرنویس‌های بهبودیافته",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "آن‌ها را در خود افزونه، در «زیرنویس‌های ذخیره‌شده»، نگه می‌دارد. چیزی دانلود نمی‌شود.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "تنظیمات صدا",
   "Already in {lang}, shown as they are": "از قبل به این زبان است ({lang})، همان‌طور که هست نمایش داده می‌شود",
   "Showing {lang}": "در حال نمایش: {lang}",
+  "Translate files in the background": "ترجمهٔ فایل‌ها در پس‌زمینه",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "مدل گفتار انتخاب‌شده روی این رایانه اجرا نشد. در \"تنظیمات صدا\" مدل کوچک‌تری انتخاب کنید."
 }

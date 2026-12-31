@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "将改进后的字幕保存到下载文件夹。",
   "Save improved subtitles": "保存改进后的字幕",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI 完成后，改进后的 .srt 会保存到下载文件夹。",
-  "Translate files in the background…": "在后台翻译文件…",
   "Saved subtitles": "已保存的字幕",
   "Keep improved subtitles": "保留改进后的字幕",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "保存在扩展中的「已保存的字幕」里，不会下载。",
@@ -1037,5 +1036,6 @@
   "Audio settings": "音频设置",
   "Already in {lang}, shown as they are": "已经是这种语言（{lang}），按原样显示",
   "Showing {lang}": "当前显示：{lang}",
+  "Translate files in the background": "在后台翻译文件",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所选语音模型无法在这台电脑上启动。请在\"音频设置\"中选择更小的模型。"
 }

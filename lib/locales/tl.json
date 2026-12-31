@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Sine-save ang pinahusay na subtitles sa iyong Downloads folder.",
   "Save improved subtitles": "I-save ang pinahusay na subtitles",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Kapag tapos na ang AI, mapupunta ang pinahusay na .srt sa iyong Downloads folder.",
-  "Translate files in the background…": "Isalin ang mga file sa background…",
   "Saved subtitles": "Mga naka-save na subtitles",
   "Keep improved subtitles": "Itabi ang pinahusay na subtitles",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Itinatabi ang mga ito sa extension, sa ilalim ng Mga naka-save na subtitles. Walang dina-download.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Mga setting ng audio",
   "Already in {lang}, shown as they are": "Nasa wikang ito na ({lang}), ipinapakita nang walang binago",
   "Showing {lang}": "Ipinapakita: {lang}",
+  "Translate files in the background": "Isalin ang mga file sa background",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Hindi nagsimula ang napiling speech model sa computer na ito. Pumili ng mas maliit na model sa \"Mga setting ng audio\"."
 }

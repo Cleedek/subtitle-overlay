@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "บันทึกคำบรรยายที่ปรับปรุงแล้วลงในโฟลเดอร์ดาวน์โหลด",
   "Save improved subtitles": "บันทึกคำบรรยายที่ปรับปรุงแล้ว",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "เมื่อ AI ทำเสร็จ ไฟล์ .srt ที่ปรับปรุงแล้วจะไปอยู่ในโฟลเดอร์ดาวน์โหลด",
-  "Translate files in the background…": "แปลไฟล์ในพื้นหลัง…",
   "Saved subtitles": "คำบรรยายที่บันทึกไว้",
   "Keep improved subtitles": "เก็บคำบรรยายที่ปรับปรุงแล้ว",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "เก็บไว้ในส่วนขยาย ที่คำบรรยายที่บันทึกไว้ ไม่มีการดาวน์โหลด",
@@ -1035,5 +1034,6 @@
   "Audio settings": "การตั้งค่าเสียง",
   "Already in {lang}, shown as they are": "เป็นภาษานี้อยู่แล้ว ({lang}) แสดงตามเดิม",
   "Showing {lang}": "กำลังแสดง: {lang}",
+  "Translate files in the background": "แปลไฟล์ในพื้นหลัง",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "โมเดลเสียงพูดที่เลือกเริ่มทำงานบนคอมพิวเตอร์เครื่องนี้ไม่ได้ เลือกโมเดลที่เล็กกว่าใน \"การตั้งค่าเสียง\""
 }

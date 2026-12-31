@@ -357,7 +357,6 @@
   "Saves the improved subtitles to your Downloads folder.": "រក្សាទុកអក្សររត់ដែលបានកែលម្អក្នុងការទាញយក។",
   "Save improved subtitles": "រក្សាទុកអក្សររត់ដែលបានកែលម្អ",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "ពេល AI បញ្ចប់ .srt ដែលបានកែលម្អនឹងចូលទៅក្នុងការទាញយក។",
-  "Translate files in the background…": "បកប្រែឯកសារនៅខាងក្រោយ…",
   "Saved subtitles": "អក្សររត់ដែលបានទុក",
   "Keep improved subtitles": "ទុកអក្សររត់ដែលបានកែលម្អ",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "ទុកវាក្នុងផ្នែកបន្ថែម ក្រោមអក្សររត់ដែលបានទុក។ គ្មានអ្វីត្រូវបានទាញយកទេ។",
@@ -1121,5 +1120,6 @@
   "Audio settings": "ការកំណត់សំឡេង",
   "Already in {lang}, shown as they are": "ជាភាសានេះរួចហើយ ({lang}) បង្ហាញដូចដើម",
   "Showing {lang}": "កំពុងបង្ហាញ: {lang}",
+  "Translate files in the background": "បកប្រែឯកសារនៅខាងក្រោយ",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ម៉ូដែលសំឡេងដែលបានជ្រើសមិនអាចចាប់ផ្ដើមលើកុំព្យូទ័រនេះបានទេ។ ជ្រើសម៉ូដែលតូចជាងក្រោមការកំណត់សំឡេង។"
 }

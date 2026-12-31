@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Išsaugo patobulintus subtitrus į aplanką Atsisiuntimai.",
   "Save improved subtitles": "Išsaugoti patobulintus subtitrus",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Kai DI baigs, patobulintas .srt failas atsidurs aplanke Atsisiuntimai.",
-  "Translate files in the background…": "Versti failus fone…",
   "Saved subtitles": "Išsaugoti subtitrai",
   "Keep improved subtitles": "Laikyti patobulintus subtitrus",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Saugo juos plėtinyje, skiltyje Išsaugoti subtitrai. Nieko neatsisiunčiama.",
@@ -1036,5 +1035,6 @@
   "Audio settings": "Garso nustatymai",
   "Already in {lang}, shown as they are": "Jau šia kalba ({lang}), rodoma kaip yra",
   "Showing {lang}": "Rodoma: {lang}",
+  "Translate files in the background": "Versti failus fone",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Pasirinktas kalbos modelis šiame kompiuteryje nepasileido. Pasirink mažesnį skiltyje Garso nustatymai."
 }

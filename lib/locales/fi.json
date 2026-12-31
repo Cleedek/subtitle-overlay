@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Tallentaa parannetun tekstityksen Lataukset-kansioon.",
   "Save improved subtitles": "Tallenna parannettu tekstitys",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Kun tekoäly on valmis, parannettu .srt menee Lataukset-kansioon.",
-  "Translate files in the background…": "Käännä tiedostoja taustalla…",
   "Saved subtitles": "Tallennetut tekstitykset",
   "Keep improved subtitles": "Säilytä parannetut tekstitykset",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Säilyttää ne laajennuksessa, kohdassa Tallennetut tekstitykset. Mitään ei ladata.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Ääniasetukset",
   "Already in {lang}, shown as they are": "Valmiiksi tällä kielellä ({lang}), näytetään sellaisenaan",
   "Showing {lang}": "Näytössä: {lang}",
+  "Translate files in the background": "Käännä tiedostoja taustalla",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valittu puhemalli ei käynnistynyt tällä tietokoneella. Valitse pienempi kohdasta \"Ääniasetukset\"."
 }

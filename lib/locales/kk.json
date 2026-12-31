@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Жақсартылған субтитрлерді Жүктеулер қалтасына сақтайды.",
   "Save improved subtitles": "Жақсартылған субтитрлерді сақтау",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI аяқтағанда, жақсартылған .srt Жүктеулер қалтасына түседі.",
-  "Translate files in the background…": "Файлдарды фонда аудару…",
   "Saved subtitles": "Сақталған субтитрлер",
   "Keep improved subtitles": "Жақсартылған субтитрлерді сақтап тұру",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Оларды кеңейтімде, Сақталған субтитрлер бөлімінде сақтайды. Ештеңе жүктеп алынбайды.",
@@ -1135,5 +1134,6 @@
   "Audio settings": "Дыбыс параметрлері",
   "Already in {lang}, shown as they are": "Онсыз да осы тілде ({lang}), сол күйінде көрсетіледі",
   "Showing {lang}": "Көрсетілуде: {lang}",
+  "Translate files in the background": "Файлдарды фонда аудару",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Таңдалған сөйлеу моделі бұл компьютерде іске қосылмады. Дыбыс параметрлері бөлімінен кішірегін таңдаңыз."
 }

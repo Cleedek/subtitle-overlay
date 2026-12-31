@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Зберігає покращені субтитри в теку «Завантаження».",
   "Save improved subtitles": "Зберігати покращені субтитри",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Коли ШІ завершить, покращений файл .srt потрапить у теку «Завантаження».",
-  "Translate files in the background…": "Перекладати файли у фоні…",
   "Saved subtitles": "Збережені субтитри",
   "Keep improved subtitles": "Зберігати покращені субтитри в розширенні",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Зберігає їх у розширенні, у розділі «Збережені субтитри». Нічого не завантажується.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Налаштування звуку",
   "Already in {lang}, shown as they are": "Уже цією мовою ({lang}), показано як є",
   "Showing {lang}": "Показано: {lang}",
+  "Translate files in the background": "Перекладати файли у фоні",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Вибрана модель мовлення не змогла запуститися на цьому комп’ютері. Вибери меншу в розділі \"Налаштування звуку\"."
 }

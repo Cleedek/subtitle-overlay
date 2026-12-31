@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "改善した字幕をダウンロードフォルダに保存します。",
   "Save improved subtitles": "改善した字幕を保存",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI の処理が終わると、改善した .srt がダウンロードフォルダに保存されます。",
-  "Translate files in the background…": "ファイルをバックグラウンドで翻訳…",
   "Saved subtitles": "保存した字幕",
   "Keep improved subtitles": "改善した字幕を保持",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "拡張機能内の「保存した字幕」に保管します。ダウンロードは行いません。",
@@ -1035,5 +1034,6 @@
   "Audio settings": "音声の設定",
   "Already in {lang}, shown as they are": "すでにこの言語（{lang}）なので、そのまま表示しています",
   "Showing {lang}": "表示中：{lang}",
+  "Translate files in the background": "ファイルをバックグラウンドで翻訳",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "選んだ音声モデルをこのコンピュータで起動できませんでした。「音声の設定」で小さいモデルを選んでください。"
 }

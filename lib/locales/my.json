@@ -357,7 +357,6 @@
   "Saves the improved subtitles to your Downloads folder.": "ပိုကောင်းအောင်လုပ်ထားသော စာတန်းထိုးကို ဒေါင်းလုဒ်များထဲ သိမ်းသည်။",
   "Save improved subtitles": "ပိုကောင်းသော စာတန်းထိုး သိမ်းရန်",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI ပြီးသွားလျှင် ပိုကောင်းသော .srt သည် ဒေါင်းလုဒ်များထဲ ရောက်လာမည်။",
-  "Translate files in the background…": "နောက်ကွယ်တွင် ဖိုင်များ ဘာသာပြန်ရန်…",
   "Saved subtitles": "သိမ်းထားသော စာတန်းထိုးများ",
   "Keep improved subtitles": "ပိုကောင်းသော စာတန်းထိုးများ သိမ်းထားရန်",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "၎င်းတို့ကို အိတ်စတန်းရှင်းထဲ၊ သိမ်းထားသော စာတန်းထိုးများ အောက်တွင် ထားသည်။ ဘာမျှ ဒေါင်းလုဒ်မလုပ်ပါ။",
@@ -1121,5 +1120,6 @@
   "Audio settings": "အသံ ဆက်တင်များ",
   "Already in {lang}, shown as they are": "ဤဘာသာစကားဖြင့် ရှိပြီးသား ({lang})၊ မူလအတိုင်း ပြထားသည်",
   "Showing {lang}": "ပြထားသည်: {lang}",
+  "Translate files in the background": "နောက်ကွယ်တွင် ဖိုင်များ ဘာသာပြန်ရန်",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ရွေးထားသော အသံမှတ်သားမော်ဒယ်သည် ဤကွန်ပျူတာတွင် မစတင်နိုင်ပါ။ အသံ ဆက်တင်များ အောက်တွင် ပိုသေးသည်ကို ရွေးပါ။"
 }

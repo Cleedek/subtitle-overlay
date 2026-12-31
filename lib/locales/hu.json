@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Menti a javított feliratokat a Letöltések mappába.",
   "Save improved subtitles": "Javított feliratok mentése",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Amikor az MI végez, a javított .srt a Letöltések mappába kerül.",
-  "Translate files in the background…": "Fájlok fordítása a háttérben…",
   "Saved subtitles": "Mentett feliratok",
   "Keep improved subtitles": "Javított feliratok megőrzése",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "A bővítményben tárolja őket, a Mentett feliratok alatt. Semmi sem töltődik le.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Hangbeállítások",
   "Already in {lang}, shown as they are": "Már ezen a nyelven van ({lang}), változatlanul látható",
   "Showing {lang}": "Megjelenítve: {lang}",
+  "Translate files in the background": "Fájlok fordítása a háttérben",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "A választott beszédmodell nem tudott elindulni ezen a gépen. Válassz kisebbet itt: \"Hangbeállítások\"."
 }

@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Slaat de verbeterde ondertitels op in je map Downloads.",
   "Save improved subtitles": "Verbeterde ondertitels opslaan",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Als de AI klaar is, gaat de verbeterde .srt naar je map Downloads.",
-  "Translate files in the background…": "Bestanden op de achtergrond vertalen…",
   "Saved subtitles": "Bewaarde ondertitels",
   "Keep improved subtitles": "Verbeterde ondertitels bewaren",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Bewaart ze in de extensie, onder Bewaarde ondertitels. Er wordt niets gedownload.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Geluidsinstellingen",
   "Already in {lang}, shown as they are": "Al in deze taal ({lang}), getoond zoals ze zijn",
   "Showing {lang}": "Getoond: {lang}",
+  "Translate files in the background": "Bestanden op de achtergrond vertalen",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Het gekozen spraakmodel kon niet starten op deze computer. Kies een kleiner model onder \"Geluidsinstellingen\"."
 }

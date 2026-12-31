@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Sprema poboljšane titlove u mapu Preuzimanja.",
   "Save improved subtitles": "Spremi poboljšane titlove",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Kad AI završi, poboljšani .srt ide u mapu Preuzimanja.",
-  "Translate files in the background…": "Prevedi datoteke u pozadini…",
   "Saved subtitles": "Spremljeni titlovi",
   "Keep improved subtitles": "Zadrži poboljšane titlove",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Čuva ih u proširenju, pod Spremljeni titlovi. Ništa se ne preuzima.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Postavke zvuka",
   "Already in {lang}, shown as they are": "Već su na ovom jeziku ({lang}), prikazani kakvi jesu",
   "Showing {lang}": "Prikazano: {lang}",
+  "Translate files in the background": "Prevedi datoteke u pozadini",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Odabrani model govora nije se mogao pokrenuti na ovom računalu. Odaberi manji u odjeljku \"Postavke zvuka\"."
 }

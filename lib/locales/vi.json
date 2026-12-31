@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Lưu phụ đề đã cải thiện vào thư mục Tải xuống.",
   "Save improved subtitles": "Lưu phụ đề đã cải thiện",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Khi AI xong, tệp .srt đã cải thiện được lưu vào thư mục Tải xuống.",
-  "Translate files in the background…": "Dịch tệp ở chế độ nền…",
   "Saved subtitles": "Phụ đề đã lưu",
   "Keep improved subtitles": "Giữ phụ đề đã cải thiện",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Lưu chúng trong tiện ích, ở mục Phụ đề đã lưu. Không tải xuống gì.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "Cài đặt âm thanh",
   "Already in {lang}, shown as they are": "Đã là ngôn ngữ này ({lang}), hiển thị nguyên trạng",
   "Showing {lang}": "Đang hiện: {lang}",
+  "Translate files in the background": "Dịch tệp ở chế độ nền",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Mô hình giọng nói đã chọn không thể khởi động trên máy tính này. Hãy chọn mô hình nhỏ hơn trong \"Cài đặt âm thanh\"."
 }

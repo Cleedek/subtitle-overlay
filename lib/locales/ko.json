@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "개선된 자막을 다운로드 폴더에 저장해요.",
   "Save improved subtitles": "개선된 자막 저장",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "AI가 끝나면 개선된 .srt가 다운로드 폴더로 들어가요.",
-  "Translate files in the background…": "백그라운드에서 파일 번역…",
   "Saved subtitles": "저장된 자막",
   "Keep improved subtitles": "개선된 자막 보관",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "확장 프로그램의 저장된 자막에 보관해요. 다운로드되지는 않아요.",
@@ -1035,5 +1034,6 @@
   "Audio settings": "오디오 설정",
   "Already in {lang}, shown as they are": "이미 이 언어({lang})라서 그대로 표시해요",
   "Showing {lang}": "표시 중: {lang}",
+  "Translate files in the background": "백그라운드에서 파일 번역",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "선택한 음성 모델을 이 컴퓨터에서 시작할 수 없습니다. \"오디오 설정\"에서 더 작은 모델을 고르세요."
 }

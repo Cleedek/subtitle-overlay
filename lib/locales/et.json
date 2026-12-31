@@ -345,7 +345,6 @@
   "Saves the improved subtitles to your Downloads folder.": "Salvestab täiustatud subtiitrid kausta Allalaadimised.",
   "Save improved subtitles": "Salvesta täiustatud subtiitrid",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "Kui TI lõpetab, läheb täiustatud .srt kausta Allalaadimised.",
-  "Translate files in the background…": "Tõlgi faile taustal…",
   "Saved subtitles": "Salvestatud subtiitrid",
   "Keep improved subtitles": "Hoia täiustatud subtiitrid alles",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "Hoiab neid laienduses, jaotises Salvestatud subtiitrid. Midagi ei laadita alla.",
@@ -1036,5 +1035,6 @@
   "Audio settings": "Heli seaded",
   "Already in {lang}, shown as they are": "On juba selles keeles ({lang}), näidatakse muutmata",
   "Showing {lang}": "Näitan: {lang}",
+  "Translate files in the background": "Tõlgi faile taustal",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valitud kõnemudel ei saanud selles arvutis käivituda. Vali jaotises Heli seaded väiksem."
 }

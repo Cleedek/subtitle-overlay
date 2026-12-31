@@ -363,7 +363,6 @@
   "Saves the improved subtitles to your Downloads folder.": "بہتر کیے گئے سب ٹائٹلز ڈاؤن لوڈز میں محفوظ کرتا ہے۔",
   "Save improved subtitles": "بہتر کیے گئے سب ٹائٹلز محفوظ کریں",
   "When the AI finishes, the improved .srt goes to your Downloads folder.": "جب AI مکمل کر لے تو بہتر .srt ڈاؤن لوڈز میں آ جاتی ہے۔",
-  "Translate files in the background…": "پس منظر میں فائلوں کا ترجمہ کریں…",
   "Saved subtitles": "رکھے ہوئے سب ٹائٹلز",
   "Keep improved subtitles": "بہتر کیے گئے سب ٹائٹلز رکھیں",
   "Stores them in the extension, under Saved subtitles. Nothing is downloaded.": "انہیں ایکسٹینشن میں، رکھے ہوئے سب ٹائٹلز کے تحت رکھتا ہے۔ کچھ ڈاؤن لوڈ نہیں ہوتا۔",
@@ -1075,5 +1074,6 @@
   "Audio settings": "آڈیو کی ترتیبات",
   "Already in {lang}, shown as they are": "پہلے ہی اسی زبان میں ہیں ({lang})، جیسے ہیں ویسے دکھائے جا رہے ہیں",
   "Showing {lang}": "دکھایا جا رہا ہے: {lang}",
+  "Translate files in the background": "پس منظر میں فائلوں کا ترجمہ کریں",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "چنا ہوا ماڈل اس کمپیوٹر پر شروع نہیں ہو سکا۔ آڈیو کی ترتیبات کے تحت چھوٹا ماڈل چنیں۔"
 }
