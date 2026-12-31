@@ -2393,7 +2393,6 @@
     btn.hidden = !p || !$('saveForm').hidden;
     if (p) btn.textContent = t('Update "{name}"', { name: p.name });
     // With Update on offer, a new preset is the second choice.
-    $('presetNew').classList.toggle('primary', btn.hidden);
     $('presetNew').classList.toggle('ghost', !btn.hidden);
   }
   $('presetUpdate').addEventListener('click', async () => {
