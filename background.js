@@ -279,7 +279,9 @@ async function nativeTrack(tabId, pageUrl, lang, anySdh) {
   const best = (list, score) => list.map((x) => [x, score(x)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
   let hitLang = '', hitCc = false; // of the track chosen, for the reply
   const pick = (hit, l, cc) => { if (hit) { hitLang = l; hitCc = !!cc; } return hit; };
-  const finish = (cues, name, site) => (cues && cues.length ? { ok: true, text: SubLib.toVTT(cues), name, site, lang: hitLang, cc: hitCc } : { ok: false });
+  // A track called just "zh" can be in either Chinese: the text tells, and the other one is no fit.
+  const fits = (cues, code) => anySdh || lang === '*' || SubLib.langMatch(SubLib.zhCode(code, cues.map((c) => c.text).join('\n')), lang) > 0;
+  const finish = (cues, name, site) => (cues && cues.length && fits(cues, hitLang) ? { ok: true, text: SubLib.toVTT(cues), name, site, lang: hitLang, cc: hitCc } : { ok: false });
 
   const nf = NETFLIX_PAGE.exec(pageUrl || '');
   if (nf && t.netflix && t.netflix.length) {
@@ -317,7 +319,7 @@ async function nativeTrack(tabId, pageUrl, lang, anySdh) {
   if (yt) {
     // '*': any written by people, the language of the ones loaded first.
     const hit = best(yt.tracks, (tr) => (tr.asr ? 0 : lang === '*' ? (SubLib.langMatch(tr.lang, yt.lang) ? 2 : 1) : SubLib.langMatch(tr.lang, lang)));
-    if (!hit) return { ok: false };
+    if (!pick(hit, hit && hit[0].lang)) return { ok: false };
     const u = new URL(yt.url);
     u.searchParams.set('lang', hit[0].lang);
     for (const k of ['kind', 'tlang', 'name', 'variant']) u.searchParams.delete(k);
@@ -2285,6 +2287,9 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
             const text = SubLib.decode(bytes, 'auto').text;
             if (!item.lang) item.lang = SubLib.headerLanguage(text);
             details = { count: cues.length, preview: SubLib.preview(cues) };
+            // Just "zh": which Chinese it is, so the popup offers a translation into the other one.
+            const zh = SubLib.zhCode(item.lang, text);
+            if (zh !== item.lang) details.lang = zh;
           }
           item.details = details;
           saveTab(tabId);
