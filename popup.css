@@ -423,11 +423,11 @@ section > .settings:first-child > .group:first-child { padding-top: 0; border-to
 .item .row > .primary { flex: 1; min-width: 0; }
 .item .row > .icon { flex: none; display: grid; place-items: center; width: 36px; padding: 0; font-size: 11px; font-variant-numeric: tabular-nums; }
 /* The name of a button with only a picture, and the formats under Download (placeBy). */
-.tip, .formats { position: fixed; inset: auto; margin: 0; border: 1px solid var(--line-strong); color: var(--text); background: var(--panel); box-shadow: 0 8px 24px -6px var(--shadow); }
+.tip, .format-menu { position: fixed; inset: auto; margin: 0; border: 1px solid var(--line-strong); color: var(--text); background: var(--panel); box-shadow: 0 8px 24px -6px var(--shadow); }
 .tip { padding: 4px 9px; border-radius: 7px; font-size: 12px; max-width: 240px; pointer-events: none; }
-.formats { padding: 4px; border-radius: 10px; }
-.formats button { display: block; width: 100%; padding: 7px 10px; border: 0; background: none; text-align: start; font-size: 12.5px; }
-.formats button:hover { background: var(--panel-hover); }
+.format-menu { padding: 4px; border-radius: 10px; }
+.format-menu button { display: block; width: 100%; padding: 7px 10px; border: 0; background: none; text-align: start; font-size: 12.5px; }
+.format-menu button:hover { background: var(--panel-hover); }
 .error { color: var(--danger); font-size: 11.5px; margin-top: 4px; }
 .empty { color: var(--muted); font-size: 12px; background: var(--panel); border-radius: 10px; padding: 10px 12px; }
 

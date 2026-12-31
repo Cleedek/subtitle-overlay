@@ -6411,6 +6411,14 @@
         toastEl?.classList.remove('on');
         return;
       }
+      // The language was only a guess from the address, and the lines are in another one (background.js checkGuess).
+      if (res.lang && res.lang !== item.lang) {
+        item.lang = res.lang;
+        item.file = name;
+        const was = sameLang;
+        sameLang = SubLib.langMatch(res.lang, prefs.translateTo) > 0;
+        if (was && !sameLang) notice(t('Translating to {lang}…', { lang }), 15000);
+      }
       // Deaf or hard of hearing: the site's captions for the deaf (SDH: sound
       // labels, who is speaking) instead of the ones the player shows. In your
       // language as they are, else in another one (English first), translated.

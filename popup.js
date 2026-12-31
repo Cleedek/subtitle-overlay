@@ -1889,7 +1889,7 @@
     queue.addEventListener('click', () => run(queue, async (file) => { await addToQueue(file); c.append(queueNote()); }));
 
     const formats = document.createElement('div');
-    formats.className = 'formats';
+    formats.className = 'format-menu';
     formats.popover = 'auto';
     for (const format of ['srt', 'vtt']) {
       const b = document.createElement('button');
