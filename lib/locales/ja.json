@@ -1034,5 +1034,6 @@
   "You can close this card.": "このカードは閉じてもかまいません。",
   "more accurate": "より正確",
   "There isn’t enough space on the disk. Free some and try again.": "ディスクの空き容量が足りません。空きを増やしてもう一度お試しください。",
-  "Already in {lang}, shown as they are": "すでにこの言語（{lang}）なので、そのまま表示しています"
+  "Already in {lang}, shown as they are": "すでにこの言語（{lang}）なので、そのまま表示しています",
+  "Showing {lang}": "表示中：{lang}"
 }

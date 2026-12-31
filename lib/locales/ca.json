@@ -1035,5 +1035,6 @@
   "You can close this card.": "Pots tancar aquesta targeta.",
   "more accurate": "més precís",
   "There isn’t enough space on the disk. Free some and try again.": "No hi ha prou espai al disc. Allibera’n una mica i torna-ho a provar.",
-  "Already in {lang}, shown as they are": "Ja són en aquest idioma ({lang}), es mostren tal com són"
+  "Already in {lang}, shown as they are": "Ja són en aquest idioma ({lang}), es mostren tal com són",
+  "Showing {lang}": "Es mostra: {lang}"
 }

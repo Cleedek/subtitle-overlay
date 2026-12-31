@@ -1034,5 +1034,6 @@
   "You can close this card.": "Puedes cerrar esta tarjeta.",
   "more accurate": "más preciso",
   "There isn’t enough space on the disk. Free some and try again.": "No hay suficiente espacio en el disco. Libera un poco e inténtalo de nuevo.",
-  "Already in {lang}, shown as they are": "Ya están en este idioma ({lang}), se muestran tal cual"
+  "Already in {lang}, shown as they are": "Ya están en este idioma ({lang}), se muestran tal cual",
+  "Showing {lang}": "Mostrando: {lang}"
 }

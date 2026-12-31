@@ -1804,7 +1804,7 @@
       if (d && d.error) meta = d.error;
       else if (stream) meta = t('Streaming subtitles') + (d && d.count ? ' · ' + t('{n} lines', { n: d.count }) : d && d.pieces ? ' · ' + t('{n} pieces', { n: d.pieces }) : '') + start;
       else meta = file + ' · ' + (d ? t('{n} lines', { n: d.count }) + start : t('Checking…'));
-      list.push({ key: item.id, lang: item.lang, file, meta, tip: item.url, less: item.forced ? 3 : item.asr || !!item.cc !== !!settings.forDeaf ? 1 : 0,
+      list.push({ key: item.id, lang: d && d.lang || item.lang, file, loadedAs: item.file, meta, tip: item.url, less: item.forced ? 3 : item.asr || !!item.cc !== !!settings.forDeaf ? 1 : 0,
         getFile: (onProgress) => fetchNetworkItem(item, onProgress) });
     }
     const streamed = [...list];
@@ -1812,12 +1812,13 @@
       for (const tr of v.tracks) {
         // The player's own copy of a file listed above, often only the part it has read so far.
         if (tr.language && streamed.some((e) => e.lang && SubLib.langMatch(e.lang, tr.language))) continue;
-        list.push({ key: [v.frameId, v.index, tr.index].join(':'), lang: tr.language, file: tr.label || t('Player track {n}', { n: tr.index + 1 }), less: 0,
+        const loadedAs = (tr.label || tr.language || 'track') + '.vtt';
+        list.push({ key: [v.frameId, v.index, tr.index].join(':'), lang: tr.language, loadedAs, file: tr.label || t('Player track {n}', { n: tr.index + 1 }), less: 0,
           meta: t('{n} lines', { n: tr.count }) + (tr.preview ? ' · "' + tr.preview + '"' : '') + ' · ' + t('from the player'),
           getFile: async () => {
             const res = await chrome.tabs.sendMessage(tab.id, { type: 'track-vtt', videoIndex: v.index, trackIndex: tr.index }, { frameId: v.frameId }).catch(() => null);
             if (!res || !res.text) return { ok: false, error: t('The track has no lines yet.') };
-            return { ok: true, name: (tr.label || tr.language || 'track') + '.vtt', b64: SubLib.bytesToBase64(new TextEncoder().encode(res.text)) };
+            return { ok: true, name: loadedAs, b64: SubLib.bytesToBase64(new TextEncoder().encode(res.text)) };
           } });
       }
     }
@@ -1866,7 +1867,7 @@
       } catch (e) {
         err.textContent = e.message;
       }
-      b.disabled = false;
+      b.disabled = b === main && onVideo;
       face(shows || b.dataset.label); // the language may have changed meanwhile (update)
     };
     const overlay = async (file) => {
@@ -1881,6 +1882,7 @@
     };
 
     let own = false; // already in your language: nothing to translate, they go on the video as they are
+    let onVideo = false; // exactly what the main button would do is on the video now
     const main = document.createElement('button');
     main.className = 'primary';
     main.addEventListener('click', () => run(main, own ? overlay : translated));
@@ -1919,8 +1921,15 @@
       // As they are, named by their language: "Show English", like on the card over the video.
       const show = e.lang ? t('Show {lang}', { lang: SubSettings.languageName(e.lang) }) : t('Use as overlay');
       use.setAttribute('aria-label', show);
-      main.dataset.label = own ? show : t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
-      if (!main.disabled) main.textContent = main.dataset.label;
+      const lf = loadedFrame();
+      const l = lf && lf.report.loaded;
+      const was = onVideo;
+      onVideo = !!l && l.name === e.loadedAs && (l.translatedTo === lang || (!l.translatedTo && (own || l.already === lang)));
+      main.dataset.label = onVideo ? t('Showing {lang}', { lang: SubSettings.languageName(lang) })
+        : own ? show : t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
+      // Then it's a quiet line with a check, not a button to press.
+      main.className = onVideo ? 'on-video' : 'primary';
+      if (!main.disabled || was) { main.disabled = onVideo; main.textContent = main.dataset.label; }
     };
     return { el: c, update };
   }

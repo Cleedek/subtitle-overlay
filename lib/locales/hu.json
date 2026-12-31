@@ -1034,5 +1034,6 @@
   "You can close this card.": "Ezt a kártyát bezárhatod.",
   "more accurate": "pontosabb",
   "There isn’t enough space on the disk. Free some and try again.": "Nincs elég hely a lemezen. Szabadíts fel egy keveset, és próbáld újra.",
-  "Already in {lang}, shown as they are": "Már ezen a nyelven van ({lang}), változatlanul látható"
+  "Already in {lang}, shown as they are": "Már ezen a nyelven van ({lang}), változatlanul látható",
+  "Showing {lang}": "Megjelenítve: {lang}"
 }

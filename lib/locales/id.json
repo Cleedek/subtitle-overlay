@@ -1034,5 +1034,6 @@
   "You can close this card.": "Kamu bisa menutup kartu ini.",
   "more accurate": "lebih akurat",
   "There isn’t enough space on the disk. Free some and try again.": "Ruang di disk tidak cukup. Kosongkan sebagian lalu coba lagi.",
-  "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), ditampilkan apa adanya"
+  "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), ditampilkan apa adanya",
+  "Showing {lang}": "Ditampilkan: {lang}"
 }

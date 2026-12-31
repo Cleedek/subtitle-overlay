@@ -1034,5 +1034,6 @@
   "You can close this card.": "이 카드는 닫아도 돼요.",
   "more accurate": "더 정확함",
   "There isn’t enough space on the disk. Free some and try again.": "디스크 공간이 부족해요. 공간을 비우고 다시 시도해 주세요.",
-  "Already in {lang}, shown as they are": "이미 이 언어({lang})라서 그대로 표시해요"
+  "Already in {lang}, shown as they are": "이미 이 언어({lang})라서 그대로 표시해요",
+  "Showing {lang}": "표시 중: {lang}"
 }

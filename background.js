@@ -2264,7 +2264,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       return;
 
     case 'get-captured':
-      getTab(tabId).then((t) => reply(visibleItems(t)));
+      // file: the name it gets on the video, so the popup knows which one is there.
+      getTab(tabId).then((t) => reply(visibleItems(t).map((i) => Object.assign({}, i, { file: fileName(i) }))));
       return true;
 
     case 'item-details':

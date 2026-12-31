@@ -1034,5 +1034,6 @@
   "You can close this card.": "Du kan lukke dette kort.",
   "more accurate": "mere præcis",
   "There isn’t enough space on the disk. Free some and try again.": "Der er ikke nok plads på disken. Frigør noget, og prøv igen.",
-  "Already in {lang}, shown as they are": "Er allerede på dette sprog ({lang}), vises som de er"
+  "Already in {lang}, shown as they are": "Er allerede på dette sprog ({lang}), vises som de er",
+  "Showing {lang}": "Vises: {lang}"
 }

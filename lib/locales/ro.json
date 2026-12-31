@@ -1034,5 +1034,6 @@
   "You can close this card.": "Poți închide acest card.",
   "more accurate": "mai precis",
   "There isn’t enough space on the disk. Free some and try again.": "Nu e destul spațiu pe disc. Eliberează puțin și încearcă din nou.",
-  "Already in {lang}, shown as they are": "Sunt deja în această limbă ({lang}), afișate așa cum sunt"
+  "Already in {lang}, shown as they are": "Sunt deja în această limbă ({lang}), afișate așa cum sunt",
+  "Showing {lang}": "Afișat: {lang}"
 }

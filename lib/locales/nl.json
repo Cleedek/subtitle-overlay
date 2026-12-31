@@ -1034,5 +1034,6 @@
   "You can close this card.": "Je kunt deze kaart sluiten.",
   "more accurate": "nauwkeuriger",
   "There isn’t enough space on the disk. Free some and try again.": "Er is niet genoeg ruimte op de schijf. Maak wat vrij en probeer het opnieuw.",
-  "Already in {lang}, shown as they are": "Al in deze taal ({lang}), getoond zoals ze zijn"
+  "Already in {lang}, shown as they are": "Al in deze taal ({lang}), getoond zoals ze zijn",
+  "Showing {lang}": "Getoond: {lang}"
 }

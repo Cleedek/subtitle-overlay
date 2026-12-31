@@ -1034,5 +1034,6 @@
   "You can close this card.": "คุณปิดการ์ดนี้ได้",
   "more accurate": "แม่นยำกว่า",
   "There isn’t enough space on the disk. Free some and try again.": "พื้นที่ในดิสก์ไม่พอ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง",
-  "Already in {lang}, shown as they are": "เป็นภาษานี้อยู่แล้ว ({lang}) แสดงตามเดิม"
+  "Already in {lang}, shown as they are": "เป็นภาษานี้อยู่แล้ว ({lang}) แสดงตามเดิม",
+  "Showing {lang}": "กำลังแสดง: {lang}"
 }

@@ -1034,5 +1034,6 @@
   "You can close this card.": "Ovu karticu možeš zatvoriti.",
   "more accurate": "točniji",
   "There isn’t enough space on the disk. Free some and try again.": "Na disku nema dovoljno mjesta. Oslobodi malo i pokušaj ponovno.",
-  "Already in {lang}, shown as they are": "Već su na ovom jeziku ({lang}), prikazani kakvi jesu"
+  "Already in {lang}, shown as they are": "Već su na ovom jeziku ({lang}), prikazani kakvi jesu",
+  "Showing {lang}": "Prikazano: {lang}"
 }

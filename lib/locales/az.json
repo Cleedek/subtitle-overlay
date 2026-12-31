@@ -1134,5 +1134,6 @@
   "You can close this card.": "Bu kartı bağlaya bilərsən.",
   "more accurate": "daha dəqiq",
   "There isn’t enough space on the disk. Free some and try again.": "Diskdə kifayət qədər yer yoxdur. Yer boşalt və yenidən cəhd et.",
-  "Already in {lang}, shown as they are": "Artıq bu dildədir ({lang}), olduğu kimi göstərilir"
+  "Already in {lang}, shown as they are": "Artıq bu dildədir ({lang}), olduğu kimi göstərilir",
+  "Showing {lang}": "Göstərilir: {lang}"
 }

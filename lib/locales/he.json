@@ -1035,5 +1035,6 @@
   "You can close this card.": "אפשר לסגור את הכרטיס הזה.",
   "more accurate": "מדויק יותר",
   "There isn’t enough space on the disk. Free some and try again.": "אין מספיק מקום בדיסק. צריך לפנות קצת מקום ולנסות שוב.",
-  "Already in {lang}, shown as they are": "כבר בשפה הזאת ({lang}), מוצגות כמו שהן"
+  "Already in {lang}, shown as they are": "כבר בשפה הזאת ({lang}), מוצגות כמו שהן",
+  "Showing {lang}": "מוצג: {lang}"
 }

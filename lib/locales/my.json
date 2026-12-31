@@ -1120,5 +1120,6 @@
   "You can close this card.": "ဤကတ်ကို ပိတ်နိုင်သည်။",
   "more accurate": "ပိုတိကျ",
   "There isn’t enough space on the disk. Free some and try again.": "ဒစ်တွင် နေရာမလုံလောက်ပါ။ နေရာအနည်းငယ် ရှင်းပြီး ထပ်ကြိုးစားပါ။",
-  "Already in {lang}, shown as they are": "ဤဘာသာစကားဖြင့် ရှိပြီးသား ({lang})၊ မူလအတိုင်း ပြထားသည်"
+  "Already in {lang}, shown as they are": "ဤဘာသာစကားဖြင့် ရှိပြီးသား ({lang})၊ မူလအတိုင်း ပြထားသည်",
+  "Showing {lang}": "ပြထားသည်: {lang}"
 }

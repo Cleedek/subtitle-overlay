@@ -1035,5 +1035,6 @@
   "You can close this card.": "Šią kortelę galite uždaryti.",
   "more accurate": "tikslesnis",
   "There isn’t enough space on the disk. Free some and try again.": "Diske nepakanka vietos. Atlaisvinkite šiek tiek ir bandykite dar kartą.",
-  "Already in {lang}, shown as they are": "Jau šia kalba ({lang}), rodoma kaip yra"
+  "Already in {lang}, shown as they are": "Jau šia kalba ({lang}), rodoma kaip yra",
+  "Showing {lang}": "Rodoma: {lang}"
 }

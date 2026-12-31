@@ -1034,5 +1034,6 @@
   "You can close this card.": "Bạn có thể đóng thẻ này.",
   "more accurate": "chính xác hơn",
   "There isn’t enough space on the disk. Free some and try again.": "Ổ đĩa không đủ chỗ trống. Hãy giải phóng bớt rồi thử lại.",
-  "Already in {lang}, shown as they are": "Đã là ngôn ngữ này ({lang}), hiển thị nguyên trạng"
+  "Already in {lang}, shown as they are": "Đã là ngôn ngữ này ({lang}), hiển thị nguyên trạng",
+  "Showing {lang}": "Đang hiện: {lang}"
 }

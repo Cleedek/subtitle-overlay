@@ -1036,5 +1036,6 @@
   "You can close this card.": "你可以关闭这张卡片。",
   "more accurate": "更准确",
   "There isn’t enough space on the disk. Free some and try again.": "磁盘空间不足。请腾出一些空间后重试。",
-  "Already in {lang}, shown as they are": "已经是这种语言（{lang}），按原样显示"
+  "Already in {lang}, shown as they are": "已经是这种语言（{lang}），按原样显示",
+  "Showing {lang}": "当前显示：{lang}"
 }

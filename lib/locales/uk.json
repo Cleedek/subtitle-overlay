@@ -1034,5 +1034,6 @@
   "You can close this card.": "Цю картку можна закрити.",
   "more accurate": "точніша",
   "There isn’t enough space on the disk. Free some and try again.": "На диску бракує місця. Звільніть трохи й спробуйте ще раз.",
-  "Already in {lang}, shown as they are": "Уже цією мовою ({lang}), показано як є"
+  "Already in {lang}, shown as they are": "Уже цією мовою ({lang}), показано як є",
+  "Showing {lang}": "Показано: {lang}"
 }
