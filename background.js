@@ -1543,6 +1543,10 @@ async function aiTranslate(lines, before, to, signal, sheet, clean, doubt) {
 // the model left it as it was. A fix whose copied original doesn't match its
 // number has lost its place and is dropped (that line keeps Google's).
 async function aiFix(cfg, lang, lines, mt, before, signal, sheet) {
+  // Gemma 4 E2B with the notes finds nothing to fix: 0 lines in 78 of 78 requests (six languages,
+  // 2026-12-31, ~/model-watch/bench/small-2026-12/notes.mjs). Without them it changes 14 to 27 % of the lines.
+  // The bigger models and gemma3:4b do fine with them.
+  if (/^gemma4:e2b\b/.test(cfg.model)) sheet = '';
   const keys = lines.map((l, i) => keyOf(i));
   const body = {
     model: cfg.model,
