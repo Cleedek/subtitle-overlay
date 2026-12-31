@@ -1034,6 +1034,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "No hi ha prou espai al disc. Allibera’n una mica i torna-ho a provar.",
   "Audio settings": "Configuració de l'àudio",
   "Already in {lang}, shown as they are": "Ja són en aquest idioma ({lang}), es mostren tal com són",
+  "Pause the video and click Fix to change any translated line by hand.": "Posa el vídeo en pausa i fes clic a \"Corregeix\" per canviar a mà qualsevol línia traduïda.",
   "Showing {lang}": "Es mostra: {lang}",
   "Translate files in the background": "Tradueix fitxers en segon pla",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "El model de veu triat no s'ha pogut iniciar en aquest ordinador. Tria'n un de més petit a Configuració de l'àudio."

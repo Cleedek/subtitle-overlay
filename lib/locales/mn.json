@@ -1137,6 +1137,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Диск дээр хангалттай зай алга. Зай гаргаад дахин оролдоно уу.",
   "Audio settings": "Дууны тохиргоо",
   "Already in {lang}, shown as they are": "Аль хэдийн энэ хэл дээр байна ({lang}), байгаагаар нь харуулж байна",
+  "Pause the video and click Fix to change any translated line by hand.": "Видеог түр зогсоож, орчуулсан дурын мөрийг гараар өөрчлөхийн тулд \"Засах\" дээр дарна уу.",
   "Showing {lang}": "Харуулж буй: {lang}",
   "Translate files in the background": "Файлуудыг ар талд орчуулах",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Сонгосон ярианы модель энэ компьютер дээр ажиллаж чадсангүй. Дууны тохиргоо хэсгээс илүү жижиг модель сонгоно уу."

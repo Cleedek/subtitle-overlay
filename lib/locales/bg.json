@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Няма достатъчно място на диска. Освободи малко и опитай отново.",
   "Audio settings": "Настройки на звука",
   "Already in {lang}, shown as they are": "Вече са на този език ({lang}), показват се както са",
+  "Pause the video and click Fix to change any translated line by hand.": "Спри видеото на пауза и кликни „Поправи“, за да промениш всеки преведен ред на ръка.",
   "Showing {lang}": "Показано: {lang}",
   "Translate files in the background": "Превеждай файлове във фонов режим",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Избраният модел за реч не можа да стартира на този компютър. Избери по-малък в „Настройки на звука“."

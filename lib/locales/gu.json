@@ -1076,6 +1076,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "ડિસ્ક પર પૂરતી જગ્યા નથી. થોડી જગ્યા ખાલી કરો અને ફરી પ્રયાસ કરો.",
   "Audio settings": "ઑડિયો સેટિંગ",
   "Already in {lang}, shown as they are": "પહેલેથી જ આ ભાષામાં છે ({lang}), જેમ છે તેમ બતાવાય છે",
+  "Pause the video and click Fix to change any translated line by hand.": "વીડિયો થોભાવો અને અનુવાદ થયેલી કોઈપણ લાઇન જાતે બદલવા માટે \"સુધારો\" પર ક્લિક કરો.",
   "Showing {lang}": "દેખાય છે: {lang}",
   "Translate files in the background": "બૅકગ્રાઉન્ડમાં ફાઇલોનો અનુવાદ કરો",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "પસંદ કરેલું સ્પીચ મોડલ આ કમ્પ્યુટર પર શરૂ થઈ શક્યું નહીં. \"ઑડિયો સેટિંગ\" હેઠળ નાનું મોડલ પસંદ કરો."

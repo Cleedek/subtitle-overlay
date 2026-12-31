@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "لا توجد مساحة كافية على القرص. حرّر بعض المساحة وحاول مرة أخرى.",
   "Audio settings": "إعدادات الصوت",
   "Already in {lang}, shown as they are": "الترجمة بهذه اللغة أصلًا ({lang})، وتُعرض كما هي",
+  "Pause the video and click Fix to change any translated line by hand.": "أوقف الفيديو مؤقتًا وانقر على \"تصحيح\" لتعديل أي سطر مترجم بنفسك.",
   "Showing {lang}": "المعروض: {lang}",
   "Translate files in the background": "ترجمة الملفات في الخلفية",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "تعذّر تشغيل نموذج الكلام المختار على هذا الكمبيوتر. اختر نموذجًا أصغر في \"إعدادات الصوت\"."

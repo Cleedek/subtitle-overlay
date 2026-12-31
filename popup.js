@@ -411,8 +411,7 @@
     $('shareDelete').disabled = false;
     if (r && r.ok) showShare(); else $('shareCountText').textContent = t('Didn’t work: {error}', { error: (r && r.error) || t('Failed.') });
   });
-  // The same sentence as in What's new, without its bold marks.
-  $('fixLinesHint').textContent = t('Pause the video and **Fix** any translated line by hand').replace(/\*\*/g, '');
+  $('fixLinesHint').textContent = t('Pause the video and click Fix to change any translated line by hand.');
   // Lines fixed by hand over the video ('fix:<src>|<lang>', content.js saveFix).
   async function showFixes() {
     const all = await chrome.storage.local.get(null);

@@ -1133,6 +1133,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "डिस्कमा पर्याप्त ठाउँ छैन। केही ठाउँ खाली गरेर फेरि प्रयास गर्नुहोस्।",
   "Audio settings": "आवाजका सेटिङ",
   "Already in {lang}, shown as they are": "पहिलेदेखि नै यही भाषामा छन् ({lang}), जस्ताको तस्तै देखाइँदै छ",
+  "Pause the video and click Fix to change any translated line by hand.": "भिडियो रोकेर अनुवादको जुनसुकै लाइन हातैले बदल्न \"सच्याउनुहोस्\" मा क्लिक गर्नुहोस्।",
   "Showing {lang}": "देखाइँदै छ: {lang}",
   "Translate files in the background": "पृष्ठभूमिमा फाइल अनुवाद गर्नुहोस्",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "छानिएको बोली मोडेल यस कम्प्युटरमा सुरु हुन सकेन। आवाजका सेटिङ मुनि सानो मोडेल छान्नुहोस्।"

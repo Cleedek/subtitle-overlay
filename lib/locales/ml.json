@@ -1076,6 +1076,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "ഡിസ്കിൽ മതിയായ ഇടമില്ല. കുറച്ച് ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.",
   "Audio settings": "ഓഡിയോ ക്രമീകരണം",
   "Already in {lang}, shown as they are": "ഇതിനകം ഈ ഭാഷയിലാണ് ({lang}), ഉള്ളതുപോലെ കാണിക്കുന്നു",
+  "Pause the video and click Fix to change any translated line by hand.": "വീഡിയോ താൽക്കാലികമായി നിർത്തി, വിവർത്തനം ചെയ്ത ഏത് വരിയും കൈകൊണ്ട് മാറ്റാൻ \"തിരുത്തുക\" ക്ലിക്ക് ചെയ്യുക.",
   "Showing {lang}": "കാണിക്കുന്നത്: {lang}",
   "Translate files in the background": "ഫയലുകൾ പശ്ചാത്തലത്തിൽ വിവർത്തനം ചെയ്യുക",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "തിരഞ്ഞെടുത്ത സ്പീച്ച് മോഡൽ ഈ കമ്പ്യൂട്ടറിൽ തുടങ്ങാനായില്ല. \"ഓഡിയോ ക്രമീകരണം\" എന്നതിന് കീഴിൽ ചെറിയ ഒരെണ്ണം തിരഞ്ഞെടുക്കുക."

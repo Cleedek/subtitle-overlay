@@ -1133,6 +1133,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Diskdə kifayət qədər yer yoxdur. Yer boşalt və yenidən cəhd et.",
   "Audio settings": "Səs ayarları",
   "Already in {lang}, shown as they are": "Artıq bu dildədir ({lang}), olduğu kimi göstərilir",
+  "Pause the video and click Fix to change any translated line by hand.": "Videonu dayandır və istənilən tərcümə sətrini əl ilə dəyişmək üçün \"Düzəlt\" düyməsinə kliklə.",
   "Showing {lang}": "Göstərilir: {lang}",
   "Translate files in the background": "Faylları arxa planda tərcümə et",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilmiş nitq modeli bu kompüterdə başlaya bilmədi. Səs ayarları bölməsində daha kiçiyini seç."

@@ -1034,6 +1034,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Na disku ni dovolj prostora. Sprosti ga nekaj in poskusi znova.",
   "Audio settings": "Nastavitve zvoka",
   "Already in {lang}, shown as they are": "So že v tem jeziku ({lang}), prikazani takšni, kot so",
+  "Pause the video and click Fix to change any translated line by hand.": "Zaustavi video in klikni \"Popravi\", da ročno spremeniš katero koli prevedeno vrstico.",
   "Showing {lang}": "Prikazano: {lang}",
   "Translate files in the background": "Prevajaj datoteke v ozadju",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izbrani govorni model se na tem računalniku ni mogel zagnati. Izberi manjšega pod Nastavitve zvoka."

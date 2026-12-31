@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Det er ikke nok plass på disken. Frigjør litt og prøv igjen.",
   "Audio settings": "Lydinnstillinger",
   "Already in {lang}, shown as they are": "Er allerede på dette språket ({lang}), vises som de er",
+  "Pause the video and click Fix to change any translated line by hand.": "Sett videoen på pause og klikk på \"Rett\" for å endre en oversatt linje for hånd.",
   "Showing {lang}": "Vises: {lang}",
   "Translate files in the background": "Oversett filer i bakgrunnen",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Den valgte talemodellen kunne ikke starte på denne datamaskinen. Velg en mindre under \"Lydinnstillinger\"."

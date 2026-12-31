@@ -1076,6 +1076,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Hakuna nafasi ya kutosha kwenye diski. Futa baadhi ya vitu na ujaribu tena.",
   "Audio settings": "Mipangilio ya sauti",
   "Already in {lang}, shown as they are": "Tayari yako katika lugha hii ({lang}), yanaonyeshwa jinsi yalivyo",
+  "Pause the video and click Fix to change any translated line by hand.": "Sitisha video na ubofye \"Rekebisha\" ili kubadilisha mwenyewe mstari wowote uliotafsiriwa.",
   "Showing {lang}": "Yanaonyeshwa: {lang}",
   "Translate files in the background": "Tafsiri faili chinichini",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modeli ya matamshi uliyochagua imeshindwa kuanza kwenye kompyuta hii. Chagua ndogo zaidi chini ya Mipangilio ya sauti."

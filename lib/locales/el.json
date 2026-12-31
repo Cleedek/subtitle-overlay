@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Δεν υπάρχει αρκετός χώρος στον δίσκο. Ελευθέρωσε λίγο και δοκίμασε ξανά.",
   "Audio settings": "Ρυθμίσεις ήχου",
   "Already in {lang}, shown as they are": "Είναι ήδη σε αυτή τη γλώσσα ({lang}), εμφανίζονται όπως είναι",
+  "Pause the video and click Fix to change any translated line by hand.": "Πάτησε παύση στο βίντεο και κάνε κλικ στο \"Διόρθωση\" για να αλλάξεις με το χέρι οποιαδήποτε μεταφρασμένη γραμμή.",
   "Showing {lang}": "Εμφανίζεται: {lang}",
   "Translate files in the background": "Μετάφραση αρχείων στο παρασκήνιο",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Το επιλεγμένο μοντέλο ομιλίας δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή. Διάλεξε μικρότερο στο \"Ρυθμίσεις ήχου\"."

@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Il n’y a pas assez d’espace sur le disque. Libérez-en un peu et réessayez.",
   "Audio settings": "Réglages audio",
   "Already in {lang}, shown as they are": "Déjà dans cette langue ({lang}), affichés tels quels",
+  "Pause the video and click Fix to change any translated line by hand.": "Mets la vidéo en pause et clique sur \"Corriger\" pour modifier à la main n’importe quelle ligne traduite.",
   "Showing {lang}": "Affiché : {lang}",
   "Translate files in the background": "Traduire des fichiers en arrière-plan",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Le modèle vocal choisi n’a pas pu démarrer sur cet ordinateur. Choisissez-en un plus petit dans \"Réglages audio\"."

@@ -1119,6 +1119,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "ဒစ်တွင် နေရာမလုံလောက်ပါ။ နေရာအနည်းငယ် ရှင်းပြီး ထပ်ကြိုးစားပါ။",
   "Audio settings": "အသံ ဆက်တင်များ",
   "Already in {lang}, shown as they are": "ဤဘာသာစကားဖြင့် ရှိပြီးသား ({lang})၊ မူလအတိုင်း ပြထားသည်",
+  "Pause the video and click Fix to change any translated line by hand.": "ဗီဒီယိုကို ခဏရပ်ပြီး ဘာသာပြန်စာကြောင်းကို ကိုယ်တိုင်ပြောင်းရန် \"ပြင်ရန်\" ကို နှိပ်ပါ။",
   "Showing {lang}": "ပြထားသည်: {lang}",
   "Translate files in the background": "နောက်ကွယ်တွင် ဖိုင်များ ဘာသာပြန်ရန်",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ရွေးထားသော အသံမှတ်သားမော်ဒယ်သည် ဤကွန်ပျူတာတွင် မစတင်နိုင်ပါ။ အသံ ဆက်တင်များ အောက်တွင် ပိုသေးသည်ကို ရွေးပါ။"

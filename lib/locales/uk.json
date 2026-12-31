@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "На диску бракує місця. Звільніть трохи й спробуйте ще раз.",
   "Audio settings": "Налаштування звуку",
   "Already in {lang}, shown as they are": "Уже цією мовою ({lang}), показано як є",
+  "Pause the video and click Fix to change any translated line by hand.": "Постав відео на паузу й натисни \"Виправити\", щоб вручну змінити будь-який перекладений рядок.",
   "Showing {lang}": "Показано: {lang}",
   "Translate files in the background": "Перекладати файли у фоні",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Вибрана модель мовлення не змогла запуститися на цьому комп’ютері. Вибери меншу в розділі \"Налаштування звуку\"."

@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Ổ đĩa không đủ chỗ trống. Hãy giải phóng bớt rồi thử lại.",
   "Audio settings": "Cài đặt âm thanh",
   "Already in {lang}, shown as they are": "Đã là ngôn ngữ này ({lang}), hiển thị nguyên trạng",
+  "Pause the video and click Fix to change any translated line by hand.": "Tạm dừng video và nhấp vào \"Sửa\" để tự tay thay đổi bất kỳ dòng đã dịch nào.",
   "Showing {lang}": "Đang hiện: {lang}",
   "Translate files in the background": "Dịch tệp ở chế độ nền",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Mô hình giọng nói đã chọn không thể khởi động trên máy tính này. Hãy chọn mô hình nhỏ hơn trong \"Cài đặt âm thanh\"."

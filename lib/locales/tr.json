@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Diskte yeterli yer yok. Biraz yer aç ve tekrar dene.",
   "Audio settings": "Ses ayarları",
   "Already in {lang}, shown as they are": "Zaten bu dilde ({lang}), olduğu gibi gösteriliyor",
+  "Pause the video and click Fix to change any translated line by hand.": "Videoyu duraklat ve çevrilmiş herhangi bir satırı elle değiştirmek için \"Düzelt\"e tıkla.",
   "Showing {lang}": "Gösterilen: {lang}",
   "Translate files in the background": "Dosyaları arka planda çevir",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilen konuşma modeli bu bilgisayarda başlatılamadı. \"Ses ayarları\" bölümünden daha küçük birini seç."

@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Kulang ang espasyo sa disk. Magbakante nang kaunti at subukan ulit.",
   "Audio settings": "Mga setting ng audio",
   "Already in {lang}, shown as they are": "Nasa wikang ito na ({lang}), ipinapakita nang walang binago",
+  "Pause the video and click Fix to change any translated line by hand.": "I-pause ang video at i-click ang \"Ayusin\" para baguhin nang mano-mano ang kahit anong isinaling linya.",
   "Showing {lang}": "Ipinapakita: {lang}",
   "Translate files in the background": "Isalin ang mga file sa background",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Hindi nagsimula ang napiling speech model sa computer na ito. Pumili ng mas maliit na model sa \"Mga setting ng audio\"."

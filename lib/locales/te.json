@@ -1076,6 +1076,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "డిస్క్‌లో తగినంత స్థలం లేదు. కొంత ఖాళీ చేసి మళ్లీ ప్రయత్నించండి.",
   "Audio settings": "ఆడియో సెట్టింగ్‌లు",
   "Already in {lang}, shown as they are": "ఇప్పటికే ఈ భాషలో ఉన్నాయి ({lang}), ఉన్నవి ఉన్నట్టే చూపిస్తోంది",
+  "Pause the video and click Fix to change any translated line by hand.": "వీడియోను పాజ్ చేసి, అనువదించిన ఏ లైన్‌నైనా మీరే మార్చడానికి \"సరిచేయండి\"ని క్లిక్ చేయండి.",
   "Showing {lang}": "చూపిస్తున్నది: {lang}",
   "Translate files in the background": "ఫైల్స్‌ను బ్యాక్‌గ్రౌండ్‌లో అనువదించండి",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ఎంచుకున్న స్పీచ్ మోడల్ ఈ కంప్యూటర్‌లో స్టార్ట్ కాలేదు. \"ఆడియో సెట్టింగ్‌లు\" కింద చిన్నదాన్ని ఎంచుకోండి."

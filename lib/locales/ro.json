@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Nu e destul spațiu pe disc. Eliberează puțin și încearcă din nou.",
   "Audio settings": "Setări audio",
   "Already in {lang}, shown as they are": "Sunt deja în această limbă ({lang}), afișate așa cum sunt",
+  "Pause the video and click Fix to change any translated line by hand.": "Pune videoclipul pe pauză și dă clic pe \"Corectează\" ca să schimbi de mână orice rând tradus.",
   "Showing {lang}": "Afișat: {lang}",
   "Translate files in the background": "Tradu fișiere în fundal",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modelul de vorbire ales nu a putut porni pe acest computer. Alege unul mai mic la \"Setări audio\"."

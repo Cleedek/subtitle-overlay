@@ -1049,6 +1049,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Na disku není dost místa. Uvolni ho a zkus to znovu.",
   "Audio settings": "Nastavení zvuku",
   "Already in {lang}, shown as they are": "Už jsou v tomto jazyce ({lang}), zobrazené beze změny",
+  "Pause the video and click Fix to change any translated line by hand.": "Pozastav video a tlačítkem Opravit uprav ručně kterýkoli přeložený řádek.",
   "Showing {lang}": "Zobrazeno: {lang}",
   "Translate files in the background": "Přeložit soubory na pozadí",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Vybraný model řeči se na tomto počítači nepodařilo spustit. Vyber menší v části Nastavení zvuku."

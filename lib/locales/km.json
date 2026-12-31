@@ -1119,6 +1119,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "ថាសមិនមានទំហំគ្រប់គ្រាន់ទេ។ សូមសម្អាតទំហំខ្លះ ហើយព្យាយាមម្ដងទៀត។",
   "Audio settings": "ការកំណត់សំឡេង",
   "Already in {lang}, shown as they are": "ជាភាសានេះរួចហើយ ({lang}) បង្ហាញដូចដើម",
+  "Pause the video and click Fix to change any translated line by hand.": "ផ្អាកវីដេអូ ហើយចុច \"កែ\" ដើម្បីប្ដូរបន្ទាត់បកប្រែណាមួយដោយដៃ។",
   "Showing {lang}": "កំពុងបង្ហាញ: {lang}",
   "Translate files in the background": "បកប្រែឯកសារនៅខាងក្រោយ",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ម៉ូដែលសំឡេងដែលបានជ្រើសមិនអាចចាប់ផ្ដើមលើកុំព្យូទ័រនេះបានទេ។ ជ្រើសម៉ូដែលតូចជាងក្រោមការកំណត់សំឡេង។"

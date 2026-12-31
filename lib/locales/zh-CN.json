@@ -1035,6 +1035,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "磁盘空间不足。请腾出一些空间后重试。",
   "Audio settings": "音频设置",
   "Already in {lang}, shown as they are": "已经是这种语言（{lang}），按原样显示",
+  "Pause the video and click Fix to change any translated line by hand.": "暂停视频，点击\"修改\"，即可手动更改任意一行翻译。",
   "Showing {lang}": "当前显示：{lang}",
   "Translate files in the background": "在后台翻译文件",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所选语音模型无法在这台电脑上启动。请在\"音频设置\"中选择更小的模型。"

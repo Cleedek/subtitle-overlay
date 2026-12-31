@@ -1034,6 +1034,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Diskā nepietiek vietas. Atbrīvo to un mēģini vēlreiz.",
   "Audio settings": "Skaņas iestatījumi",
   "Already in {lang}, shown as they are": "Jau ir šajā valodā ({lang}), rāda, kā ir",
+  "Pause the video and click Fix to change any translated line by hand.": "Nopauzē video un noklikšķini uz \"Labot\", lai ar roku mainītu jebkuru tulkoto rindu.",
   "Showing {lang}": "Rāda: {lang}",
   "Translate files in the background": "Tulkot failus fonā",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izvēlētais runas modelis šajā datorā nevarēja startēt. Izvēlies mazāku sadaļā Skaņas iestatījumi."

@@ -1034,6 +1034,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "אין מספיק מקום בדיסק. צריך לפנות קצת מקום ולנסות שוב.",
   "Audio settings": "הגדרות שמע",
   "Already in {lang}, shown as they are": "כבר בשפה הזאת ({lang}), מוצגות כמו שהן",
+  "Pause the video and click Fix to change any translated line by hand.": "עצרו את הסרטון ולחצו על \"תיקון\" כדי לשנות ידנית כל שורה מתורגמת.",
   "Showing {lang}": "מוצג: {lang}",
   "Translate files in the background": "תרגום קבצים ברקע",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "מודל הדיבור שנבחר לא הצליח לפעול במחשב הזה. בחרו מודל קטן יותר תחת הגדרות שמע."

@@ -1076,6 +1076,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ. ಸ್ವಲ್ಪ ಜಾಗ ಖಾಲಿ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "Audio settings": "ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "Already in {lang}, shown as they are": "ಈಗಾಗಲೇ ಈ ಭಾಷೆಯಲ್ಲಿವೆ ({lang}), ಇದ್ದಂತೆಯೇ ತೋರಿಸಲಾಗುತ್ತಿದೆ",
+  "Pause the video and click Fix to change any translated line by hand.": "ವೀಡಿಯೊ ವಿರಾಮಗೊಳಿಸಿ, ಅನುವಾದಿಸಿದ ಯಾವುದೇ ಸಾಲನ್ನು ಕೈಯಾರೆ ಬದಲಿಸಲು \"ಸರಿಪಡಿಸಿ\" ಕ್ಲಿಕ್ ಮಾಡಿ.",
   "Showing {lang}": "ತೋರಿಸುತ್ತಿರುವುದು: {lang}",
   "Translate files in the background": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಫೈಲ್‌ಗಳನ್ನು ಅನುವಾದಿಸಿ",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಪೀಚ್ ಮಾಡೆಲ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಶುರುವಾಗಲಿಲ್ಲ. \"ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು\" ಅಡಿಯಲ್ಲಿ ಚಿಕ್ಕದೊಂದನ್ನು ಆರಿಸಿ."

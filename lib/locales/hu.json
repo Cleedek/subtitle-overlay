@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Nincs elég hely a lemezen. Szabadíts fel egy keveset, és próbáld újra.",
   "Audio settings": "Hangbeállítások",
   "Already in {lang}, shown as they are": "Már ezen a nyelven van ({lang}), változatlanul látható",
+  "Pause the video and click Fix to change any translated line by hand.": "Állítsd meg a videót, és kattints a \"Javítás\" gombra, ha kézzel módosítanál egy lefordított sort.",
   "Showing {lang}": "Megjelenítve: {lang}",
   "Translate files in the background": "Fájlok fordítása a háttérben",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "A választott beszédmodell nem tudott elindulni ezen a gépen. Válassz kisebbet itt: \"Hangbeállítások\"."

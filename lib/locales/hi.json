@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "डिस्क पर पर्याप्त जगह नहीं है। थोड़ी जगह खाली करें और फिर कोशिश करें।",
   "Audio settings": "ऑडियो सेटिंग",
   "Already in {lang}, shown as they are": "पहले से इसी भाषा में हैं ({lang}), जैसे हैं वैसे दिखाए जा रहे हैं",
+  "Pause the video and click Fix to change any translated line by hand.": "वीडियो रोकें और किसी भी अनुवादित लाइन को खुद बदलने के लिए \"ठीक करें\" पर क्लिक करें।",
   "Showing {lang}": "दिखाया जा रहा है: {lang}",
   "Translate files in the background": "फ़ाइलों का बैकग्राउंड में अनुवाद करें",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "चुना गया स्पीच मॉडल इस कंप्यूटर पर शुरू नहीं हो सका। \"ऑडियो सेटिंग\" में कोई छोटा मॉडल चुनें।"

@@ -1076,6 +1076,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "வட்டில் போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்.",
   "Audio settings": "ஆடியோ அமைப்புகள்",
   "Already in {lang}, shown as they are": "ஏற்கனவே இந்த மொழியில் உள்ளது ({lang}), அப்படியே காட்டப்படுகிறது",
+  "Pause the video and click Fix to change any translated line by hand.": "வீடியோவை இடைநிறுத்தி, மொழிபெயர்த்த எந்த வரியையும் நீங்களே மாற்ற \"திருத்து\" என்பதைக் கிளிக் செய்யவும்.",
   "Showing {lang}": "காட்டப்படுவது: {lang}",
   "Translate files in the background": "ஃபைல்களைப் பின்னணியில் மொழிபெயர்",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "தேர்ந்தெடுத்த பேச்சு மாடலை இந்தக் கணினியில் தொடங்க முடியவில்லை. ஆடியோ அமைப்புகள் என்பதன் கீழ் சிறிய மாடலைத் தேர்வுசெய்யவும்."

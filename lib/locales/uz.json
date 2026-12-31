@@ -1133,6 +1133,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Diskda joy yetarli emas. Biroz joy boʻshating va qayta urinib koʻring.",
   "Audio settings": "Audio sozlamalari",
   "Already in {lang}, shown as they are": "Allaqachon shu tilda ({lang}), oʻz holicha koʻrsatilmoqda",
+  "Pause the video and click Fix to change any translated line by hand.": "Videoni toʻxtating va istalgan tarjima qatorini qoʻlda oʻzgartirish uchun \"Tuzatish\" tugmasini bosing.",
   "Showing {lang}": "Koʻrsatilmoqda: {lang}",
   "Translate files in the background": "Fayllarni orqa fonda tarjima qilish",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Tanlangan nutq modeli bu kompyuterda ishga tushmadi. Audio sozlamalari boʻlimida kichikrogʻini tanlang."

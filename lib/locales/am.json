@@ -1076,6 +1076,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "በዲስኩ ላይ በቂ ቦታ የለም። ቦታ ያስለቅቁና እንደገና ይሞክሩ።",
   "Audio settings": "የድምፅ ቅንብሮች",
   "Already in {lang}, shown as they are": "ቀድሞውኑ በ{lang} ናቸው፣ እንዳሉ ይታያሉ",
+  "Pause the video and click Fix to change any translated line by hand.": "ቪዲዮውን ለአፍታ ያቁሙና ማንኛውንም የተተረጎመ መስመር በእጅ ለማረም \"አስተካክል\"ን ጠቅ ያድርጉ።",
   "Showing {lang}": "እየታየ ያለው፦ {lang}",
   "Translate files in the background": "ፋይሎችን ከበስተጀርባ ተርጉም",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "የተመረጠው የንግግር ሞዴል በዚህ ኮምፒውተር ላይ መጀመር አልቻለም። \"የድምፅ ቅንብሮች\" ስር ትንሽ ሞዴል ይምረጡ።"

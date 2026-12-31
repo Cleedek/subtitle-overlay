@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Er is niet genoeg ruimte op de schijf. Maak wat vrij en probeer het opnieuw.",
   "Audio settings": "Geluidsinstellingen",
   "Already in {lang}, shown as they are": "Al in deze taal ({lang}), getoond zoals ze zijn",
+  "Pause the video and click Fix to change any translated line by hand.": "Pauzeer de video en klik op \"Verbeteren\" om een vertaalde regel met de hand aan te passen.",
   "Showing {lang}": "Getoond: {lang}",
   "Translate files in the background": "Bestanden op de achtergrond vertalen",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Het gekozen spraakmodel kon niet starten op deze computer. Kies een kleiner model onder \"Geluidsinstellingen\"."

@@ -1034,6 +1034,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Kettal pole piisavalt ruumi. Vabasta seda ja proovi uuesti.",
   "Audio settings": "Heli seaded",
   "Already in {lang}, shown as they are": "On juba selles keeles ({lang}), näidatakse muutmata",
+  "Pause the video and click Fix to change any translated line by hand.": "Pane video pausile ja klõpsa \"Paranda\", et muuta mis tahes tõlgitud rida käsitsi.",
   "Showing {lang}": "Näitan: {lang}",
   "Translate files in the background": "Tõlgi faile taustal",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valitud kõnemudel ei saanud selles arvutis käivituda. Vali jaotises Heli seaded väiksem."

@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Levyllä ei ole tarpeeksi tilaa. Vapauta tilaa ja yritä uudelleen.",
   "Audio settings": "Ääniasetukset",
   "Already in {lang}, shown as they are": "Valmiiksi tällä kielellä ({lang}), näytetään sellaisenaan",
+  "Pause the video and click Fix to change any translated line by hand.": "Keskeytä video ja napsauta \"Korjaa\", niin voit muuttaa minkä tahansa käännetyn rivin käsin.",
   "Showing {lang}": "Näytössä: {lang}",
   "Translate files in the background": "Käännä tiedostoja taustalla",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valittu puhemalli ei käynnistynyt tällä tietokoneella. Valitse pienempi kohdasta \"Ääniasetukset\"."

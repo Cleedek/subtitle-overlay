@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "พื้นที่ในดิสก์ไม่พอ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง",
   "Audio settings": "การตั้งค่าเสียง",
   "Already in {lang}, shown as they are": "เป็นภาษานี้อยู่แล้ว ({lang}) แสดงตามเดิม",
+  "Pause the video and click Fix to change any translated line by hand.": "หยุดวิดีโอชั่วคราวแล้วคลิก \"แก้ไข\" เพื่อเปลี่ยนบรรทัดที่แปลแล้วด้วยตัวเอง",
   "Showing {lang}": "กำลังแสดง: {lang}",
   "Translate files in the background": "แปลไฟล์ในพื้นหลัง",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "โมเดลเสียงพูดที่เลือกเริ่มทำงานบนคอมพิวเตอร์เครื่องนี้ไม่ได้ เลือกโมเดลที่เล็กกว่าใน \"การตั้งค่าเสียง\""

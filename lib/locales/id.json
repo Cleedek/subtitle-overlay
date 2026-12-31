@@ -1033,6 +1033,7 @@
   "There isn’t enough space on the disk. Free some and try again.": "Ruang di disk tidak cukup. Kosongkan sebagian lalu coba lagi.",
   "Audio settings": "Pengaturan audio",
   "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), ditampilkan apa adanya",
+  "Pause the video and click Fix to change any translated line by hand.": "Jeda video dan klik \"Perbaiki\" untuk mengubah baris terjemahan mana pun secara manual.",
   "Showing {lang}": "Ditampilkan: {lang}",
   "Translate files in the background": "Terjemahkan file di latar belakang",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model ucapan yang dipilih tidak bisa berjalan di komputer ini. Pilih yang lebih kecil di \"Pengaturan audio\"."
