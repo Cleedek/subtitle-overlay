@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "正在尋找影片…",
   "On": "已啟用於",
-  "Encoding": "編碼",
   "Auto": "自動",
   "Windows-1250 (Czech)": "Windows-1250（捷克文）",
   "Windows-1256 (Arabic)": "Windows-1256 (阿拉伯文)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5（繁體中文）",
   "EUC-KR (Korean)": "EUC-KR（韓文）",
   "Translate": "翻譯",
-  "Showing": "目前顯示：",
   "Show original": "顯示原文",
   "Download .srt": "下載 .srt",
   "Download .vtt": "下載 .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "AI 設定",
   "Improve": "改善",
   "Rewrites the lines with {model}, starting where the video is now.": "從影片目前的位置開始，用 {model} 改寫字幕行。",
-  "Improve with {model}": "用 {model} 改善",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google 會立即翻譯。按一下「改善」，Gemini 就會考量整個場景來改寫。需要 API 金鑰。",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google 會立即翻譯。按一下「改善」，Claude 就會考量整個場景來改寫。需要 API 金鑰。",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google 會立即翻譯。按一下「改善」，這台電腦上的模型就會改寫。免費，且改寫內容留在你的電腦上，但速度較慢。需要 Ollama 或 LM Studio。",
@@ -1047,5 +1044,10 @@
   "Showing {lang}": "目前顯示：{lang}",
   "Can’t reach {name}. Check your internet connection.": "無法連線到 {name}。檢查你的網路連線。",
   "Translate files in the background": "在背景翻譯檔案",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所選語音模型無法在這台電腦上啟動。請在「音訊設定」中選擇較小的模型。"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所選語音模型無法在這台電腦上啟動。請在「音訊設定」中選擇較小的模型。",
+  "Show subtitles": "顯示字幕",
+  "Encoding: change it if letters look wrong": "編碼：文字顯示不正確時變更",
+  "Improved with AI": "已用 AI 改善",
+  "Already in your language": "已經是你的語言",
+  "Original: {lang}": "原文：{lang}"
 }

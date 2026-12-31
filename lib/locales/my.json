@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "ဗီဒီယိုများ ရှာနေသည်…",
   "On": "ဖွင့်ထားသည့်နေရာ:",
-  "Encoding": "စာလုံးကုဒ်",
   "Auto": "အလိုအလျောက်",
   "Windows-1250 (Czech)": "Windows-1250 (ချက်)",
   "Windows-1256 (Arabic)": "Windows-1256 (အာရဗီ)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (တရုတ်၊ ရိုးရာ)",
   "EUC-KR (Korean)": "EUC-KR (ကိုရီးယား)",
   "Translate": "ဘာသာပြန်ရန်",
-  "Showing": "ပြထားသည်",
   "Show original": "မူရင်းကို ပြရန်",
   "Download .srt": ".srt ဒေါင်းလုဒ်လုပ်ရန်",
   "Download .vtt": ".vtt ဒေါင်းလုဒ်လုပ်ရန်",
@@ -382,7 +380,6 @@
   "AI settings": "AI ဆက်တင်များ",
   "Improve": "ပိုကောင်းအောင်လုပ်ရန်",
   "Rewrites the lines with {model}, starting where the video is now.": "ဗီဒီယို ရောက်နေသည့်နေရာမှ စ၍ {model} ဖြင့် စာကြောင်းများကို ပြန်ရေးသည်။",
-  "Improve with {model}": "{model} ဖြင့် ပိုကောင်းအောင်လုပ်ရန်",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google က ချက်ချင်း ဘာသာပြန်သည်။ ပိုကောင်းအောင်လုပ်ရန် ကို နှိပ်လျှင် Gemini က မြင်ကွင်းတစ်ခုလုံးကို ထည့်တွက်ပြီး ပြန်ရေးပေးမည်။ API ကီး လိုသည်။",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google က ချက်ချင်း ဘာသာပြန်သည်။ ပိုကောင်းအောင်လုပ်ရန် ကို နှိပ်လျှင် Claude က မြင်ကွင်းတစ်ခုလုံးကို ထည့်တွက်ပြီး ပြန်ရေးပေးမည်။ API ကီး လိုသည်။",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google က ချက်ချင်း ဘာသာပြန်သည်။ ပိုကောင်းအောင်လုပ်ရန် ကို နှိပ်လျှင် ဤကွန်ပျူတာရှိ မော်ဒယ်က ပြန်ရေးပေးမည်။ အခမဲ့ဖြစ်ပြီး ပြန်ရေးထားသော စာသားသည် သင့်ကွန်ပျူတာထဲတွင်သာ ရှိသည်၊ သို့သော် ပိုနှေးသည်။ Ollama သို့မဟုတ် LM Studio လိုသည်။",
@@ -1131,5 +1128,10 @@
   "Showing {lang}": "ပြထားသည်: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} နှင့် ချိတ်ဆက်၍မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။",
   "Translate files in the background": "နောက်ကွယ်တွင် ဖိုင်များ ဘာသာပြန်ရန်",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ရွေးထားသော အသံမှတ်သားမော်ဒယ်သည် ဤကွန်ပျူတာတွင် မစတင်နိုင်ပါ။ အသံ ဆက်တင်များ အောက်တွင် ပိုသေးသည်ကို ရွေးပါ။"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ရွေးထားသော အသံမှတ်သားမော်ဒယ်သည် ဤကွန်ပျူတာတွင် မစတင်နိုင်ပါ။ အသံ ဆက်တင်များ အောက်တွင် ပိုသေးသည်ကို ရွေးပါ။",
+  "Show subtitles": "စာတန်းထိုး ပြရန်",
+  "Encoding: change it if letters look wrong": "ကုဒ်စနစ်- စာလုံးများ မှားနေပါက ပြောင်းပါ",
+  "Improved with AI": "AI ဖြင့် ပိုကောင်းအောင် ပြင်ပြီး",
+  "Already in your language": "သင့်ဘာသာစကားဖြင့် ရှိပြီးသား",
+  "Original: {lang}": "မူရင်း- {lang}"
 }

@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "ವೀಡಿಯೊಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
   "On": "ಇದರಲ್ಲಿ ಆನ್:",
-  "Encoding": "ಎನ್‌ಕೋಡಿಂಗ್",
   "Auto": "ಸ್ವಯಂಚಾಲಿತ",
   "Windows-1250 (Czech)": "Windows-1250 (ಜೆಕ್)",
   "Windows-1256 (Arabic)": "Windows-1256 (ಅರೇಬಿಕ್)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (ಚೈನೀಸ್, ಸಾಂಪ್ರದಾಯಿಕ)",
   "EUC-KR (Korean)": "EUC-KR (ಕೊರಿಯನ್)",
   "Translate": "ಅನುವಾದಿಸಿ",
-  "Showing": "ತೋರಿಸುತ್ತಿರುವುದು:",
   "Show original": "ಮೂಲವನ್ನು ತೋರಿಸಿ",
   "Download .srt": ".srt ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
   "Download .vtt": ".vtt ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
@@ -388,7 +386,6 @@
   "AI settings": "AI ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "Improve": "ಸುಧಾರಿಸಿ",
   "Rewrites the lines with {model}, starting where the video is now.": "ವೀಡಿಯೊ ಈಗ ಇರುವಲ್ಲಿಂದ ಶುರುಮಾಡಿ, {model} ಮೂಲಕ ಸಾಲುಗಳನ್ನು ಮತ್ತೆ ಬರೆಯುತ್ತದೆ.",
-  "Improve with {model}": "{model} ಮೂಲಕ ಸುಧಾರಿಸಿ",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google ತಕ್ಷಣ ಅನುವಾದಿಸುತ್ತದೆ. \"ಸುಧಾರಿಸಿ\" ಕ್ಲಿಕ್ ಮಾಡಿ, Gemini ಇಡೀ ದೃಶ್ಯವನ್ನು ಗಮನದಲ್ಲಿಟ್ಟು ಅದನ್ನು ಮತ್ತೆ ಬರೆಯುತ್ತದೆ. API ಕೀ ಬೇಕು.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google ತಕ್ಷಣ ಅನುವಾದಿಸುತ್ತದೆ. \"ಸುಧಾರಿಸಿ\" ಕ್ಲಿಕ್ ಮಾಡಿ, Claude ಇಡೀ ದೃಶ್ಯವನ್ನು ಗಮನದಲ್ಲಿಟ್ಟು ಅದನ್ನು ಮತ್ತೆ ಬರೆಯುತ್ತದೆ. API ಕೀ ಬೇಕು.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google ತಕ್ಷಣ ಅನುವಾದಿಸುತ್ತದೆ. \"ಸುಧಾರಿಸಿ\" ಕ್ಲಿಕ್ ಮಾಡಿ, ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಮಾಡೆಲ್ ಅದನ್ನು ಮತ್ತೆ ಬರೆಯುತ್ತದೆ. ಇದು ಉಚಿತ, ಮತ್ತೆ ಬರೆದದ್ದು ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ, ಆದರೆ ನಿಧಾನ. Ollama ಅಥವಾ LM Studio ಬೇಕು.",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "ತೋರಿಸುತ್ತಿರುವುದು: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} ಅನ್ನು ತಲುಪಲು ಆಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.",
   "Translate files in the background": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಫೈಲ್‌ಗಳನ್ನು ಅನುವಾದಿಸಿ",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಪೀಚ್ ಮಾಡೆಲ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಶುರುವಾಗಲಿಲ್ಲ. \"ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು\" ಅಡಿಯಲ್ಲಿ ಚಿಕ್ಕದೊಂದನ್ನು ಆರಿಸಿ."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಪೀಚ್ ಮಾಡೆಲ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಶುರುವಾಗಲಿಲ್ಲ. \"ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು\" ಅಡಿಯಲ್ಲಿ ಚಿಕ್ಕದೊಂದನ್ನು ಆರಿಸಿ.",
+  "Show subtitles": "ಸಬ್‌ಟೈಟಲ್‌ಗಳನ್ನು ತೋರಿಸಿ",
+  "Encoding: change it if letters look wrong": "ಎನ್‌ಕೋಡಿಂಗ್: ಅಕ್ಷರಗಳು ತಪ್ಪಾಗಿ ಕಂಡರೆ ಬದಲಿಸಿ",
+  "Improved with AI": "AI ಮೂಲಕ ಸುಧಾರಿಸಲಾಗಿದೆ",
+  "Already in your language": "ಈಗಾಗಲೇ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿದೆ",
+  "Original: {lang}": "ಮೂಲ: {lang}"
 }

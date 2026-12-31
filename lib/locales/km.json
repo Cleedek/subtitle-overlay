@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "កំពុងរកវីដេអូ…",
   "On": "បើកនៅលើ៖",
-  "Encoding": "ការអ៊ិនកូដ",
   "Auto": "ស្វ័យប្រវត្តិ",
   "Windows-1250 (Czech)": "Windows-1250 (ឆែក)",
   "Windows-1256 (Arabic)": "Windows-1256 (អារ៉ាប់)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (ចិន អក្សរពេញ)",
   "EUC-KR (Korean)": "EUC-KR (កូរ៉េ)",
   "Translate": "បកប្រែ",
-  "Showing": "កំពុងបង្ហាញ",
   "Show original": "បង្ហាញអត្ថបទដើម",
   "Download .srt": "ទាញយក .srt",
   "Download .vtt": "ទាញយក .vtt",
@@ -382,7 +380,6 @@
   "AI settings": "ការកំណត់ AI",
   "Improve": "កែលម្អ",
   "Rewrites the lines with {model}, starting where the video is now.": "សរសេរបន្ទាត់ឡើងវិញដោយ {model} ចាប់ពីកន្លែងដែលវីដេអូកំពុងនៅ។",
-  "Improve with {model}": "កែលម្អដោយ {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google បកប្រែភ្លាមៗ។ ចុចកែលម្អ ដើម្បីឱ្យ Gemini សរសេរឡើងវិញដោយគិតដល់ឈុតទាំងមូល។ ត្រូវការសោ API។",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google បកប្រែភ្លាមៗ។ ចុចកែលម្អ ដើម្បីឱ្យ Claude សរសេរឡើងវិញដោយគិតដល់ឈុតទាំងមូល។ ត្រូវការសោ API។",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google បកប្រែភ្លាមៗ។ ចុចកែលម្អ ដើម្បីឱ្យម៉ូដែលលើកុំព្យូទ័រនេះសរសេរឡើងវិញ។ ឥតគិតថ្លៃ ហើយអត្ថបទដែលសរសេរឡើងវិញនៅលើកុំព្យូទ័ររបស់អ្នក ប៉ុន្តែយឺតជាង។ ត្រូវការ Ollama ឬ LM Studio។",
@@ -1131,5 +1128,10 @@
   "Showing {lang}": "កំពុងបង្ហាញ: {lang}",
   "Can’t reach {name}. Check your internet connection.": "មិនអាចភ្ជាប់ទៅ {name} បានទេ។ ពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។",
   "Translate files in the background": "បកប្រែឯកសារនៅខាងក្រោយ",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ម៉ូដែលសំឡេងដែលបានជ្រើសមិនអាចចាប់ផ្ដើមលើកុំព្យូទ័រនេះបានទេ។ ជ្រើសម៉ូដែលតូចជាងក្រោមការកំណត់សំឡេង។"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ម៉ូដែលសំឡេងដែលបានជ្រើសមិនអាចចាប់ផ្ដើមលើកុំព្យូទ័រនេះបានទេ។ ជ្រើសម៉ូដែលតូចជាងក្រោមការកំណត់សំឡេង។",
+  "Show subtitles": "បង្ហាញអក្សររត់",
+  "Encoding: change it if letters look wrong": "ការអ៊ិនកូដ៖ ប្ដូរវា បើអក្សរមើលទៅខុស",
+  "Improved with AI": "បានកែលម្អដោយ AI",
+  "Already in your language": "ជាភាសារបស់អ្នករួចហើយ",
+  "Original: {lang}": "ច្បាប់ដើម៖ {lang}"
 }

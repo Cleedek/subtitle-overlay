@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "ভিডিও খোঁজা হচ্ছে…",
   "On": "চালু",
-  "Encoding": "এনকোডিং",
   "Auto": "স্বয়ংক্রিয়",
   "Windows-1250 (Czech)": "Windows-1250 (চেক)",
   "Windows-1256 (Arabic)": "Windows-1256 (আরবি)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (চীনা, প্রথাগত)",
   "EUC-KR (Korean)": "EUC-KR (কোরিয়ান)",
   "Translate": "অনুবাদ করুন",
-  "Showing": "দেখানো হচ্ছে",
   "Show original": "মূল লেখা দেখান",
   "Download .srt": ".srt ডাউনলোড করুন",
   "Download .vtt": ".vtt ডাউনলোড করুন",
@@ -370,7 +368,6 @@
   "AI settings": "AI সেটিংস",
   "Improve": "উন্নত করুন",
   "Rewrites the lines with {model}, starting where the video is now.": "ভিডিও এখন যেখানে আছে সেখান থেকে {model} দিয়ে লাইনগুলো নতুন করে লেখে।",
-  "Improve with {model}": "{model} দিয়ে উন্নত করুন",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google সঙ্গে সঙ্গে অনুবাদ করে। উন্নত করুন-এ ক্লিক করলে Gemini পুরো দৃশ্য মাথায় রেখে নতুন করে লেখে। API কী লাগবে।",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google সঙ্গে সঙ্গে অনুবাদ করে। উন্নত করুন-এ ক্লিক করলে Claude পুরো দৃশ্য মাথায় রেখে নতুন করে লেখে। API কী লাগবে।",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google সঙ্গে সঙ্গে অনুবাদ করে। উন্নত করুন-এ ক্লিক করলে এই কম্পিউটারের একটি মডেল নতুন করে লেখে। বিনামূল্যে, আর নতুন লেখা আপনার কম্পিউটারেই থাকে, তবে ধীর। Ollama বা LM Studio লাগবে।",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "দেখানো হচ্ছে: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name}-এ পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন।",
   "Translate files in the background": "ব্যাকগ্রাউন্ডে ফাইল অনুবাদ করুন",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "বেছে নেওয়া স্পিচ মডেলটি এই কম্পিউটারে চালু হতে পারেনি। \"অডিও সেটিংস\"-এ একটি ছোট মডেল বেছে নিন।"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "বেছে নেওয়া স্পিচ মডেলটি এই কম্পিউটারে চালু হতে পারেনি। \"অডিও সেটিংস\"-এ একটি ছোট মডেল বেছে নিন।",
+  "Show subtitles": "সাবটাইটেল দেখান",
+  "Encoding: change it if letters look wrong": "এনকোডিং: অক্ষর ভুল দেখালে বদলান",
+  "Improved with AI": "AI দিয়ে উন্নত করা হয়েছে",
+  "Already in your language": "আগে থেকেই আপনার ভাষায়",
+  "Original: {lang}": "মূল: {lang}"
 }

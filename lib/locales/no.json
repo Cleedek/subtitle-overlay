@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Ser etter videoer…",
   "On": "På for",
-  "Encoding": "Tegnkoding",
   "Auto": "Automatisk",
   "Windows-1250 (Czech)": "Windows-1250 (tsjekkisk)",
   "Windows-1256 (Arabic)": "Windows-1256 (arabisk)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (kinesisk, tradisjonell)",
   "EUC-KR (Korean)": "EUC-KR (koreansk)",
   "Translate": "Oversett",
-  "Showing": "Vises:",
   "Show original": "Vis originalen",
   "Download .srt": "Last ned .srt",
   "Download .vtt": "Last ned .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "AI-innstillinger",
   "Improve": "Forbedre",
   "Rewrites the lines with {model}, starting where the video is now.": "Skriver om linjene med {model}, fra der videoen er nå.",
-  "Improve with {model}": "Forbedre med {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google oversetter med en gang. Klikk på Forbedre, så skriver Gemini det om med hele scenen i tankene. Krever en API-nøkkel.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google oversetter med en gang. Klikk på Forbedre, så skriver Claude det om med hele scenen i tankene. Krever en API-nøkkel.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google oversetter med en gang. Klikk på Forbedre, så skriver en modell på denne datamaskinen det om. Gratis, og omskrivingen blir på datamaskinen din, men tregere. Krever Ollama eller LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Vises: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Får ikke kontakt med {name}. Sjekk internettforbindelsen.",
   "Translate files in the background": "Oversett filer i bakgrunnen",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Den valgte talemodellen kunne ikke starte på denne datamaskinen. Velg en mindre under \"Lydinnstillinger\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Den valgte talemodellen kunne ikke starte på denne datamaskinen. Velg en mindre under \"Lydinnstillinger\".",
+  "Show subtitles": "Vis undertekster",
+  "Encoding: change it if letters look wrong": "Tegnkoding: endre den hvis bokstavene ser feil ut",
+  "Improved with AI": "Forbedret med KI",
+  "Already in your language": "Allerede på språket ditt",
+  "Original: {lang}": "Original: {lang}"
 }

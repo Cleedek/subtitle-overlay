@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Meklēju video…",
   "On": "Ieslēgts",
-  "Encoding": "Kodējums",
   "Auto": "Automātiski",
   "Windows-1250 (Czech)": "Windows-1250 (čehu)",
   "Windows-1256 (Arabic)": "Windows-1256 (arābu)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (ķīniešu, tradicionālā)",
   "EUC-KR (Korean)": "EUC-KR (korejiešu)",
   "Translate": "Tulkot",
-  "Showing": "Rāda:",
   "Show original": "Rādīt oriģinālu",
   "Download .srt": "Lejupielādēt .srt",
   "Download .vtt": "Lejupielādēt .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "MI iestatījumi",
   "Improve": "Uzlabot",
   "Rewrites the lines with {model}, starting where the video is now.": "Pārraksta rindas ar {model}, sākot no vietas, kur video ir tagad.",
-  "Improve with {model}": "Uzlabot ar {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google iztulko uzreiz. Noklikšķini Uzlabot, un Gemini pārrakstīs tulkojumu, ņemot vērā visu ainu. Vajadzīga API atslēga.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google iztulko uzreiz. Noklikšķini Uzlabot, un Claude pārrakstīs tulkojumu, ņemot vērā visu ainu. Vajadzīga API atslēga.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google iztulko uzreiz. Noklikšķini Uzlabot, un modelis šajā datorā pārrakstīs tulkojumu. Bez maksas, un pārrakstījums paliek tavā datorā, bet lēnāk. Vajadzīga Ollama vai LM Studio.",
@@ -1046,5 +1043,10 @@
   "Showing {lang}": "Rāda: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Nevar sasniegt {name}. Pārbaudi interneta savienojumu.",
   "Translate files in the background": "Tulkot failus fonā",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izvēlētais runas modelis šajā datorā nevarēja startēt. Izvēlies mazāku sadaļā Skaņas iestatījumi."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izvēlētais runas modelis šajā datorā nevarēja startēt. Izvēlies mazāku sadaļā Skaņas iestatījumi.",
+  "Show subtitles": "Rādīt subtitrus",
+  "Encoding: change it if letters look wrong": "Kodējums: maini to, ja burti izskatās nepareizi",
+  "Improved with AI": "Uzlabots ar MI",
+  "Already in your language": "Jau tavā valodā",
+  "Original: {lang}": "Oriģināls: {lang}"
 }

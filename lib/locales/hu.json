@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Videók keresése…",
   "On": "Bekapcsolva itt:",
-  "Encoding": "Kódolás",
   "Auto": "Automatikus",
   "Windows-1250 (Czech)": "Windows-1250 (cseh)",
   "Windows-1256 (Arabic)": "Windows-1256 (arab)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (hagyományos kínai)",
   "EUC-KR (Korean)": "EUC-KR (koreai)",
   "Translate": "Fordítás",
-  "Showing": "Megjelenítve:",
   "Show original": "Eredeti mutatása",
   "Download .srt": ".srt letöltése",
   "Download .vtt": ".vtt letöltése",
@@ -370,7 +368,6 @@
   "AI settings": "MI-beállítások",
   "Improve": "Javítás",
   "Rewrites the lines with {model}, starting where the video is now.": "Átírja a sorokat ezzel: {model}, onnan kezdve, ahol most a videó tart.",
-  "Improve with {model}": "Javítás ezzel: {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "A Google azonnal fordít. Kattints a Javítás gombra, és a Gemini átírja az egész jelenetet figyelembe véve. API-kulcs kell hozzá.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "A Google azonnal fordít. Kattints a Javítás gombra, és a Claude átírja az egész jelenetet figyelembe véve. API-kulcs kell hozzá.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "A Google azonnal fordít. Kattints a Javítás gombra, és egy modell ezen a számítógépen átírja. Ingyenes, és az átírás a gépeden marad, de lassabb. Ollama vagy LM Studio kell hozzá.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Megjelenítve: {lang}",
   "Can’t reach {name}. Check your internet connection.": "A(z) {name} nem érhető el. Ellenőrizd az internetkapcsolatot.",
   "Translate files in the background": "Fájlok fordítása a háttérben",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "A választott beszédmodell nem tudott elindulni ezen a gépen. Válassz kisebbet itt: \"Hangbeállítások\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "A választott beszédmodell nem tudott elindulni ezen a gépen. Válassz kisebbet itt: \"Hangbeállítások\".",
+  "Show subtitles": "Feliratok megjelenítése",
+  "Encoding: change it if letters look wrong": "Kódolás: módosítsd, ha hibásak a betűk",
+  "Improved with AI": "MI-vel javítva",
+  "Already in your language": "Már a te nyelveden van",
+  "Original: {lang}": "Eredeti: {lang}"
 }

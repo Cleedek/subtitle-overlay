@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Videolar qidirilmoqda…",
   "On": "Yoqilgan:",
-  "Encoding": "Kodlash",
   "Auto": "Avtomatik",
   "Windows-1250 (Czech)": "Windows-1250 (chex)",
   "Windows-1256 (Arabic)": "Windows-1256 (arab)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (xitoy, anʼanaviy)",
   "EUC-KR (Korean)": "EUC-KR (koreys)",
   "Translate": "Tarjima qilish",
-  "Showing": "Koʻrsatilmoqda",
   "Show original": "Asl matnni koʻrsatish",
   "Download .srt": ".srt yuklab olish",
   "Download .vtt": ".vtt yuklab olish",
@@ -388,7 +386,6 @@
   "AI settings": "AI sozlamalari",
   "Improve": "Yaxshilash",
   "Rewrites the lines with {model}, starting where the video is now.": "Qatorlarni {model} bilan qayta yozadi, video hozir turgan joydan boshlab.",
-  "Improve with {model}": "{model} bilan yaxshilash",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google darhol tarjima qiladi. Yaxshilash tugmasini bossangiz, Gemini butun sahnani hisobga olib qayta yozadi. API kaliti kerak.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google darhol tarjima qiladi. Yaxshilash tugmasini bossangiz, Claude butun sahnani hisobga olib qayta yozadi. API kaliti kerak.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google darhol tarjima qiladi. Yaxshilash tugmasini bossangiz, shu kompyuterdagi model qayta yozadi. Bepul va qayta yozilgan matn kompyuteringizda qoladi, lekin sekinroq. Ollama yoki LM Studio kerak.",
@@ -1145,5 +1142,10 @@
   "Showing {lang}": "Koʻrsatilmoqda: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} xizmatiga ulanib boʻlmadi. Internet aloqangizni tekshiring.",
   "Translate files in the background": "Fayllarni orqa fonda tarjima qilish",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Tanlangan nutq modeli bu kompyuterda ishga tushmadi. Audio sozlamalari boʻlimida kichikrogʻini tanlang."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Tanlangan nutq modeli bu kompyuterda ishga tushmadi. Audio sozlamalari boʻlimida kichikrogʻini tanlang.",
+  "Show subtitles": "Subtitrlarni koʻrsatish",
+  "Encoding: change it if letters look wrong": "Kodlash: harflar notoʻgʻri koʻrinsa, oʻzgartiring",
+  "Improved with AI": "AI bilan yaxshilangan",
+  "Already in your language": "Allaqachon sizning tilingizda",
+  "Original: {lang}": "Asl nusxa: {lang}"
 }

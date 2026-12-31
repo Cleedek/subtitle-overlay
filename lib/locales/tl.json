@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Naghahanap ng mga video…",
   "On": "Naka-on sa",
-  "Encoding": "Encoding",
   "Auto": "Awtomatiko",
   "Windows-1250 (Czech)": "Windows-1250 (Czech)",
   "Windows-1256 (Arabic)": "Windows-1256 (Arabic)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (Chinese, tradisyonal)",
   "EUC-KR (Korean)": "EUC-KR (Korean)",
   "Translate": "Isalin",
-  "Showing": "Ipinapakita:",
   "Show original": "Ipakita ang orihinal",
   "Download .srt": "I-download ang .srt",
   "Download .vtt": "I-download ang .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Mga setting ng AI",
   "Improve": "Pahusayin",
   "Rewrites the lines with {model}, starting where the video is now.": "Isinusulat muli ang mga linya gamit ang {model}, simula sa kung nasaan ang video ngayon.",
-  "Improve with {model}": "Pahusayin gamit ang {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Agad nagsasalin ang Google. I-click ang Pahusayin at isusulat muli ito ng Gemini nang isinasaalang-alang ang buong eksena. Kailangan ng API key.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Agad nagsasalin ang Google. I-click ang Pahusayin at isusulat muli ito ng Claude nang isinasaalang-alang ang buong eksena. Kailangan ng API key.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Agad nagsasalin ang Google. I-click ang Pahusayin at isusulat muli ito ng model sa computer na ito. Libre, at mananatili sa iyong computer ang muling pagsulat, pero mas mabagal. Kailangan ang Ollama o LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Ipinapakita: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Hindi maabot ang {name}. Tingnan ang internet connection mo.",
   "Translate files in the background": "Isalin ang mga file sa background",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Hindi nagsimula ang napiling speech model sa computer na ito. Pumili ng mas maliit na model sa \"Mga setting ng audio\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Hindi nagsimula ang napiling speech model sa computer na ito. Pumili ng mas maliit na model sa \"Mga setting ng audio\".",
+  "Show subtitles": "Ipakita ang subtitles",
+  "Encoding: change it if letters look wrong": "Encoding: palitan kung mali ang itsura ng mga letra",
+  "Improved with AI": "Pinahusay gamit ang AI",
+  "Already in your language": "Nasa wika mo na",
+  "Original: {lang}": "Orihinal: {lang}"
 }

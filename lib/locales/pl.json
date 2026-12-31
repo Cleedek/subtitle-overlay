@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Szukam filmów…",
   "On": "Włączone na",
-  "Encoding": "Kodowanie",
   "Auto": "Automatycznie",
   "Windows-1250 (Czech)": "Windows-1250 (czeski)",
   "Windows-1256 (Arabic)": "Windows-1256 (arabski)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (chiński tradycyjny)",
   "EUC-KR (Korean)": "EUC-KR (koreański)",
   "Translate": "Przetłumacz",
-  "Showing": "Wyświetlane:",
   "Show original": "Pokaż oryginał",
   "Download .srt": "Pobierz .srt",
   "Download .vtt": "Pobierz .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Ustawienia AI",
   "Improve": "Ulepsz",
   "Rewrites the lines with {model}, starting where the video is now.": "Przepisuje wiersze za pomocą {model}, od miejsca, w którym jest teraz film.",
-  "Improve with {model}": "Ulepsz za pomocą {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google tłumaczy od razu. Kliknij Ulepsz, a Gemini przepisze tekst z uwzględnieniem całej sceny. Wymaga klucza API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google tłumaczy od razu. Kliknij Ulepsz, a Claude przepisze tekst z uwzględnieniem całej sceny. Wymaga klucza API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google tłumaczy od razu. Kliknij Ulepsz, a model na tym komputerze przepisze tekst. Za darmo, a przepisany tekst zostaje na twoim komputerze, ale jest wolniej. Wymaga Ollamy lub LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Wyświetlane: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Brak połączenia z {name}. Sprawdź połączenie z internetem.",
   "Translate files in the background": "Tłumacz pliki w tle",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Wybrany model mowy nie uruchomił się na tym komputerze. Wybierz mniejszy w sekcji \"Ustawienia dźwięku\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Wybrany model mowy nie uruchomił się na tym komputerze. Wybierz mniejszy w sekcji \"Ustawienia dźwięku\".",
+  "Show subtitles": "Pokaż napisy",
+  "Encoding: change it if letters look wrong": "Kodowanie: zmień je, jeśli litery wyglądają źle",
+  "Improved with AI": "Ulepszone przez AI",
+  "Already in your language": "Już w twoim języku",
+  "Original: {lang}": "Oryginał: {lang}"
 }

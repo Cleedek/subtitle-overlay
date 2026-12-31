@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Тражим видео-снимке…",
   "On": "Укључено на",
-  "Encoding": "Кодирање",
   "Auto": "Аутоматски",
   "Windows-1250 (Czech)": "Windows-1250 (чешки)",
   "Windows-1256 (Arabic)": "Windows-1256 (арапски)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (кинески, традиционални)",
   "EUC-KR (Korean)": "EUC-KR (корејски)",
   "Translate": "Преведи",
-  "Showing": "Приказано:",
   "Show original": "Прикажи оригинал",
   "Download .srt": "Преузми .srt",
   "Download .vtt": "Преузми .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "ВИ подешавања",
   "Improve": "Побољшај",
   "Rewrites the lines with {model}, starting where the video is now.": "Преписује линије помоћу {model}, почев од места где је видео сада.",
-  "Improve with {model}": "Побољшај помоћу {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google преводи одмах. Кликни Побољшај и Gemini ће превод преписати имајући у виду целу сцену. Потребан је API кључ.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google преводи одмах. Кликни Побољшај и Claude ће превод преписати имајући у виду целу сцену. Потребан је API кључ.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google преводи одмах. Кликни Побољшај и модел на овом рачунару ће превод преписати. Бесплатно, и препис остаје на твом рачунару, али спорије. Потребан је Ollama или LM Studio.",
@@ -1046,5 +1043,10 @@
   "Showing {lang}": "Приказано: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} није доступан. Провери интернет везу.",
   "Translate files in the background": "Преводи датотеке у позадини",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Изабрани говорни модел није могао да се покрене на овом рачунару. Изабери мањи под Подешавања звука."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Изабрани говорни модел није могао да се покрене на овом рачунару. Изабери мањи под Подешавања звука.",
+  "Show subtitles": "Прикажи титлове",
+  "Encoding: change it if letters look wrong": "Кодирање: промени га ако слова изгледају погрешно",
+  "Improved with AI": "Побољшано помоћу AI",
+  "Already in your language": "Већ на твом језику",
+  "Original: {lang}": "Оригинал: {lang}"
 }

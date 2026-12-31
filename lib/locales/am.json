@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "ቪዲዮዎችን በመፈለግ ላይ…",
   "On": "የበራበት፦",
-  "Encoding": "ኢንኮዲንግ",
   "Auto": "ራስ-ሰር",
   "Windows-1250 (Czech)": "Windows-1250 (ቼክኛ)",
   "Windows-1256 (Arabic)": "Windows-1256 (ዓረብኛ)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (ቻይንኛ፣ ባህላዊ)",
   "EUC-KR (Korean)": "EUC-KR (ኮሪያኛ)",
   "Translate": "ተርጉም",
-  "Showing": "እየታየ ያለው፦",
   "Show original": "ዋናውን አሳይ",
   "Download .srt": ".srt አውርድ",
   "Download .vtt": ".vtt አውርድ",
@@ -388,7 +386,6 @@
   "AI settings": "የAI ቅንብሮች",
   "Improve": "አሻሽል",
   "Rewrites the lines with {model}, starting where the video is now.": "ቪዲዮው አሁን ካለበት ጀምሮ መስመሮቹን በ{model} እንደገና ይጽፋቸዋል።",
-  "Improve with {model}": "በ{model} አሻሽል",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google ወዲያውኑ ይተረጉማል። \"አሻሽል\"ን ይጫኑና Gemini ሙሉውን ትዕይንት ግምት ውስጥ አስገብቶ እንደገና ይጽፈዋል። የAPI ቁልፍ ያስፈልጋል።",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google ወዲያውኑ ይተረጉማል። \"አሻሽል\"ን ይጫኑና Claude ሙሉውን ትዕይንት ግምት ውስጥ አስገብቶ እንደገና ይጽፈዋል። የAPI ቁልፍ ያስፈልጋል።",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google ወዲያውኑ ይተረጉማል። \"አሻሽል\"ን ይጫኑና በዚህ ኮምፒውተር ላይ ያለ ሞዴል እንደገና ይጽፈዋል። ነጻ ነው፣ በሞዴሉ የተጻፈውም ከኮምፒውተርዎ አይወጣም፣ ግን ቀርፋፋ ነው። Ollama ወይም LM Studio ያስፈልጋል።",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "እየታየ ያለው፦ {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name}ን ማግኘት አልተቻለም። የበይነመረብ ግንኙነትዎን ይፈትሹ።",
   "Translate files in the background": "ፋይሎችን ከበስተጀርባ ተርጉም",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "የተመረጠው የንግግር ሞዴል በዚህ ኮምፒውተር ላይ መጀመር አልቻለም። \"የድምፅ ቅንብሮች\" ስር ትንሽ ሞዴል ይምረጡ።"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "የተመረጠው የንግግር ሞዴል በዚህ ኮምፒውተር ላይ መጀመር አልቻለም። \"የድምፅ ቅንብሮች\" ስር ትንሽ ሞዴል ይምረጡ።",
+  "Show subtitles": "ሰብታይትል አሳይ",
+  "Encoding: change it if letters look wrong": "ኢንኮዲንግ፦ ፊደላት የተሳሳቱ ከመሰሉ ይቀይሩት",
+  "Improved with AI": "በAI ተሻሽሏል",
+  "Already in your language": "አስቀድሞ በእርስዎ ቋንቋ ነው",
+  "Original: {lang}": "ዋናው፦ {lang}"
 }

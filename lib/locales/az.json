@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Videolar axtarılır…",
   "On": "Aktivdir:",
-  "Encoding": "Kodlaşdırma",
   "Auto": "Avtomatik",
   "Windows-1250 (Czech)": "Windows-1250 (çex)",
   "Windows-1256 (Arabic)": "Windows-1256 (ərəb)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (çin, ənənəvi)",
   "EUC-KR (Korean)": "EUC-KR (koreya)",
   "Translate": "Tərcümə et",
-  "Showing": "Göstərilir",
   "Show original": "Orijinalı göstər",
   "Download .srt": ".srt yüklə",
   "Download .vtt": ".vtt yüklə",
@@ -388,7 +386,6 @@
   "AI settings": "AI ayarları",
   "Improve": "Yaxşılaşdır",
   "Rewrites the lines with {model}, starting where the video is now.": "Videonun indiki yerindən başlayaraq sətirləri {model} ilə yenidən yazır.",
-  "Improve with {model}": "{model} ilə yaxşılaşdır",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google dərhal tərcümə edir. Yaxşılaşdır düyməsinə kliklə, Gemini bütün səhnəni nəzərə alaraq yenidən yazsın. API açarı lazımdır.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google dərhal tərcümə edir. Yaxşılaşdır düyməsinə kliklə, Claude bütün səhnəni nəzərə alaraq yenidən yazsın. API açarı lazımdır.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google dərhal tərcümə edir. Yaxşılaşdır düyməsinə kliklə, bu kompüterdəki model yenidən yazsın. Pulsuzdur və yenidən yazılan mətn kompüterində qalır, amma daha yavaşdır. Ollama və ya LM Studio lazımdır.",
@@ -1145,5 +1142,10 @@
   "Showing {lang}": "Göstərilir: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} xidmətinə qoşulmaq olmur. İnternet bağlantını yoxla.",
   "Translate files in the background": "Faylları arxa planda tərcümə et",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilmiş nitq modeli bu kompüterdə başlaya bilmədi. Səs ayarları bölməsində daha kiçiyini seç."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilmiş nitq modeli bu kompüterdə başlaya bilmədi. Səs ayarları bölməsində daha kiçiyini seç.",
+  "Show subtitles": "Subtitrləri göstər",
+  "Encoding: change it if letters look wrong": "Kodlaşdırma: hərflər səhv görünürsə, dəyiş",
+  "Improved with AI": "Süni intellektlə yaxşılaşdırılıb",
+  "Already in your language": "Artıq sənin dilindədir",
+  "Original: {lang}": "Orijinal: {lang}"
 }

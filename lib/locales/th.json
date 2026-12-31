@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "กำลังค้นหาวิดีโอ…",
   "On": "เปิดอยู่บน",
-  "Encoding": "การเข้ารหัส",
   "Auto": "อัตโนมัติ",
   "Windows-1250 (Czech)": "Windows-1250 (ภาษาเช็ก)",
   "Windows-1256 (Arabic)": "Windows-1256 (อาหรับ)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (ภาษาจีนตัวเต็ม)",
   "EUC-KR (Korean)": "EUC-KR (ภาษาเกาหลี)",
   "Translate": "แปล",
-  "Showing": "กำลังแสดง:",
   "Show original": "แสดงต้นฉบับ",
   "Download .srt": "ดาวน์โหลด .srt",
   "Download .vtt": "ดาวน์โหลด .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "การตั้งค่า AI",
   "Improve": "ปรับปรุง",
   "Rewrites the lines with {model}, starting where the video is now.": "เขียนบรรทัดใหม่ด้วย {model} เริ่มจากจุดที่วิดีโออยู่ตอนนี้",
-  "Improve with {model}": "ปรับปรุงด้วย {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google แปลทันที คลิกปรับปรุงแล้ว Gemini จะเขียนใหม่โดยคำนึงถึงทั้งฉาก ต้องใช้คีย์ API",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google แปลทันที คลิกปรับปรุงแล้ว Claude จะเขียนใหม่โดยคำนึงถึงทั้งฉาก ต้องใช้คีย์ API",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google แปลทันที คลิกปรับปรุงแล้วโมเดลบนคอมพิวเตอร์เครื่องนี้จะเขียนใหม่ ฟรี และข้อความที่เขียนใหม่อยู่บนคอมพิวเตอร์ของคุณ แต่ช้ากว่า ต้องใช้ Ollama หรือ LM Studio",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "กำลังแสดง: {lang}",
   "Can’t reach {name}. Check your internet connection.": "เชื่อมต่อ {name} ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต",
   "Translate files in the background": "แปลไฟล์ในพื้นหลัง",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "โมเดลเสียงพูดที่เลือกเริ่มทำงานบนคอมพิวเตอร์เครื่องนี้ไม่ได้ เลือกโมเดลที่เล็กกว่าใน \"การตั้งค่าเสียง\""
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "โมเดลเสียงพูดที่เลือกเริ่มทำงานบนคอมพิวเตอร์เครื่องนี้ไม่ได้ เลือกโมเดลที่เล็กกว่าใน \"การตั้งค่าเสียง\"",
+  "Show subtitles": "แสดงคำบรรยาย",
+  "Encoding: change it if letters look wrong": "การเข้ารหัส: เปลี่ยนเมื่อตัวอักษรแสดงผิด",
+  "Improved with AI": "ปรับปรุงด้วย AI แล้ว",
+  "Already in your language": "เป็นภาษาของคุณอยู่แล้ว",
+  "Original: {lang}": "ต้นฉบับ: {lang}"
 }

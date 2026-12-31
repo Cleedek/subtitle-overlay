@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Mencari video…",
   "On": "Aktif di",
-  "Encoding": "Pengekodan",
   "Auto": "Automatik",
   "Windows-1250 (Czech)": "Windows-1250 (Czech)",
   "Windows-1256 (Arabic)": "Windows-1256 (Arab)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (Cina, tradisional)",
   "EUC-KR (Korean)": "EUC-KR (Korea)",
   "Translate": "Terjemah",
-  "Showing": "Dipaparkan:",
   "Show original": "Tunjukkan asal",
   "Download .srt": "Muat turun .srt",
   "Download .vtt": "Muat turun .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Tetapan AI",
   "Improve": "Tambah baik",
   "Rewrites the lines with {model}, starting where the video is now.": "Menulis semula baris dengan {model}, bermula dari kedudukan video sekarang.",
-  "Improve with {model}": "Tambah baik dengan {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google menterjemah serta-merta. Klik Tambah baik dan Gemini menulis semula dengan mengambil kira keseluruhan adegan. Memerlukan kunci API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google menterjemah serta-merta. Klik Tambah baik dan Claude menulis semula dengan mengambil kira keseluruhan adegan. Memerlukan kunci API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google menterjemah serta-merta. Klik Tambah baik dan model pada komputer ini menulis semula. Percuma, dan hasilnya kekal pada komputer anda, tetapi lebih perlahan. Memerlukan Ollama atau LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Dipaparkan: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Tidak dapat mencapai {name}. Semak sambungan internet anda.",
   "Translate files in the background": "Terjemah fail di latar belakang",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model pertuturan yang dipilih tidak dapat dimulakan pada komputer ini. Pilih yang lebih kecil di bawah \"Tetapan audio\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model pertuturan yang dipilih tidak dapat dimulakan pada komputer ini. Pilih yang lebih kecil di bawah \"Tetapan audio\".",
+  "Show subtitles": "Tunjukkan sari kata",
+  "Encoding: change it if letters look wrong": "Pengekodan: tukar jika huruf kelihatan salah",
+  "Improved with AI": "Dipertingkat dengan AI",
+  "Already in your language": "Sudah dalam bahasa anda",
+  "Original: {lang}": "Asal: {lang}"
 }

@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Αναζήτηση βίντεο…",
   "On": "Ενεργό σε",
-  "Encoding": "Κωδικοποίηση",
   "Auto": "Αυτόματα",
   "Windows-1250 (Czech)": "Windows-1250 (τσεχικά)",
   "Windows-1256 (Arabic)": "Windows-1256 (Αραβικά)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (κινεζικά, παραδοσιακά)",
   "EUC-KR (Korean)": "EUC-KR (κορεατικά)",
   "Translate": "Μετάφραση",
-  "Showing": "Εμφανίζεται:",
   "Show original": "Εμφάνιση πρωτότυπου",
   "Download .srt": "Λήψη .srt",
   "Download .vtt": "Λήψη .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Ρυθμίσεις AI",
   "Improve": "Βελτίωση",
   "Rewrites the lines with {model}, starting where the video is now.": "Ξαναγράφει τις γραμμές με {model}, ξεκινώντας από το σημείο όπου βρίσκεται τώρα το βίντεο.",
-  "Improve with {model}": "Βελτίωση με {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Η Google μεταφράζει αμέσως. Κάνε κλικ στη Βελτίωση και το Gemini το ξαναγράφει λαμβάνοντας υπόψη όλη τη σκηνή. Χρειάζεται κλειδί API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Η Google μεταφράζει αμέσως. Κάνε κλικ στη Βελτίωση και το Claude το ξαναγράφει λαμβάνοντας υπόψη όλη τη σκηνή. Χρειάζεται κλειδί API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Η Google μεταφράζει αμέσως. Κάνε κλικ στη Βελτίωση και ένα μοντέλο σε αυτόν τον υπολογιστή το ξαναγράφει. Δωρεάν, και το ξαναγράψιμο μένει στον υπολογιστή σου, αλλά πιο αργά. Χρειάζεται Ollama ή LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Εμφανίζεται: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Δεν είναι δυνατή η σύνδεση με το {name}. Έλεγξε τη σύνδεσή σου στο internet.",
   "Translate files in the background": "Μετάφραση αρχείων στο παρασκήνιο",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Το επιλεγμένο μοντέλο ομιλίας δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή. Διάλεξε μικρότερο στο \"Ρυθμίσεις ήχου\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Το επιλεγμένο μοντέλο ομιλίας δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή. Διάλεξε μικρότερο στο \"Ρυθμίσεις ήχου\".",
+  "Show subtitles": "Εμφάνιση υπότιτλων",
+  "Encoding: change it if letters look wrong": "Κωδικοποίηση: άλλαξέ την αν τα γράμματα φαίνονται λάθος",
+  "Improved with AI": "Βελτιώθηκε με AI",
+  "Already in your language": "Ήδη στη γλώσσα σου",
+  "Original: {lang}": "Πρωτότυπο: {lang}"
 }

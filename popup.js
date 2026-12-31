@@ -268,15 +268,15 @@
     $('loaded').hidden = !lf;
     // The top section is about what's on this video: nothing loaded and one video, no section (and no empty line).
     $('loadSection').hidden = !lf && vids.length < 2;
-    $('clear').hidden = !lf;
     $('syncSection').hidden = !lf; // nothing on the video, nothing to sync
     if (settings.dual) loadDualPic();
     renderRate(lf && lf.report.loaded);
     $('pickText').textContent = t(lf ? 'Load a different file' : 'Load subtitle file');
     if (lf) {
       const l = lf.report.loaded;
-      $('loadedName').textContent = l.name;
-      $('loadedCount').textContent = '· ' + t('{n} lines', { n: l.count });
+      $('loadedFile').textContent = l.name + ' · ' + t('{n} lines', { n: l.count }) + ' ·';
+      $('loadedFile').title = l.name;
+      $('subsOn').checked = l.on;
       $('encoding').value = l.encoding;
       const auto = $('encoding').querySelector('option[value=auto]');
       auto.textContent = t('Auto') + (l.encoding === 'auto' ? ' (' + l.usedEncoding + ')' : '');
@@ -332,9 +332,10 @@
     $('file').value = '';
   });
 
-  $('toggleSubs').addEventListener('click', async () => {
+  $('subsOn').addEventListener('change', async () => {
     const lf = loadedFrame();
     if (lf) await chrome.tabs.sendMessage(tab.id, { type: 'run-action', action: { kind: 'toggle' } }, { frameId: lf.frameId }).catch(() => {});
+    scan();
   });
 
   $('clear').addEventListener('click', async () => {
@@ -477,9 +478,9 @@
     if (isError) $('aiDetails').open = true; // a problem shouldn't stay folded away
   }
 
-  // "Improve with gemma3:12b" under the translation on the video, once the AI
-  // translator has its key and model. While that model works on it, or once
-  // it's done, a line says so instead.
+  // "Improve with AI" under the translation on the video, once the AI translator has its
+  // key and model (its name shows when you point at the button). Then Stop with how far it is,
+  // and a line once it's done.
   const improveModel = () => {
     const ai = SubSettings.AI[translator];
     return ai && !(ai.key && !$(ai.key).value.trim()) ? $('aiModel').value : '';
@@ -489,11 +490,27 @@
     const l = lf && lf.report.loaded;
     const model = l && l.translatedTo ? improveModel() : '';
     const ai = model && l.ai && l.ai.model === model ? l.ai : null;
-    const busy = !!ai && (ai.running || ai.finished);
-    $('improveBtn').hidden = !model || busy;
-    $('improveBtn').textContent = t('Improve with {model}', { model });
-    $('improveNote').hidden = !busy;
-    $('improveNote').textContent = busy ? t(ai.running ? 'Improving the translation with {model}…' : 'Translation improved by {model}', { model }) : '';
+    const running = !!ai && ai.running;
+    const b = $('improveBtn');
+    b.hidden = !model || !!(ai && ai.finished) || !$('translateBtn').hidden;
+    b.title = running ? '' : model;
+    b.textContent = t(running ? 'Stop' : ai && ai.error ? 'Try again' : 'Improve with AI');
+    if (!running) b.insertAdjacentHTML('afterbegin', '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.2 8.4 6 12.2 7.4 8.4 8.8 7 12.6 5.6 8.8 1.8 7.4 5.6 6ZM12.6 10.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z" fill="currentColor"/></svg>');
+    $('improveBar').hidden = $('improveNote').hidden = !running;
+    if (running) {
+      const part = ai.total ? ai.done / ai.total : 0;
+      $('improveBar').firstElementChild.style.width = part * 100 + '%';
+      $('improveNote').textContent = t('Improving') + ' · ' + new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(part);
+    }
+    if (ai && ai.error && !running) translateMsg(ai.error);
+    // No next step: what this is, in the button's place.
+    const line = $('loadedState');
+    line.hidden = !b.hidden || !$('translateBtn').hidden;
+    line.classList.toggle('done', !!(ai && ai.finished));
+    line.title = ai && ai.finished ? model : '';
+    line.textContent = !l || line.hidden ? '' : ai && ai.finished ? t('Improved with AI')
+      : !l.translatedTo && $('showOriginal').hidden ? t('Already in your language')
+        : l.translatedTo && l.lang ? t('Original: {lang}', { lang: SubSettings.languageName(l.lang) }) : l.translatedTo ? '' : t('Original subtitles');
   }
 
   // The AI can't be reached: said at the top too, with what to check. Google's
@@ -1287,12 +1304,17 @@
 
   function renderTranslate(l) {
     // Already in the picked language and shown as they are: that counts too, only there is no other version.
-    const showing = l.translatedTo || (l.already === lang ? lang : '');
-    $('translatedRow').hidden = !showing;
-    $('showOriginal').hidden = $('downloadTranslated').hidden = !l.translatedTo;
-    $('translatedLang').textContent = showing ? SubSettings.languageName(showing) : '';
+    const showing = l.translatedTo || (l.already === lang || SubLib.langMatch(l.lang, lang) ? lang : '');
+    const back = !l.translatedTo && !showing && l.known.includes(lang); // the original, while its translation waits
+    const name = showing || l.lang;
+    $('loadedTitle').textContent = !l.on ? t('Subtitles off') : name ? t('Showing {lang}', { lang: SubSettings.languageName(name) }) : t('Subtitles on');
+    $('loadedTitle').classList.toggle('on', l.on);
+    const orig = $('showOriginal');
+    orig.hidden = !l.translatedTo && !back;
+    orig.setAttribute('aria-pressed', String(back));
+    orig.setAttribute('aria-label', back ? t('Show {lang}', { lang: SubSettings.languageName(lang) }) : t('Show original'));
     // Already showing the picked language: nothing to translate.
-    $('translateBtn').hidden = showing === lang;
+    $('translateBtn').hidden = showing === lang || back;
     $('translateBtn').textContent = t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
     renderImprove();
   }
@@ -1479,10 +1501,21 @@
     if (!res || !res.ok) translateMsg(res ? res.error : t('Translation failed.'));
   });
 
+  // While the AI improves it, the card follows how far it is.
+  setInterval(() => {
+    const lf = loadedFrame();
+    if (!document.hidden && lf && (lf.report.loaded.ai || {}).running && document.activeElement.tagName !== 'SELECT') scan();
+  }, 2000);
   // The page starts the AI on the translation it shows (the background does the requests).
   $('improveBtn').addEventListener('click', async () => {
     const lf = loadedFrame();
     if (!lf) return;
+    const { ai } = lf.report.loaded;
+    if (ai && ai.running && ai.model === improveModel()) {
+      await chrome.tabs.sendMessage(tab.id, { type: 'stop-improve' }, { frameId: lf.frameId }).catch(() => {});
+      scan();
+      return;
+    }
     $('improveBtn').disabled = true;
     translateMsg('');
     const res = await chrome.tabs.sendMessage(tab.id, { type: 'improve' }, { frameId: lf.frameId })
@@ -1494,7 +1527,14 @@
 
   $('showOriginal').addEventListener('click', async () => {
     const lf = loadedFrame();
-    if (lf) await chrome.tabs.sendMessage(tab.id, { type: 'show-original' }, { frameId: lf.frameId }).catch(() => {});
+    if (!lf) return;
+    translateMsg('');
+    if (!lf.report.loaded.translatedTo) { // back to the translation, kept on the page
+      const res = await translateLoaded(lf.frameId);
+      if (!res || !res.ok) translateMsg(res ? res.error : t('Translation failed.'));
+      return;
+    }
+    await chrome.tabs.sendMessage(tab.id, { type: 'show-original' }, { frameId: lf.frameId }).catch(() => {});
     scan();
   });
 
@@ -1533,11 +1573,12 @@
   });
   renderQueue();
 
-  $('downloadTranslated').addEventListener('click', async () => {
+  $('downloadLoaded').after(formatMenu($('downloadLoaded'), async (format) => {
     const lf = loadedFrame();
     const file = lf && await chrome.tabs.sendMessage(tab.id, { type: 'export' }, { frameId: lf.frameId }).catch(() => null);
-    if (file) await download(file, 'srt').catch((e) => translateMsg(e.message));
-  });
+    if (file) await download(file, format).catch((e) => translateMsg(e.message));
+  }));
+  for (const id of ['encoding', 'showOriginal', 'downloadLoaded', 'clear']) withTip($(id));
 
   // ---------- rating card ----------
 
@@ -1907,23 +1948,7 @@
     const queue = iconButton(t('Add to queue'), 'M2.5 4h11M2.5 8h7M2.5 12h5M12 9.5v5M9.5 12h5');
     queue.addEventListener('click', () => run(queue, async (file) => { await addToQueue(file); c.append(queueNote()); }));
 
-    const formats = document.createElement('div');
-    formats.className = 'format-menu';
-    formats.popover = 'auto';
-    for (const format of ['srt', 'vtt']) {
-      const b = document.createElement('button');
-      b.textContent = t('Download .' + format);
-      b.autofocus = format === 'srt';
-      b.addEventListener('click', () => {
-        formats.hidePopover();
-        run(save, async (file) => { await download(file, format); c.append(translateNote()); });
-      });
-      formats.append(b);
-    }
-    formats.addEventListener('toggle', (e) => save.setAttribute('aria-expanded', String(e.newState === 'open')));
-    save.setAttribute('aria-expanded', 'false');
-    save.popoverTargetElement = formats;
-    save.addEventListener('click', () => requestAnimationFrame(() => { if (formats.matches(':popover-open')) placeBy(formats, save); }));
+    const formats = formatMenu(save, (format) => run(save, async (file) => { await download(file, format); c.append(translateNote()); }));
 
     row.append(main, use, save, queue, formats);
     c.append(m, row, err);
@@ -1953,11 +1978,33 @@
   // mouse (at once when another one was just up, or for the keyboard).
   const TIP_WAIT_MS = 500;
   let tipEl = null, tipTimer = 0, tipGone = 0;
+  // Download .srt or .vtt, opened by `save` (a button with a picture).
+  function formatMenu(save, pick) {
+    const formats = document.createElement('div');
+    formats.className = 'format-menu';
+    formats.popover = 'auto';
+    for (const format of ['srt', 'vtt']) {
+      const b = document.createElement('button');
+      b.textContent = t('Download .' + format);
+      b.autofocus = format === 'srt';
+      b.addEventListener('click', () => { formats.hidePopover(); pick(format); });
+      formats.append(b);
+    }
+    formats.addEventListener('toggle', (e) => save.setAttribute('aria-expanded', String(e.newState === 'open')));
+    save.setAttribute('aria-expanded', 'false');
+    save.popoverTargetElement = formats;
+    save.addEventListener('click', () => requestAnimationFrame(() => { if (formats.matches(':popover-open')) placeBy(formats, save); }));
+    return formats;
+  }
   function iconButton(name, path) {
     const b = document.createElement('button');
     b.className = 'icon';
     b.setAttribute('aria-label', name);
     b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="' + path + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return withTip(b);
+  }
+  // Its name (aria-label) next to it when pointed at.
+  function withTip(b) {
     const show = () => {
       if (!b.isConnected || b.getAttribute('aria-expanded') === 'true') return;
       if (!tipEl) {

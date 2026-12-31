@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Видео хайж байна…",
   "On": "Асаалттай:",
-  "Encoding": "Кодчилол",
   "Auto": "Автомат",
   "Windows-1250 (Czech)": "Windows-1250 (чех)",
   "Windows-1256 (Arabic)": "Windows-1256 (араб)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (хятад, уламжлалт)",
   "EUC-KR (Korean)": "EUC-KR (солонгос)",
   "Translate": "Орчуулах",
-  "Showing": "Харуулж буй:",
   "Show original": "Эхийг харуулах",
   "Download .srt": ".srt татах",
   "Download .vtt": ".vtt татах",
@@ -388,7 +386,6 @@
   "AI settings": "AI тохиргоо",
   "Improve": "Сайжруулах",
   "Rewrites the lines with {model}, starting where the video is now.": "{model} ашиглан мөрүүдийг видеоны одоогийн байрлалаас эхлэн дахин бичнэ.",
-  "Improve with {model}": "{model} ашиглан сайжруулах",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google шууд орчуулна. «Сайжруулах» дээр дарвал Gemini үзэгдлийг бүхэлд нь харгалзан дахин бичнэ. API түлхүүр хэрэгтэй.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google шууд орчуулна. «Сайжруулах» дээр дарвал Claude үзэгдлийг бүхэлд нь харгалзан дахин бичнэ. API түлхүүр хэрэгтэй.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google шууд орчуулна. «Сайжруулах» дээр дарвал энэ компьютер дээрх модель дахин бичнэ. Үнэгүй, дахин бичсэн нь таны компьютерт үлдэнэ, гэхдээ удаан. Ollama эсвэл LM Studio хэрэгтэй.",
@@ -1149,5 +1146,10 @@
   "Showing {lang}": "Харуулж буй: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} үйлчилгээтэй холбогдож чадсангүй. Интернэт холболтоо шалгана уу.",
   "Translate files in the background": "Файлуудыг ар талд орчуулах",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Сонгосон ярианы модель энэ компьютер дээр ажиллаж чадсангүй. Дууны тохиргоо хэсгээс илүү жижиг модель сонгоно уу."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Сонгосон ярианы модель энэ компьютер дээр ажиллаж чадсангүй. Дууны тохиргоо хэсгээс илүү жижиг модель сонгоно уу.",
+  "Show subtitles": "Хадмал харуулах",
+  "Encoding: change it if letters look wrong": "Кодчилол: үсэг буруу харагдвал солино уу",
+  "Improved with AI": "AI-аар сайжруулсан",
+  "Already in your language": "Аль хэдийн таны хэл дээр",
+  "Original: {lang}": "Эх хувь: {lang}"
 }

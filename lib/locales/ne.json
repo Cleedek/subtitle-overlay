@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "भिडियो खोज्दै…",
   "On": "यहाँ अन छ:",
-  "Encoding": "इन्कोडिङ",
   "Auto": "स्वचालित",
   "Windows-1250 (Czech)": "Windows-1250 (चेक)",
   "Windows-1256 (Arabic)": "Windows-1256 (अरबी)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (चिनियाँ, परम्परागत)",
   "EUC-KR (Korean)": "EUC-KR (कोरियाली)",
   "Translate": "अनुवाद गर्नुहोस्",
-  "Showing": "देखाइँदै छ",
   "Show original": "मूल देखाउनुहोस्",
   "Download .srt": ".srt डाउनलोड गर्नुहोस्",
   "Download .vtt": ".vtt डाउनलोड गर्नुहोस्",
@@ -388,7 +386,6 @@
   "AI settings": "AI का सेटिङ",
   "Improve": "सुधार्नुहोस्",
   "Rewrites the lines with {model}, starting where the video is now.": "भिडियो अहिले जहाँ छ त्यहीँबाट {model} ले लाइन फेरि लेख्छ।",
-  "Improve with {model}": "{model} ले सुधार्नुहोस्",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google ले तुरुन्तै अनुवाद गर्छ। सुधार्नुहोस् मा क्लिक गर्दा Gemini ले पूरै दृश्य ध्यानमा राखेर फेरि लेख्छ। API कुञ्जी चाहिन्छ।",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google ले तुरुन्तै अनुवाद गर्छ। सुधार्नुहोस् मा क्लिक गर्दा Claude ले पूरै दृश्य ध्यानमा राखेर फेरि लेख्छ। API कुञ्जी चाहिन्छ।",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google ले तुरुन्तै अनुवाद गर्छ। सुधार्नुहोस् मा क्लिक गर्दा यही कम्प्युटरको मोडेलले फेरि लेख्छ। निःशुल्क छ र फेरि लेखिएको पाठ तपाईंको कम्प्युटरमै रहन्छ, तर ढिलो हुन्छ। Ollama वा LM Studio चाहिन्छ।",
@@ -1145,5 +1142,10 @@
   "Showing {lang}": "देखाइँदै छ: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} सँग जोडिन सकिएन। इन्टरनेट जडान जाँच्नुहोस्।",
   "Translate files in the background": "पृष्ठभूमिमा फाइल अनुवाद गर्नुहोस्",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "छानिएको बोली मोडेल यस कम्प्युटरमा सुरु हुन सकेन। आवाजका सेटिङ मुनि सानो मोडेल छान्नुहोस्।"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "छानिएको बोली मोडेल यस कम्प्युटरमा सुरु हुन सकेन। आवाजका सेटिङ मुनि सानो मोडेल छान्नुहोस्।",
+  "Show subtitles": "सबटाइटल देखाउनुहोस्",
+  "Encoding: change it if letters look wrong": "इन्कोडिङ: अक्षर गलत देखिए बदल्नुहोस्",
+  "Improved with AI": "AI ले सुधारिएको",
+  "Already in your language": "पहिल्यै तपाईंको भाषामा",
+  "Original: {lang}": "मूल: {lang}"
 }

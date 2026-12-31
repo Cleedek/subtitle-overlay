@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Đang tìm video…",
   "On": "Bật trên",
-  "Encoding": "Mã hóa",
   "Auto": "Tự động",
   "Windows-1250 (Czech)": "Windows-1250 (tiếng Séc)",
   "Windows-1256 (Arabic)": "Windows-1256 (Tiếng Ả Rập)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (tiếng Trung phồn thể)",
   "EUC-KR (Korean)": "EUC-KR (tiếng Hàn)",
   "Translate": "Dịch",
-  "Showing": "Đang hiện:",
   "Show original": "Hiện bản gốc",
   "Download .srt": "Tải .srt",
   "Download .vtt": "Tải .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Cài đặt AI",
   "Improve": "Cải thiện",
   "Rewrites the lines with {model}, starting where the video is now.": "Viết lại các dòng bằng {model}, bắt đầu từ chỗ video đang phát.",
-  "Improve with {model}": "Cải thiện bằng {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google dịch ngay. Bấm Cải thiện để Gemini viết lại theo ngữ cảnh cả cảnh phim. Cần khóa API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google dịch ngay. Bấm Cải thiện để Claude viết lại theo ngữ cảnh cả cảnh phim. Cần khóa API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google dịch ngay. Bấm Cải thiện để một mô hình trên máy này viết lại. Miễn phí, phần viết lại chỉ chạy trên máy của bạn, nhưng chậm hơn. Cần Ollama hoặc LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Đang hiện: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Không kết nối được {name}. Kiểm tra kết nối internet của bạn.",
   "Translate files in the background": "Dịch tệp ở chế độ nền",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Mô hình giọng nói đã chọn không thể khởi động trên máy tính này. Hãy chọn mô hình nhỏ hơn trong \"Cài đặt âm thanh\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Mô hình giọng nói đã chọn không thể khởi động trên máy tính này. Hãy chọn mô hình nhỏ hơn trong \"Cài đặt âm thanh\".",
+  "Show subtitles": "Hiện phụ đề",
+  "Encoding: change it if letters look wrong": "Bảng mã: đổi nếu chữ hiển thị sai",
+  "Improved with AI": "Đã cải thiện bằng AI",
+  "Already in your language": "Đã bằng ngôn ngữ của bạn",
+  "Original: {lang}": "Bản gốc: {lang}"
 }

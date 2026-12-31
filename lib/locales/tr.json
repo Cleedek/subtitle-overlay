@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Videolar aranıyor…",
   "On": "Açık olduğu site:",
-  "Encoding": "Kodlama",
   "Auto": "Otomatik",
   "Windows-1250 (Czech)": "Windows-1250 (Çekçe)",
   "Windows-1256 (Arabic)": "Windows-1256 (Arapça)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (Çince, geleneksel)",
   "EUC-KR (Korean)": "EUC-KR (Korece)",
   "Translate": "Çevir",
-  "Showing": "Gösterilen:",
   "Show original": "Orijinali göster",
   "Download .srt": ".srt indir",
   "Download .vtt": ".vtt indir",
@@ -370,7 +368,6 @@
   "AI settings": "Yapay zekâ ayarları",
   "Improve": "İyileştir",
   "Rewrites the lines with {model}, starting where the video is now.": "Satırları videonun şu anki yerinden başlayarak {model} ile yeniden yazar.",
-  "Improve with {model}": "{model} ile iyileştir",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google hemen çevirir. İyileştir’e tıkla, Gemini sahnenin tamamını göz önüne alarak yeniden yazsın. API anahtarı gerekir.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google hemen çevirir. İyileştir’e tıkla, Claude sahnenin tamamını göz önüne alarak yeniden yazsın. API anahtarı gerekir.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google hemen çevirir. İyileştir’e tıkla, bu bilgisayardaki bir model yeniden yazsın. Ücretsizdir ve yeniden yazım bilgisayarında kalır ama daha yavaştır. Ollama veya LM Studio gerekir.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Gösterilen: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} hizmetine ulaşılamıyor. İnternet bağlantını kontrol et.",
   "Translate files in the background": "Dosyaları arka planda çevir",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilen konuşma modeli bu bilgisayarda başlatılamadı. \"Ses ayarları\" bölümünden daha küçük birini seç."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilen konuşma modeli bu bilgisayarda başlatılamadı. \"Ses ayarları\" bölümünden daha küçük birini seç.",
+  "Show subtitles": "Altyazıları göster",
+  "Encoding: change it if letters look wrong": "Kodlama: harfler yanlış görünüyorsa değiştir",
+  "Improved with AI": "Yapay zekâ ile iyileştirildi",
+  "Already in your language": "Zaten senin dilinde",
+  "Original: {lang}": "Orijinal: {lang}"
 }
