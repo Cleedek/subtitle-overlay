@@ -2128,7 +2128,7 @@
       if (!back || !back.ok) return;
       autoLoaded = true; // the site's own file, if it comes, may still replace them (autoShow)
       const ai = record.ai && record.ai.model;
-      notice(t('Subtitles from last time:') + ' ' + (record.translatedTo ? SubSettings.languageName(record.translatedTo) : record.name) + (ai ? ' · ' + ai : ''), 4000);
+      notice(t('Subtitles from last time:') + ' ' + (record.translatedTo ? SubSettings.languageName(record.translatedTo) : record.name) + (ai ? ' · ' + shownModel(ai) : ''), 4000);
       if (aiReady() || ai || record.made) showLangs();
       return;
     }
@@ -2706,14 +2706,14 @@
     }
     return rtf.format(0, 'second');
   }
-  // "🇨🇿 gemma3:12b  SHARED", "Improved 2 days ago by user #4F2A", then Use (offer)
+  // "🇨🇿 Local AI  SHARED", "Improved 2 days ago by user #4F2A", then Use (offer)
   // or Back to Google (in use) and Improve myself. Reporting a bad copy is in
   // "Report a problem" > "Translation is wrong" (checkFor).
   function sharedRow(lang, list, s, offer) {
     const info = s ? Object.assign({ model: s.model }, s.shared) : offer.item;
     const row = el('div', 'ai' + (s ? ' done' : ''));
     const head = el('div', 'ai-head');
-    head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + info.model).trim()), el('span', 'shared-chip', '\u267b ' + t('Shared')));
+    head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + shownModel(info.model)).trim()), el('span', 'shared-chip', '\u267b ' + t('Shared')));
     row.append(head);
     if (s) {
       const bar = el('div', 'ai-bar');
@@ -2732,7 +2732,7 @@
     };
     if (offer) act(t('Use'), 'main', () => useShared(lang, list, offer));
     else act(t('Back to Google'), '', () => backToGoogle(lang, list));
-    if (aiReady()) act(t('Improve myself'), '', () => improveMyself(lang, list, offer), t('Rewrites the lines with {model}, starting where the video is now.', { model: aiModel() }));
+    if (aiReady()) act(t('Improve myself'), '', () => improveMyself(lang, list, offer), t('Rewrites the lines with {model}, starting where the video is now.', { model: shownModel(aiModel()) }));
     row.append(foot);
     return row;
   }
@@ -5496,12 +5496,12 @@
   }
 
   // Loaded already translated (the queue's Show on…, Play of Saved subtitles):
-  // "🇻🇳 gemma3:12b ✓", a full green bar, "Done · 640 lines".
+  // "🇻🇳 Local AI ✓", a full green bar, "Done · 640 lines".
   // Nothing left to start, so no buttons.
   function madeRow(m) {
     const row = el('div', 'ai done');
     const head = el('div', 'ai-head');
-    head.append(el('span', 'name', (SubSettings.flag(m.lang) + ' ' + m.model).trim()), el('span', 'ai-check', '✓'));
+    head.append(el('span', 'name', (SubSettings.flag(m.lang) + ' ' + shownModel(m.model)).trim()), el('span', 'ai-check', '✓'));
     const bar = el('div', 'ai-bar');
     const fill = el('span');
     fill.style.width = '100%';
@@ -5518,14 +5518,14 @@
   function cleanable() {
     return !original && !!file && !!file.asr && cues.length > 0 && !!origLang && sameLanguage(origLang, prefs.translateTo);
   }
-  // "🇨🇿 gemma3:12b", "YouTube auto captions · 640 lines", then Improve (the same button as for a translation).
+  // "🇨🇿 Local AI", "YouTube auto captions · 640 lines", then Improve (the same button as for a translation).
   function cleanRow() {
     const row = el('div', 'ai');
     const head = el('div', 'ai-head');
-    head.append(el('span', 'name', (SubSettings.flag(prefs.translateTo) + ' ' + aiModel()).trim()));
+    head.append(el('span', 'name', (SubSettings.flag(prefs.translateTo) + ' ' + shownModel(aiModel())).trim()));
     const foot = el('div', 'ai-foot');
     const b = el('button', 'ai-act', t('Improve'));
-    b.title = t('Fixes punctuation, misheard words and broken sentences with {model}, starting where the video is now.', { model: aiModel() });
+    b.title = t('Fixes punctuation, misheard words and broken sentences with {model}, starting where the video is now.', { model: shownModel(aiModel()) });
     b.addEventListener('click', (e) => {
       e.stopPropagation();
       startClean();
@@ -5627,7 +5627,7 @@
     const when = steps && (s.reading ? SubSettings.etaText({ startsIn: readLeft }, t)
       : s.msPer ? SubSettings.etaText({ left: chunksLeft * s.msPer }, t) : '');
     // Finished: a green bar and a check, as the queue shows a finished file.
-    head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + s.model).trim()),
+    head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + shownModel(s.model)).trim()),
       finished ? el('span', 'ai-check', '✓') : when ? el('span', 'pct when', when) : el('span', 'pct', new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(share)));
     const plan = { plan: ['notes', 'improve'] };
     const bar = steps ? stepBars(plan, prog, done / s.total) : el('div', 'ai-bar');
@@ -5716,14 +5716,14 @@
   // "🇨🇿 Local AI", then "Google · 640 lines" (or how far the previous model
   // got), then Improve and Add to queue. Nothing is sent to the AI before you click one.
   function offerRow(lang, list, prev) {
-    const model = aiModel();
+    const model = shownModel(aiModel());
     const row = el('div', 'ai');
     const head = el('div', 'ai-head');
     head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + model).trim()));
     const pct = prev && new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(aiFinished(prev) ? 1 : Math.floor((prev.done / prev.total) * 100) / 100);
     const clean = cleaned.has(list);
     const note = queued.has(list) ? t('Added to the translation queue')
-      : prev ? prev.model + ' · ' + pct : clean ? t('YouTube auto captions') + ' · ' + t('{n} lines', { n: list.length }) : 'Google · ' + t('{n} lines', { n: list.length });
+      : prev ? shownModel(prev.model) + ' · ' + pct : clean ? t('YouTube auto captions') + ' · ' + t('{n} lines', { n: list.length }) : 'Google · ' + t('{n} lines', { n: list.length });
     const foot = el('div', 'ai-foot');
     const b = el('button', 'ai-act', t('Improve'));
     b.title = clean ? t('Fixes punctuation, misheard words and broken sentences with {model}, starting where the video is now.', { model })
@@ -5865,7 +5865,7 @@
       if (applyQueued(j.lang, j)) showLangs(6000);
     }
   }
-  // "🇨🇿 gemma3:12b 47 %", a bar, and "Translating · 300 / 640 lines" (or Waiting, Paused, Stopped, Done).
+  // "🇨🇿 Local AI 47 %", a bar, and "Translating · 300 / 640 lines" (or Waiting, Paused, Stopped, Done).
   function queueRow(lang, list, j) {
     const total = j.lines.length;
     const done = j.status === 'done';
@@ -5880,7 +5880,7 @@
     const steps = prog && prog.steps > 1 && j.plan.length === prog.steps;
     const when = steps && (prog.startsIn != null ? SubSettings.etaText({ startsIn: prog.startsIn }, t)
       : prog.left != null ? SubSettings.etaText({ left: prog.left }, t) : '');
-    head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + (j.model || (done ? 'Google' : aiModel() || 'Google'))).trim()),
+    head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + shownModel(j.model || (done ? 'Google' : aiModel() || 'Google'))).trim()),
       done ? el('span', 'ai-check', '✓') : when ? el('span', 'pct when', when) : el('span', 'pct', new Intl.NumberFormat(SubI18n.lang, { style: 'percent' }).format(share)));
     const bar = steps ? stepBars(j, prog, n / total) : el('div', 'ai-bar');
     if (!steps) {
@@ -5910,7 +5910,7 @@
     }
     if (j.status === 'error' && aiReady()) {
       const b = el('button', 'ai-act', t('Improve'));
-      b.title = t('Rewrites the lines with {model}, starting where the video is now.', { model: aiModel() });
+      b.title = t('Rewrites the lines with {model}, starting where the video is now.', { model: shownModel(aiModel()) });
       b.addEventListener('click', (e) => { e.stopPropagation(); improve(lang, baseOf(), list, false); showLangs(); });
       acts.append(b);
     }
@@ -6516,7 +6516,7 @@
           autoLoaded = true;
           restorePending = null;
           const ai = saved.ai && saved.ai.model;
-          notice(t('Subtitles from last time:') + ' ' + lang + (ai ? ' · ' + ai : ''), 4000);
+          notice(t('Subtitles from last time:') + ' ' + lang + (ai ? ' · ' + shownModel(ai) : ''), 4000);
           if (aiReady()) showLangs();
           return;
         }
