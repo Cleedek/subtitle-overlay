@@ -6,12 +6,17 @@
 (function () {
   'use strict';
   if (window.__subOverlay) return;
+  // Switched off or reloaded while this page was still loading: nothing here can reach it any more.
+  // After a reload a new copy of this file starts by itself (background.js).
+  function orphaned() { try { return !chrome.runtime || !chrome.runtime.id || !chrome.storage; } catch (e) { return true; } }
+  if (orphaned()) return;
+  const unlessOrphaned = (e) => { if (!orphaned()) throw e; };
   // youtube-menu.js reads a video's subtitles in this hidden frame: nothing to show there.
   try { if (window.frameElement && window.frameElement.hasAttribute('data-subtitle-overlay')) return; } catch (e) { /* another site's frame */ }
 
   const { SubLib, SubSettings, SubRender, SubI18n } = globalThis;
   const t = SubI18n.t;
-  const uiReady = SubI18n.load();
+  const uiReady = SubI18n.load().catch(unlessOrphaned);
 
   let settings = Object.assign({}, SubSettings.DEFAULTS);
   let cues = [];          // loaded subtitle lines, sorted by start (ms)
@@ -68,10 +73,10 @@
 
   // ---------- storage ----------
 
-  SubSettings.load().then((s) => { settings = s; refreshStyle(); });
-  SubSettings.loadRecentLangs().then((l) => { recentLangs = l; });
-  const prefsReady = SubSettings.loadTranslation().then((p) => { prefs = p; prefsLoaded = true; });
-  SubSettings.loadShortcuts().then((k) => { shortcuts = k; refreshFsKey(); });
+  SubSettings.load().then((s) => { settings = s; refreshStyle(); }).catch(unlessOrphaned);
+  SubSettings.loadRecentLangs().then((l) => { recentLangs = l; }).catch(unlessOrphaned);
+  const prefsReady = SubSettings.loadTranslation().then((p) => { prefs = p; prefsLoaded = true; }).catch(unlessOrphaned);
+  SubSettings.loadShortcuts().then((k) => { shortcuts = k; refreshFsKey(); }).catch(unlessOrphaned);
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && (changes.shortcuts || changes.toggleKey || changes.keyLayout)) SubSettings.loadShortcuts(!!changes.keyLayout).then((k) => { shortcuts = k; refreshFsKey(); });
     if (area === 'local' && changes.recentLangs) recentLangs = changes.recentLangs.newValue || [];
@@ -230,7 +235,6 @@
   // so it takes them off the page for good: placeHost once put them back on going
   // fullscreen, over YouTube's own captions, and the CC button didn't hide them.
   let retired = false;
-  const orphaned = () => { try { return !chrome.runtime || !chrome.runtime.id; } catch (e) { return true; } };
   const orphanTimer = setInterval(() => {
     if (!orphaned()) return;
     clearInterval(orphanTimer);
