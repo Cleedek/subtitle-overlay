@@ -1165,6 +1165,9 @@ async function cardSpeechModel() {
 }
 
 const englishName = (code) => {
+  // Serbian has two alphabets and Google answers in Cyrillic: without being told, gemma4:12b
+  // wrote 19 of 60 lines in Latin among the Cyrillic ones, with it none (2026-12-31).
+  if (code === 'sr') code = 'sr-Cyrl';
   try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch (e) { return code; }
 };
 
