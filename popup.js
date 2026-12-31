@@ -2605,10 +2605,12 @@
   const keyRows = {};
 
   for (const { id, name } of SubSettings.SHORTCUTS) {
-    const row = document.createElement('tr');
+    // Two shortcuts for the same thing share a row, each with its own keys.
+    const twin = SubSettings.SHORTCUTS.find((s) => s.name === name && keyRows[s.id]);
+    const row = twin ? keyRows[twin.id].row : document.createElement('tr');
     const label = document.createElement('td');
     label.textContent = t(name);
-    const cell = document.createElement('td');
+    const cell = twin ? row.lastChild : document.createElement('td');
     const combo = document.createElement('button');
     combo.className = 'combo combo-btn';
     combo.addEventListener('click', () => (recording === id ? stopRecording() : startRecording(id)));
@@ -2618,9 +2620,11 @@
     reset.title = reset.ariaLabel = t('Reset');
     reset.addEventListener('click', () => saveShortcut(id, Object.assign({}, defaults[id])));
     cell.append(reset, combo);
-    row.append(label, cell);
-    $('keysTable').append(row);
-    keyRows[id] = { combo, reset };
+    if (!twin) {
+      row.append(label, cell);
+      $('keysTable').append(row);
+    }
+    keyRows[id] = { row, combo, reset };
   }
 
   function drawShortcuts() {
