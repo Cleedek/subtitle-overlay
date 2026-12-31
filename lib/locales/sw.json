@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video iliacha kucheza ilipofika {time}. Uandikaji utaendelea itakapocheza tena.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Yameandikwa na modeli ya matamshi kutokana na sauti ya video, kwa hivyo yanaweza kuwa na makosa ambayo manukuu yaliyotengenezwa na mtu hayangekuwa nayo.",
   "For videos without subtitles. Keep this tab open until the end.": "Kwa video zisizo na manukuu. Acha kichupo hiki kikiwa wazi hadi mwisho.",
-  "Subtitles from audio": "Manukuu kutokana na sauti",
   "Speech model": "Modeli ya matamshi",
   "Most accurate": "Sahihi zaidi",
   "Balanced": "Wastani",
   "Smallest": "Ndogo zaidi",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Modeli ya matamshi uliyochagua imeshindwa kuanza kwenye kompyuta hii. Chagua ndogo zaidi chini ya Manukuu kutokana na sauti.",
   "Improve the translation with AI": "Boresha tafsiri kwa AI",
   "Show as a second line": "Onyesha kama mstari wa pili",
   "Show what was said as a second line": "Onyesha yaliyosemwa kama mstari wa pili",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "Unaweza kufunga kadi hii.",
   "more accurate": "sahihi zaidi",
   "There isn’t enough space on the disk. Free some and try again.": "Hakuna nafasi ya kutosha kwenye diski. Futa baadhi ya vitu na ujaribu tena.",
+  "Audio settings": "Mipangilio ya sauti",
   "Already in {lang}, shown as they are": "Tayari yako katika lugha hii ({lang}), yanaonyeshwa jinsi yalivyo",
-  "Showing {lang}": "Yanaonyeshwa: {lang}"
+  "Showing {lang}": "Yanaonyeshwa: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modeli ya matamshi uliyochagua imeshindwa kuanza kwenye kompyuta hii. Chagua ndogo zaidi chini ya Mipangilio ya sauti."
 }

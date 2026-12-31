@@ -708,12 +708,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video apstājās pie {time}. Pierakstīšana turpināsies, kad tas atkal tiks atskaņots.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Pierakstījis runas modelis no video skaņas, tāpēc var būt kļūdas, kuru nebūtu cilvēka veidotos subtitros.",
   "For videos without subtitles. Keep this tab open until the end.": "Video bez subtitriem. Turi šo cilni atvērtu līdz beigām.",
-  "Subtitles from audio": "Subtitri no skaņas",
   "Speech model": "Runas modelis",
   "Most accurate": "Visprecīzākais",
   "Balanced": "Līdzsvarots",
   "Smallest": "Mazākais",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Izvēlētais runas modelis šajā datorā nevarēja startēt. Izvēlies mazāku sadaļā Subtitri no skaņas.",
   "Improve the translation with AI": "Uzlabot tulkojumu ar MI",
   "Show as a second line": "Rādīt kā otro rindu",
   "Show what was said as a second line": "Rādīt teikto kā otro rindu",
@@ -1035,6 +1033,8 @@
   "You can close this card.": "Šo kartīti vari aizvērt.",
   "more accurate": "precīzāks",
   "There isn’t enough space on the disk. Free some and try again.": "Diskā nepietiek vietas. Atbrīvo to un mēģini vēlreiz.",
+  "Audio settings": "Skaņas iestatījumi",
   "Already in {lang}, shown as they are": "Jau ir šajā valodā ({lang}), rāda, kā ir",
-  "Showing {lang}": "Rāda: {lang}"
+  "Showing {lang}": "Rāda: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izvēlētais runas modelis šajā datorā nevarēja startēt. Izvēlies mazāku sadaļā Skaņas iestatījumi."
 }

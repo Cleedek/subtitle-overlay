@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "వీడియో {time} దగ్గర ఆగిపోయింది. అది మళ్లీ ప్లే అయినప్పుడు ఆడియోను రాయడం కొనసాగుతుంది.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "వీడియో సౌండ్ విని ఒక స్పీచ్ మోడల్ రాసినవి, కాబట్టి మనిషి తయారు చేసిన సబ్‌టైటిల్స్‌లో ఉండని తప్పులు వీటిలో ఉండవచ్చు.",
   "For videos without subtitles. Keep this tab open until the end.": "సబ్‌టైటిల్స్ లేని వీడియోల కోసం. చివరి వరకు ఈ ట్యాబ్‌ను తెరిచే ఉంచండి.",
-  "Subtitles from audio": "ఆడియో నుండి సబ్‌టైటిల్స్",
   "Speech model": "స్పీచ్ మోడల్",
   "Most accurate": "అత్యంత ఖచ్చితమైనది",
   "Balanced": "బ్యాలెన్స్‌డ్",
   "Smallest": "అతి చిన్నది",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "ఎంచుకున్న స్పీచ్ మోడల్ ఈ కంప్యూటర్‌లో స్టార్ట్ కాలేదు. \"ఆడియో నుండి సబ్‌టైటిల్స్\" కింద చిన్నదాన్ని ఎంచుకోండి.",
   "Improve the translation with AI": "AIతో అనువాదాన్ని మెరుగుపరచండి",
   "Show as a second line": "రెండో లైన్‌గా చూపించండి",
   "Show what was said as a second line": "మాట్లాడిన మాటలను రెండో లైన్‌గా చూపించండి",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "మీరు ఈ కార్డ్‌ను మూసివేయవచ్చు.",
   "more accurate": "మరింత ఖచ్చితమైనది",
   "There isn’t enough space on the disk. Free some and try again.": "డిస్క్‌లో తగినంత స్థలం లేదు. కొంత ఖాళీ చేసి మళ్లీ ప్రయత్నించండి.",
+  "Audio settings": "ఆడియో సెట్టింగ్‌లు",
   "Already in {lang}, shown as they are": "ఇప్పటికే ఈ భాషలో ఉన్నాయి ({lang}), ఉన్నవి ఉన్నట్టే చూపిస్తోంది",
-  "Showing {lang}": "చూపిస్తున్నది: {lang}"
+  "Showing {lang}": "చూపిస్తున్నది: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ఎంచుకున్న స్పీచ్ మోడల్ ఈ కంప్యూటర్‌లో స్టార్ట్ కాలేదు. \"ఆడియో సెట్టింగ్‌లు\" కింద చిన్నదాన్ని ఎంచుకోండి."
 }

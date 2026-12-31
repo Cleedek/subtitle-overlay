@@ -2005,7 +2005,7 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
 // ---------- notifications (only once allowed in the popup) ----------
 
 async function notify(id, title, message) {
-  // "Notify me when ready" in the popup (Subtitles from audio).
+  // "Notify me when ready" in the popup (Audio settings).
   if ((await chrome.storage.local.get('audioNotify')).audioNotify === false) return;
   if (!chrome.notifications || !(await chrome.permissions.contains({ permissions: ['notifications'] }).catch(() => false))) return;
   chrome.notifications.create(id, { type: 'basic', iconUrl: 'icons/icon128.png', title, message, priority: 1 });
@@ -2152,7 +2152,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     case 'live-failed':
       // A big speech model that won't start (too little graphics memory, say): say what to do about it.
       if (msg.big) console.warn(msg.error);
-      if (live && live.tabId === msg.tabId) liveStop(msg.big ? tr('The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.') : msg.error);
+      if (live && live.tabId === msg.tabId) liveStop(msg.big ? tr('The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.') : msg.error);
       return;
 
     case 'live-ended':

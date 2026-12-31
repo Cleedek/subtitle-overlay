@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "वीडियो {time} पर रुक गया। दोबारा चलने पर लिखना जारी रहेगा।",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "इसे एक स्पीच मॉडल ने वीडियो की आवाज़ से लिखा है, इसलिए इसमें ऐसी गलतियाँ हो सकती हैं जो किसी इंसान के बनाए सबटाइटल में नहीं होतीं।",
   "For videos without subtitles. Keep this tab open until the end.": "बिना सबटाइटल वाले वीडियो के लिए। यह टैब अंत तक खुला रखें।",
-  "Subtitles from audio": "ऑडियो से सबटाइटल",
   "Improve the translation with AI": "AI से अनुवाद बेहतर बनाएँ",
   "Show as a second line": "दूसरी पंक्ति के रूप में दिखाएँ",
   "Show what was said as a second line": "जो कहा गया उसे दूसरी पंक्ति के रूप में दिखाएँ",
@@ -720,7 +719,6 @@
   "Balanced": "संतुलित",
   "Smallest": "सबसे छोटा",
   "Speech model": "स्पीच मॉडल",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "चुना गया स्पीच मॉडल इस कंप्यूटर पर शुरू नहीं हो सका। \"ऑडियो से सबटाइटल\" में कोई छोटा मॉडल चुनें।",
   "Sort": "क्रम बदलें",
   "Sort the waiting files": "प्रतीक्षा में फ़ाइलों को क्रम से लगाएँ",
   "By name": "नाम के अनुसार",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "आप यह कार्ड बंद कर सकते हैं।",
   "more accurate": "ज़्यादा सटीक",
   "There isn’t enough space on the disk. Free some and try again.": "डिस्क पर पर्याप्त जगह नहीं है। थोड़ी जगह खाली करें और फिर कोशिश करें।",
+  "Audio settings": "ऑडियो सेटिंग",
   "Already in {lang}, shown as they are": "पहले से इसी भाषा में हैं ({lang}), जैसे हैं वैसे दिखाए जा रहे हैं",
-  "Showing {lang}": "दिखाया जा रहा है: {lang}"
+  "Showing {lang}": "दिखाया जा रहा है: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "चुना गया स्पीच मॉडल इस कंप्यूटर पर शुरू नहीं हो सका। \"ऑडियो सेटिंग\" में कोई छोटा मॉडल चुनें।"
 }

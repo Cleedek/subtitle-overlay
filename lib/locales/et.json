@@ -708,12 +708,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video peatus kohal {time}. Kirjapanek jätkub, kui see uuesti mängib.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Pandud kirja video helist kõnemudeli abil, nii et võib sisaldada vigu, mida inimese tehtud subtiitrites poleks.",
   "For videos without subtitles. Keep this tab open until the end.": "Subtiitriteta videote jaoks. Hoia see vaheleht lõpuni avatud.",
-  "Subtitles from audio": "Subtiitrid helist",
   "Speech model": "Kõnemudel",
   "Most accurate": "Kõige täpsem",
   "Balanced": "Tasakaalus",
   "Smallest": "Kõige väiksem",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Valitud kõnemudel ei saanud selles arvutis käivituda. Vali jaotises Subtiitrid helist väiksem.",
   "Improve the translation with AI": "Täiusta tõlget TI-ga",
   "Show as a second line": "Näita teise reana",
   "Show what was said as a second line": "Näita öeldut teise reana",
@@ -1035,6 +1033,8 @@
   "You can close this card.": "Võid selle kaardi sulgeda.",
   "more accurate": "täpsem",
   "There isn’t enough space on the disk. Free some and try again.": "Kettal pole piisavalt ruumi. Vabasta seda ja proovi uuesti.",
+  "Audio settings": "Heli seaded",
   "Already in {lang}, shown as they are": "On juba selles keeles ({lang}), näidatakse muutmata",
-  "Showing {lang}": "Näitan: {lang}"
+  "Showing {lang}": "Näitan: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valitud kõnemudel ei saanud selles arvutis käivituda. Vali jaotises Heli seaded väiksem."
 }

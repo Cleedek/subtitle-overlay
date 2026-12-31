@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Το βίντεο σταμάτησε στο {time}. Η απομαγνητοφώνηση συνεχίζεται όταν ξαναπαίξει.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Γράφτηκε από τον ήχο του βίντεο από ένα μοντέλο ομιλίας, οπότε μπορεί να έχει λάθη που υπότιτλοι από άνθρωπο δεν θα είχαν.",
   "For videos without subtitles. Keep this tab open until the end.": "Για βίντεο χωρίς υπότιτλους. Κράτα αυτή την καρτέλα ανοιχτή μέχρι το τέλος.",
-  "Subtitles from audio": "Υπότιτλοι από ήχο",
   "Improve the translation with AI": "Βελτίωση της μετάφρασης με AI",
   "Show as a second line": "Εμφάνιση ως δεύτερη γραμμή",
   "Show what was said as a second line": "Εμφάνιση όσων ειπώθηκαν ως δεύτερη γραμμή",
@@ -720,7 +719,6 @@
   "Balanced": "Ισορροπημένο",
   "Smallest": "Μικρότερο",
   "Speech model": "Μοντέλο ομιλίας",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Το επιλεγμένο μοντέλο ομιλίας δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή. Διάλεξε μικρότερο στο \"Υπότιτλοι από ήχο\".",
   "Sort": "Ταξινόμηση",
   "Sort the waiting files": "Ταξινόμηση των αρχείων σε αναμονή",
   "By name": "Κατά όνομα",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Μπορείς να κλείσεις αυτή την κάρτα.",
   "more accurate": "πιο ακριβές",
   "There isn’t enough space on the disk. Free some and try again.": "Δεν υπάρχει αρκετός χώρος στον δίσκο. Ελευθέρωσε λίγο και δοκίμασε ξανά.",
+  "Audio settings": "Ρυθμίσεις ήχου",
   "Already in {lang}, shown as they are": "Είναι ήδη σε αυτή τη γλώσσα ({lang}), εμφανίζονται όπως είναι",
-  "Showing {lang}": "Εμφανίζεται: {lang}"
+  "Showing {lang}": "Εμφανίζεται: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Το επιλεγμένο μοντέλο ομιλίας δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή. Διάλεξε μικρότερο στο \"Ρυθμίσεις ήχου\"."
 }

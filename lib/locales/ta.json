@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "வீடியோ {time} இல் நின்றுவிட்டது. அது மீண்டும் ஓடும்போது எழுத்தாக்கம் தொடரும்.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "வீடியோவின் ஒலியிலிருந்து பேச்சு மாடல் எழுதியது. எனவே மனிதர் உருவாக்கிய சப்டைட்டில்களில் இருக்காத பிழைகள் இதில் இருக்கலாம்.",
   "For videos without subtitles. Keep this tab open until the end.": "சப்டைட்டில் இல்லாத வீடியோக்களுக்கு. முடியும் வரை இந்தத் தாவலை மூடாமல் வைத்திருக்கவும்.",
-  "Subtitles from audio": "ஆடியோவிலிருந்து சப்டைட்டில்",
   "Speech model": "பேச்சு மாடல்",
   "Most accurate": "மிகத் துல்லியமானது",
   "Balanced": "சமநிலையானது",
   "Smallest": "மிகச் சிறியது",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "தேர்ந்தெடுத்த பேச்சு மாடலை இந்தக் கணினியில் தொடங்க முடியவில்லை. ஆடியோவிலிருந்து சப்டைட்டில் என்பதன் கீழ் சிறிய மாடலைத் தேர்வுசெய்யவும்.",
   "Improve the translation with AI": "மொழிபெயர்ப்பை AI மூலம் மேம்படுத்து",
   "Show as a second line": "இரண்டாவது வரியாகக் காட்டு",
   "Show what was said as a second line": "பேசியதை இரண்டாவது வரியாகக் காட்டு",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "இந்த அட்டையை மூடலாம்.",
   "more accurate": "கூடுதல் துல்லியம்",
   "There isn’t enough space on the disk. Free some and try again.": "வட்டில் போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்.",
+  "Audio settings": "ஆடியோ அமைப்புகள்",
   "Already in {lang}, shown as they are": "ஏற்கனவே இந்த மொழியில் உள்ளது ({lang}), அப்படியே காட்டப்படுகிறது",
-  "Showing {lang}": "காட்டப்படுவது: {lang}"
+  "Showing {lang}": "காட்டப்படுவது: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "தேர்ந்தெடுத்த பேச்சு மாடலை இந்தக் கணினியில் தொடங்க முடியவில்லை. ஆடியோ அமைப்புகள் என்பதன் கீழ் சிறிய மாடலைத் தேர்வுசெய்யவும்."
 }

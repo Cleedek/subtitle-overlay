@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "O vídeo parou de tocar em {time}. A transcrição continua quando ele voltar a tocar.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Escrito a partir do som do vídeo por um modelo de fala, então pode ter erros que legendas feitas por uma pessoa não teriam.",
   "For videos without subtitles. Keep this tab open until the end.": "Para vídeos sem legendas. Mantenha esta aba aberta até o fim.",
-  "Subtitles from audio": "Legendas do áudio",
   "Improve the translation with AI": "Melhorar a tradução com IA",
   "Show as a second line": "Mostrar como segunda linha",
   "Show what was said as a second line": "Mostrar o que foi dito como segunda linha",
@@ -720,7 +719,6 @@
   "Balanced": "Equilibrado",
   "Smallest": "O menor",
   "Speech model": "Modelo de fala",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "O modelo de fala escolhido não conseguiu iniciar neste computador. Escolha um menor em \"Legendas do áudio\".",
   "Sort": "Ordenar",
   "Sort the waiting files": "Ordenar os arquivos em espera",
   "By name": "Por nome",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Você pode fechar este cartão.",
   "more accurate": "mais preciso",
   "There isn’t enough space on the disk. Free some and try again.": "Não há espaço suficiente no disco. Libere um pouco e tente de novo.",
+  "Audio settings": "Configurações de áudio",
   "Already in {lang}, shown as they are": "Já estão neste idioma ({lang}), exibidas como são",
-  "Showing {lang}": "Exibindo: {lang}"
+  "Showing {lang}": "Exibindo: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "O modelo de fala escolhido não conseguiu iniciar neste computador. Escolha um menor em \"Configurações de áudio\"."
 }

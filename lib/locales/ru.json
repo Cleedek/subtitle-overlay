@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Видео остановилось на {time}. Расшифровка продолжится, когда оно снова начнёт играть.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Записано по звуку видео моделью речи, поэтому здесь могут быть ошибки, которых не было бы в субтитрах, сделанных человеком.",
   "For videos without subtitles. Keep this tab open until the end.": "Для видео без субтитров. Оставь эту вкладку открытой до конца.",
-  "Subtitles from audio": "Субтитры по звуку",
   "Improve the translation with AI": "Улучшить перевод с помощью ИИ",
   "Show as a second line": "Показывать второй строкой",
   "Show what was said as a second line": "Показывать то, что прозвучало, второй строкой",
@@ -720,7 +719,6 @@
   "Balanced": "Сбалансированная",
   "Smallest": "Самая маленькая",
   "Speech model": "Модель речи",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Выбранная модель речи не смогла запуститься на этом компьютере. Выбери модель поменьше в разделе «Субтитры по звуку».",
   "Sort": "Сортировать",
   "Sort the waiting files": "Сортировать файлы в очереди",
   "By name": "По названию",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Эту карточку можно закрыть.",
   "more accurate": "точнее",
   "There isn’t enough space on the disk. Free some and try again.": "На диске не хватает места. Освободите немного и попробуйте снова.",
+  "Audio settings": "Настройки звука",
   "Already in {lang}, shown as they are": "Уже на этом языке ({lang}), показаны как есть",
-  "Showing {lang}": "Показано: {lang}"
+  "Showing {lang}": "Показано: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Выбранная модель речи не смогла запуститься на этом компьютере. Выбери модель поменьше в разделе «Настройки звука»."
 }

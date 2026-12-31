@@ -708,12 +708,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Vaizdo įrašas sustojo ties {time}. Užrašymas tęsis, kai jis vėl gros.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Užrašyta iš vaizdo įrašo garso kalbos modeliu, todėl gali būti klaidų, kurių nebūtų žmogaus sukurtuose subtitruose.",
   "For videos without subtitles. Keep this tab open until the end.": "Vaizdo įrašams be subtitrų. Laikyk šį skirtuką atidarytą iki galo.",
-  "Subtitles from audio": "Subtitrai iš garso",
   "Speech model": "Kalbos modelis",
   "Most accurate": "Tiksliausias",
   "Balanced": "Subalansuotas",
   "Smallest": "Mažiausias",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Pasirinktas kalbos modelis šiame kompiuteryje nepasileido. Pasirink mažesnį skiltyje Subtitrai iš garso.",
   "Improve the translation with AI": "Patobulinti vertimą su DI",
   "Show as a second line": "Rodyti kaip antrą eilutę",
   "Show what was said as a second line": "Rodyti tai, kas pasakyta, kaip antrą eilutę",
@@ -1035,6 +1033,8 @@
   "You can close this card.": "Šią kortelę galite uždaryti.",
   "more accurate": "tikslesnis",
   "There isn’t enough space on the disk. Free some and try again.": "Diske nepakanka vietos. Atlaisvinkite šiek tiek ir bandykite dar kartą.",
+  "Audio settings": "Garso nustatymai",
   "Already in {lang}, shown as they are": "Jau šia kalba ({lang}), rodoma kaip yra",
-  "Showing {lang}": "Rodoma: {lang}"
+  "Showing {lang}": "Rodoma: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Pasirinktas kalbos modelis šiame kompiuteryje nepasileido. Pasirink mažesnį skiltyje Garso nustatymai."
 }

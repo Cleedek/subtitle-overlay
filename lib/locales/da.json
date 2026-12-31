@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Videoen stoppede ved {time}. Transskriptionen fortsætter, når den spiller igen.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Skrevet ned ud fra videoens lyd af en talemodel, så der kan være fejl, som undertekster lavet af et menneske ikke ville have.",
   "For videos without subtitles. Keep this tab open until the end.": "Til videoer uden undertekster. Hold denne fane åben til slutningen.",
-  "Subtitles from audio": "Undertekster fra lyd",
   "Improve the translation with AI": "Forbedr oversættelsen med AI",
   "Show as a second line": "Vis som anden linje",
   "Show what was said as a second line": "Vis det sagte som anden linje",
@@ -720,7 +719,6 @@
   "Balanced": "Balanceret",
   "Smallest": "Mindst",
   "Speech model": "Talemodel",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Den valgte talemodel kunne ikke starte på denne computer. Vælg en mindre under \"Undertekster fra lyd\".",
   "Sort": "Sortér",
   "Sort the waiting files": "Sortér de ventende filer",
   "By name": "Efter navn",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Du kan lukke dette kort.",
   "more accurate": "mere præcis",
   "There isn’t enough space on the disk. Free some and try again.": "Der er ikke nok plads på disken. Frigør noget, og prøv igen.",
+  "Audio settings": "Lydindstillinger",
   "Already in {lang}, shown as they are": "Er allerede på dette sprog ({lang}), vises som de er",
-  "Showing {lang}": "Vises: {lang}"
+  "Showing {lang}": "Vises: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Den valgte talemodel kunne ikke starte på denne computer. Vælg en mindre under \"Lydindstillinger\"."
 }

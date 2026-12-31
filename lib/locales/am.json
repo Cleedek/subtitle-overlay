@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "ቪዲዮው {time} ላይ መጫወት አቁሟል። እንደገና ሲጫወት ወደ ጽሑፍ መቀየሩ ይቀጥላል።",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "በንግግር ሞዴል ከቪዲዮው ድምፅ የተጻፈ ስለሆነ፣ ሰው በሠራው ሰብታይትል ውስጥ የማይኖሩ ስህተቶች ሊኖሩት ይችላሉ።",
   "For videos without subtitles. Keep this tab open until the end.": "ሰብታይትል ለሌላቸው ቪዲዮዎች። ይህን ትር እስከ መጨረሻው ክፍት ያድርጉት።",
-  "Subtitles from audio": "ሰብታይትል ከድምፅ",
   "Speech model": "የንግግር ሞዴል",
   "Most accurate": "በጣም ትክክለኛ",
   "Balanced": "ሚዛናዊ",
   "Smallest": "ትንሹ",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "የተመረጠው የንግግር ሞዴል በዚህ ኮምፒውተር ላይ መጀመር አልቻለም። \"ሰብታይትል ከድምፅ\" ስር ትንሽ ሞዴል ይምረጡ።",
   "Improve the translation with AI": "ትርጉሙን በAI አሻሽል",
   "Show as a second line": "እንደ ሁለተኛ መስመር አሳይ",
   "Show what was said as a second line": "የተነገረውን እንደ ሁለተኛ መስመር አሳይ",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "ይህን ካርድ መዝጋት ይችላሉ።",
   "more accurate": "የበለጠ ትክክለኛ",
   "There isn’t enough space on the disk. Free some and try again.": "በዲስኩ ላይ በቂ ቦታ የለም። ቦታ ያስለቅቁና እንደገና ይሞክሩ።",
+  "Audio settings": "የድምፅ ቅንብሮች",
   "Already in {lang}, shown as they are": "ቀድሞውኑ በ{lang} ናቸው፣ እንዳሉ ይታያሉ",
-  "Showing {lang}": "እየታየ ያለው፦ {lang}"
+  "Showing {lang}": "እየታየ ያለው፦ {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "የተመረጠው የንግግር ሞዴል በዚህ ኮምፒውተር ላይ መጀመር አልቻለም። \"የድምፅ ቅንብሮች\" ስር ትንሽ ሞዴል ይምረጡ።"
 }

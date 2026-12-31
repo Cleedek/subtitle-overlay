@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "วิดีโอหยุดเล่นที่ {time} การถอดความจะทำต่อเมื่อเล่นอีกครั้ง",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "เขียนจากเสียงของวิดีโอโดยโมเดลเสียงพูด จึงอาจมีข้อผิดพลาดที่คำบรรยายที่คนทำจะไม่มี",
   "For videos without subtitles. Keep this tab open until the end.": "สำหรับวิดีโอที่ไม่มีคำบรรยาย เปิดแท็บนี้ไว้จนจบ",
-  "Subtitles from audio": "คำบรรยายจากเสียง",
   "Improve the translation with AI": "ปรับปรุงคำแปลด้วย AI",
   "Show as a second line": "แสดงเป็นบรรทัดที่สอง",
   "Show what was said as a second line": "แสดงสิ่งที่พูดเป็นบรรทัดที่สอง",
@@ -720,7 +719,6 @@
   "Balanced": "สมดุล",
   "Smallest": "เล็กที่สุด",
   "Speech model": "โมเดลเสียงพูด",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "โมเดลเสียงพูดที่เลือกเริ่มทำงานบนคอมพิวเตอร์เครื่องนี้ไม่ได้ เลือกโมเดลที่เล็กกว่าใน \"คำบรรยายจากเสียง\"",
   "Sort": "เรียงลำดับ",
   "Sort the waiting files": "เรียงไฟล์ที่รออยู่",
   "By name": "ตามชื่อ",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "คุณปิดการ์ดนี้ได้",
   "more accurate": "แม่นยำกว่า",
   "There isn’t enough space on the disk. Free some and try again.": "พื้นที่ในดิสก์ไม่พอ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง",
+  "Audio settings": "การตั้งค่าเสียง",
   "Already in {lang}, shown as they are": "เป็นภาษานี้อยู่แล้ว ({lang}) แสดงตามเดิม",
-  "Showing {lang}": "กำลังแสดง: {lang}"
+  "Showing {lang}": "กำลังแสดง: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "โมเดลเสียงพูดที่เลือกเริ่มทำงานบนคอมพิวเตอร์เครื่องนี้ไม่ได้ เลือกโมเดลที่เล็กกว่าใน \"การตั้งค่าเสียง\""
 }

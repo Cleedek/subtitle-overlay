@@ -834,7 +834,7 @@
     await showLocal(res.models);
   }
 
-  // The "Subtitles from audio" fold: the translation and what was said (as a
+  // The "Audio settings" fold: the translation and what was said (as a
   // second line), each improved by the AI model or not (only with Improve with
   // AI on: Google alone can't fix a transcript), and the note when it's ready.
   const IMPROVE = { both: [true, true], translation: [true, false], transcript: [false, true], none: [false, false] };
@@ -1201,7 +1201,7 @@
     const better = !ai ? t('Google only') : main && orig ? t('AI: both') : main ? t('AI: translation') : orig ? t('AI: what was said') : t('no AI');
     $('audioSummary').textContent = [shown, better, $('audioNotify').checked && t('notification')].filter(Boolean).join(' · ');
   }
-  // "Show where ›" under Subtitles from audio: up to "Improve with AI", which lights up for a moment.
+  // "Show where ›" under Audio settings: up to "Improve with AI", which lights up for a moment.
   $('audioAiGo').addEventListener('click', () => {
     const row = $('translatorSetting');
     row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

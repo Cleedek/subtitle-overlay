@@ -708,12 +708,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Видео се зауставио на {time}. Записивање се наставља кад се поново репродукује.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Записао говорни модел из звука видеа, па може да садржи грешке које титлови које је направио човек не би имали.",
   "For videos without subtitles. Keep this tab open until the end.": "За видео-снимке без титлова. Држи ову картицу отвореном до краја.",
-  "Subtitles from audio": "Титлови из звука",
   "Speech model": "Говорни модел",
   "Most accurate": "Најтачнији",
   "Balanced": "Уравнотежен",
   "Smallest": "Најмањи",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Изабрани говорни модел није могао да се покрене на овом рачунару. Изабери мањи под Титлови из звука.",
   "Improve the translation with AI": "Побољшај превод помоћу ВИ",
   "Show as a second line": "Прикажи као другу линију",
   "Show what was said as a second line": "Прикажи изговорено као другу линију",
@@ -1035,6 +1033,8 @@
   "You can close this card.": "Ову картицу можеш да затвориш.",
   "more accurate": "тачнији",
   "There isn’t enough space on the disk. Free some and try again.": "На диску нема довољно места. Ослободи мало и покушај поново.",
+  "Audio settings": "Подешавања звука",
   "Already in {lang}, shown as they are": "Већ су на овом језику ({lang}), приказани какви јесу",
-  "Showing {lang}": "Приказано: {lang}"
+  "Showing {lang}": "Приказано: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Изабрани говорни модел није могао да се покрене на овом рачунару. Изабери мањи под Подешавања звука."
 }

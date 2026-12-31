@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "视频在 {time} 停止播放。再次播放时转写会继续。",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "由语音模型根据视频声音写出，因此可能有人工字幕不会出现的错误。",
   "For videos without subtitles. Keep this tab open until the end.": "适用于没有字幕的视频。请保持此标签页打开直到结束。",
-  "Subtitles from audio": "音频生成字幕",
   "Improve the translation with AI": "用 AI 优化翻译",
   "Show as a second line": "显示为第二行",
   "Show what was said as a second line": "将原话显示为第二行",
@@ -720,7 +719,6 @@
   "Balanced": "均衡",
   "Smallest": "最小",
   "Speech model": "语音模型",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "所选语音模型无法在这台电脑上启动。请在\"音频生成字幕\"中选择更小的模型。",
   "Sort": "排序",
   "Sort the waiting files": "为等待中的文件排序",
   "By name": "按名称",
@@ -1036,6 +1034,8 @@
   "You can close this card.": "你可以关闭这张卡片。",
   "more accurate": "更准确",
   "There isn’t enough space on the disk. Free some and try again.": "磁盘空间不足。请腾出一些空间后重试。",
+  "Audio settings": "音频设置",
   "Already in {lang}, shown as they are": "已经是这种语言（{lang}），按原样显示",
-  "Showing {lang}": "当前显示：{lang}"
+  "Showing {lang}": "当前显示：{lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所选语音模型无法在这台电脑上启动。请在\"音频设置\"中选择更小的模型。"
 }

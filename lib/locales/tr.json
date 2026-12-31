@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video {time} noktasında durdu. Yazıya dökme, video yeniden oynayınca devam eder.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Bir konuşma modeli tarafından videonun sesinden yazıldı, bu yüzden insan yapımı altyazılarda olmayacak hatalar içerebilir.",
   "For videos without subtitles. Keep this tab open until the end.": "Altyazısı olmayan videolar için. Bu sekmeyi sonuna kadar açık tut.",
-  "Subtitles from audio": "Sesten altyazı",
   "Improve the translation with AI": "Çeviriyi yapay zekâ ile iyileştir",
   "Show as a second line": "İkinci satır olarak göster",
   "Show what was said as a second line": "Söylenenleri ikinci satır olarak göster",
@@ -720,7 +719,6 @@
   "Balanced": "Dengeli",
   "Smallest": "En küçük",
   "Speech model": "Konuşma modeli",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Seçilen konuşma modeli bu bilgisayarda başlatılamadı. \"Sesten altyazı\" bölümünden daha küçük birini seç.",
   "Sort": "Sırala",
   "Sort the waiting files": "Bekleyen dosyaları sırala",
   "By name": "Ada göre",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Bu kartı kapatabilirsin.",
   "more accurate": "daha doğru",
   "There isn’t enough space on the disk. Free some and try again.": "Diskte yeterli yer yok. Biraz yer aç ve tekrar dene.",
+  "Audio settings": "Ses ayarları",
   "Already in {lang}, shown as they are": "Zaten bu dilde ({lang}), olduğu gibi gösteriliyor",
-  "Showing {lang}": "Gösterilen: {lang}"
+  "Showing {lang}": "Gösterilen: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilen konuşma modeli bu bilgisayarda başlatılamadı. \"Ses ayarları\" bölümünden daha küçük birini seç."
 }

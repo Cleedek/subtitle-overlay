@@ -729,7 +729,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "វីដេអូបានឈប់នៅ {time}។ ការសរសេរនឹងបន្តពេលវាចាក់ម្ដងទៀត។",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "សរសេរពីសំឡេងវីដេអូដោយម៉ូដែលសំឡេង ដូច្នេះអាចមានកំហុសដែលអក្សររត់បង្កើតដោយមនុស្សមិនមាន។",
   "For videos without subtitles. Keep this tab open until the end.": "សម្រាប់វីដេអូដែលគ្មានអក្សររត់។ ទុកផ្ទាំងនេះឱ្យបើករហូតដល់ចប់។",
-  "Subtitles from audio": "អក្សររត់ពីសំឡេង",
   "Improve the translation with AI": "កែលម្អការបកប្រែដោយ AI",
   "Show as a second line": "បង្ហាញជាបន្ទាត់ទីពីរ",
   "Show what was said as a second line": "បង្ហាញអ្វីដែលបាននិយាយជាបន្ទាត់ទីពីរ",
@@ -741,7 +740,6 @@
   "Balanced": "មានតុល្យភាព",
   "Smallest": "តូចបំផុត",
   "Speech model": "ម៉ូដែលសំឡេង",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "ម៉ូដែលសំឡេងដែលបានជ្រើសមិនអាចចាប់ផ្ដើមលើកុំព្យូទ័រនេះបានទេ។ ជ្រើសម៉ូដែលតូចជាងក្រោមអក្សររត់ពីសំឡេង។",
   "Sort": "តម្រៀប",
   "Sort the waiting files": "តម្រៀបឯកសារដែលកំពុងរង់ចាំ",
   "By name": "តាមឈ្មោះ",
@@ -1120,6 +1118,8 @@
   "You can close this card.": "អ្នកអាចបិទកាតនេះបាន។",
   "more accurate": "ត្រឹមត្រូវជាង",
   "There isn’t enough space on the disk. Free some and try again.": "ថាសមិនមានទំហំគ្រប់គ្រាន់ទេ។ សូមសម្អាតទំហំខ្លះ ហើយព្យាយាមម្ដងទៀត។",
+  "Audio settings": "ការកំណត់សំឡេង",
   "Already in {lang}, shown as they are": "ជាភាសានេះរួចហើយ ({lang}) បង្ហាញដូចដើម",
-  "Showing {lang}": "កំពុងបង្ហាញ: {lang}"
+  "Showing {lang}": "កំពុងបង្ហាញ: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ម៉ូដែលសំឡេងដែលបានជ្រើសមិនអាចចាប់ផ្ដើមលើកុំព្យូទ័រនេះបានទេ។ ជ្រើសម៉ូដែលតូចជាងក្រោមការកំណត់សំឡេង។"
 }

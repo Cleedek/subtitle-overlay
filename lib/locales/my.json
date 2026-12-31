@@ -729,7 +729,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "ဗီဒီယိုသည် {time} တွင် ရပ်သွားသည်။ ပြန်ဖွင့်လျှင် စာရေးခြင်းကို ဆက်လုပ်မည်။",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "ဗီဒီယို၏ အသံမှ အသံမှတ်သားမော်ဒယ်က ရေးထားသဖြင့် လူဖန်တီးသော စာတန်းထိုးတွင် မပါသည့် အမှားများ ပါနိုင်သည်။",
   "For videos without subtitles. Keep this tab open until the end.": "စာတန်းထိုး မရှိသော ဗီဒီယိုများအတွက်။ ဤတက်ဘ်ကို အဆုံးအထိ ဖွင့်ထားပါ။",
-  "Subtitles from audio": "အသံမှ စာတန်းထိုး",
   "Improve the translation with AI": "ဘာသာပြန်ချက်ကို AI ဖြင့် ပိုကောင်းအောင်လုပ်ရန်",
   "Show as a second line": "ဒုတိယစာကြောင်းအဖြစ် ပြရန်",
   "Show what was said as a second line": "ပြောခဲ့သည်များကို ဒုတိယစာကြောင်းအဖြစ် ပြရန်",
@@ -741,7 +740,6 @@
   "Balanced": "မျှတ",
   "Smallest": "အသေးဆုံး",
   "Speech model": "အသံမှတ်သားမော်ဒယ်",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "ရွေးထားသော အသံမှတ်သားမော်ဒယ်သည် ဤကွန်ပျူတာတွင် မစတင်နိုင်ပါ။ အသံမှ စာတန်းထိုး အောက်တွင် ပိုသေးသည်ကို ရွေးပါ။",
   "Sort": "စီရန်",
   "Sort the waiting files": "စောင့်နေသော ဖိုင်များကို စီရန်",
   "By name": "အမည်အလိုက်",
@@ -1120,6 +1118,8 @@
   "You can close this card.": "ဤကတ်ကို ပိတ်နိုင်သည်။",
   "more accurate": "ပိုတိကျ",
   "There isn’t enough space on the disk. Free some and try again.": "ဒစ်တွင် နေရာမလုံလောက်ပါ။ နေရာအနည်းငယ် ရှင်းပြီး ထပ်ကြိုးစားပါ။",
+  "Audio settings": "အသံ ဆက်တင်များ",
   "Already in {lang}, shown as they are": "ဤဘာသာစကားဖြင့် ရှိပြီးသား ({lang})၊ မူလအတိုင်း ပြထားသည်",
-  "Showing {lang}": "ပြထားသည်: {lang}"
+  "Showing {lang}": "ပြထားသည်: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ရွေးထားသော အသံမှတ်သားမော်ဒယ်သည် ဤကွန်ပျူတာတွင် မစတင်နိုင်ပါ။ အသံ ဆက်တင်များ အောက်တွင် ပိုသေးသည်ကို ရွေးပါ။"
 }

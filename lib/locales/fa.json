@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "ویدیو در {time} متوقف شد. رونویسی وقتی دوباره پخش شود ادامه می‌یابد.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "یک مدل گفتار آن را از صدای ویدیو نوشته است، پس ممکن است اشتباه‌هایی داشته باشد که زیرنویس ساخت انسان ندارد.",
   "For videos without subtitles. Keep this tab open until the end.": "برای ویدیوهای بدون زیرنویس. این زبانه را تا پایان باز نگه دارید.",
-  "Subtitles from audio": "زیرنویس از صدا",
   "Improve the translation with AI": "بهبود ترجمه با هوش مصنوعی",
   "Show as a second line": "نمایش به‌عنوان سطر دوم",
   "Show what was said as a second line": "نمایش آنچه گفته شد به‌عنوان سطر دوم",
@@ -720,7 +719,6 @@
   "Balanced": "متعادل",
   "Smallest": "کوچک‌ترین",
   "Speech model": "مدل گفتار",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "مدل گفتار انتخاب‌شده روی این رایانه اجرا نشد. در \"زیرنویس از صدا\" مدل کوچک‌تری انتخاب کنید.",
   "Sort": "مرتب‌سازی",
   "Sort the waiting files": "مرتب‌سازی فایل‌های در انتظار",
   "By name": "بر اساس نام",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "می‌توانید این کارت را ببندید.",
   "more accurate": "دقیق‌تر",
   "There isn’t enough space on the disk. Free some and try again.": "فضای کافی روی دیسک نیست. کمی فضا آزاد کنید و دوباره امتحان کنید.",
+  "Audio settings": "تنظیمات صدا",
   "Already in {lang}, shown as they are": "از قبل به این زبان است ({lang})، همان‌طور که هست نمایش داده می‌شود",
-  "Showing {lang}": "در حال نمایش: {lang}"
+  "Showing {lang}": "در حال نمایش: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "مدل گفتار انتخاب‌شده روی این رایانه اجرا نشد. در \"تنظیمات صدا\" مدل کوچک‌تری انتخاب کنید."
 }

@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Huminto ang video sa {time}. Magpapatuloy ang pag-transcribe kapag nag-play ulit ito.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Isinulat ng isang speech model mula sa tunog ng video, kaya puwedeng may mga mali na wala sa subtitle na gawa ng tao.",
   "For videos without subtitles. Keep this tab open until the end.": "Para sa mga video na walang subtitle. Panatilihing bukas ang tab na ito hanggang dulo.",
-  "Subtitles from audio": "Subtitle mula sa audio",
   "Improve the translation with AI": "Pagandahin ang salin gamit ang AI",
   "Show as a second line": "Ipakita bilang pangalawang linya",
   "Show what was said as a second line": "Ipakita ang sinabi bilang pangalawang linya",
@@ -720,7 +719,6 @@
   "Balanced": "Balanse",
   "Smallest": "Pinakamaliit",
   "Speech model": "Speech model",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Hindi nagsimula ang napiling speech model sa computer na ito. Pumili ng mas maliit na model sa \"Subtitle mula sa audio\".",
   "Sort": "Ayusin",
   "Sort the waiting files": "Ayusin ang mga file na naghihintay",
   "By name": "Ayon sa pangalan",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Puwede mong isara ang card na ito.",
   "more accurate": "mas tumpak",
   "There isn’t enough space on the disk. Free some and try again.": "Kulang ang espasyo sa disk. Magbakante nang kaunti at subukan ulit.",
+  "Audio settings": "Mga setting ng audio",
   "Already in {lang}, shown as they are": "Nasa wikang ito na ({lang}), ipinapakita nang walang binago",
-  "Showing {lang}": "Ipinapakita: {lang}"
+  "Showing {lang}": "Ipinapakita: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Hindi nagsimula ang napiling speech model sa computer na ito. Pumili ng mas maliit na model sa \"Mga setting ng audio\"."
 }

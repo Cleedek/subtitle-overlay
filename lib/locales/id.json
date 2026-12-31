@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video berhenti diputar di {time}. Transkripsi berlanjut saat video diputar lagi.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Ditulis dari suara video oleh model ucapan, jadi bisa ada kesalahan yang tidak akan ada pada subtitle buatan manusia.",
   "For videos without subtitles. Keep this tab open until the end.": "Untuk video tanpa subtitle. Biarkan tab ini terbuka sampai selesai.",
-  "Subtitles from audio": "Subtitle dari audio",
   "Improve the translation with AI": "Tingkatkan terjemahan dengan AI",
   "Show as a second line": "Tampilkan sebagai baris kedua",
   "Show what was said as a second line": "Tampilkan yang diucapkan sebagai baris kedua",
@@ -720,7 +719,6 @@
   "Balanced": "Seimbang",
   "Smallest": "Paling kecil",
   "Speech model": "Model ucapan",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Model ucapan yang dipilih tidak bisa berjalan di komputer ini. Pilih yang lebih kecil di \"Subtitle dari audio\".",
   "Sort": "Urutkan",
   "Sort the waiting files": "Urutkan file yang menunggu",
   "By name": "Menurut nama",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Kamu bisa menutup kartu ini.",
   "more accurate": "lebih akurat",
   "There isn’t enough space on the disk. Free some and try again.": "Ruang di disk tidak cukup. Kosongkan sebagian lalu coba lagi.",
+  "Audio settings": "Pengaturan audio",
   "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), ditampilkan apa adanya",
-  "Showing {lang}": "Ditampilkan: {lang}"
+  "Showing {lang}": "Ditampilkan: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model ucapan yang dipilih tidak bisa berjalan di komputer ini. Pilih yang lebih kecil di \"Pengaturan audio\"."
 }

@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "動画が {time} で止まりました。再生が再開されると文字起こしも続きます。",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "音声モデルが動画の音から書き起こしたため、人が作った字幕にはない誤りが含まれることがあります。",
   "For videos without subtitles. Keep this tab open until the end.": "字幕のない動画向けです。最後までこのタブを開いたままにしてください。",
-  "Subtitles from audio": "音声から字幕",
   "Improve the translation with AI": "AIで翻訳を改善",
   "Show as a second line": "2 行目に表示",
   "Show what was said as a second line": "話された内容を 2 行目に表示",
@@ -720,7 +719,6 @@
   "Balanced": "バランス",
   "Smallest": "最小",
   "Speech model": "音声モデル",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "選んだ音声モデルをこのコンピュータで起動できませんでした。「音声から字幕」で小さいモデルを選んでください。",
   "Sort": "並べ替え",
   "Sort the waiting files": "待機中のファイルを並べ替え",
   "By name": "名前順",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "このカードは閉じてもかまいません。",
   "more accurate": "より正確",
   "There isn’t enough space on the disk. Free some and try again.": "ディスクの空き容量が足りません。空きを増やしてもう一度お試しください。",
+  "Audio settings": "音声の設定",
   "Already in {lang}, shown as they are": "すでにこの言語（{lang}）なので、そのまま表示しています",
-  "Showing {lang}": "表示中：{lang}"
+  "Showing {lang}": "表示中：{lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "選んだ音声モデルをこのコンピュータで起動できませんでした。「音声の設定」で小さいモデルを選んでください。"
 }

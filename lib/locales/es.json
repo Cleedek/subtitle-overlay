@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "El vídeo dejó de reproducirse en {time}. La transcripción sigue cuando vuelva a reproducirse.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Escrito a partir del sonido del vídeo por un modelo de voz, así que puede tener errores que unos subtítulos hechos por una persona no tendrían.",
   "For videos without subtitles. Keep this tab open until the end.": "Para vídeos sin subtítulos. Deja esta pestaña abierta hasta el final.",
-  "Subtitles from audio": "Subtítulos del audio",
   "Improve the translation with AI": "Mejorar la traducción con IA",
   "Show as a second line": "Mostrar como segunda línea",
   "Show what was said as a second line": "Mostrar lo que se dijo como segunda línea",
@@ -720,7 +719,6 @@
   "Balanced": "Equilibrado",
   "Smallest": "El más pequeño",
   "Speech model": "Modelo de voz",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "El modelo de voz elegido no pudo iniciarse en este ordenador. Elige uno más pequeño en \"Subtítulos del audio\".",
   "Sort": "Ordenar",
   "Sort the waiting files": "Ordenar los archivos en espera",
   "By name": "Por nombre",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Puedes cerrar esta tarjeta.",
   "more accurate": "más preciso",
   "There isn’t enough space on the disk. Free some and try again.": "No hay suficiente espacio en el disco. Libera un poco e inténtalo de nuevo.",
+  "Audio settings": "Ajustes de audio",
   "Already in {lang}, shown as they are": "Ya están en este idioma ({lang}), se muestran tal cual",
-  "Showing {lang}": "Mostrando: {lang}"
+  "Showing {lang}": "Mostrando: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "El modelo de voz elegido no pudo iniciarse en este ordenador. Elige uno más pequeño en \"Ajustes de audio\"."
 }

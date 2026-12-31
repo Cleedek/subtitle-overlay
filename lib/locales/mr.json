@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "व्हिडिओ {time} वर थांबला. तो पुन्हा प्ले झाल्यावर लिहून काढणे पुढे सुरू होते.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "स्पीच मॉडेलने व्हिडिओच्या आवाजावरून लिहून काढलेली, त्यामुळे माणसाने केलेल्या सबटायटल्समध्ये नसतात अशा चुका यात असू शकतात.",
   "For videos without subtitles. Keep this tab open until the end.": "सबटायटल्स नसलेल्या व्हिडिओंसाठी. हा टॅब शेवटपर्यंत उघडा ठेवा.",
-  "Subtitles from audio": "ऑडिओवरून सबटायटल्स",
   "Speech model": "स्पीच मॉडेल",
   "Most accurate": "सर्वात अचूक",
   "Balanced": "संतुलित",
   "Smallest": "सर्वात लहान",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "निवडलेले स्पीच मॉडेल या काँप्युटरवर सुरू होऊ शकले नाही. \"ऑडिओवरून सबटायटल्स\" खाली लहान मॉडेल निवडा.",
   "Improve the translation with AI": "भाषांतर AI ने सुधारा",
   "Show as a second line": "दुसरी ओळ म्हणून दाखवा",
   "Show what was said as a second line": "मूळ बोलणे दुसरी ओळ म्हणून दाखवा",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "तुम्ही हे कार्ड बंद करू शकता.",
   "more accurate": "अधिक अचूक",
   "There isn’t enough space on the disk. Free some and try again.": "डिस्कवर पुरेशी जागा नाही. थोडी जागा मोकळी करा आणि पुन्हा प्रयत्न करा.",
+  "Audio settings": "ऑडिओ सेटिंग्ज",
   "Already in {lang}, shown as they are": "आधीपासूनच या भाषेत आहेत ({lang}), जशी आहेत तशी दाखवली आहेत",
-  "Showing {lang}": "दाखवत आहे: {lang}"
+  "Showing {lang}": "दाखवत आहे: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "निवडलेले स्पीच मॉडेल या काँप्युटरवर सुरू होऊ शकले नाही. \"ऑडिओ सेटिंग्ज\" खाली लहान मॉडेल निवडा."
 }

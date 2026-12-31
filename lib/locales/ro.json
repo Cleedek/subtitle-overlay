@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Videoclipul s-a oprit la {time}. Transcrierea continuă când rulează din nou.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Scris din sunetul videoclipului de un model de vorbire, deci poate avea greșeli pe care subtitrările făcute de un om nu le-ar avea.",
   "For videos without subtitles. Keep this tab open until the end.": "Pentru videoclipuri fără subtitrări. Ține această filă deschisă până la final.",
-  "Subtitles from audio": "Subtitrări din sunet",
   "Improve the translation with AI": "Îmbunătățește traducerea cu AI",
   "Show as a second line": "Afișează ca al doilea rând",
   "Show what was said as a second line": "Afișează ce s-a spus ca al doilea rând",
@@ -720,7 +719,6 @@
   "Balanced": "Echilibrat",
   "Smallest": "Cel mai mic",
   "Speech model": "Model de vorbire",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Modelul de vorbire ales nu a putut porni pe acest computer. Alege unul mai mic la \"Subtitrări din sunet\".",
   "Sort": "Sortează",
   "Sort the waiting files": "Sortează fișierele în așteptare",
   "By name": "După nume",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Poți închide acest card.",
   "more accurate": "mai precis",
   "There isn’t enough space on the disk. Free some and try again.": "Nu e destul spațiu pe disc. Eliberează puțin și încearcă din nou.",
+  "Audio settings": "Setări audio",
   "Already in {lang}, shown as they are": "Sunt deja în această limbă ({lang}), afișate așa cum sunt",
-  "Showing {lang}": "Afișat: {lang}"
+  "Showing {lang}": "Afișat: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modelul de vorbire ales nu a putut porni pe acest computer. Alege unul mai mic la \"Setări audio\"."
 }

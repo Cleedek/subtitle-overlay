@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Das Video hat bei {time} aufgehört zu spielen. Die Transkription geht weiter, sobald es wieder läuft.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Von einem Sprachmodell aus dem Ton des Videos aufgeschrieben, daher kann es Fehler enthalten, die Untertitel von Menschen nicht hätten.",
   "For videos without subtitles. Keep this tab open until the end.": "Für Videos ohne Untertitel. Lass diesen Tab bis zum Ende offen.",
-  "Subtitles from audio": "Untertitel aus dem Ton",
   "Improve the translation with AI": "Übersetzung mit KI verbessern",
   "Show as a second line": "Als zweite Zeile zeigen",
   "Show what was said as a second line": "Gesprochenes als zweite Zeile zeigen",
@@ -720,7 +719,6 @@
   "Balanced": "Ausgewogen",
   "Smallest": "Am kleinsten",
   "Speech model": "Sprachmodell",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Das gewählte Sprachmodell konnte auf diesem Computer nicht starten. Wähle unter \"Untertitel aus dem Ton\" ein kleineres.",
   "Sort": "Sortieren",
   "Sort the waiting files": "Wartende Dateien sortieren",
   "By name": "Nach Name",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Du kannst diese Karte schließen.",
   "more accurate": "genauer",
   "There isn’t enough space on the disk. Free some and try again.": "Auf der Festplatte ist nicht genug Platz. Gib etwas frei und versuche es noch einmal.",
+  "Audio settings": "Audio-Einstellungen",
   "Already in {lang}, shown as they are": "Schon in dieser Sprache ({lang}), unverändert angezeigt",
-  "Showing {lang}": "Angezeigt: {lang}"
+  "Showing {lang}": "Angezeigt: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Das gewählte Sprachmodell konnte auf diesem Computer nicht starten. Wähle unter \"Audio-Einstellungen\" ein kleineres."
 }

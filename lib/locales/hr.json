@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Videozapis se zaustavio na {time}. Transkripcija se nastavlja kad se ponovno pokrene.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Zapisao ga je model govora iz zvuka videozapisa, pa može imati pogreške kakve titlovi koje je napravio čovjek ne bi imali.",
   "For videos without subtitles. Keep this tab open until the end.": "Za videozapise bez titlova. Ostavi ovu karticu otvorenom do kraja.",
-  "Subtitles from audio": "Titlovi iz zvuka",
   "Improve the translation with AI": "Poboljšaj prijevod pomoću AI-ja",
   "Show as a second line": "Prikaži kao drugi redak",
   "Show what was said as a second line": "Prikaži ono što je rečeno kao drugi redak",
@@ -720,7 +719,6 @@
   "Balanced": "Uravnotežen",
   "Smallest": "Najmanji",
   "Speech model": "Model govora",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Odabrani model govora nije se mogao pokrenuti na ovom računalu. Odaberi manji u odjeljku \"Titlovi iz zvuka\".",
   "Sort": "Poredaj",
   "Sort the waiting files": "Poredaj datoteke na čekanju",
   "By name": "Po nazivu",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Ovu karticu možeš zatvoriti.",
   "more accurate": "točniji",
   "There isn’t enough space on the disk. Free some and try again.": "Na disku nema dovoljno mjesta. Oslobodi malo i pokušaj ponovno.",
+  "Audio settings": "Postavke zvuka",
   "Already in {lang}, shown as they are": "Već su na ovom jeziku ({lang}), prikazani kakvi jesu",
-  "Showing {lang}": "Prikazano: {lang}"
+  "Showing {lang}": "Prikazano: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Odabrani model govora nije se mogao pokrenuti na ovom računalu. Odaberi manji u odjeljku \"Postavke zvuka\"."
 }

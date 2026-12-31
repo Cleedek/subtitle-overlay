@@ -741,7 +741,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video {time} vaxtında dayandı. Yenidən oynayanda yazıya köçürmə davam edəcək.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Nitq modeli tərəfindən videonun səsindən yazılıb, ona görə insanın hazırladığı subtitrlərdə olmayan səhvlər ola bilər.",
   "For videos without subtitles. Keep this tab open until the end.": "Subtitri olmayan videolar üçün. Bu tabı sona qədər açıq saxla.",
-  "Subtitles from audio": "Səsdən subtitrlər",
   "Improve the translation with AI": "Tərcüməni AI ilə yaxşılaşdır",
   "Show as a second line": "İkinci sətir kimi göstər",
   "Show what was said as a second line": "Deyilənləri ikinci sətir kimi göstər",
@@ -753,7 +752,6 @@
   "Balanced": "Balanslı",
   "Smallest": "Ən kiçik",
   "Speech model": "Nitq modeli",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Seçilmiş nitq modeli bu kompüterdə başlaya bilmədi. Səsdən subtitrlər bölməsində daha kiçiyini seç.",
   "Sort": "Çeşidlə",
   "Sort the waiting files": "Gözləyən faylları çeşidlə",
   "By name": "Ada görə",
@@ -1134,6 +1132,8 @@
   "You can close this card.": "Bu kartı bağlaya bilərsən.",
   "more accurate": "daha dəqiq",
   "There isn’t enough space on the disk. Free some and try again.": "Diskdə kifayət qədər yer yoxdur. Yer boşalt və yenidən cəhd et.",
+  "Audio settings": "Səs ayarları",
   "Already in {lang}, shown as they are": "Artıq bu dildədir ({lang}), olduğu kimi göstərilir",
-  "Showing {lang}": "Göstərilir: {lang}"
+  "Showing {lang}": "Göstərilir: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilmiş nitq modeli bu kompüterdə başlaya bilmədi. Səs ayarları bölməsində daha kiçiyini seç."
 }

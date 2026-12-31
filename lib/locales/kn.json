@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "ವೀಡಿಯೊ {time} ನಲ್ಲಿ ನಿಂತಿತು. ಅದು ಮತ್ತೆ ಪ್ಲೇ ಆದಾಗ ಬರೆಯುವುದು ಮುಂದುವರಿಯುತ್ತದೆ.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "ವೀಡಿಯೊದ ಧ್ವನಿಯಿಂದ ಸ್ಪೀಚ್ ಮಾಡೆಲ್ ಬರೆದದ್ದು, ಹಾಗಾಗಿ ಮನುಷ್ಯರು ಮಾಡಿದ ಸಬ್‌ಟೈಟಲ್‌ಗಳಲ್ಲಿ ಇರದಂತಹ ತಪ್ಪುಗಳು ಇದರಲ್ಲಿ ಇರಬಹುದು.",
   "For videos without subtitles. Keep this tab open until the end.": "ಸಬ್‌ಟೈಟಲ್‌ಗಳಿಲ್ಲದ ವೀಡಿಯೊಗಳಿಗಾಗಿ. ಕೊನೆಯವರೆಗೆ ಈ ಟ್ಯಾಬ್ ತೆರೆದಿಡಿ.",
-  "Subtitles from audio": "ಆಡಿಯೋದಿಂದ ಸಬ್‌ಟೈಟಲ್‌ಗಳು",
   "Speech model": "ಸ್ಪೀಚ್ ಮಾಡೆಲ್",
   "Most accurate": "ಅತ್ಯಂತ ನಿಖರ",
   "Balanced": "ಸಮತೋಲಿತ",
   "Smallest": "ಅತಿ ಚಿಕ್ಕದು",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಪೀಚ್ ಮಾಡೆಲ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಶುರುವಾಗಲಿಲ್ಲ. \"ಆಡಿಯೋದಿಂದ ಸಬ್‌ಟೈಟಲ್‌ಗಳು\" ಅಡಿಯಲ್ಲಿ ಚಿಕ್ಕದೊಂದನ್ನು ಆರಿಸಿ.",
   "Improve the translation with AI": "AI ಮೂಲಕ ಅನುವಾದವನ್ನು ಸುಧಾರಿಸಿ",
   "Show as a second line": "ಎರಡನೇ ಸಾಲಾಗಿ ತೋರಿಸಿ",
   "Show what was said as a second line": "ಹೇಳಿದ್ದನ್ನು ಎರಡನೇ ಸಾಲಾಗಿ ತೋರಿಸಿ",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "ನೀವು ಈ ಕಾರ್ಡ್ ಮುಚ್ಚಬಹುದು.",
   "more accurate": "ಹೆಚ್ಚು ನಿಖರ",
   "There isn’t enough space on the disk. Free some and try again.": "ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ. ಸ್ವಲ್ಪ ಜಾಗ ಖಾಲಿ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "Audio settings": "ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   "Already in {lang}, shown as they are": "ಈಗಾಗಲೇ ಈ ಭಾಷೆಯಲ್ಲಿವೆ ({lang}), ಇದ್ದಂತೆಯೇ ತೋರಿಸಲಾಗುತ್ತಿದೆ",
-  "Showing {lang}": "ತೋರಿಸುತ್ತಿರುವುದು: {lang}"
+  "Showing {lang}": "ತೋರಿಸುತ್ತಿರುವುದು: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಪೀಚ್ ಮಾಡೆಲ್ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಶುರುವಾಗಲಿಲ್ಲ. \"ಆಡಿಯೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು\" ಅಡಿಯಲ್ಲಿ ಚಿಕ್ಕದೊಂದನ್ನು ಆರಿಸಿ."
 }

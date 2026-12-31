@@ -708,12 +708,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "הסרטון נעצר ב-{time}. התמלול יימשך כשהוא יתנגן שוב.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "נכתב מקול הסרטון על ידי מודל דיבור, ולכן ייתכנו טעויות שבכתוביות שאדם הכין לא היו.",
   "For videos without subtitles. Keep this tab open until the end.": "לסרטונים בלי כתוביות. השאירו את הכרטיסייה הזו פתוחה עד הסוף.",
-  "Subtitles from audio": "כתוביות מהשמע",
   "Speech model": "מודל דיבור",
   "Most accurate": "המדויק ביותר",
   "Balanced": "מאוזן",
   "Smallest": "הקטן ביותר",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "מודל הדיבור שנבחר לא הצליח לפעול במחשב הזה. בחרו מודל קטן יותר תחת כתוביות מהשמע.",
   "Improve the translation with AI": "שיפור התרגום עם AI",
   "Show as a second line": "הצגה כשורה שנייה",
   "Show what was said as a second line": "הצגת מה שנאמר כשורה שנייה",
@@ -1035,6 +1033,8 @@
   "You can close this card.": "אפשר לסגור את הכרטיס הזה.",
   "more accurate": "מדויק יותר",
   "There isn’t enough space on the disk. Free some and try again.": "אין מספיק מקום בדיסק. צריך לפנות קצת מקום ולנסות שוב.",
+  "Audio settings": "הגדרות שמע",
   "Already in {lang}, shown as they are": "כבר בשפה הזאת ({lang}), מוצגות כמו שהן",
-  "Showing {lang}": "מוצג: {lang}"
+  "Showing {lang}": "מוצג: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "מודל הדיבור שנבחר לא הצליח לפעול במחשב הזה. בחרו מודל קטן יותר תחת הגדרות שמע."
 }

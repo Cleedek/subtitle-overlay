@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video berhenti dimainkan pada {time}. Transkripsi bersambung apabila ia dimainkan semula.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Ditulis daripada bunyi video oleh model pertuturan, jadi mungkin ada kesilapan yang tidak ada pada sari kata buatan manusia.",
   "For videos without subtitles. Keep this tab open until the end.": "Untuk video tanpa sari kata. Biarkan tab ini terbuka hingga tamat.",
-  "Subtitles from audio": "Sari kata daripada audio",
   "Improve the translation with AI": "Tingkatkan terjemahan dengan AI",
   "Show as a second line": "Tunjukkan sebagai baris kedua",
   "Show what was said as a second line": "Tunjukkan apa yang diucapkan sebagai baris kedua",
@@ -720,7 +719,6 @@
   "Balanced": "Seimbang",
   "Smallest": "Paling kecil",
   "Speech model": "Model pertuturan",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Model pertuturan yang dipilih tidak dapat dimulakan pada komputer ini. Pilih yang lebih kecil di bawah \"Sari kata daripada audio\".",
   "Sort": "Isih",
   "Sort the waiting files": "Isih fail yang menunggu",
   "By name": "Mengikut nama",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Anda boleh menutup kad ini.",
   "more accurate": "lebih tepat",
   "There isn’t enough space on the disk. Free some and try again.": "Ruang cakera tidak mencukupi. Kosongkan sedikit dan cuba lagi.",
+  "Audio settings": "Tetapan audio",
   "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), dipaparkan seadanya",
-  "Showing {lang}": "Dipaparkan: {lang}"
+  "Showing {lang}": "Dipaparkan: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model pertuturan yang dipilih tidak dapat dimulakan pada komputer ini. Pilih yang lebih kecil di bawah \"Tetapan audio\"."
 }

@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "વીડિયો {time} પર અટકી ગયો. તે ફરી ચાલશે ત્યારે લખવાનું આગળ ચાલશે.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "સ્પીચ મોડલે વીડિયોના અવાજ પરથી લખેલું છે, તેથી તેમાં એવી ભૂલો હોઈ શકે છે જે માણસે બનાવેલાં સબટાઇટલમાં ન હોય.",
   "For videos without subtitles. Keep this tab open until the end.": "સબટાઇટલ વગરના વીડિયો માટે. અંત સુધી આ ટૅબ ખુલ્લું રાખો.",
-  "Subtitles from audio": "ઑડિયો પરથી સબટાઇટલ",
   "Speech model": "સ્પીચ મોડલ",
   "Most accurate": "સૌથી સચોટ",
   "Balanced": "સંતુલિત",
   "Smallest": "સૌથી નાનું",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "પસંદ કરેલું સ્પીચ મોડલ આ કમ્પ્યુટર પર શરૂ થઈ શક્યું નહીં. \"ઑડિયો પરથી સબટાઇટલ\" હેઠળ નાનું મોડલ પસંદ કરો.",
   "Improve the translation with AI": "AI વડે અનુવાદ બહેતર બનાવો",
   "Show as a second line": "બીજી લાઇન તરીકે બતાવો",
   "Show what was said as a second line": "જે બોલાયું તે બીજી લાઇન તરીકે બતાવો",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "તમે આ કાર્ડ બંધ કરી શકો છો.",
   "more accurate": "વધુ સચોટ",
   "There isn’t enough space on the disk. Free some and try again.": "ડિસ્ક પર પૂરતી જગ્યા નથી. થોડી જગ્યા ખાલી કરો અને ફરી પ્રયાસ કરો.",
+  "Audio settings": "ઑડિયો સેટિંગ",
   "Already in {lang}, shown as they are": "પહેલેથી જ આ ભાષામાં છે ({lang}), જેમ છે તેમ બતાવાય છે",
-  "Showing {lang}": "દેખાય છે: {lang}"
+  "Showing {lang}": "દેખાય છે: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "પસંદ કરેલું સ્પીચ મોડલ આ કમ્પ્યુટર પર શરૂ થઈ શક્યું નહીં. \"ઑડિયો સેટિંગ\" હેઠળ નાનું મોડલ પસંદ કરો."
 }

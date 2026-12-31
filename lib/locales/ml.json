@@ -745,12 +745,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "വീഡിയോ {time} ആയപ്പോൾ നിന്നു. വീണ്ടും പ്ലേ ചെയ്യുമ്പോൾ എഴുത്ത് തുടരും.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "വീഡിയോയുടെ ശബ്ദം കേട്ട് ഒരു സ്പീച്ച് മോഡൽ എഴുതിയതാണ്, അതിനാൽ മനുഷ്യർ തയ്യാറാക്കിയ സബ്ടൈറ്റിലുകളിൽ കാണാത്ത തെറ്റുകൾ ഉണ്ടാകാം.",
   "For videos without subtitles. Keep this tab open until the end.": "സബ്ടൈറ്റിലുകളില്ലാത്ത വീഡിയോകൾക്ക്. അവസാനം വരെ ഈ ടാബ് തുറന്നുവയ്ക്കുക.",
-  "Subtitles from audio": "ഓഡിയോയിൽ നിന്നുള്ള സബ്ടൈറ്റിലുകൾ",
   "Speech model": "സ്പീച്ച് മോഡൽ",
   "Most accurate": "ഏറ്റവും കൃത്യം",
   "Balanced": "സന്തുലിതം",
   "Smallest": "ഏറ്റവും ചെറുത്",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "തിരഞ്ഞെടുത്ത സ്പീച്ച് മോഡൽ ഈ കമ്പ്യൂട്ടറിൽ തുടങ്ങാനായില്ല. \"ഓഡിയോയിൽ നിന്നുള്ള സബ്ടൈറ്റിലുകൾ\" എന്നതിന് കീഴിൽ ചെറിയ ഒരെണ്ണം തിരഞ്ഞെടുക്കുക.",
   "Improve the translation with AI": "AI ഉപയോഗിച്ച് വിവർത്തനം മെച്ചപ്പെടുത്തുക",
   "Show as a second line": "രണ്ടാം വരിയായി കാണിക്കുക",
   "Show what was said as a second line": "പറഞ്ഞത് രണ്ടാം വരിയായി കാണിക്കുക",
@@ -1077,6 +1075,8 @@
   "You can close this card.": "ഈ കാർഡ് അടയ്ക്കാം.",
   "more accurate": "കൂടുതൽ കൃത്യം",
   "There isn’t enough space on the disk. Free some and try again.": "ഡിസ്കിൽ മതിയായ ഇടമില്ല. കുറച്ച് ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.",
+  "Audio settings": "ഓഡിയോ ക്രമീകരണം",
   "Already in {lang}, shown as they are": "ഇതിനകം ഈ ഭാഷയിലാണ് ({lang}), ഉള്ളതുപോലെ കാണിക്കുന്നു",
-  "Showing {lang}": "കാണിക്കുന്നത്: {lang}"
+  "Showing {lang}": "കാണിക്കുന്നത്: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "തിരഞ്ഞെടുത്ത സ്പീച്ച് മോഡൽ ഈ കമ്പ്യൂട്ടറിൽ തുടങ്ങാനായില്ല. \"ഓഡിയോ ക്രമീകരണം\" എന്നതിന് കീഴിൽ ചെറിയ ഒരെണ്ണം തിരഞ്ഞെടുക്കുക."
 }

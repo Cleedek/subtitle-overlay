@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "De video stopte met spelen op {time}. De transcriptie gaat verder zodra hij weer speelt.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Door een spraakmodel uit het geluid van de video opgeschreven, dus er kunnen fouten in zitten die ondertitels van een mens niet zouden hebben.",
   "For videos without subtitles. Keep this tab open until the end.": "Voor video’s zonder ondertitels. Laat dit tabblad open tot het einde.",
-  "Subtitles from audio": "Ondertitels uit geluid",
   "Improve the translation with AI": "De vertaling verbeteren met AI",
   "Show as a second line": "Tonen als tweede regel",
   "Show what was said as a second line": "Wat er gezegd werd tonen als tweede regel",
@@ -720,7 +719,6 @@
   "Balanced": "Gebalanceerd",
   "Smallest": "Kleinst",
   "Speech model": "Spraakmodel",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Het gekozen spraakmodel kon niet starten op deze computer. Kies een kleiner model onder \"Ondertitels uit geluid\".",
   "Sort": "Sorteren",
   "Sort the waiting files": "Wachtende bestanden sorteren",
   "By name": "Op naam",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Je kunt deze kaart sluiten.",
   "more accurate": "nauwkeuriger",
   "There isn’t enough space on the disk. Free some and try again.": "Er is niet genoeg ruimte op de schijf. Maak wat vrij en probeer het opnieuw.",
+  "Audio settings": "Geluidsinstellingen",
   "Already in {lang}, shown as they are": "Al in deze taal ({lang}), getoond zoals ze zijn",
-  "Showing {lang}": "Getoond: {lang}"
+  "Showing {lang}": "Getoond: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Het gekozen spraakmodel kon niet starten op deze computer. Kies een kleiner model onder \"Geluidsinstellingen\"."
 }

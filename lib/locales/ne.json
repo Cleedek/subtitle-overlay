@@ -741,7 +741,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "भिडियो {time} मा रोकियो। फेरि चलेपछि लेख्ने काम जारी रहन्छ।",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "बोली मोडेलले भिडियोको आवाजबाट लेखेको हो, त्यसैले मान्छेले बनाएका सबटाइटलमा नहुने गल्ती हुन सक्छन्।",
   "For videos without subtitles. Keep this tab open until the end.": "सबटाइटल नभएका भिडियोका लागि। यो ट्याब अन्त्यसम्म खुला राख्नुहोस्।",
-  "Subtitles from audio": "आवाजबाट सबटाइटल",
   "Improve the translation with AI": "अनुवाद AI ले सुधार्नुहोस्",
   "Show as a second line": "दोस्रो लाइनका रूपमा देखाउनुहोस्",
   "Show what was said as a second line": "बोलिएको कुरा दोस्रो लाइनका रूपमा देखाउनुहोस्",
@@ -753,7 +752,6 @@
   "Balanced": "सन्तुलित",
   "Smallest": "सबैभन्दा सानो",
   "Speech model": "बोली मोडेल",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "छानिएको बोली मोडेल यस कम्प्युटरमा सुरु हुन सकेन। आवाजबाट सबटाइटल मुनि सानो मोडेल छान्नुहोस्।",
   "Sort": "क्रम मिलाउनुहोस्",
   "Sort the waiting files": "पर्खिरहेका फाइलको क्रम मिलाउनुहोस्",
   "By name": "नामअनुसार",
@@ -1134,6 +1132,8 @@
   "You can close this card.": "यो कार्ड बन्द गर्न सक्नुहुन्छ।",
   "more accurate": "बढी सटीक",
   "There isn’t enough space on the disk. Free some and try again.": "डिस्कमा पर्याप्त ठाउँ छैन। केही ठाउँ खाली गरेर फेरि प्रयास गर्नुहोस्।",
+  "Audio settings": "आवाजका सेटिङ",
   "Already in {lang}, shown as they are": "पहिलेदेखि नै यही भाषामा छन् ({lang}), जस्ताको तस्तै देखाइँदै छ",
-  "Showing {lang}": "देखाइँदै छ: {lang}"
+  "Showing {lang}": "देखाइँदै छ: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "छानिएको बोली मोडेल यस कम्प्युटरमा सुरु हुन सकेन। आवाजका सेटिङ मुनि सानो मोडेल छान्नुहोस्।"
 }

@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video sa zastavilo v čase {time}. Prepis pokračuje, keď sa znova rozohrá.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Zapísal to model reči zo zvuku videa, takže môže obsahovať chyby, ktoré by titulky od človeka nemali.",
   "For videos without subtitles. Keep this tab open until the end.": "Pre videá bez titulkov. Nechaj túto kartu otvorenú až do konca.",
-  "Subtitles from audio": "Titulky zo zvuku",
   "Improve the translation with AI": "Vylepšiť preklad pomocou AI",
   "Show as a second line": "Zobraziť ako druhý riadok",
   "Show what was said as a second line": "Zobraziť, čo zaznelo, ako druhý riadok",
@@ -720,7 +719,6 @@
   "Balanced": "Vyvážený",
   "Smallest": "Najmenší",
   "Speech model": "Model reči",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Vybraný model reči sa na tomto počítači nepodarilo spustiť. Vyber menší v časti \"Titulky zo zvuku\".",
   "Sort": "Zoradiť",
   "Sort the waiting files": "Zoradiť čakajúce súbory",
   "By name": "Podľa názvu",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Kartu môžeš zavrieť.",
   "more accurate": "presnejší",
   "There isn’t enough space on the disk. Free some and try again.": "Na disku nie je dosť miesta. Uvoľni ho a skús to znova.",
+  "Audio settings": "Nastavenia zvuku",
   "Already in {lang}, shown as they are": "Už sú v tomto jazyku ({lang}), zobrazené bez zmeny",
-  "Showing {lang}": "Zobrazené: {lang}"
+  "Showing {lang}": "Zobrazené: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Vybraný model reči sa na tomto počítači nepodarilo spustiť. Vyber menší v časti \"Nastavenia zvuku\"."
 }

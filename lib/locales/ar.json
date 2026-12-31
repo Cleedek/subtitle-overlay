@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "توقف الفيديو عند {time}. يستمر التفريغ النصي عندما يعمل مجددًا.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "كتبه نموذج كلام من صوت الفيديو، لذا قد يحتوي على أخطاء لا تكون في ترجمة يصنعها إنسان.",
   "For videos without subtitles. Keep this tab open until the end.": "للفيديوهات التي بلا ترجمة. أبقِ علامة التبويب هذه مفتوحة حتى النهاية.",
-  "Subtitles from audio": "ترجمة من الصوت",
   "Improve the translation with AI": "تحسين الترجمة بالذكاء الاصطناعي",
   "Show as a second line": "عرض كسطر ثانٍ",
   "Show what was said as a second line": "عرض ما قيل كسطر ثانٍ",
@@ -720,7 +719,6 @@
   "Balanced": "متوازن",
   "Smallest": "الأصغر",
   "Speech model": "نموذج الكلام",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "تعذّر تشغيل نموذج الكلام المختار على هذا الكمبيوتر. اختر نموذجًا أصغر في \"ترجمة من الصوت\".",
   "Sort": "ترتيب",
   "Sort the waiting files": "ترتيب الملفات المنتظرة",
   "By name": "حسب الاسم",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "يمكنك إغلاق هذه البطاقة.",
   "more accurate": "أكثر دقة",
   "There isn’t enough space on the disk. Free some and try again.": "لا توجد مساحة كافية على القرص. حرّر بعض المساحة وحاول مرة أخرى.",
+  "Audio settings": "إعدادات الصوت",
   "Already in {lang}, shown as they are": "الترجمة بهذه اللغة أصلًا ({lang})، وتُعرض كما هي",
-  "Showing {lang}": "المعروض: {lang}"
+  "Showing {lang}": "المعروض: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "تعذّر تشغيل نموذج الكلام المختار على هذا الكمبيوتر. اختر نموذجًا أصغر في \"إعدادات الصوت\"."
 }

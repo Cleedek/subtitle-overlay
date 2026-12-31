@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "影片在 {time} 停止播放。再次播放時轉錄會繼續。",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "由語音模型根據影片聲音寫出，因此可能有人工字幕不會出現的錯誤。",
   "For videos without subtitles. Keep this tab open until the end.": "適用於沒有字幕的影片。請保持此分頁開啟直到結束。",
-  "Subtitles from audio": "音訊產生字幕",
   "Improve the translation with AI": "用 AI 改善翻譯",
   "Show as a second line": "顯示為第二行",
   "Show what was said as a second line": "將原話顯示為第二行",
@@ -720,7 +719,6 @@
   "Balanced": "均衡",
   "Smallest": "最小",
   "Speech model": "語音模型",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "所選語音模型無法在這台電腦上啟動。請在「音訊產生字幕」中選擇較小的模型。",
   "Sort": "排序",
   "Sort the waiting files": "為等待中的檔案排序",
   "By name": "依名稱",
@@ -1036,6 +1034,8 @@
   "You can close this card.": "你可以關閉這張卡片。",
   "more accurate": "更準確",
   "There isn’t enough space on the disk. Free some and try again.": "磁碟空間不足。請騰出一些空間後再試一次。",
+  "Audio settings": "音訊設定",
   "Already in {lang}, shown as they are": "已經是這個語言（{lang}），照原樣顯示",
-  "Showing {lang}": "目前顯示：{lang}"
+  "Showing {lang}": "目前顯示：{lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所選語音模型無法在這台電腦上啟動。請在「音訊設定」中選擇較小的模型。"
 }

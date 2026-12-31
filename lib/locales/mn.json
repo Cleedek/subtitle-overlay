@@ -744,12 +744,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Видео {time} дээр зогссон. Дахин тоглоход бичилт үргэлжилнэ.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Видеоны дуунаас ярианы модель бичсэн тул хүний хийсэн хадмалд гардаггүй алдаа байж болно.",
   "For videos without subtitles. Keep this tab open until the end.": "Хадмалгүй видеонд. Энэ табыг дуустал нээлттэй байлгана уу.",
-  "Subtitles from audio": "Дуунаас хадмал",
   "Speech model": "Ярианы модель",
   "Most accurate": "Хамгийн нарийвчлалтай",
   "Balanced": "Тэнцвэртэй",
   "Smallest": "Хамгийн жижиг",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Сонгосон ярианы модель энэ компьютер дээр ажиллаж чадсангүй. Дуунаас хадмал хэсгээс илүү жижиг модель сонгоно уу.",
   "Improve the translation with AI": "Орчуулгыг AI-аар сайжруулах",
   "Show as a second line": "Хоёр дахь мөрөөр харуулах",
   "Show what was said as a second line": "Хэлсэн зүйлийг хоёр дахь мөрөөр харуулах",
@@ -1138,6 +1136,8 @@
   "You can close this card.": "Энэ картыг хааж болно.",
   "more accurate": "илүү нарийвчлалтай",
   "There isn’t enough space on the disk. Free some and try again.": "Диск дээр хангалттай зай алга. Зай гаргаад дахин оролдоно уу.",
+  "Audio settings": "Дууны тохиргоо",
   "Already in {lang}, shown as they are": "Аль хэдийн энэ хэл дээр байна ({lang}), байгаагаар нь харуулж байна",
-  "Showing {lang}": "Харуулж буй: {lang}"
+  "Showing {lang}": "Харуулж буй: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Сонгосон ярианы модель энэ компьютер дээр ажиллаж чадсангүй. Дууны тохиргоо хэсгээс илүү жижиг модель сонгоно уу."
 }

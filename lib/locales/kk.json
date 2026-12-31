@@ -741,7 +741,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Бейне {time} тұсында тоқтады. Ол қайта ойнағанда жазу жалғасады.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Сөйлеу моделі бейненің дыбысынан жазған, сондықтан адам жасаған субтитрлерде болмайтын қателер болуы мүмкін.",
   "For videos without subtitles. Keep this tab open until the end.": "Субтитрі жоқ бейнелерге арналған. Бұл қойындыны соңына дейін ашық қалдырыңыз.",
-  "Subtitles from audio": "Дыбыстан субтитрлер",
   "Improve the translation with AI": "Аударманы AI арқылы жақсарту",
   "Show as a second line": "Екінші жол ретінде көрсету",
   "Show what was said as a second line": "Айтылғанын екінші жол ретінде көрсету",
@@ -753,7 +752,6 @@
   "Balanced": "Теңгерімді",
   "Smallest": "Ең кіші",
   "Speech model": "Сөйлеу моделі",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Таңдалған сөйлеу моделі бұл компьютерде іске қосылмады. Дыбыстан субтитрлер бөлімінен кішірегін таңдаңыз.",
   "Sort": "Сұрыптау",
   "Sort the waiting files": "Күтіп тұрған файлдарды сұрыптау",
   "By name": "Атауы бойынша",
@@ -1134,6 +1132,8 @@
   "You can close this card.": "Бұл картаны жаба аласыз.",
   "more accurate": "дәлірек",
   "There isn’t enough space on the disk. Free some and try again.": "Дискіде орын жеткіліксіз. Орын босатып, қайталап көріңіз.",
+  "Audio settings": "Дыбыс параметрлері",
   "Already in {lang}, shown as they are": "Онсыз да осы тілде ({lang}), сол күйінде көрсетіледі",
-  "Showing {lang}": "Көрсетілуде: {lang}"
+  "Showing {lang}": "Көрсетілуде: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Таңдалған сөйлеу моделі бұл компьютерде іске қосылмады. Дыбыс параметрлері бөлімінен кішірегін таңдаңыз."
 }

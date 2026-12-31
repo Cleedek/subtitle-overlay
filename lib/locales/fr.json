@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "La vidéo s’est arrêtée à {time}. La transcription reprend quand elle repart.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Écrit à partir du son de la vidéo par un modèle vocal, donc il peut contenir des erreurs que des sous-titres faits par une personne n’auraient pas.",
   "For videos without subtitles. Keep this tab open until the end.": "Pour les vidéos sans sous-titres. Gardez cet onglet ouvert jusqu’à la fin.",
-  "Subtitles from audio": "Sous-titres à partir du son",
   "Improve the translation with AI": "Améliorer la traduction avec l’IA",
   "Show as a second line": "Afficher en seconde ligne",
   "Show what was said as a second line": "Afficher ce qui a été dit en seconde ligne",
@@ -720,7 +719,6 @@
   "Balanced": "Équilibré",
   "Smallest": "Le plus petit",
   "Speech model": "Modèle vocal",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Le modèle vocal choisi n’a pas pu démarrer sur cet ordinateur. Choisissez-en un plus petit dans \"Sous-titres à partir du son\".",
   "Sort": "Trier",
   "Sort the waiting files": "Trier les fichiers en attente",
   "By name": "Par nom",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Vous pouvez fermer cette carte.",
   "more accurate": "plus précis",
   "There isn’t enough space on the disk. Free some and try again.": "Il n’y a pas assez d’espace sur le disque. Libérez-en un peu et réessayez.",
+  "Audio settings": "Réglages audio",
   "Already in {lang}, shown as they are": "Déjà dans cette langue ({lang}), affichés tels quels",
-  "Showing {lang}": "Affiché : {lang}"
+  "Showing {lang}": "Affiché : {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Le modèle vocal choisi n’a pas pu démarrer sur cet ordinateur. Choisissez-en un plus petit dans \"Réglages audio\"."
 }

@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "A videó itt megállt: {time}. Az átírás folytatódik, amikor újra lejátszódik.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Egy beszédmodell írta le a videó hangjából, ezért lehetnek benne olyan hibák, amilyenek egy ember készítette feliratban nem lennének.",
   "For videos without subtitles. Keep this tab open until the end.": "Felirat nélküli videókhoz. Hagyd nyitva ezt a lapot a végéig.",
-  "Subtitles from audio": "Felirat hangból",
   "Improve the translation with AI": "A fordítás javítása MI-vel",
   "Show as a second line": "Megjelenítés második sorként",
   "Show what was said as a second line": "Az elhangzottak megjelenítése második sorként",
@@ -720,7 +719,6 @@
   "Balanced": "Kiegyensúlyozott",
   "Smallest": "Legkisebb",
   "Speech model": "Beszédmodell",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "A választott beszédmodell nem tudott elindulni ezen a gépen. Válassz kisebbet itt: \"Felirat hangból\".",
   "Sort": "Rendezés",
   "Sort the waiting files": "A várakozó fájlok rendezése",
   "By name": "Név szerint",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Ezt a kártyát bezárhatod.",
   "more accurate": "pontosabb",
   "There isn’t enough space on the disk. Free some and try again.": "Nincs elég hely a lemezen. Szabadíts fel egy keveset, és próbáld újra.",
+  "Audio settings": "Hangbeállítások",
   "Already in {lang}, shown as they are": "Már ezen a nyelven van ({lang}), változatlanul látható",
-  "Showing {lang}": "Megjelenítve: {lang}"
+  "Showing {lang}": "Megjelenítve: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "A választott beszédmodell nem tudott elindulni ezen a gépen. Válassz kisebbet itt: \"Hangbeállítások\"."
 }

@@ -708,12 +708,10 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "El vídeo s'ha aturat a {time}. La transcripció continuarà quan es torni a reproduir.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Escrit a partir del so del vídeo per un model de veu, així que pot tenir errors que uns subtítols fets per una persona no tindrien.",
   "For videos without subtitles. Keep this tab open until the end.": "Per a vídeos sense subtítols. Mantén aquesta pestanya oberta fins al final.",
-  "Subtitles from audio": "Subtítols de l'àudio",
   "Speech model": "Model de veu",
   "Most accurate": "El més precís",
   "Balanced": "Equilibrat",
   "Smallest": "El més petit",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "El model de veu triat no s'ha pogut iniciar en aquest ordinador. Tria'n un de més petit a Subtítols de l'àudio.",
   "Improve the translation with AI": "Millora la traducció amb IA",
   "Show as a second line": "Mostra com a segona línia",
   "Show what was said as a second line": "Mostra el que s'ha dit com a segona línia",
@@ -1035,6 +1033,8 @@
   "You can close this card.": "Pots tancar aquesta targeta.",
   "more accurate": "més precís",
   "There isn’t enough space on the disk. Free some and try again.": "No hi ha prou espai al disc. Allibera’n una mica i torna-ho a provar.",
+  "Audio settings": "Configuració de l'àudio",
   "Already in {lang}, shown as they are": "Ja són en aquest idioma ({lang}), es mostren tal com són",
-  "Showing {lang}": "Es mostra: {lang}"
+  "Showing {lang}": "Es mostra: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "El model de veu triat no s'ha pogut iniciar en aquest ordinador. Tria'n un de més petit a Configuració de l'àudio."
 }

@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Відео зупинилося на {time}. Транскрибування продовжиться, коли воно знову гратиме.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Записано зі звуку відео моделлю мовлення, тож тут можуть бути помилки, яких не мали б субтитри, зроблені людиною.",
   "For videos without subtitles. Keep this tab open until the end.": "Для відео без субтитрів. Залиш цю вкладку відкритою до кінця.",
-  "Subtitles from audio": "Субтитри зі звуку",
   "Improve the translation with AI": "Покращити переклад за допомогою ШІ",
   "Show as a second line": "Показувати другим рядком",
   "Show what was said as a second line": "Показувати те, що прозвучало, другим рядком",
@@ -720,7 +719,6 @@
   "Balanced": "Збалансована",
   "Smallest": "Найменша",
   "Speech model": "Модель мовлення",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Вибрана модель мовлення не змогла запуститися на цьому комп’ютері. Вибери меншу в розділі \"Субтитри зі звуку\".",
   "Sort": "Сортувати",
   "Sort the waiting files": "Сортувати файли в черзі",
   "By name": "За назвою",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Цю картку можна закрити.",
   "more accurate": "точніша",
   "There isn’t enough space on the disk. Free some and try again.": "На диску бракує місця. Звільніть трохи й спробуйте ще раз.",
+  "Audio settings": "Налаштування звуку",
   "Already in {lang}, shown as they are": "Уже цією мовою ({lang}), показано як є",
-  "Showing {lang}": "Показано: {lang}"
+  "Showing {lang}": "Показано: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Вибрана модель мовлення не змогла запуститися на цьому комп’ютері. Вибери меншу в розділі \"Налаштування звуку\"."
 }

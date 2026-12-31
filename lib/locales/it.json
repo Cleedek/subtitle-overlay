@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Il video si è fermato a {time}. La trascrizione riprende quando riparte.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Scritto dal suono del video da un modello vocale, quindi può contenere errori che dei sottotitoli fatti da una persona non avrebbero.",
   "For videos without subtitles. Keep this tab open until the end.": "Per i video senza sottotitoli. Tieni aperta questa scheda fino alla fine.",
-  "Subtitles from audio": "Sottotitoli dall’audio",
   "Improve the translation with AI": "Migliora la traduzione con l’IA",
   "Show as a second line": "Mostra come seconda riga",
   "Show what was said as a second line": "Mostra ciò che è stato detto come seconda riga",
@@ -720,7 +719,6 @@
   "Balanced": "Bilanciato",
   "Smallest": "Il più piccolo",
   "Speech model": "Modello vocale",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Il modello vocale scelto non è riuscito ad avviarsi su questo computer. Scegline uno più piccolo in \"Sottotitoli dall’audio\".",
   "Sort": "Ordina",
   "Sort the waiting files": "Ordina i file in attesa",
   "By name": "Per nome",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Puoi chiudere questa scheda.",
   "more accurate": "più preciso",
   "There isn’t enough space on the disk. Free some and try again.": "Non c’è abbastanza spazio sul disco. Liberane un po’ e riprova.",
+  "Audio settings": "Impostazioni audio",
   "Already in {lang}, shown as they are": "Già in questa lingua ({lang}), mostrati così come sono",
-  "Showing {lang}": "Visualizzato: {lang}"
+  "Showing {lang}": "Visualizzato: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Il modello vocale scelto non è riuscito ad avviarsi su questo computer. Scegline uno più piccolo in \"Impostazioni audio\"."
 }

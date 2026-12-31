@@ -708,7 +708,6 @@
   "The video stopped playing at {time}. Transcription continues when it plays again.": "Video lakkasi toistumasta kohdassa {time}. Litterointi jatkuu, kun se toistuu taas.",
   "Written down from the video’s sound by a speech model, so it can have mistakes that subtitles made by a person wouldn’t.": "Puhemalli on kirjoittanut tämän videon äänestä, joten siinä voi olla virheitä, joita ihmisen tekemässä tekstityksessä ei olisi.",
   "For videos without subtitles. Keep this tab open until the end.": "Videoille, joissa ei ole tekstitystä. Pidä tämä välilehti auki loppuun asti.",
-  "Subtitles from audio": "Tekstitys äänestä",
   "Improve the translation with AI": "Paranna käännöstä tekoälyllä",
   "Show as a second line": "Näytä toisena rivinä",
   "Show what was said as a second line": "Näytä sanottu toisena rivinä",
@@ -720,7 +719,6 @@
   "Balanced": "Tasapainoinen",
   "Smallest": "Pienin",
   "Speech model": "Puhemalli",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Subtitles from audio.": "Valittu puhemalli ei käynnistynyt tällä tietokoneella. Valitse pienempi kohdasta \"Tekstitys äänestä\".",
   "Sort": "Järjestä",
   "Sort the waiting files": "Järjestä odottavat tiedostot",
   "By name": "Nimen mukaan",
@@ -1034,6 +1032,8 @@
   "You can close this card.": "Voit sulkea tämän kortin.",
   "more accurate": "tarkempi",
   "There isn’t enough space on the disk. Free some and try again.": "Levyllä ei ole tarpeeksi tilaa. Vapauta tilaa ja yritä uudelleen.",
+  "Audio settings": "Ääniasetukset",
   "Already in {lang}, shown as they are": "Valmiiksi tällä kielellä ({lang}), näytetään sellaisenaan",
-  "Showing {lang}": "Näytössä: {lang}"
+  "Showing {lang}": "Näytössä: {lang}",
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valittu puhemalli ei käynnistynyt tällä tietokoneella. Valitse pienempi kohdasta \"Ääniasetukset\"."
 }

@@ -3145,7 +3145,7 @@
   function secondLanguage() {
     if (!cues.length) return '';
     // Made from the video's sound: what was said comes as a second line under the
-    // translation (popup: Subtitles from audio), whatever Second subtitles is set to.
+    // translation (popup: Audio settings), whatever Second subtitles is set to.
     if (original && fromAudio(original) && prefs.audioSecond !== false) return sameLines(original.cues, cues) ? '' : 'orig';
     if (!settings.dual) return '';
     const lang = secondWanted();
