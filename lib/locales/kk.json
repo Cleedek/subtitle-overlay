@@ -1122,5 +1122,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Терезеде аяқталмаған аударма кезегі көрінеді, ал **Жалғастыру** оны қайта іске қосады",
   "Remember for the next videos": "Келесі видеоларға есте сақтау",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Әрқашан бірдей кідіріске ыңғайлы, мысалы Bluetooth құлаққабымен. Өшірулі: әр жаңа видео 0-ден басталады.",
-  "Click the picture to swap which ones are on top.": "Қайсысы жоғарыда тұратынын ауыстыру үшін суретті бас."
+  "Click the picture to swap which ones are on top.": "Қайсысы жоғарыда тұратынын ауыстыру үшін суретті бас.",
+  "New local AI model: {model}": "Жаңа жергілікті AI моделі: {model}",
+  "We test new models every month.": "Біз ай сайын жаңа модельдерді сынаймыз.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Сіздің тіліңізде бұл {old} моделінен дәлірек әрі шамамен {n}× жылдамырақ.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Сіздің тіліңізде бұл {old} сияқты дәл әрі шамамен {n}× жылдамырақ.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB жүктеледі. {old} жаңасы жұмыс істегеннен кейін ғана жойылады.",
+  "Replace the model": "Модельді ауыстыру",
+  "The model wasn’t replaced": "Модель ауыстырылмады",
+  "Trying out {model}…": "{model} сыналуда…",
+  "You can close this card.": "Бұл картаны жаба аласыз.",
+  "more accurate": "дәлірек",
+  "There isn’t enough space on the disk. Free some and try again.": "Дискіде орын жеткіліксіз. Орын босатып, қайталап көріңіз."
 }

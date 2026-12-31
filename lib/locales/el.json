@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Το παράθυρο δείχνει την ημιτελή ουρά μετάφρασης και το **Συνέχιση** την ξεκινά ξανά",
   "Remember for the next videos": "Να θυμάται για τα επόμενα βίντεο",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Χρήσιμο για καθυστέρηση που είναι πάντα ίδια, όπως με ακουστικά Bluetooth. Ανενεργό: κάθε νέο βίντεο ξεκινά από το 0.",
-  "Click the picture to swap which ones are on top.": "Κάνε κλικ στην εικόνα για να αλλάξεις ποιοι είναι πάνω."
+  "Click the picture to swap which ones are on top.": "Κάνε κλικ στην εικόνα για να αλλάξεις ποιοι είναι πάνω.",
+  "New local AI model: {model}": "Νέο μοντέλο τοπικής AI: {model}",
+  "We test new models every month.": "Δοκιμάζουμε νέα μοντέλα κάθε μήνα.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Στη γλώσσα σου είναι πιο ακριβές από το {old} και περίπου {n}× ταχύτερο.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Στη γλώσσα σου είναι εξίσου ακριβές με το {old} και περίπου {n}× ταχύτερο.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Λήψη {size} GB. Το {old} διαγράφεται μόνο αφού λειτουργήσει το νέο.",
+  "Replace the model": "Αντικατάσταση μοντέλου",
+  "The model wasn’t replaced": "Το μοντέλο δεν αντικαταστάθηκε",
+  "Trying out {model}…": "Δοκιμή του {model}…",
+  "You can close this card.": "Μπορείς να κλείσεις αυτή την κάρτα.",
+  "more accurate": "πιο ακριβές",
+  "There isn’t enough space on the disk. Free some and try again.": "Δεν υπάρχει αρκετός χώρος στον δίσκο. Ελευθέρωσε λίγο και δοκίμασε ξανά."
 }

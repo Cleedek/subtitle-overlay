@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Cửa sổ bật lên hiện hàng đợi dịch chưa xong, và **Tiếp tục** chạy tiếp hàng đợi đó",
   "Remember for the next videos": "Nhớ cho các video tiếp theo",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Phù hợp với độ trễ luôn giống nhau, chẳng hạn khi dùng tai nghe Bluetooth. Tắt: mỗi video mới bắt đầu từ 0.",
-  "Click the picture to swap which ones are on top.": "Nhấp vào ảnh để đổi phụ đề nào nằm trên."
+  "Click the picture to swap which ones are on top.": "Nhấp vào ảnh để đổi phụ đề nào nằm trên.",
+  "New local AI model: {model}": "Mô hình AI cục bộ mới: {model}",
+  "We test new models every month.": "Chúng tôi thử các mô hình mới mỗi tháng.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Với ngôn ngữ của bạn, mô hình này chính xác hơn {old} và nhanh hơn khoảng {n} lần.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Với ngôn ngữ của bạn, mô hình này chính xác như {old} và nhanh hơn khoảng {n} lần.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Tải xuống {size} GB. {old} chỉ bị xóa khi mô hình mới hoạt động.",
+  "Replace the model": "Thay mô hình",
+  "The model wasn’t replaced": "Chưa thay được mô hình",
+  "Trying out {model}…": "Đang thử {model}…",
+  "You can close this card.": "Bạn có thể đóng thẻ này.",
+  "more accurate": "chính xác hơn",
+  "There isn’t enough space on the disk. Free some and try again.": "Ổ đĩa không đủ chỗ trống. Hãy giải phóng bớt rồi thử lại."
 }

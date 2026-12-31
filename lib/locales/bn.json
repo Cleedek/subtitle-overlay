@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "পপআপে আপনার অসমাপ্ত অনুবাদের সারি দেখা যায়, আর **আবার চালু** তা আবার শুরু করে",
   "Remember for the next videos": "পরের ভিডিওগুলোর জন্য মনে রাখো",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "সবসময় একই থাকে এমন বিলম্বের জন্য ভালো, যেমন ব্লুটুথ হেডফোনে। বন্ধ থাকলে: প্রতিটি নতুন ভিডিও 0 থেকে শুরু হয়।",
-  "Click the picture to swap which ones are on top.": "কোনগুলো উপরে থাকবে তা বদলাতে ছবিতে ক্লিক করো।"
+  "Click the picture to swap which ones are on top.": "কোনগুলো উপরে থাকবে তা বদলাতে ছবিতে ক্লিক করো।",
+  "New local AI model: {model}": "নতুন লোকাল AI মডেল: {model}",
+  "We test new models every month.": "আমরা প্রতি মাসে নতুন মডেল পরীক্ষা করি।",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "আপনার ভাষায় এটি আপনার {old}-এর চেয়ে বেশি নির্ভুল এবং প্রায় {n}× দ্রুত।",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "আপনার ভাষায় এটি আপনার {old}-এর মতোই নির্ভুল এবং প্রায় {n}× দ্রুত।",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ডাউনলোড হবে। নতুনটি কাজ করলে তবেই {old} মুছে ফেলা হবে।",
+  "Replace the model": "মডেল বদলান",
+  "The model wasn’t replaced": "মডেল বদলানো যায়নি",
+  "Trying out {model}…": "{model} পরীক্ষা করা হচ্ছে…",
+  "You can close this card.": "আপনি এই কার্ড বন্ধ করতে পারেন।",
+  "more accurate": "আরও নির্ভুল",
+  "There isn’t enough space on the disk. Free some and try again.": "ডিস্কে যথেষ্ট জায়গা নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।"
 }

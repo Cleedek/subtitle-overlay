@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "ポップアップに未完了の翻訳キューが表示され、**再開** で続きから始められます",
   "Remember for the next videos": "次の動画でもこのずれを使う",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bluetoothヘッドホンなど、いつも同じだけ遅れる場合に便利です。オフ：新しい動画は毎回0から始まります。",
-  "Click the picture to swap which ones are on top.": "画像をクリックすると、上下が入れ替わります。"
+  "Click the picture to swap which ones are on top.": "画像をクリックすると、上下が入れ替わります。",
+  "New local AI model: {model}": "新しいローカル AI モデル：{model}",
+  "We test new models every month.": "新しいモデルを毎月テストしています。",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "あなたの言語では、今の {old} より正確で、約 {n} 倍速いモデルです。",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "あなたの言語では、今の {old} と同じくらい正確で、約 {n} 倍速いモデルです。",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB をダウンロードします。{old} は、新しいモデルが動いてから削除されます。",
+  "Replace the model": "モデルを置き換える",
+  "The model wasn’t replaced": "モデルは置き換えられませんでした",
+  "Trying out {model}…": "{model} を試しています…",
+  "You can close this card.": "このカードは閉じてもかまいません。",
+  "more accurate": "より正確",
+  "There isn’t enough space on the disk. Free some and try again.": "ディスクの空き容量が足りません。空きを増やしてもう一度お試しください。"
 }

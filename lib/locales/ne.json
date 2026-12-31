@@ -1122,5 +1122,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "पपअपले तपाईंको अधुरो अनुवादको लाम देखाउँछ, र **जारी राख्नुहोस्** ले त्यसलाई फेरि सुरु गर्छ",
   "Remember for the next videos": "अर्का भिडियोका लागि सम्झनुहोस्",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "सधैँ उस्तै रहने ढिलाइका लागि राम्रो, जस्तै ब्लुटुथ हेडफोनमा। अफ: हरेक नयाँ भिडियो 0 बाट सुरु हुन्छ।",
-  "Click the picture to swap which ones are on top.": "माथि कुन रहने भनेर साट्न तस्बिरमा क्लिक गर्नुहोस्।"
+  "Click the picture to swap which ones are on top.": "माथि कुन रहने भनेर साट्न तस्बिरमा क्लिक गर्नुहोस्।",
+  "New local AI model: {model}": "नयाँ लोकल AI मोडेल: {model}",
+  "We test new models every month.": "हामी हरेक महिना नयाँ मोडेल जाँच्छौँ।",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "तपाईंको भाषामा यो {old} भन्दा बढी सटीक र करिब {n}× छिटो छ।",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "तपाईंको भाषामा यो {old} जत्तिकै सटीक र करिब {n}× छिटो छ।",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB डाउनलोड हुन्छ। नयाँले काम गरेपछि मात्र {old} मेटाइन्छ।",
+  "Replace the model": "मोडेल बदल्नुहोस्",
+  "The model wasn’t replaced": "मोडेल बदलिएन",
+  "Trying out {model}…": "{model} जाँचिँदै छ…",
+  "You can close this card.": "यो कार्ड बन्द गर्न सक्नुहुन्छ।",
+  "more accurate": "बढी सटीक",
+  "There isn’t enough space on the disk. Free some and try again.": "डिस्कमा पर्याप्त ठाउँ छैन। केही ठाउँ खाली गरेर फेरि प्रयास गर्नुहोस्।"
 }

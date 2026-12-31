@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Popup-fönstret visar din oavslutade översättningskö, och **Återuppta** startar den igen",
   "Remember for the next videos": "Kom ihåg för nästa videor",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bra för en fördröjning som alltid är densamma, till exempel med Bluetooth-hörlurar. Av: varje ny video börjar från 0.",
-  "Click the picture to swap which ones are on top.": "Klicka på bilden för att byta vilka som är överst."
+  "Click the picture to swap which ones are on top.": "Klicka på bilden för att byta vilka som är överst.",
+  "New local AI model: {model}": "Ny lokal AI-modell: {model}",
+  "We test new models every month.": "Vi testar nya modeller varje månad.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "På ditt språk är den mer exakt än din {old} och ungefär {n}× snabbare.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "På ditt språk är den lika exakt som din {old} och ungefär {n}× snabbare.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB laddas ner. {old} raderas först när den nya fungerar.",
+  "Replace the model": "Ersätt modellen",
+  "The model wasn’t replaced": "Modellen ersattes inte",
+  "Trying out {model}…": "Provar {model}…",
+  "You can close this card.": "Du kan stänga det här kortet.",
+  "more accurate": "mer exakt",
+  "There isn’t enough space on the disk. Free some and try again.": "Det finns inte tillräckligt med plats på disken. Frigör lite och försök igen."
 }

@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозорецът показва недовършената опашка за превод, а **Продължи** я пуска отново",
   "Remember for the next videos": "Запомни за следващите видеа",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Полезно при закъснение, което е винаги същото, например с Bluetooth слушалки. Изключено: всяко ново видео започва от 0.",
-  "Click the picture to swap which ones are on top.": "Кликни върху картинката, за да размениш кои са горе."
+  "Click the picture to swap which ones are on top.": "Кликни върху картинката, за да размениш кои са горе.",
+  "New local AI model: {model}": "Нов модел за локален AI: {model}",
+  "We test new models every month.": "Всеки месец тестваме нови модели.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "На твоя език този е по-точен от {old} и около {n}× по-бърз.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "На твоя език този е също толкова точен, колкото {old}, и около {n}× по-бърз.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Изтеглят се {size} GB. {old} се изтрива едва когато новият работи.",
+  "Replace the model": "Замени модела",
+  "The model wasn’t replaced": "Моделът не беше заменен",
+  "Trying out {model}…": "Изпробва се {model}…",
+  "You can close this card.": "Можеш да затвориш тази карта.",
+  "more accurate": "по-точен",
+  "There isn’t enough space on the disk. Free some and try again.": "Няма достатъчно място на диска. Освободи малко и опитай отново."
 }

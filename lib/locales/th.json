@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "ป๊อปอัปแสดงคิวการแปลที่ยังไม่เสร็จ และ **ทำต่อ** จะเริ่มคิวอีกครั้ง",
   "Remember for the next videos": "จำไว้สำหรับวิดีโอถัดไป",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "เหมาะกับการหน่วงที่เท่ากันเสมอ เช่น หูฟังบลูทูธ ปิด: วิดีโอใหม่ทุกคลิปเริ่มจาก 0",
-  "Click the picture to swap which ones are on top.": "คลิกที่ภาพเพื่อสลับว่าอันไหนอยู่ด้านบน"
+  "Click the picture to swap which ones are on top.": "คลิกที่ภาพเพื่อสลับว่าอันไหนอยู่ด้านบน",
+  "New local AI model: {model}": "โมเดล AI ในเครื่องตัวใหม่: {model}",
+  "We test new models every month.": "เราทดสอบโมเดลใหม่ทุกเดือน",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "ในภาษาของคุณ ตัวนี้แม่นยำกว่า {old} และเร็วกว่าประมาณ {n} เท่า",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "ในภาษาของคุณ ตัวนี้แม่นยำเท่ากับ {old} และเร็วกว่าประมาณ {n} เท่า",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "ดาวน์โหลด {size} GB โดยจะลบ {old} เมื่อตัวใหม่ใช้งานได้แล้วเท่านั้น",
+  "Replace the model": "เปลี่ยนโมเดล",
+  "The model wasn’t replaced": "ยังไม่ได้เปลี่ยนโมเดล",
+  "Trying out {model}…": "กำลังลอง {model}…",
+  "You can close this card.": "คุณปิดการ์ดนี้ได้",
+  "more accurate": "แม่นยำกว่า",
+  "There isn’t enough space on the disk. Free some and try again.": "พื้นที่ในดิสก์ไม่พอ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง"
 }

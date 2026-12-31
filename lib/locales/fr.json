@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "La fenêtre affiche ta file de traduction inachevée, et **Reprendre** la relance",
   "Remember for the next videos": "Garder pour les prochaines vidéos",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Pratique pour un retard toujours identique, par exemple avec un casque Bluetooth. Désactivé : chaque nouvelle vidéo repart de 0.",
-  "Click the picture to swap which ones are on top.": "Clique sur l’image pour inverser ceux du haut et du bas."
+  "Click the picture to swap which ones are on top.": "Clique sur l’image pour inverser ceux du haut et du bas.",
+  "New local AI model: {model}": "Nouveau modèle d’IA locale : {model}",
+  "We test new models every month.": "Nous testons de nouveaux modèles chaque mois.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Dans votre langue, il est plus précis que votre {old} et environ {n}× plus rapide.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Dans votre langue, il est aussi précis que votre {old} et environ {n}× plus rapide.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB à télécharger. {old} n’est supprimé qu’une fois que le nouveau fonctionne.",
+  "Replace the model": "Remplacer le modèle",
+  "The model wasn’t replaced": "Le modèle n’a pas été remplacé",
+  "Trying out {model}…": "Essai de {model}…",
+  "You can close this card.": "Vous pouvez fermer cette carte.",
+  "more accurate": "plus précis",
+  "There isn’t enough space on the disk. Free some and try again.": "Il n’y a pas assez d’espace sur le disque. Libérez-en un peu et réessayez."
 }

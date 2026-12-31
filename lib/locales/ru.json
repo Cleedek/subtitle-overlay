@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Окно показывает незаконченную очередь переводов, а **Продолжить** снова её запускает",
   "Remember for the next videos": "Запомнить для следующих видео",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Удобно, если задержка всегда одинаковая, например с Bluetooth-наушниками. Выкл.: каждое новое видео начинается с 0.",
-  "Click the picture to swap which ones are on top.": "Нажми на картинку, чтобы поменять местами верхние и нижние."
+  "Click the picture to swap which ones are on top.": "Нажми на картинку, чтобы поменять местами верхние и нижние.",
+  "New local AI model: {model}": "Новая модель локального ИИ: {model}",
+  "We test new models every month.": "Мы проверяем новые модели каждый месяц.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "На вашем языке она точнее, чем {old}, и примерно в {n} раза быстрее.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "На вашем языке она так же точна, как {old}, и примерно в {n} раза быстрее.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Скачается {size} GB. {old} удалится только после того, как новая заработает.",
+  "Replace the model": "Заменить модель",
+  "The model wasn’t replaced": "Модель не заменена",
+  "Trying out {model}…": "Проверяем {model}…",
+  "You can close this card.": "Эту карточку можно закрыть.",
+  "more accurate": "точнее",
+  "There isn’t enough space on the disk. Free some and try again.": "На диске не хватает места. Освободите немного и попробуйте снова."
 }

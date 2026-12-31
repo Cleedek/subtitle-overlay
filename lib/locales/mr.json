@@ -1065,5 +1065,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "पॉपअपमध्ये तुमची अपूर्ण भाषांतराची रांग दिसते, आणि **पुन्हा सुरू करा** ती पुन्हा चालू करते",
   "Remember for the next videos": "पुढच्या व्हिडिओंसाठी लक्षात ठेवा",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "नेहमी सारख्याच असणाऱ्या उशिरासाठी चांगले, जसे ब्लूटूथ हेडफोन. बंद: प्रत्येक नवीन व्हिडिओ 0 पासून सुरू होतो.",
-  "Click the picture to swap which ones are on top.": "वर कोणती असावीत हे बदलण्यासाठी चित्रावर क्लिक करा."
+  "Click the picture to swap which ones are on top.": "वर कोणती असावीत हे बदलण्यासाठी चित्रावर क्लिक करा.",
+  "New local AI model: {model}": "नवीन लोकल AI मॉडेल: {model}",
+  "We test new models every month.": "आम्ही दर महिन्याला नवीन मॉडेल तपासतो.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "तुमच्या भाषेत हे तुमच्या {old} पेक्षा अधिक अचूक आणि सुमारे {n}× जलद आहे.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "तुमच्या भाषेत हे तुमच्या {old} इतकेच अचूक आणि सुमारे {n}× जलद आहे.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB डाउनलोड होईल. नवीन मॉडेल चालल्यावरच {old} हटवले जाते.",
+  "Replace the model": "मॉडेल बदला",
+  "The model wasn’t replaced": "मॉडेल बदलले नाही",
+  "Trying out {model}…": "{model} वापरून पाहत आहे…",
+  "You can close this card.": "तुम्ही हे कार्ड बंद करू शकता.",
+  "more accurate": "अधिक अचूक",
+  "There isn’t enough space on the disk. Free some and try again.": "डिस्कवर पुरेशी जागा नाही. थोडी जागा मोकळी करा आणि पुन्हा प्रयत्न करा."
 }

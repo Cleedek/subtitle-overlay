@@ -1023,5 +1023,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "חלון התוסף מציג את תור התרגום שלא הסתיים, ו-**המשך** מפעיל אותו שוב",
   "Remember for the next videos": "לזכור לסרטונים הבאים",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "מתאים לעיכוב שתמיד זהה, למשל עם אוזניות בלוטות׳. כבוי: כל סרטון חדש מתחיל מ-0.",
-  "Click the picture to swap which ones are on top.": "לחיצה על התמונה מחליפה בין הכתוביות שלמעלה לאלו שלמטה."
+  "Click the picture to swap which ones are on top.": "לחיצה על התמונה מחליפה בין הכתוביות שלמעלה לאלו שלמטה.",
+  "New local AI model: {model}": "מודל AI מקומי חדש: {model}",
+  "We test new models every month.": "אנחנו בודקים מודלים חדשים בכל חודש.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "בשפה שלך הוא מדויק יותר מ-{old} ומהיר בערך פי {n}.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "בשפה שלך הוא מדויק כמו {old} ומהיר בערך פי {n}.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "יורדים {size} GB. {old} נמחק רק אחרי שהחדש עובד.",
+  "Replace the model": "החלפת המודל",
+  "The model wasn’t replaced": "המודל לא הוחלף",
+  "Trying out {model}…": "מנסים את {model}…",
+  "You can close this card.": "אפשר לסגור את הכרטיס הזה.",
+  "more accurate": "מדויק יותר",
+  "There isn’t enough space on the disk. Free some and try again.": "אין מספיק מקום בדיסק. צריך לפנות קצת מקום ולנסות שוב."
 }

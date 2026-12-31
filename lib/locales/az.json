@@ -1122,5 +1122,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Pəncərə bitməmiş tərcümə növbəni göstərir, **Davam et** isə onu yenidən başladır",
   "Remember for the next videos": "Növbəti videolar üçün yadda saxla",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Həmişə eyni olan gecikmə üçün yaxşıdır, məsələn, Bluetooth qulaqlıqda. Söndürüləndə: hər yeni video 0-dan başlayır.",
-  "Click the picture to swap which ones are on top.": "Yuxarıda hansının olacağını dəyişmək üçün şəklə kliklə."
+  "Click the picture to swap which ones are on top.": "Yuxarıda hansının olacağını dəyişmək üçün şəklə kliklə.",
+  "New local AI model: {model}": "Yeni lokal AI modeli: {model}",
+  "We test new models every month.": "Hər ay yeni modelləri sınaqdan keçiririk.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Sənin dilində bu model {old} modelindən daha dəqiqdir və təxminən {n}× sürətlidir.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Sənin dilində bu model {old} qədər dəqiqdir və təxminən {n}× sürətlidir.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB endirilir. {old} yalnız yeni model işlədikdən sonra silinir.",
+  "Replace the model": "Modeli əvəz et",
+  "The model wasn’t replaced": "Model əvəz olunmadı",
+  "Trying out {model}…": "{model} sınanır…",
+  "You can close this card.": "Bu kartı bağlaya bilərsən.",
+  "more accurate": "daha dəqiq",
+  "There isn’t enough space on the disk. Free some and try again.": "Diskdə kifayət qədər yer yoxdur. Yer boşalt və yenidən cəhd et."
 }

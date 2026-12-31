@@ -1065,5 +1065,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "ብቅ ባይ መስኮቱ ያላለቀውን የትርጉም ወረፋዎን ያሳያል፣ **ቀጥል** ደግሞ እንደገና ያስጀምረዋል",
   "Remember for the next videos": "ለቀጣዮቹ ቪዲዮዎች አስታውስ",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ሁልጊዜ ተመሳሳይ ለሆነ መዘግየት ጥሩ ነው፣ ለምሳሌ በብሉቱዝ የጆሮ ማዳመጫ። ሲጠፋ፦ እያንዳንዱ አዲስ ቪዲዮ ከ0 ይጀምራል።",
-  "Click the picture to swap which ones are on top.": "የትኞቹ ከላይ እንደሚሆኑ ለመቀያየር ምስሉን ጠቅ አድርግ።"
+  "Click the picture to swap which ones are on top.": "የትኞቹ ከላይ እንደሚሆኑ ለመቀያየር ምስሉን ጠቅ አድርግ።",
+  "New local AI model: {model}": "አዲስ የአካባቢ AI ሞዴል፦ {model}",
+  "We test new models every month.": "በየወሩ አዳዲስ ሞዴሎችን እንፈትሻለን።",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "በቋንቋዎ ይህ ከ{old} የበለጠ ትክክለኛ እና ወደ {n}× ፈጣን ነው።",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "በቋንቋዎ ይህ ከ{old} ጋር እኩል ትክክለኛ እና ወደ {n}× ፈጣን ነው።",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ያወርዳል። {old} የሚሰረዘው አዲሱ መሥራቱ ከተረጋገጠ በኋላ ብቻ ነው።",
+  "Replace the model": "ሞዴሉን ተካ",
+  "The model wasn’t replaced": "ሞዴሉ አልተተካም",
+  "Trying out {model}…": "{model} በመሞከር ላይ…",
+  "You can close this card.": "ይህን ካርድ መዝጋት ይችላሉ።",
+  "more accurate": "የበለጠ ትክክለኛ",
+  "There isn’t enough space on the disk. Free some and try again.": "በዲስኩ ላይ በቂ ቦታ የለም። ቦታ ያስለቅቁና እንደገና ይሞክሩ።"
 }

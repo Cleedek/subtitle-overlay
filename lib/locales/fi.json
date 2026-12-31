@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ponnahdusikkuna näyttää keskeneräisen käännösjonon, ja **Jatka** käynnistää sen uudelleen",
   "Remember for the next videos": "Muista seuraavissa videoissa",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Sopii viiveelle, joka on aina sama, esimerkiksi Bluetooth-kuulokkeilla. Pois: jokainen uusi video alkaa nollasta.",
-  "Click the picture to swap which ones are on top.": "Klikkaa kuvaa, niin ylä- ja alatekstit vaihtavat paikkaa."
+  "Click the picture to swap which ones are on top.": "Klikkaa kuvaa, niin ylä- ja alatekstit vaihtavat paikkaa.",
+  "New local AI model: {model}": "Uusi paikallinen tekoälymalli: {model}",
+  "We test new models every month.": "Testaamme uusia malleja joka kuukausi.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Omalla kielelläsi tämä on tarkempi kuin {old} ja noin {n}× nopeampi.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Omalla kielelläsi tämä on yhtä tarkka kuin {old} ja noin {n}× nopeampi.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Ladataan {size} GB. {old} poistetaan vasta, kun uusi toimii.",
+  "Replace the model": "Korvaa malli",
+  "The model wasn’t replaced": "Mallia ei korvattu",
+  "Trying out {model}…": "Kokeillaan mallia {model}…",
+  "You can close this card.": "Voit sulkea tämän kortin.",
+  "more accurate": "tarkempi",
+  "There isn’t enough space on the disk. Free some and try again.": "Levyllä ei ole tarpeeksi tilaa. Vapauta tilaa ja yritä uudelleen."
 }

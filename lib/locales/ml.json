@@ -1065,5 +1065,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "പൂർത്തിയാകാത്ത വിവർത്തന ക്യൂ പോപ്പപ്പിൽ കാണാം, **പുനരാരംഭിക്കുക** അത് വീണ്ടും തുടങ്ങും",
   "Remember for the next videos": "അടുത്ത വീഡിയോകൾക്കും ഓർമ്മിക്കുക",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "എപ്പോഴും ഒരുപോലെയുള്ള താമസത്തിന് നല്ലത്, ഉദാഹരണത്തിന് ബ്ലൂടൂത്ത് ഹെഡ്‌ഫോൺ. ഓഫ്: ഓരോ പുതിയ വീഡിയോയും 0-ൽ നിന്ന് തുടങ്ങും.",
-  "Click the picture to swap which ones are on top.": "മുകളിൽ ഏതാണെന്ന് മാറ്റാൻ ചിത്രത്തിൽ ക്ലിക്ക് ചെയ്യുക."
+  "Click the picture to swap which ones are on top.": "മുകളിൽ ഏതാണെന്ന് മാറ്റാൻ ചിത്രത്തിൽ ക്ലിക്ക് ചെയ്യുക.",
+  "New local AI model: {model}": "പുതിയ ലോക്കൽ AI മോഡൽ: {model}",
+  "We test new models every month.": "എല്ലാ മാസവും ഞങ്ങൾ പുതിയ മോഡലുകൾ പരീക്ഷിക്കുന്നു.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "നിങ്ങളുടെ ഭാഷയിൽ ഇത് {old}-നേക്കാൾ കൃത്യവും ഏകദേശം {n}× വേഗം കൂടിയതുമാണ്.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "നിങ്ങളുടെ ഭാഷയിൽ ഇത് {old}-ന്റെ അത്രതന്നെ കൃത്യവും ഏകദേശം {n}× വേഗം കൂടിയതുമാണ്.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ഡൗൺലോഡ് ചെയ്യും. പുതിയത് പ്രവർത്തിച്ച ശേഷം മാത്രമേ {old} ഇല്ലാതാക്കൂ.",
+  "Replace the model": "മോഡൽ മാറ്റുക",
+  "The model wasn’t replaced": "മോഡൽ മാറ്റിയില്ല",
+  "Trying out {model}…": "{model} പരീക്ഷിക്കുന്നു…",
+  "You can close this card.": "ഈ കാർഡ് അടയ്ക്കാം.",
+  "more accurate": "കൂടുതൽ കൃത്യം",
+  "There isn’t enough space on the disk. Free some and try again.": "ഡിസ്കിൽ മതിയായ ഇടമില്ല. കുറച്ച് ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക."
 }

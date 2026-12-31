@@ -1065,5 +1065,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "పూర్తికాని అనువాద క్యూను పాప్‌అప్ చూపిస్తుంది, **కొనసాగించండి** దాన్ని మళ్లీ ప్రారంభిస్తుంది",
   "Remember for the next videos": "తర్వాతి వీడియోలకు గుర్తుంచుకో",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ఎప్పుడూ ఒకేలా ఉండే ఆలస్యానికి మంచిది, ఉదాహరణకు బ్లూటూత్ హెడ్‌ఫోన్‌లు. ఆఫ్: ప్రతి కొత్త వీడియో 0 నుంచి మొదలవుతుంది.",
-  "Click the picture to swap which ones are on top.": "పైన ఏవి ఉండాలో మార్చడానికి చిత్రంపై క్లిక్ చేయి."
+  "Click the picture to swap which ones are on top.": "పైన ఏవి ఉండాలో మార్చడానికి చిత్రంపై క్లిక్ చేయి.",
+  "New local AI model: {model}": "కొత్త లోకల్ AI మోడల్: {model}",
+  "We test new models every month.": "మేము ప్రతి నెలా కొత్త మోడల్స్‌ను పరీక్షిస్తాం.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "మీ భాషలో ఇది మీ {old} కంటే ఎక్కువ ఖచ్చితమైనది, సుమారు {n}× వేగవంతమైనది.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "మీ భాషలో ఇది మీ {old} అంతే ఖచ్చితమైనది, సుమారు {n}× వేగవంతమైనది.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB డౌన్‌లోడ్ అవుతుంది. కొత్తది పనిచేసిన తర్వాతే {old} తొలగించబడుతుంది.",
+  "Replace the model": "మోడల్‌ను మార్చండి",
+  "The model wasn’t replaced": "మోడల్ మారలేదు",
+  "Trying out {model}…": "{model}‌ను పరీక్షిస్తోంది…",
+  "You can close this card.": "మీరు ఈ కార్డ్‌ను మూసివేయవచ్చు.",
+  "more accurate": "మరింత ఖచ్చితమైనది",
+  "There isn’t enough space on the disk. Free some and try again.": "డిస్క్‌లో తగినంత స్థలం లేదు. కొంత ఖాళీ చేసి మళ్లీ ప్రయత్నించండి."
 }

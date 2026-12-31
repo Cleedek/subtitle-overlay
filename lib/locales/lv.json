@@ -1023,5 +1023,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Paplašinājuma logā redzama nepabeigtā tulkošanas rinda, un **Atsākt** to atkal palaiž",
   "Remember for the next videos": "Atcerēties nākamajiem video",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Noder, ja aizkave vienmēr ir vienāda, piemēram, ar Bluetooth austiņām. Izslēgts: katrs jauns video sākas no 0.",
-  "Click the picture to swap which ones are on top.": "Noklikšķini uz attēla, lai samainītu, kuri ir augšā."
+  "Click the picture to swap which ones are on top.": "Noklikšķini uz attēla, lai samainītu, kuri ir augšā.",
+  "New local AI model: {model}": "Jauns lokālā MI modelis: {model}",
+  "We test new models every month.": "Katru mēnesi pārbaudām jaunus modeļus.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Tavā valodā tas ir precīzāks nekā {old} un aptuveni {n}× ātrāks.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Tavā valodā tas ir tikpat precīzs kā {old} un aptuveni {n}× ātrāks.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Tiek lejupielādēti {size} GB. {old} tiek izdzēsts tikai tad, kad jaunais darbojas.",
+  "Replace the model": "Aizstāt modeli",
+  "The model wasn’t replaced": "Modelis netika aizstāts",
+  "Trying out {model}…": "Izmēģina {model}…",
+  "You can close this card.": "Šo kartīti vari aizvērt.",
+  "more accurate": "precīzāks",
+  "There isn’t enough space on the disk. Free some and try again.": "Diskā nepietiek vietas. Atbrīvo to un mēģini vēlreiz."
 }

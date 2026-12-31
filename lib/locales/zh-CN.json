@@ -1024,5 +1024,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "弹出窗口会显示未完成的翻译队列，点击**继续**即可重新开始",
   "Remember for the next videos": "后续视频也记住",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "适合始终不变的延迟，例如使用蓝牙耳机时。关闭：每个新视频都从 0 开始。",
-  "Click the picture to swap which ones are on top.": "点击图片即可互换上下位置。"
+  "Click the picture to swap which ones are on top.": "点击图片即可互换上下位置。",
+  "New local AI model: {model}": "新的本地 AI 模型：{model}",
+  "We test new models every month.": "我们每月测试新模型。",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "对你的语言来说，它比你现在的 {old} 更准确，速度约为其 {n} 倍。",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "对你的语言来说，它和你现在的 {old} 同样准确，速度约为其 {n} 倍。",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "需下载 {size} GB。新模型能正常工作后才会删除 {old}。",
+  "Replace the model": "替换模型",
+  "The model wasn’t replaced": "模型未替换",
+  "Trying out {model}…": "正在试用 {model}…",
+  "You can close this card.": "你可以关闭这张卡片。",
+  "more accurate": "更准确",
+  "There isn’t enough space on the disk. Free some and try again.": "磁盘空间不足。请腾出一些空间后重试。"
 }

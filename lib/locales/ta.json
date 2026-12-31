@@ -1065,5 +1065,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "முடிக்கப்படாத மொழிபெயர்ப்பு வரிசையைப் பாப்-அப் காட்டும், **மீண்டும் தொடர்** அதை மீண்டும் தொடங்கும்",
   "Remember for the next videos": "அடுத்த வீடியோக்களுக்கும் நினைவில் வை",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "எப்போதும் ஒரே அளவாக இருக்கும் தாமதத்துக்கு நல்லது, எ.கா. புளூடூத் ஹெட்ஃபோன். ஆஃப்: ஒவ்வொரு புதிய வீடியோவும் 0-இலிருந்து தொடங்கும்.",
-  "Click the picture to swap which ones are on top.": "மேலே எது இருக்க வேண்டும் என்பதை மாற்ற படத்தைக் கிளிக் செய்."
+  "Click the picture to swap which ones are on top.": "மேலே எது இருக்க வேண்டும் என்பதை மாற்ற படத்தைக் கிளிக் செய்.",
+  "New local AI model: {model}": "புதிய உள்ளூர் AI மாடல்: {model}",
+  "We test new models every month.": "ஒவ்வொரு மாதமும் புதிய மாடல்களைச் சோதிக்கிறோம்.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "உங்கள் மொழியில் இது உங்கள் {old}-ஐ விடத் துல்லியமானது, சுமார் {n}× வேகமானது.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "உங்கள் மொழியில் இது உங்கள் {old} அளவுக்கே துல்லியமானது, சுமார் {n}× வேகமானது.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB பதிவிறக்கப்படும். புதியது வேலை செய்த பிறகே {old} நீக்கப்படும்.",
+  "Replace the model": "மாடலை மாற்று",
+  "The model wasn’t replaced": "மாடல் மாற்றப்படவில்லை",
+  "Trying out {model}…": "{model} சோதிக்கப்படுகிறது…",
+  "You can close this card.": "இந்த அட்டையை மூடலாம்.",
+  "more accurate": "கூடுதல் துல்லியம்",
+  "There isn’t enough space on the disk. Free some and try again.": "வட்டில் போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்."
 }

@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Fereastra arată coada de traducere neterminată, iar **Reia** o pornește din nou",
   "Remember for the next videos": "Reține pentru următoarele videoclipuri",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bun pentru o întârziere mereu la fel, de exemplu cu căști Bluetooth. Dezactivat: fiecare videoclip nou începe de la 0.",
-  "Click the picture to swap which ones are on top.": "Dă clic pe imagine ca să schimbi care sunt sus."
+  "Click the picture to swap which ones are on top.": "Dă clic pe imagine ca să schimbi care sunt sus.",
+  "New local AI model: {model}": "Model nou de AI local: {model}",
+  "We test new models every month.": "Testăm modele noi în fiecare lună.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "În limba ta, acesta e mai precis decât {old} și de aproximativ {n}× mai rapid.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "În limba ta, acesta e la fel de precis ca {old} și de aproximativ {n}× mai rapid.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Se descarcă {size} GB. {old} se șterge abia după ce funcționează cel nou.",
+  "Replace the model": "Înlocuiește modelul",
+  "The model wasn’t replaced": "Modelul nu a fost înlocuit",
+  "Trying out {model}…": "Se încearcă {model}…",
+  "You can close this card.": "Poți închide acest card.",
+  "more accurate": "mai precis",
+  "There isn’t enough space on the disk. Free some and try again.": "Nu e destul spațiu pe disc. Eliberează puțin și încearcă din nou."
 }

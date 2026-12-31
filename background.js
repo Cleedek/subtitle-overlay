@@ -927,6 +927,8 @@ function ollamaBody(body) {
   const out = { model: body.model, messages: body.messages, stream: true, options: { num_ctx: OLLAMA_CTX } };
   if (body.temperature != null) out.options.temperature = body.temperature;
   if (body.response_format) out.format = body.response_format.json_schema.schema;
+  // Gemma 4 thinks first unless told not to; the 12B then never finishes (2026-11-28).
+  if (/^gemma4\b/.test(body.model)) out.think = false;
   return out;
 }
 
@@ -1005,17 +1007,20 @@ async function aiModels(cfg) {
 // ({ model, state: running|done|error, completed, total, error, at }), so a
 // popup opened again later still sees it. Ollama keeps what it already has, so
 // a stopped download continues where it was when started again.
+// replace: the model this one takes the place of (the card over the video). It is
+// deleted only once the new one has really translated something.
 let pulling = null;
-function pullModel(model) {
+function pullModel(model, replace) {
   if (pulling) return pulling;
   pulling = (async () => {
-    const save = (s) => chrome.storage.session.set({ localPull: Object.assign({ model, at: Date.now() }, s) });
+    const save = (s) => chrome.storage.session.set({ localPull: Object.assign({ model, at: Date.now() }, replace ? { replace } : {}, s) });
     const parts = {}; // Ollama sends progress per layer: digest -> { total, completed }
     try {
       const p = await SubSettings.loadTranslation();
       const root = String(p.localUrl || '').replace(/\/+$/, '').replace(/\/v1$/, '');
       await allowLocal(root + '/v1');
       await save({ state: 'running', completed: 0, total: 0 });
+      const had = (await localModelInfo()).models[model];
       let r;
       try {
         r = await fetch(root + '/api/pull', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, stream: true }) });
@@ -1033,7 +1038,7 @@ function pullModel(model) {
         for (const line of lines) {
           if (!line.trim()) continue;
           const j = JSON.parse(line);
-          if (j.error) throw new Error(String(j.error).slice(0, 200));
+          if (j.error) throw new Error(/no space left|not enough space/i.test(j.error) ? tr('There isn’t enough space on the disk. Free some and try again.') : String(j.error).slice(0, 200));
           if (j.digest && j.total) parts[j.digest] = { total: j.total, completed: j.completed || 0 };
         }
         // Twice a second is enough for a progress bar (and each save keeps the worker awake).
@@ -1042,6 +1047,26 @@ function pullModel(model) {
           const all = Object.values(parts);
           await save({ state: 'running', total: all.reduce((s, x) => s + x.total, 0), completed: all.reduce((s, x) => s + x.completed, 0) });
         }
+      }
+      // Loading it for the first time can take a minute: said again and again, so nobody takes it for stopped.
+      const checking = () => save({ state: 'running', checking: true, completed: 1, total: 1 });
+      await checking();
+      const beat = setInterval(checking, 5000);
+      try { await tryModel(root + '/v1', model); }
+      catch (e) {
+        // This Ollama can't run it at all: gigabytes of no use, unless they were there before.
+        if (e.unfit && !had) await removeModel(root, model).catch(() => {});
+        throw e;
+      } finally { clearInterval(beat); }
+      if (replace) {
+        const { localModel } = await SubSettings.loadTranslation();
+        // Someone who chose another model meanwhile keeps that choice.
+        if (localModel === replace) await SubSettings.saveTranslation({ localModel: model, localSize: 'best' });
+        // Can't be deleted: the new one works all the same, the popup still offers it.
+        const freed = (await localModelInfo()).models[replace] || 0;
+        const gone = localModel === replace && await removeModel(root, replace).then(() => true, () => false);
+        await save({ state: 'done', freed: gone ? freed : 0 });
+        return;
       }
       // No model chosen (the old one was deleted first): this one is used from now on, also when the popup
       // was closed meanwhile. Otherwise the card over the video would have nothing to improve with.
@@ -1054,6 +1079,19 @@ function pullModel(model) {
     }
   })();
   return pulling;
+}
+
+// Two lines through the model the way the extension asks for real. A download that finished
+// doesn't mean it works: Homebrew's Ollama can't run gemma4 in our format at all, and the
+// person would lose the old model that did. Throws what to show.
+async function tryModel(base, model) {
+  const cfg = { kind: 'local', base, key: '', model, ollama: true };
+  const fixed = await aiFix(cfg, 'Czech', ['Where are you going?', 'I will wait for you at home.'], ['Kam jdeš?', 'Počkám na tebe doma.'], [], new AbortController().signal, '');
+  if (!fixed.answered) throw new Error(tr('The model did not send back the translated lines.'));
+}
+async function removeModel(root, model) {
+  const r = await fetch(root + '/api/delete', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, name: model }), signal: AbortSignal.timeout(15000) });
+  if (!r.ok && r.status !== 404) throw new Error(serverSays(await r.text()) || tr('The model server answered HTTP {status}.', { status: r.status }));
 }
 
 // The models this extension downloads can be deleted from the popup too.
@@ -1134,6 +1172,9 @@ async function cardSpeechModel() {
 }
 
 const englishName = (code) => {
+  // Serbian has two alphabets and Google answers in Cyrillic: without being told, gemma4:12b
+  // wrote 19 of 60 lines in Latin among the Cyrillic ones, with it none (2026-12-31).
+  if (code === 'sr') code = 'sr-Cyrl';
   try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch (e) { return code; }
 };
 
@@ -1343,7 +1384,7 @@ async function aiChat(cfg, body, signal, info = {}) {
     // structured output (ollama#18597). Without the schema those models lose
     // the lines too, so say what helps instead of retrying.
     if (ollama && /structured output is unavailable/i.test(said)) {
-      throw new Error(tr('This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.', { model: (SubSettings.LOCAL_MODELS[body.model] || {}).name || body.model }));
+      throw Object.assign(new Error(tr('This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.', { model: (SubSettings.LOCAL_MODELS[body.model] || {}).name || body.model })), { unfit: true });
     }
     if (r.status === 400 && body.response_format && /response_format|schema|structured/i.test(said)) {
       noSchema.add(body.model);
@@ -1512,6 +1553,10 @@ async function aiTranslate(lines, before, to, signal, sheet, clean, doubt) {
 // the model left it as it was. A fix whose copied original doesn't match its
 // number has lost its place and is dropped (that line keeps Google's).
 async function aiFix(cfg, lang, lines, mt, before, signal, sheet) {
+  // Gemma 4 E2B with the notes finds nothing to fix: 0 lines in 78 of 78 requests (six languages,
+  // 2026-12-31, ~/model-watch/bench/small-2026-12/notes.mjs). Without them it changes 14 to 27 % of the lines.
+  // The bigger models and gemma3:4b do fine with them.
+  if (/^gemma4:e2b\b/.test(cfg.model)) sheet = '';
   const keys = lines.map((l, i) => keyOf(i));
   const body = {
     model: cfg.model,
@@ -1538,7 +1583,7 @@ async function aiFix(cfg, lang, lines, mt, before, signal, sheet) {
     if (out && !Array.isArray(out.fixes)) out = null;
   }
   // No answer that can be read: Google's lines stay, as when a model leaves lines out.
-  if (!out) return { texts: mt.slice(), model: cfg.model };
+  if (!out) return { texts: mt.slice(), model: cfg.model, answered: false };
   const texts = mt.slice();
   for (const f of out.fixes) {
     const i = f && keys.indexOf(f.id);
@@ -1548,7 +1593,7 @@ async function aiFix(cfg, lang, lines, mt, before, signal, sheet) {
     s = straightQuotes(s, lines[i]);
     texts[i] = SubLib.dropSpeakerNote(SubLib.dropTransliteration(SubLib.dropAlternative(s), lines[i]), lines[i], sheet);
   }
-  return { texts, model: cfg.model };
+  return { texts, model: cfg.model, answered: true };
 }
 
 // A chunk of 30 lines can't tell who is who, and many languages need to know:
@@ -1729,7 +1774,7 @@ function countAudio(page, lines) {
 // on it (or once it showed on its last page), with what ended it and when.
 function supportAsk(msg) {
   // rateAsk: the one-time "write a review" card, kept the same way.
-  const key = ['supportAskAudio', 'rateAsk'].includes(msg.key) ? msg.key : 'supportAsk';
+  const key = ['supportAskAudio', 'rateAsk', 'modelAsk'].includes(msg.key) ? msg.key : 'supportAsk';
   statsWrite = statsWrite.then(async () => {
     const { [key]: a = { pages: [] } } = await chrome.storage.local.get(key);
     if (a.done) return;
@@ -1738,7 +1783,8 @@ function supportAsk(msg) {
     else if (msg.page && !a.pages.includes(msg.page)) a.pages = a.pages.concat(msg.page);
     const patch = { [key]: a };
     // On a new video it came up again: the month until the next card counts from its day.
-    if (!msg.done) patch.askLast = SubSettings.askMark((await chrome.storage.local.get('askLast')).askLast, key);
+    // modelAsk is news, not asking for anything: it doesn't hold the others back.
+    if (!msg.done && key !== 'modelAsk') patch.askLast = SubSettings.askMark((await chrome.storage.local.get('askLast')).askLast, key);
     await chrome.storage.local.set(patch);
   }).catch(() => {});
 }
@@ -2403,7 +2449,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     case 'ai-pull':
       // The popup's "Download": answers at once, progress goes to storage.session.
       if (!SubSettings.LOCAL_MODELS[msg.model]) { reply({ ok: false }); return; }
-      pullModel(msg.model);
+      pullModel(msg.model, SubSettings.LOCAL_MODELS[msg.replace] && msg.replace !== msg.model ? msg.replace : '');
       reply({ ok: true });
       return;
 

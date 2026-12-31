@@ -1023,5 +1023,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Прозор приказује недовршен ред за превођење, а **Настави** га поново покреће",
   "Remember for the next videos": "Запамти за следеће видее",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Добро за кашњење које је увек исто, на пример са Bluetooth слушалицама. Искључено: сваки нови видео почиње од 0.",
-  "Click the picture to swap which ones are on top.": "Кликни на слику да замениш који су горе."
+  "Click the picture to swap which ones are on top.": "Кликни на слику да замениш који су горе.",
+  "New local AI model: {model}": "Нови модел локалне AI: {model}",
+  "We test new models every month.": "Сваког месеца тестирамо нове моделе.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "На твом језику овај је тачнији од модела {old} и око {n}× бржи.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "На твом језику овај је једнако тачан као {old} и око {n}× бржи.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Преузима се {size} GB. {old} се брише тек кад нови проради.",
+  "Replace the model": "Замени модел",
+  "The model wasn’t replaced": "Модел није замењен",
+  "Trying out {model}…": "Испробава се {model}…",
+  "You can close this card.": "Ову картицу можеш да затвориш.",
+  "more accurate": "тачнији",
+  "There isn’t enough space on the disk. Free some and try again.": "На диску нема довољно места. Ослободи мало и покушај поново."
 }

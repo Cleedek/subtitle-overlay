@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "A felugró ablak mutatja a befejezetlen fordítási várólistát, a **Folytatás** pedig újra elindítja",
   "Remember for the next videos": "Megjegyzés a következő videókhoz",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Jó a mindig azonos késéshez, például Bluetooth-fejhallgatónál. Kikapcsolva: minden új videó 0-ról indul.",
-  "Click the picture to swap which ones are on top.": "Kattints a képre, hogy felcseréld, melyik legyen felül."
+  "Click the picture to swap which ones are on top.": "Kattints a képre, hogy felcseréld, melyik legyen felül.",
+  "New local AI model: {model}": "Új helyi MI-modell: {model}",
+  "We test new models every month.": "Minden hónapban új modelleket tesztelünk.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "A te nyelveden pontosabb, mint a(z) {old}, és körülbelül {n}× gyorsabb.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "A te nyelveden ugyanolyan pontos, mint a(z) {old}, és körülbelül {n}× gyorsabb.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB letöltés. A(z) {old} csak akkor törlődik, ha az új már működik.",
+  "Replace the model": "Modell cseréje",
+  "The model wasn’t replaced": "A modellt nem sikerült lecserélni",
+  "Trying out {model}…": "A(z) {model} kipróbálása…",
+  "You can close this card.": "Ezt a kártyát bezárhatod.",
+  "more accurate": "pontosabb",
+  "There isn’t enough space on the disk. Free some and try again.": "Nincs elég hely a lemezen. Szabadíts fel egy keveset, és próbáld újra."
 }

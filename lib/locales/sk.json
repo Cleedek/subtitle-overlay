@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okno rozšírenia ukazuje nedokončený front prekladov a tlačidlom **Pokračovať** ho zase spustíš",
   "Remember for the next videos": "Zapamätať pre ďalšie videá",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Hodí sa na oneskorenie, ktoré je stále rovnaké, napríklad pri Bluetooth slúchadlách. Vypnuté: každé nové video začína od 0.",
-  "Click the picture to swap which ones are on top.": "Kliknutím na obrázok prehodíš, ktoré sú hore."
+  "Click the picture to swap which ones are on top.": "Kliknutím na obrázok prehodíš, ktoré sú hore.",
+  "New local AI model: {model}": "Nový model lokálnej AI: {model}",
+  "We test new models every month.": "Nové modely testujeme každý mesiac.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Do tvojho jazyka prekladá presnejšie než tvoj {old} a je asi {n}× rýchlejší.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Do tvojho jazyka prekladá rovnako presne ako tvoj {old} a je asi {n}× rýchlejší.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Stiahne sa {size} GB. {old} sa zmaže, až keď nový model funguje.",
+  "Replace the model": "Nahradiť model",
+  "The model wasn’t replaced": "Model sa nepodarilo nahradiť",
+  "Trying out {model}…": "Skúšam {model}…",
+  "You can close this card.": "Kartu môžeš zavrieť.",
+  "more accurate": "presnejší",
+  "There isn’t enough space on the disk. Free some and try again.": "Na disku nie je dosť miesta. Uvoľni ho a skús to znova."
 }

@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Ipinapakita ng popup ang hindi pa tapos na pila ng pagsasalin, at sinisimulan ulit ito ng **Ituloy**",
   "Remember for the next videos": "Tandaan para sa mga susunod na video",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Maganda para sa pagkaantalang palaging pareho, gaya ng sa Bluetooth headphones. Off: nagsisimula sa 0 ang bawat bagong video.",
-  "Click the picture to swap which ones are on top.": "I-click ang larawan para pagpalitin kung alin ang nasa itaas."
+  "Click the picture to swap which ones are on top.": "I-click ang larawan para pagpalitin kung alin ang nasa itaas.",
+  "New local AI model: {model}": "Bagong lokal na AI model: {model}",
+  "We test new models every month.": "Sumusubok kami ng mga bagong model bawat buwan.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Sa wika mo, mas tumpak ito kaysa sa {old} mo at humigit-kumulang {n}× na mas mabilis.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Sa wika mo, kasingtumpak ito ng {old} mo at humigit-kumulang {n}× na mas mabilis.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Magda-download ng {size} GB. Buburahin lang ang {old} kapag gumagana na ang bago.",
+  "Replace the model": "Palitan ang model",
+  "The model wasn’t replaced": "Hindi napalitan ang model",
+  "Trying out {model}…": "Sinusubukan ang {model}…",
+  "You can close this card.": "Puwede mong isara ang card na ito.",
+  "more accurate": "mas tumpak",
+  "There isn’t enough space on the disk. Free some and try again.": "Kulang ang espasyo sa disk. Magbakante nang kaunti at subukan ulit."
 }

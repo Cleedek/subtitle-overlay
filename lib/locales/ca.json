@@ -1023,5 +1023,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "La finestra mostra la cua de traduccions sense acabar, i **Reprèn** la torna a engegar",
   "Remember for the next videos": "Recorda-ho per als vídeos següents",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Útil per a un retard que sempre és igual, com el d’uns auriculars Bluetooth. Desactivat: cada vídeo nou comença de 0.",
-  "Click the picture to swap which ones are on top.": "Fes clic a la imatge per canviar quins van a dalt."
+  "Click the picture to swap which ones are on top.": "Fes clic a la imatge per canviar quins van a dalt.",
+  "New local AI model: {model}": "Nou model d’IA local: {model}",
+  "We test new models every month.": "Cada mes provem models nous.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "En la teva llengua, aquest és més precís que el teu {old} i unes {n}× més ràpid.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "En la teva llengua, aquest és igual de precís que el teu {old} i unes {n}× més ràpid.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Es baixen {size} GB. {old} només se suprimeix quan el nou funciona.",
+  "Replace the model": "Substitueix el model",
+  "The model wasn’t replaced": "No s’ha substituït el model",
+  "Trying out {model}…": "S’està provant {model}…",
+  "You can close this card.": "Pots tancar aquesta targeta.",
+  "more accurate": "més precís",
+  "There isn’t enough space on the disk. Free some and try again.": "No hi ha prou espai al disc. Allibera’n una mica i torna-ho a provar."
 }

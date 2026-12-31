@@ -1108,5 +1108,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "ផ្ទាំងលេចឡើងបង្ហាញជួរបកប្រែដែលមិនទាន់ចប់ ហើយ **បន្ត** ចាប់ផ្ដើមវាឡើងវិញ",
   "Remember for the next videos": "ចងចាំសម្រាប់វីដេអូបន្ទាប់",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ល្អសម្រាប់ការយឺតដែលដូចគ្នាជានិច្ច ដូចជាកាសប៊្លូធូស។ បិទ៖ វីដេអូថ្មីនីមួយៗចាប់ផ្ដើមពី 0។",
-  "Click the picture to swap which ones are on top.": "ចុចលើរូបភាព ដើម្បីប្ដូរថាមួយណានៅខាងលើ។"
+  "Click the picture to swap which ones are on top.": "ចុចលើរូបភាព ដើម្បីប្ដូរថាមួយណានៅខាងលើ។",
+  "New local AI model: {model}": "ម៉ូដែល AI ក្នុងម៉ាស៊ីនថ្មី៖ {model}",
+  "We test new models every month.": "យើងសាកល្បងម៉ូដែលថ្មីៗរៀងរាល់ខែ។",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "ក្នុងភាសារបស់អ្នក ម៉ូដែលនេះត្រឹមត្រូវជាង {old} ហើយលឿនជាងប្រហែល {n}×។",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "ក្នុងភាសារបស់អ្នក ម៉ូដែលនេះត្រឹមត្រូវដូច {old} ហើយលឿនជាងប្រហែល {n}×។",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "ទាញយក {size} GB។ {old} ត្រូវបានលុបតែពេលម៉ូដែលថ្មីដំណើរការប៉ុណ្ណោះ។",
+  "Replace the model": "ជំនួសម៉ូដែល",
+  "The model wasn’t replaced": "ម៉ូដែលមិនត្រូវបានជំនួសទេ",
+  "Trying out {model}…": "កំពុងសាកល្បង {model}…",
+  "You can close this card.": "អ្នកអាចបិទកាតនេះបាន។",
+  "more accurate": "ត្រឹមត្រូវជាង",
+  "There isn’t enough space on the disk. Free some and try again.": "ថាសមិនមានទំហំគ្រប់គ្រាន់ទេ។ សូមសម្អាតទំហំខ្លះ ហើយព្យាយាមម្ដងទៀត។"
 }

@@ -1038,5 +1038,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Okno rozšíření ukazuje nedokončenou frontu překladů a tlačítkem **Pokračovat** ji zase rozjedeš",
   "Remember for the next videos": "Zapamatovat pro další videa",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Hodí se na zpoždění, které je pořád stejné, třeba u Bluetooth sluchátek. Vypnuto: každé nové video začíná od 0.",
-  "Click the picture to swap which ones are on top.": "Kliknutím na obrázek prohodíš, které jsou nahoře."
+  "Click the picture to swap which ones are on top.": "Kliknutím na obrázek prohodíš, které jsou nahoře.",
+  "New local AI model: {model}": "Nový model lokální AI: {model}",
+  "We test new models every month.": "Nové modely testujeme každý měsíc.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Do tvého jazyka překládá přesněji než tvůj {old} a je asi {n}× rychlejší.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Do tvého jazyka překládá stejně přesně jako tvůj {old} a je asi {n}× rychlejší.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Stáhne se {size} GB. {old} se smaže, až když nový model funguje.",
+  "Replace the model": "Nahradit model",
+  "The model wasn’t replaced": "Model se nepodařilo nahradit",
+  "Trying out {model}…": "Zkouším {model}…",
+  "You can close this card.": "Kartu můžeš zavřít.",
+  "more accurate": "přesnější",
+  "There isn’t enough space on the disk. Free some and try again.": "Na disku není dost místa. Uvolni ho a zkus to znovu."
 }

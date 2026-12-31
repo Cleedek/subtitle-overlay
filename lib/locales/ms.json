@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Tetingkap timbul menunjukkan baris gilir terjemahan yang belum siap, dan **Sambung** memulakannya semula",
   "Remember for the next videos": "Ingat untuk video seterusnya",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Sesuai untuk kelewatan yang sentiasa sama, contohnya dengan fon kepala Bluetooth. Mati: setiap video baharu bermula dari 0.",
-  "Click the picture to swap which ones are on top.": "Klik gambar untuk menukar yang mana di atas."
+  "Click the picture to swap which ones are on top.": "Klik gambar untuk menukar yang mana di atas.",
+  "New local AI model: {model}": "Model AI tempatan baharu: {model}",
+  "We test new models every month.": "Kami menguji model baharu setiap bulan.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Dalam bahasa anda, model ini lebih tepat daripada {old} dan kira-kira {n}× lebih pantas.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Dalam bahasa anda, model ini sama tepat dengan {old} dan kira-kira {n}× lebih pantas.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Memuat turun {size} GB. {old} hanya dipadam selepas yang baharu berfungsi.",
+  "Replace the model": "Ganti model",
+  "The model wasn’t replaced": "Model tidak diganti",
+  "Trying out {model}…": "Mencuba {model}…",
+  "You can close this card.": "Anda boleh menutup kad ini.",
+  "more accurate": "lebih tepat",
+  "There isn’t enough space on the disk. Free some and try again.": "Ruang cakera tidak mencukupi. Kosongkan sedikit dan cuba lagi."
 }

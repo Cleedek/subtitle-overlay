@@ -1125,11 +1125,13 @@ details.font-fold[open] > summary { margin-bottom: 10px; }
 .ls-t-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .lang-pill { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text); font-size: 11.5px; font-weight: 600; line-height: 18px; }
 .lang-pill[hidden], #lsNotYet[hidden], #lsWhyText[hidden], #sizeField[hidden], #sizeChange[hidden], #localPick[hidden] { display: none; }
-.size-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; padding: 3px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
-.size-seg button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border: 0; border-radius: 7px; background: none; color: var(--muted); font-size: 12px; }
-.size-seg button small { font-size: 10.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.size-seg button[aria-checked="true"] { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px var(--shadow), 0 0 0 1px var(--line-strong); }
-.size-seg button[aria-checked="true"] small { color: var(--muted); }
+.size-seg { display: flex; gap: 2px; margin-top: 8px; padding: 3px; border-radius: 10px; background: color-mix(in oklch, var(--text) 9%, var(--panel)); border: 1px solid transparent; }
+/* As wide as its name needs; a name on two lines leaves the others centered beside it. One weight for all, so nothing moves on a click. */
+.size-seg button { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 5px; border: 0; border-radius: 7px; background: none; color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.size-seg button small { font-size: 10.5px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.size-seg button[aria-checked="true"] { background: var(--seg-quiet); color: var(--text); }
+.size-seg button[aria-checked="true"] small { color: var(--text); }
+:root[data-theme="light"] .size-seg button[aria-checked="true"] { background: var(--thumb); box-shadow: 0 1px 3px var(--shadow); }
 .size-seg button:disabled { opacity: .45; }
 .size-seg.locked { opacity: .55; pointer-events: none; }
 .size-panel, .size-prog { margin: 8px 0 10px; padding: 11px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }

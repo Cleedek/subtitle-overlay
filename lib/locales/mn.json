@@ -1126,5 +1126,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "Цонхонд дуусаагүй орчуулгын дараалал харагдах ба **Үргэлжлүүлэх** түүнийг дахин эхлүүлнэ",
   "Remember for the next videos": "Дараагийн видеонуудад сана",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Bluetooth чихэвч шиг үргэлж ижил саатдаг үед тохиромжтой. Унтраасан: шинэ видео бүр 0-ээс эхэлнэ.",
-  "Click the picture to swap which ones are on top.": "Аль нь дээр байхыг солихын тулд зураг дээр дар."
+  "Click the picture to swap which ones are on top.": "Аль нь дээр байхыг солихын тулд зураг дээр дар.",
+  "New local AI model: {model}": "Шинэ дотоод AI загвар: {model}",
+  "We test new models every month.": "Бид сар бүр шинэ моделиудыг туршдаг.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Таны хэл дээр энэ нь {old}-ээс илүү нарийвчлалтай бөгөөд ойролцоогоор {n}× хурдан.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Таны хэл дээр энэ нь {old}-тэй адил нарийвчлалтай бөгөөд ойролцоогоор {n}× хурдан.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB татна. Шинэ нь ажилласны дараа л {old} устгагдана.",
+  "Replace the model": "Моделийг солих",
+  "The model wasn’t replaced": "Модель солигдсонгүй",
+  "Trying out {model}…": "{model} туршиж байна…",
+  "You can close this card.": "Энэ картыг хааж болно.",
+  "more accurate": "илүү нарийвчлалтай",
+  "There isn’t enough space on the disk. Free some and try again.": "Диск дээр хангалттай зай алга. Зай гаргаад дахин оролдоно уу."
 }

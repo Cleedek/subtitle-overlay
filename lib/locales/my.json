@@ -1108,5 +1108,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "မပြီးသေးသော ဘာသာပြန်တန်းစီကို ပေါ့ပ်အပ်တွင် ပြပြီး **ဆက်လုပ်ရန်** က ပြန်စပေးသည်",
   "Remember for the next videos": "နောက်ဗီဒီယိုများအတွက် မှတ်ထားရန်",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "ဘလူးတုသ်နားကြပ်ကဲ့သို့ အမြဲတူညီသော နောက်ကျမှုအတွက် ကောင်းသည်။ ပိတ်ထားလျှင် ဗီဒီယိုအသစ်တိုင်း 0 မှ စမည်။",
-  "Click the picture to swap which ones are on top.": "အပေါ်တွင် ဘယ်ဟာရှိမည်ကို လဲရန် ပုံကို နှိပ်ပါ။"
+  "Click the picture to swap which ones are on top.": "အပေါ်တွင် ဘယ်ဟာရှိမည်ကို လဲရန် ပုံကို နှိပ်ပါ။",
+  "New local AI model: {model}": "စက်တွင်းသုံး AI မော်ဒယ်အသစ်: {model}",
+  "We test new models every month.": "လစဉ် မော်ဒယ်အသစ်များကို စမ်းသပ်ပါသည်။",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "သင့်ဘာသာစကားတွင် ၎င်းသည် {old} ထက် ပိုတိကျပြီး {n}× ခန့် ပိုမြန်သည်။",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "သင့်ဘာသာစကားတွင် ၎င်းသည် {old} နှင့် တိကျမှုတူညီပြီး {n}× ခန့် ပိုမြန်သည်။",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "{size} GB ဒေါင်းလုဒ်လုပ်မည်။ အသစ် အလုပ်လုပ်မှသာ {old} ကို ဖျက်မည်။",
+  "Replace the model": "မော်ဒယ် အစားထိုးရန်",
+  "The model wasn’t replaced": "မော်ဒယ်ကို အစားမထိုးနိုင်ခဲ့ပါ",
+  "Trying out {model}…": "{model} ကို စမ်းနေသည်…",
+  "You can close this card.": "ဤကတ်ကို ပိတ်နိုင်သည်။",
+  "more accurate": "ပိုတိကျ",
+  "There isn’t enough space on the disk. Free some and try again.": "ဒစ်တွင် နေရာမလုံလောက်ပါ။ နေရာအနည်းငယ် ရှင်းပြီး ထပ်ကြိုးစားပါ။"
 }

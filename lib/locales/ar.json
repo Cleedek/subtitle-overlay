@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "تعرض النافذة المنبثقة قائمة انتظار الترجمة غير المكتملة، و**استئناف** يشغّلها من جديد",
   "Remember for the next videos": "تذكّره للفيديوهات التالية",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "مفيد لتأخير ثابت لا يتغيّر، كما مع سماعات البلوتوث. عند التعطيل: يبدأ كل فيديو جديد من 0.",
-  "Click the picture to swap which ones are on top.": "انقر على الصورة لتبديل الترجمة التي تظهر في الأعلى."
+  "Click the picture to swap which ones are on top.": "انقر على الصورة لتبديل الترجمة التي تظهر في الأعلى.",
+  "New local AI model: {model}": "نموذج جديد للذكاء الاصطناعي المحلي: {model}",
+  "We test new models every month.": "نختبر نماذج جديدة كل شهر.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "في لغتك هذا النموذج أدق من {old} لديك، وأسرع بنحو {n} مرة.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "في لغتك هذا النموذج بدقة {old} لديك نفسها، وأسرع بنحو {n} مرة.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "يتم تنزيل {size} GB. لا يُحذف {old} إلا بعد أن يعمل النموذج الجديد.",
+  "Replace the model": "استبدال النموذج",
+  "The model wasn’t replaced": "لم يتم استبدال النموذج",
+  "Trying out {model}…": "جارٍ تجربة {model}…",
+  "You can close this card.": "يمكنك إغلاق هذه البطاقة.",
+  "more accurate": "أكثر دقة",
+  "There isn’t enough space on the disk. Free some and try again.": "لا توجد مساحة كافية على القرص. حرّر بعض المساحة وحاول مرة أخرى."
 }

@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "De pop-up toont je onvoltooide vertaalwachtrij, en **Hervatten** start hem weer",
   "Remember for the next videos": "Onthouden voor de volgende video’s",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Handig bij een vertraging die altijd hetzelfde is, zoals met een Bluetooth-koptelefoon. Uit: elke nieuwe video begint bij 0.",
-  "Click the picture to swap which ones are on top.": "Klik op de afbeelding om te wisselen welke bovenaan staan."
+  "Click the picture to swap which ones are on top.": "Klik op de afbeelding om te wisselen welke bovenaan staan.",
+  "New local AI model: {model}": "Nieuw lokaal AI-model: {model}",
+  "We test new models every month.": "We testen elke maand nieuwe modellen.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "In jouw taal is dit nauwkeuriger dan je {old} en ongeveer {n}× sneller.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "In jouw taal is dit even nauwkeurig als je {old} en ongeveer {n}× sneller.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Er wordt {size} GB gedownload. {old} wordt pas verwijderd als het nieuwe werkt.",
+  "Replace the model": "Model vervangen",
+  "The model wasn’t replaced": "Het model is niet vervangen",
+  "Trying out {model}…": "{model} wordt geprobeerd…",
+  "You can close this card.": "Je kunt deze kaart sluiten.",
+  "more accurate": "nauwkeuriger",
+  "There isn’t enough space on the disk. Free some and try again.": "Er is niet genoeg ruimte op de schijf. Maak wat vrij en probeer het opnieuw."
 }

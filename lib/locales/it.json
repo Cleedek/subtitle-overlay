@@ -1022,5 +1022,16 @@
   "The popup shows your unfinished translation queue, and **Resume** starts it again": "La finestra mostra la coda di traduzione non finita, e **Riprendi** la fa ripartire",
   "Remember for the next videos": "Ricorda per i prossimi video",
   "Good for a delay that is always the same, such as Bluetooth headphones. Off: every new video starts from 0.": "Utile per un ritardo sempre uguale, per esempio con le cuffie Bluetooth. Disattivato: ogni nuovo video parte da 0.",
-  "Click the picture to swap which ones are on top.": "Fai clic sull’immagine per scambiare quali stanno in alto."
+  "Click the picture to swap which ones are on top.": "Fai clic sull’immagine per scambiare quali stanno in alto.",
+  "New local AI model: {model}": "Nuovo modello di IA locale: {model}",
+  "We test new models every month.": "Proviamo nuovi modelli ogni mese.",
+  "In your language this one is more accurate than your {old}, and about {n}× faster.": "Nella tua lingua è più preciso del tuo {old} e circa {n}× più veloce.",
+  "In your language this one is as accurate as your {old}, and about {n}× faster.": "Nella tua lingua è preciso quanto il tuo {old} e circa {n}× più veloce.",
+  "Downloads {size} GB. {old} is deleted only once the new one works.": "Si scaricano {size} GB. {old} viene eliminato solo quando il nuovo funziona.",
+  "Replace the model": "Sostituisci il modello",
+  "The model wasn’t replaced": "Il modello non è stato sostituito",
+  "Trying out {model}…": "Prova di {model}…",
+  "You can close this card.": "Puoi chiudere questa scheda.",
+  "more accurate": "più preciso",
+  "There isn’t enough space on the disk. Free some and try again.": "Non c’è abbastanza spazio sul disco. Liberane un po’ e riprova."
 }
