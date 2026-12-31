@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "در حال امتحان {model}…",
   "You can close this card.": "می‌توانید این کارت را ببندید.",
   "more accurate": "دقیق‌تر",
-  "There isn’t enough space on the disk. Free some and try again.": "فضای کافی روی دیسک نیست. کمی فضا آزاد کنید و دوباره امتحان کنید."
+  "There isn’t enough space on the disk. Free some and try again.": "فضای کافی روی دیسک نیست. کمی فضا آزاد کنید و دوباره امتحان کنید.",
+  "Already in {lang}, shown as they are": "از قبل به این زبان است ({lang})، همان‌طور که هست نمایش داده می‌شود"
 }

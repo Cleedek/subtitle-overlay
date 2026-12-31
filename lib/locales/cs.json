@@ -1049,5 +1049,6 @@
   "Trying out {model}…": "Zkouším {model}…",
   "You can close this card.": "Kartu můžeš zavřít.",
   "more accurate": "přesnější",
-  "There isn’t enough space on the disk. Free some and try again.": "Na disku není dost místa. Uvolni ho a zkus to znovu."
+  "There isn’t enough space on the disk. Free some and try again.": "Na disku není dost místa. Uvolni ho a zkus to znovu.",
+  "Already in {lang}, shown as they are": "Už jsou v tomto jazyce ({lang}), zobrazené beze změny"
 }

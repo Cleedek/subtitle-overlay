@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "Testando {model}…",
   "You can close this card.": "Você pode fechar este cartão.",
   "more accurate": "mais preciso",
-  "There isn’t enough space on the disk. Free some and try again.": "Não há espaço suficiente no disco. Libere um pouco e tente de novo."
+  "There isn’t enough space on the disk. Free some and try again.": "Não há espaço suficiente no disco. Libere um pouco e tente de novo.",
+  "Already in {lang}, shown as they are": "Já estão neste idioma ({lang}), exibidas como são"
 }

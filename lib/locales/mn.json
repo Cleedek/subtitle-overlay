@@ -1137,5 +1137,6 @@
   "Trying out {model}…": "{model} туршиж байна…",
   "You can close this card.": "Энэ картыг хааж болно.",
   "more accurate": "илүү нарийвчлалтай",
-  "There isn’t enough space on the disk. Free some and try again.": "Диск дээр хангалттай зай алга. Зай гаргаад дахин оролдоно уу."
+  "There isn’t enough space on the disk. Free some and try again.": "Диск дээр хангалттай зай алга. Зай гаргаад дахин оролдоно уу.",
+  "Already in {lang}, shown as they are": "Аль хэдийн энэ хэл дээр байна ({lang}), байгаагаар нь харуулж байна"
 }

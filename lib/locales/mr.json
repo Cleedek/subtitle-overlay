@@ -1076,5 +1076,6 @@
   "Trying out {model}…": "{model} वापरून पाहत आहे…",
   "You can close this card.": "तुम्ही हे कार्ड बंद करू शकता.",
   "more accurate": "अधिक अचूक",
-  "There isn’t enough space on the disk. Free some and try again.": "डिस्कवर पुरेशी जागा नाही. थोडी जागा मोकळी करा आणि पुन्हा प्रयत्न करा."
+  "There isn’t enough space on the disk. Free some and try again.": "डिस्कवर पुरेशी जागा नाही. थोडी जागा मोकळी करा आणि पुन्हा प्रयत्न करा.",
+  "Already in {lang}, shown as they are": "आधीपासूनच या भाषेत आहेत ({lang}), जशी आहेत तशी दाखवली आहेत"
 }

@@ -1119,5 +1119,6 @@
   "Trying out {model}…": "កំពុងសាកល្បង {model}…",
   "You can close this card.": "អ្នកអាចបិទកាតនេះបាន។",
   "more accurate": "ត្រឹមត្រូវជាង",
-  "There isn’t enough space on the disk. Free some and try again.": "ថាសមិនមានទំហំគ្រប់គ្រាន់ទេ។ សូមសម្អាតទំហំខ្លះ ហើយព្យាយាមម្ដងទៀត។"
+  "There isn’t enough space on the disk. Free some and try again.": "ថាសមិនមានទំហំគ្រប់គ្រាន់ទេ។ សូមសម្អាតទំហំខ្លះ ហើយព្យាយាមម្ដងទៀត។",
+  "Already in {lang}, shown as they are": "ជាភាសានេះរួចហើយ ({lang}) បង្ហាញដូចដើម"
 }

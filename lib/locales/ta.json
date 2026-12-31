@@ -1076,5 +1076,6 @@
   "Trying out {model}…": "{model} சோதிக்கப்படுகிறது…",
   "You can close this card.": "இந்த அட்டையை மூடலாம்.",
   "more accurate": "கூடுதல் துல்லியம்",
-  "There isn’t enough space on the disk. Free some and try again.": "வட்டில் போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்."
+  "There isn’t enough space on the disk. Free some and try again.": "வட்டில் போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்.",
+  "Already in {lang}, shown as they are": "ஏற்கனவே இந்த மொழியில் உள்ளது ({lang}), அப்படியே காட்டப்படுகிறது"
 }

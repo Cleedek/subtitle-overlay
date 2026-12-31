@@ -1076,5 +1076,6 @@
   "Trying out {model}…": "{model} ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ…",
   "You can close this card.": "ನೀವು ಈ ಕಾರ್ಡ್ ಮುಚ್ಚಬಹುದು.",
   "more accurate": "ಹೆಚ್ಚು ನಿಖರ",
-  "There isn’t enough space on the disk. Free some and try again.": "ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ. ಸ್ವಲ್ಪ ಜಾಗ ಖಾಲಿ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  "There isn’t enough space on the disk. Free some and try again.": "ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ. ಸ್ವಲ್ಪ ಜಾಗ ಖಾಲಿ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "Already in {lang}, shown as they are": "ಈಗಾಗಲೇ ಈ ಭಾಷೆಯಲ್ಲಿವೆ ({lang}), ಇದ್ದಂತೆಯೇ ತೋರಿಸಲಾಗುತ್ತಿದೆ"
 }

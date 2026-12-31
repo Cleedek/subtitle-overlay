@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "Изпробва се {model}…",
   "You can close this card.": "Можеш да затвориш тази карта.",
   "more accurate": "по-точен",
-  "There isn’t enough space on the disk. Free some and try again.": "Няма достатъчно място на диска. Освободи малко и опитай отново."
+  "There isn’t enough space on the disk. Free some and try again.": "Няма достатъчно място на диска. Освободи малко и опитай отново.",
+  "Already in {lang}, shown as they are": "Вече са на този език ({lang}), показват се както са"
 }

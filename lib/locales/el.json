@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "Δοκιμή του {model}…",
   "You can close this card.": "Μπορείς να κλείσεις αυτή την κάρτα.",
   "more accurate": "πιο ακριβές",
-  "There isn’t enough space on the disk. Free some and try again.": "Δεν υπάρχει αρκετός χώρος στον δίσκο. Ελευθέρωσε λίγο και δοκίμασε ξανά."
+  "There isn’t enough space on the disk. Free some and try again.": "Δεν υπάρχει αρκετός χώρος στον δίσκο. Ελευθέρωσε λίγο και δοκίμασε ξανά.",
+  "Already in {lang}, shown as they are": "Είναι ήδη σε αυτή τη γλώσσα ({lang}), εμφανίζονται όπως είναι"
 }

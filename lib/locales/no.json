@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "Prøver {model}…",
   "You can close this card.": "Du kan lukke dette kortet.",
   "more accurate": "mer nøyaktig",
-  "There isn’t enough space on the disk. Free some and try again.": "Det er ikke nok plass på disken. Frigjør litt og prøv igjen."
+  "There isn’t enough space on the disk. Free some and try again.": "Det er ikke nok plass på disken. Frigjør litt og prøv igjen.",
+  "Already in {lang}, shown as they are": "Er allerede på dette språket ({lang}), vises som de er"
 }

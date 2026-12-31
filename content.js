@@ -1515,27 +1515,42 @@
     const tail = /\.([a-z]{2,3}(?:[-_][a-z0-9]{2,4})?)$/i.exec(name.replace(SubLib.SUB_FILE, ''));
     const known = tail && SubSettings.LANGUAGES.find((l) => SubLib.langMatch(tail[1], l[0]) > 0);
     const fromName = known ? (tail[1].includes('-') || tail[1].includes('_') ? tail[1].replace('_', '-') : known[0]) : '';
-    const said = SubLib.headerLanguage(text) || fromName;
-    if (said) { origLang = said.toLowerCase(); return; }
-    if (!chrome.i18n || !chrome.i18n.detectLanguage) return;
-    // Up to 80 lines from all over the file: the first minutes are often only names and music.
-    const step = Math.max(1, Math.floor(list.length / 80));
-    const sample = SubLib.noTags(list.filter((c, i) => i % step === 0).slice(0, 80)
-      .map((c) => SubLib.cleanCaption ? SubLib.cleanCaption(c.text) : c.text).join('\n'));
-    let job = null;
-    job = langPending = new Promise((done) => chrome.i18n.detectLanguage(sample, (r) => {
-      try {
-        const best = r && r.isReliable && r.languages && r.languages[0];
-        // Only while these are still the subtitles on screen and Google hasn't answered meanwhile.
-        if (best && best.language !== 'und' && best.percentage >= 60 && baseOf().cues === list && !origLang) {
-          origLang = best.language;
-          refreshLangs();
-        }
-      } finally {
-        if (langPending === job) langPending = null;
-        done();
+    // Just "zh" doesn't say which Chinese: the letters do.
+    const zh = /^(?:zh|zho|chi)$/i;
+    const said = SubLib.headerLanguage(text) || (tail && zh.test(tail[1]) ? tail[1] : fromName);
+    if (said) { origLang = SubLib.zhCode(said, zh.test(said) ? sampleOf(list) : '').toLowerCase(); return; }
+    const job = langPending = langOfText(list, 60).then((found) => {
+      // Only while these are still the subtitles on screen and Google hasn't answered meanwhile.
+      if (found && baseOf().cues === list && !origLang) {
+        origLang = found;
+        refreshLangs();
       }
-    }));
+      if (langPending === job) langPending = null;
+    });
+  }
+  // Up to 80 lines from all over the file: the first minutes are often only names and music.
+  function sampleOf(list) {
+    const step = Math.max(1, Math.floor(list.length / 80));
+    return SubLib.noTags(list.filter((c, i) => i % step === 0).slice(0, 80)
+      .map((c) => SubLib.cleanCaption ? SubLib.cleanCaption(c.text) : c.text).join('\n'));
+  }
+  // The language Chrome recognises in the lines, on this computer: '' unless at least `least` % of them are in it.
+  async function langOfText(list, least) {
+    if (!chrome.i18n || !chrome.i18n.detectLanguage) return '';
+    const sample = sampleOf(list);
+    const r = await chrome.i18n.detectLanguage(sample).catch(() => null);
+    const best = r && r.isReliable && r.languages && r.languages[0];
+    return best && best.language !== 'und' && best.percentage >= least ? SubLib.zhCode(best.language, sample) : '';
+  }
+  // The lines themselves are in `to` already, whatever the file's address said or didn't: no Google
+  // needed. When the site names another language, that one is believed (Croatian and Bosnian look alike).
+  let alreadyIn = null; // { list, lang }: checked last
+  async function inLanguage(list, to) {
+    if (langPending) await langPending;
+    if (origLang && !sameLanguage(origLang, to)) return false;
+    if (SubLib.langMatch(await langOfText(list, 80), to) < 2) return false;
+    alreadyIn = { list, lang: to };
+    return true;
   }
 
   // asr: YouTube's automatic captions, which the AI can clean up in their own language.
@@ -3046,6 +3061,16 @@
   }
   async function finishTranslation(mine) {
     const { to } = mine;
+    const base = baseOf();
+    if (!translations.has(to) && await inLanguage(base.cues, to) && baseOf().file === base.file && translating === mine) {
+      translating = null;
+      origLang = origLang || to;
+      if (original) showOriginal(); else refreshLangs();
+      countOwn();
+      notice(t('Already in {lang}, shown as they are', { lang: SubSettings.languageName(to) }), 4000);
+      ensureSecond();
+      return { ok: true, count: base.cues.length };
+    }
     const r = await fetchTranslation(to);
     const latest = translating === mine;
     if (latest) { translating = null; refreshLangs(); }
@@ -6788,6 +6813,7 @@
         name: (original ? original.file : file).name, count: cues.length,
         encoding: (original ? original.file : file).encoding, usedEncoding: (original ? original.file : file).usedEncoding,
         translatedTo: original ? file.translatedTo : '',
+        already: !original && alreadyIn && alreadyIn.list === cues ? alreadyIn.lang : '', // shown as they are, nothing to translate
         ai: original ? aiReport(cues) : null,
       } : null,
     };

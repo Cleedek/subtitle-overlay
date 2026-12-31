@@ -1287,8 +1287,10 @@
   renderTranslator();
 
   function renderTranslate(l) {
-    const showing = l.translatedTo;
+    // Already in the picked language and shown as they are: that counts too, only there is no other version.
+    const showing = l.translatedTo || (l.already === lang ? lang : '');
     $('translatedRow').hidden = !showing;
+    $('showOriginal').hidden = $('downloadTranslated').hidden = !l.translatedTo;
     $('translatedLang').textContent = showing ? SubSettings.languageName(showing) : '';
     // Already showing the picked language: nothing to translate.
     $('translateBtn').hidden = showing === lang;

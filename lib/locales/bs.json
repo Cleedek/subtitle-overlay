@@ -1149,5 +1149,6 @@
   "Trying out {model}…": "Isprobava se {model}…",
   "You can close this card.": "Ovu karticu možeš zatvoriti.",
   "more accurate": "tačniji",
-  "There isn’t enough space on the disk. Free some and try again.": "Na disku nema dovoljno mjesta. Oslobodi malo i pokušaj ponovo."
+  "There isn’t enough space on the disk. Free some and try again.": "Na disku nema dovoljno mjesta. Oslobodi malo i pokušaj ponovo.",
+  "Already in {lang}, shown as they are": "Već su na ovom jeziku ({lang}), prikazani kakvi jesu"
 }

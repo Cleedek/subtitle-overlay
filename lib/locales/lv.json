@@ -1034,5 +1034,6 @@
   "Trying out {model}…": "Izmēģina {model}…",
   "You can close this card.": "Šo kartīti vari aizvērt.",
   "more accurate": "precīzāks",
-  "There isn’t enough space on the disk. Free some and try again.": "Diskā nepietiek vietas. Atbrīvo to un mēģini vēlreiz."
+  "There isn’t enough space on the disk. Free some and try again.": "Diskā nepietiek vietas. Atbrīvo to un mēģini vēlreiz.",
+  "Already in {lang}, shown as they are": "Jau ir šajā valodā ({lang}), rāda, kā ir"
 }

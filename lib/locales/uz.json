@@ -1133,5 +1133,6 @@
   "Trying out {model}…": "{model} sinab koʻrilmoqda…",
   "You can close this card.": "Bu kartani yopishingiz mumkin.",
   "more accurate": "aniqroq",
-  "There isn’t enough space on the disk. Free some and try again.": "Diskda joy yetarli emas. Biroz joy boʻshating va qayta urinib koʻring."
+  "There isn’t enough space on the disk. Free some and try again.": "Diskda joy yetarli emas. Biroz joy boʻshating va qayta urinib koʻring.",
+  "Already in {lang}, shown as they are": "Allaqachon shu tilda ({lang}), oʻz holicha koʻrsatilmoqda"
 }

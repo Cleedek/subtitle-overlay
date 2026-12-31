@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "Kokeillaan mallia {model}…",
   "You can close this card.": "Voit sulkea tämän kortin.",
   "more accurate": "tarkempi",
-  "There isn’t enough space on the disk. Free some and try again.": "Levyllä ei ole tarpeeksi tilaa. Vapauta tilaa ja yritä uudelleen."
+  "There isn’t enough space on the disk. Free some and try again.": "Levyllä ei ole tarpeeksi tilaa. Vapauta tilaa ja yritä uudelleen.",
+  "Already in {lang}, shown as they are": "Valmiiksi tällä kielellä ({lang}), näytetään sellaisenaan"
 }

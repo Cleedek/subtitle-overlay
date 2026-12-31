@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "Sinusubukan ang {model}…",
   "You can close this card.": "Puwede mong isara ang card na ito.",
   "more accurate": "mas tumpak",
-  "There isn’t enough space on the disk. Free some and try again.": "Kulang ang espasyo sa disk. Magbakante nang kaunti at subukan ulit."
+  "There isn’t enough space on the disk. Free some and try again.": "Kulang ang espasyo sa disk. Magbakante nang kaunti at subukan ulit.",
+  "Already in {lang}, shown as they are": "Nasa wikang ito na ({lang}), ipinapakita nang walang binago"
 }

@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "جارٍ تجربة {model}…",
   "You can close this card.": "يمكنك إغلاق هذه البطاقة.",
   "more accurate": "أكثر دقة",
-  "There isn’t enough space on the disk. Free some and try again.": "لا توجد مساحة كافية على القرص. حرّر بعض المساحة وحاول مرة أخرى."
+  "There isn’t enough space on the disk. Free some and try again.": "لا توجد مساحة كافية على القرص. حرّر بعض المساحة وحاول مرة أخرى.",
+  "Already in {lang}, shown as they are": "الترجمة بهذه اللغة أصلًا ({lang})، وتُعرض كما هي"
 }

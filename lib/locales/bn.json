@@ -1033,5 +1033,6 @@
   "Trying out {model}…": "{model} পরীক্ষা করা হচ্ছে…",
   "You can close this card.": "আপনি এই কার্ড বন্ধ করতে পারেন।",
   "more accurate": "আরও নির্ভুল",
-  "There isn’t enough space on the disk. Free some and try again.": "ডিস্কে যথেষ্ট জায়গা নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।"
+  "There isn’t enough space on the disk. Free some and try again.": "ডিস্কে যথেষ্ট জায়গা নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।",
+  "Already in {lang}, shown as they are": "আগে থেকেই {lang} ভাষায় আছে, যেমন আছে তেমনই দেখানো হচ্ছে"
 }

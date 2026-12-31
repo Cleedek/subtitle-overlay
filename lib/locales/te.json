@@ -1076,5 +1076,6 @@
   "Trying out {model}…": "{model}‌ను పరీక్షిస్తోంది…",
   "You can close this card.": "మీరు ఈ కార్డ్‌ను మూసివేయవచ్చు.",
   "more accurate": "మరింత ఖచ్చితమైనది",
-  "There isn’t enough space on the disk. Free some and try again.": "డిస్క్‌లో తగినంత స్థలం లేదు. కొంత ఖాళీ చేసి మళ్లీ ప్రయత్నించండి."
+  "There isn’t enough space on the disk. Free some and try again.": "డిస్క్‌లో తగినంత స్థలం లేదు. కొంత ఖాళీ చేసి మళ్లీ ప్రయత్నించండి.",
+  "Already in {lang}, shown as they are": "ఇప్పటికే ఈ భాషలో ఉన్నాయి ({lang}), ఉన్నవి ఉన్నట్టే చూపిస్తోంది"
 }

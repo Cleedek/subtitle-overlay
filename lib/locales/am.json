@@ -1076,5 +1076,6 @@
   "Trying out {model}…": "{model} በመሞከር ላይ…",
   "You can close this card.": "ይህን ካርድ መዝጋት ይችላሉ።",
   "more accurate": "የበለጠ ትክክለኛ",
-  "There isn’t enough space on the disk. Free some and try again.": "በዲስኩ ላይ በቂ ቦታ የለም። ቦታ ያስለቅቁና እንደገና ይሞክሩ።"
+  "There isn’t enough space on the disk. Free some and try again.": "በዲስኩ ላይ በቂ ቦታ የለም። ቦታ ያስለቅቁና እንደገና ይሞክሩ።",
+  "Already in {lang}, shown as they are": "ቀድሞውኑ በ{lang} ናቸው፣ እንዳሉ ይታያሉ"
 }

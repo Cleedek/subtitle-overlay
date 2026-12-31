@@ -1076,5 +1076,6 @@
   "Trying out {model}…": "Inajaribu {model}…",
   "You can close this card.": "Unaweza kufunga kadi hii.",
   "more accurate": "sahihi zaidi",
-  "There isn’t enough space on the disk. Free some and try again.": "Hakuna nafasi ya kutosha kwenye diski. Futa baadhi ya vitu na ujaribu tena."
+  "There isn’t enough space on the disk. Free some and try again.": "Hakuna nafasi ya kutosha kwenye diski. Futa baadhi ya vitu na ujaribu tena.",
+  "Already in {lang}, shown as they are": "Tayari yako katika lugha hii ({lang}), yanaonyeshwa jinsi yalivyo"
 }

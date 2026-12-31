@@ -1034,5 +1034,6 @@
   "Trying out {model}…": "Proovin mudelit {model}…",
   "You can close this card.": "Võid selle kaardi sulgeda.",
   "more accurate": "täpsem",
-  "There isn’t enough space on the disk. Free some and try again.": "Kettal pole piisavalt ruumi. Vabasta seda ja proovi uuesti."
+  "There isn’t enough space on the disk. Free some and try again.": "Kettal pole piisavalt ruumi. Vabasta seda ja proovi uuesti.",
+  "Already in {lang}, shown as they are": "On juba selles keeles ({lang}), näidatakse muutmata"
 }
