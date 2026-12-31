@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "正在查找视频…",
   "On": "启用于",
-  "Encoding": "编码",
   "Auto": "自动",
   "Windows-1250 (Czech)": "Windows-1250（捷克语）",
   "Windows-1256 (Arabic)": "Windows-1256 (阿拉伯语)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5（繁体中文）",
   "EUC-KR (Korean)": "EUC-KR（韩语）",
   "Translate": "翻译",
-  "Showing": "当前显示：",
   "Show original": "显示原文",
   "Download .srt": "下载 .srt",
   "Download .vtt": "下载 .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "AI 设置",
   "Improve": "改进",
   "Rewrites the lines with {model}, starting where the video is now.": "用 {model} 重写字幕，从视频当前位置开始。",
-  "Improve with {model}": "用 {model} 改进",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google 立即翻译。点击改进按钮后，Gemini 会结合整个场景重写。需要 API 密钥。",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google 立即翻译。点击改进按钮后，Claude 会结合整个场景重写。需要 API 密钥。",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google 立即翻译。点击改进按钮后，本机上的模型会重写译文。免费，重写只在你的电脑上进行，但较慢。需要 Ollama 或 LM Studio。",
@@ -1047,5 +1044,10 @@
   "Showing {lang}": "当前显示：{lang}",
   "Can’t reach {name}. Check your internet connection.": "无法连接 {name}。检查你的网络连接。",
   "Translate files in the background": "在后台翻译文件",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所选语音模型无法在这台电脑上启动。请在\"音频设置\"中选择更小的模型。"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所选语音模型无法在这台电脑上启动。请在\"音频设置\"中选择更小的模型。",
+  "Show subtitles": "显示字幕",
+  "Encoding: change it if letters look wrong": "编码：文字显示不正确时更改",
+  "Improved with AI": "已用 AI 改进",
+  "Already in your language": "已经是你的语言",
+  "Original: {lang}": "原文：{lang}"
 }

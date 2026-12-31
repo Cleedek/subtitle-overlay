@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "વીડિયો શોધી રહ્યા છીએ…",
   "On": "આના પર ચાલુ:",
-  "Encoding": "એન્કોડિંગ",
   "Auto": "ઑટો",
   "Windows-1250 (Czech)": "Windows-1250 (ચેક)",
   "Windows-1256 (Arabic)": "Windows-1256 (અરબી)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (ચાઇનીઝ, પરંપરાગત)",
   "EUC-KR (Korean)": "EUC-KR (કોરિયન)",
   "Translate": "અનુવાદ કરો",
-  "Showing": "દેખાય છે:",
   "Show original": "મૂળ બતાવો",
   "Download .srt": ".srt ડાઉનલોડ કરો",
   "Download .vtt": ".vtt ડાઉનલોડ કરો",
@@ -388,7 +386,6 @@
   "AI settings": "AI નાં સેટિંગ",
   "Improve": "બહેતર બનાવો",
   "Rewrites the lines with {model}, starting where the video is now.": "વીડિયો હાલ જ્યાં છે ત્યાંથી શરૂ કરીને {model} વડે લાઇનો ફરીથી લખે છે.",
-  "Improve with {model}": "{model} વડે બહેતર બનાવો",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google તરત અનુવાદ કરે છે. \"બહેતર બનાવો\" પર ક્લિક કરો અને Gemini આખો સીન ધ્યાનમાં રાખીને તેને ફરીથી લખશે. API કી જરૂરી છે.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google તરત અનુવાદ કરે છે. \"બહેતર બનાવો\" પર ક્લિક કરો અને Claude આખો સીન ધ્યાનમાં રાખીને તેને ફરીથી લખશે. API કી જરૂરી છે.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google તરત અનુવાદ કરે છે. \"બહેતર બનાવો\" પર ક્લિક કરો અને આ કમ્પ્યુટર પરનું મોડલ તેને ફરીથી લખશે. મફત છે અને ફરીથી લખવાનું કામ તમારા કમ્પ્યુટર પર જ રહે છે, પણ ધીમું છે. Ollama અથવા LM Studio જરૂરી છે.",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "દેખાય છે: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} સુધી પહોંચી શકાતું નથી. તમારું ઇન્ટરનેટ કનેક્શન તપાસો.",
   "Translate files in the background": "બૅકગ્રાઉન્ડમાં ફાઇલોનો અનુવાદ કરો",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "પસંદ કરેલું સ્પીચ મોડલ આ કમ્પ્યુટર પર શરૂ થઈ શક્યું નહીં. \"ઑડિયો સેટિંગ\" હેઠળ નાનું મોડલ પસંદ કરો."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "પસંદ કરેલું સ્પીચ મોડલ આ કમ્પ્યુટર પર શરૂ થઈ શક્યું નહીં. \"ઑડિયો સેટિંગ\" હેઠળ નાનું મોડલ પસંદ કરો.",
+  "Show subtitles": "સબટાઇટલ બતાવો",
+  "Encoding: change it if letters look wrong": "એન્કોડિંગ: અક્ષરો ખોટા દેખાય તો બદલો",
+  "Improved with AI": "AI વડે સુધારેલું",
+  "Already in your language": "પહેલેથી તમારી ભાષામાં",
+  "Original: {lang}": "મૂળ: {lang}"
 }

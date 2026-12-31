@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "מחפש סרטונים…",
   "On": "פועל ב-",
-  "Encoding": "קידוד",
   "Auto": "אוטומטי",
   "Windows-1250 (Czech)": "Windows-1250 (צ'כית)",
   "Windows-1256 (Arabic)": "Windows-1256 (ערבית)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (סינית מסורתית)",
   "EUC-KR (Korean)": "EUC-KR (קוריאנית)",
   "Translate": "תרגום",
-  "Showing": "מוצג:",
   "Show original": "הצגת המקור",
   "Download .srt": "הורדת ‎.srt",
   "Download .vtt": "הורדת ‎.vtt",
@@ -370,7 +368,6 @@
   "AI settings": "הגדרות AI",
   "Improve": "שיפור",
   "Rewrites the lines with {model}, starting where the video is now.": "כותב מחדש את השורות עם {model}, החל מהמקום שבו הסרטון נמצא עכשיו.",
-  "Improve with {model}": "שיפור עם {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google מתרגם מיד. לחצו על שיפור ו-Gemini יכתוב את זה מחדש תוך התחשבות בכל הסצנה. נדרש מפתח API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google מתרגם מיד. לחצו על שיפור ו-Claude יכתוב את זה מחדש תוך התחשבות בכל הסצנה. נדרש מפתח API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google מתרגם מיד. לחצו על שיפור ומודל במחשב הזה יכתוב את זה מחדש. חינם, והכתיבה מחדש נשארת במחשב שלכם, אבל איטי יותר. נדרש Ollama או LM Studio.",
@@ -1046,5 +1043,10 @@
   "Showing {lang}": "מוצג: {lang}",
   "Can’t reach {name}. Check your internet connection.": "אין גישה ל-{name}. בדקו את החיבור לאינטרנט.",
   "Translate files in the background": "תרגום קבצים ברקע",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "מודל הדיבור שנבחר לא הצליח לפעול במחשב הזה. בחרו מודל קטן יותר תחת הגדרות שמע."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "מודל הדיבור שנבחר לא הצליח לפעול במחשב הזה. בחרו מודל קטן יותר תחת הגדרות שמע.",
+  "Show subtitles": "הצגת כתוביות",
+  "Encoding: change it if letters look wrong": "קידוד: כדאי לשנות אם האותיות נראות שגויות",
+  "Improved with AI": "שופר בעזרת AI",
+  "Already in your language": "כבר בשפה שלך",
+  "Original: {lang}": "מקור: {lang}"
 }

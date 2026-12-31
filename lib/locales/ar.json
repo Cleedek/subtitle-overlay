@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "جارٍ البحث عن فيديوهات…",
   "On": "مفعّل على",
-  "Encoding": "الترميز",
   "Auto": "تلقائي",
   "Windows-1250 (Czech)": "Windows-1250 (التشيكية)",
   "Windows-1256 (Arabic)": "Windows-1256 (العربية)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (الصينية التقليدية)",
   "EUC-KR (Korean)": "EUC-KR (الكورية)",
   "Translate": "ترجمة",
-  "Showing": "المعروض:",
   "Show original": "عرض الأصل",
   "Download .srt": "تنزيل ‎.srt",
   "Download .vtt": "تنزيل ‎.vtt",
@@ -370,7 +368,6 @@
   "AI settings": "إعدادات الذكاء الاصطناعي",
   "Improve": "تحسين",
   "Rewrites the lines with {model}, starting where the video is now.": "يعيد صياغة الأسطر باستخدام {model}، ابتداءً من موضع الفيديو الحالي.",
-  "Improve with {model}": "التحسين باستخدام {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "تترجم Google فورًا. انقر على تحسين وسيعيد Gemini الصياغة مع مراعاة المشهد كله. يحتاج إلى مفتاح API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "تترجم Google فورًا. انقر على تحسين وسيعيد Claude الصياغة مع مراعاة المشهد كله. يحتاج إلى مفتاح API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "تترجم Google فورًا. انقر على تحسين وسيعيد نموذج على هذا الكمبيوتر الصياغة. مجاني وتبقى الصياغة الجديدة على جهازك، لكنه أبطأ. يحتاج إلى Ollama أو LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "المعروض: {lang}",
   "Can’t reach {name}. Check your internet connection.": "تعذّر الوصول إلى {name}. تحقق من اتصالك بالإنترنت.",
   "Translate files in the background": "ترجمة الملفات في الخلفية",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "تعذّر تشغيل نموذج الكلام المختار على هذا الكمبيوتر. اختر نموذجًا أصغر في \"إعدادات الصوت\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "تعذّر تشغيل نموذج الكلام المختار على هذا الكمبيوتر. اختر نموذجًا أصغر في \"إعدادات الصوت\".",
+  "Show subtitles": "إظهار الترجمات",
+  "Encoding: change it if letters look wrong": "الترميز: غيّره إذا ظهرت الحروف بشكل خاطئ",
+  "Improved with AI": "تم تحسينها بالذكاء الاصطناعي",
+  "Already in your language": "بلغتك بالفعل",
+  "Original: {lang}": "الأصل: {lang}"
 }

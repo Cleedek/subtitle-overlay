@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Cercant vídeos…",
   "On": "Activat a",
-  "Encoding": "Codificació",
   "Auto": "Automàtica",
   "Windows-1250 (Czech)": "Windows-1250 (txec)",
   "Windows-1256 (Arabic)": "Windows-1256 (àrab)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (xinès tradicional)",
   "EUC-KR (Korean)": "EUC-KR (coreà)",
   "Translate": "Tradueix",
-  "Showing": "Es mostra:",
   "Show original": "Mostra l'original",
   "Download .srt": "Baixa .srt",
   "Download .vtt": "Baixa .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Configuració de la IA",
   "Improve": "Millora",
   "Rewrites the lines with {model}, starting where the video is now.": "Reescriu les línies amb {model}, a partir d'on és ara el vídeo.",
-  "Improve with {model}": "Millora amb {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google tradueix a l'instant. Fes clic a Millora i Gemini ho reescriu tenint en compte tota l'escena. Necessita una clau d'API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google tradueix a l'instant. Fes clic a Millora i Claude ho reescriu tenint en compte tota l'escena. Necessita una clau d'API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google tradueix a l'instant. Fes clic a Millora i un model en aquest ordinador ho reescriu. Gratuït, i la reescriptura es queda al teu ordinador, però més lent. Necessita Ollama o LM Studio.",
@@ -1046,5 +1043,10 @@
   "Showing {lang}": "Es mostra: {lang}",
   "Can’t reach {name}. Check your internet connection.": "No es pot accedir a {name}. Comprova la connexió a internet.",
   "Translate files in the background": "Tradueix fitxers en segon pla",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "El model de veu triat no s'ha pogut iniciar en aquest ordinador. Tria'n un de més petit a Configuració de l'àudio."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "El model de veu triat no s'ha pogut iniciar en aquest ordinador. Tria'n un de més petit a Configuració de l'àudio.",
+  "Show subtitles": "Mostra els subtítols",
+  "Encoding: change it if letters look wrong": "Codificació: canvia-la si les lletres es veuen malament",
+  "Improved with AI": "Millorat amb IA",
+  "Already in your language": "Ja és en el teu idioma",
+  "Original: {lang}": "Original: {lang}"
 }

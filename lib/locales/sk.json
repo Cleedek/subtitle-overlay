@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Hľadám videá…",
   "On": "Zapnuté na",
-  "Encoding": "Kódovanie",
   "Auto": "Automaticky",
   "Windows-1250 (Czech)": "Windows-1250 (čeština)",
   "Windows-1256 (Arabic)": "Windows-1256 (arabčina)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (čínština, tradičná)",
   "EUC-KR (Korean)": "EUC-KR (kórejčina)",
   "Translate": "Preložiť",
-  "Showing": "Zobrazené:",
   "Show original": "Ukázať originál",
   "Download .srt": "Stiahnuť .srt",
   "Download .vtt": "Stiahnuť .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Nastavenia AI",
   "Improve": "Vylepšiť",
   "Rewrites the lines with {model}, starting where the video is now.": "Prepíše riadky pomocou {model}, od miesta, kde video práve je.",
-  "Improve with {model}": "Vylepšiť pomocou {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google preloží hneď. Klikni na Vylepšiť a Gemini preklad prepíše s ohľadom na celú scénu. Potrebuje API kľúč.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google preloží hneď. Klikni na Vylepšiť a Claude preklad prepíše s ohľadom na celú scénu. Potrebuje API kľúč.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google preloží hneď. Klikni na Vylepšiť a preklad prepíše model v tomto počítači. Zadarmo a prepis neopustí tvoj počítač, len je pomalší. Potrebuje Ollamu alebo LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Zobrazené: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} nie je dostupný. Skontroluj pripojenie na internet.",
   "Translate files in the background": "Preložiť súbory na pozadí",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Vybraný model reči sa na tomto počítači nepodarilo spustiť. Vyber menší v časti \"Nastavenia zvuku\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Vybraný model reči sa na tomto počítači nepodarilo spustiť. Vyber menší v časti \"Nastavenia zvuku\".",
+  "Show subtitles": "Zobraziť titulky",
+  "Encoding: change it if letters look wrong": "Kódovanie: zmeň ho, keď písmená vyzerajú zle",
+  "Improved with AI": "Vylepšené pomocou AI",
+  "Already in your language": "Už v tvojom jazyku",
+  "Original: {lang}": "Originál: {lang}"
 }

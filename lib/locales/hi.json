@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "वीडियो खोजे जा रहे हैं…",
   "On": "इस पर चालू:",
-  "Encoding": "एन्कोडिंग",
   "Auto": "स्वचालित",
   "Windows-1250 (Czech)": "Windows-1250 (चेक)",
   "Windows-1256 (Arabic)": "Windows-1256 (अरबी)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (चीनी, पारंपरिक)",
   "EUC-KR (Korean)": "EUC-KR (कोरियाई)",
   "Translate": "अनुवाद करें",
-  "Showing": "दिखाया जा रहा है:",
   "Show original": "मूल दिखाएं",
   "Download .srt": ".srt डाउनलोड करें",
   "Download .vtt": ".vtt डाउनलोड करें",
@@ -370,7 +368,6 @@
   "AI settings": "AI सेटिंग",
   "Improve": "बेहतर बनाएं",
   "Rewrites the lines with {model}, starting where the video is now.": "वीडियो जहां अभी है वहां से {model} से पंक्तियां दोबारा लिखता है।",
-  "Improve with {model}": "{model} से बेहतर बनाएं",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google तुरंत अनुवाद करता है। बेहतर बनाएं पर क्लिक करें और Gemini पूरे दृश्य को ध्यान में रखकर दोबारा लिखेगा। API कुंजी चाहिए।",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google तुरंत अनुवाद करता है। बेहतर बनाएं पर क्लिक करें और Claude पूरे दृश्य को ध्यान में रखकर दोबारा लिखेगा। API कुंजी चाहिए।",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google तुरंत अनुवाद करता है। बेहतर बनाएं पर क्लिक करें और इस कंप्यूटर का मॉडल दोबारा लिखेगा। मुफ़्त, और दोबारा लिखा टेक्स्ट आपके कंप्यूटर पर रहता है, लेकिन धीमा। Ollama या LM Studio चाहिए।",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "दिखाया जा रहा है: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} तक नहीं पहुँच पा रहे। अपना इंटरनेट कनेक्शन जांचें।",
   "Translate files in the background": "फ़ाइलों का बैकग्राउंड में अनुवाद करें",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "चुना गया स्पीच मॉडल इस कंप्यूटर पर शुरू नहीं हो सका। \"ऑडियो सेटिंग\" में कोई छोटा मॉडल चुनें।"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "चुना गया स्पीच मॉडल इस कंप्यूटर पर शुरू नहीं हो सका। \"ऑडियो सेटिंग\" में कोई छोटा मॉडल चुनें।",
+  "Show subtitles": "सबटाइटल दिखाएँ",
+  "Encoding: change it if letters look wrong": "एन्कोडिंग: अक्षर गलत दिखें तो इसे बदलें",
+  "Improved with AI": "AI से बेहतर किया गया",
+  "Already in your language": "पहले से आपकी भाषा में",
+  "Original: {lang}": "मूल: {lang}"
 }

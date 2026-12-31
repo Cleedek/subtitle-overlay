@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "వీడియోల కోసం వెతుకుతోంది…",
   "On": "ఇక్కడ ఆన్:",
-  "Encoding": "ఎన్‌కోడింగ్",
   "Auto": "ఆటో",
   "Windows-1250 (Czech)": "Windows-1250 (చెక్)",
   "Windows-1256 (Arabic)": "Windows-1256 (అరబిక్)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (చైనీస్, సాంప్రదాయ)",
   "EUC-KR (Korean)": "EUC-KR (కొరియన్)",
   "Translate": "అనువదించండి",
-  "Showing": "చూపిస్తున్నది:",
   "Show original": "ఒరిజినల్ చూపించండి",
   "Download .srt": ".srt డౌన్‌లోడ్ చేయండి",
   "Download .vtt": ".vtt డౌన్‌లోడ్ చేయండి",
@@ -388,7 +386,6 @@
   "AI settings": "AI సెట్టింగ్‌లు",
   "Improve": "మెరుగుపరచండి",
   "Rewrites the lines with {model}, starting where the video is now.": "వీడియో ఇప్పుడు ఉన్న చోటి నుండి మొదలుపెట్టి, {model}‌తో లైన్లను తిరిగి రాస్తుంది.",
-  "Improve with {model}": "{model}‌తో మెరుగుపరచండి",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google వెంటనే అనువదిస్తుంది. \"మెరుగుపరచండి\"ని క్లిక్ చేస్తే, Gemini మొత్తం సన్నివేశాన్ని దృష్టిలో ఉంచుకుని దాన్ని తిరిగి రాస్తుంది. API కీ అవసరం.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google వెంటనే అనువదిస్తుంది. \"మెరుగుపరచండి\"ని క్లిక్ చేస్తే, Claude మొత్తం సన్నివేశాన్ని దృష్టిలో ఉంచుకుని దాన్ని తిరిగి రాస్తుంది. API కీ అవసరం.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google వెంటనే అనువదిస్తుంది. \"మెరుగుపరచండి\"ని క్లిక్ చేస్తే, ఈ కంప్యూటర్‌లోని మోడల్ దాన్ని తిరిగి రాస్తుంది. ఇది ఉచితం, తిరిగి రాసినది మీ కంప్యూటర్‌లోనే ఉంటుంది, కానీ కాస్త నెమ్మది. Ollama లేదా LM Studio అవసరం.",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "చూపిస్తున్నది: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name}ను చేరుకోలేకపోతోంది. మీ ఇంటర్నెట్ కనెక్షన్‌ను చెక్ చేయండి.",
   "Translate files in the background": "ఫైల్స్‌ను బ్యాక్‌గ్రౌండ్‌లో అనువదించండి",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ఎంచుకున్న స్పీచ్ మోడల్ ఈ కంప్యూటర్‌లో స్టార్ట్ కాలేదు. \"ఆడియో సెట్టింగ్‌లు\" కింద చిన్నదాన్ని ఎంచుకోండి."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ఎంచుకున్న స్పీచ్ మోడల్ ఈ కంప్యూటర్‌లో స్టార్ట్ కాలేదు. \"ఆడియో సెట్టింగ్‌లు\" కింద చిన్నదాన్ని ఎంచుకోండి.",
+  "Show subtitles": "సబ్‌టైటిల్స్ చూపించు",
+  "Encoding: change it if letters look wrong": "ఎన్‌కోడింగ్: అక్షరాలు తప్పుగా కనిపిస్తే మార్చండి",
+  "Improved with AI": "AIతో మెరుగుపరచబడింది",
+  "Already in your language": "ఇప్పటికే మీ భాషలో ఉంది",
+  "Original: {lang}": "అసలు: {lang}"
 }

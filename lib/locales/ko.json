@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "동영상 찾는 중…",
   "On": "사용 중인 사이트:",
-  "Encoding": "인코딩",
   "Auto": "자동",
   "Windows-1250 (Czech)": "Windows-1250(체코어)",
   "Windows-1256 (Arabic)": "Windows-1256 (아랍어)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5(중국어 번체)",
   "EUC-KR (Korean)": "EUC-KR(한국어)",
   "Translate": "번역",
-  "Showing": "표시 중:",
   "Show original": "원문 보기",
   "Download .srt": ".srt 다운로드",
   "Download .vtt": ".vtt 다운로드",
@@ -370,7 +368,6 @@
   "AI settings": "AI 설정",
   "Improve": "개선",
   "Rewrites the lines with {model}, starting where the video is now.": "동영상의 현재 위치부터 {model}(으)로 줄을 다시 써요.",
-  "Improve with {model}": "{model}(으)로 개선",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google이 바로 번역해요. 개선을 클릭하면 Gemini가 장면 전체를 고려해 다시 써요. API 키가 필요해요.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google이 바로 번역해요. 개선을 클릭하면 Claude가 장면 전체를 고려해 다시 써요. API 키가 필요해요.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google이 바로 번역해요. 개선을 클릭하면 이 컴퓨터의 모델이 다시 써요. 무료이고 다시 쓴 내용은 컴퓨터에 남지만 더 느려요. Ollama 또는 LM Studio가 필요해요.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "표시 중: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name}에 연결할 수 없습니다. 인터넷 연결을 확인하세요.",
   "Translate files in the background": "백그라운드에서 파일 번역",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "선택한 음성 모델을 이 컴퓨터에서 시작할 수 없습니다. \"오디오 설정\"에서 더 작은 모델을 고르세요."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "선택한 음성 모델을 이 컴퓨터에서 시작할 수 없습니다. \"오디오 설정\"에서 더 작은 모델을 고르세요.",
+  "Show subtitles": "자막 표시",
+  "Encoding: change it if letters look wrong": "인코딩: 글자가 깨지면 바꾸세요",
+  "Improved with AI": "AI로 개선됨",
+  "Already in your language": "이미 내 언어예요",
+  "Original: {lang}": "원본: {lang}"
 }

@@ -5589,7 +5589,7 @@
   // For the popup: which model worked on these lines and whether it's still at it.
   function aiReport(list) {
     const s = aiState.get(list);
-    return s ? { model: s.model, running: s.running, finished: aiFinished(s) } : null;
+    return s ? { model: s.model, running: s.running, finished: aiFinished(s), done: s.done, total: s.total, error: s.error } : null;
   }
 
   // The improved lines as an .srt in Downloads, named like the file they came from.
@@ -6881,6 +6881,7 @@
         translatedTo: original ? file.translatedTo : '',
         already: !original && alreadyIn && alreadyIn.list === cues ? alreadyIn.lang : '', // shown as they are, nothing to translate
         ai: original ? aiReport(cues) : null,
+        on: anyOn(), lang: origLang, known: [...translations.keys()], // translations that come back at once
       } : null,
     };
   }
@@ -6978,6 +6979,10 @@
         improve(file.translatedTo, baseOf(), cues, false);
         showLangs();
         reply({ ok: true });
+        return;
+      case 'stop-improve':
+        if (original) stopImproving(file.translatedTo, cues);
+        reply(true);
         return;
       case 'ai-live-check':
         // The queue tab: is this pass still going, and may it go now?

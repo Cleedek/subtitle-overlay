@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Ieškau vaizdo įrašų…",
   "On": "Įjungta",
-  "Encoding": "Koduotė",
   "Auto": "Automatiškai",
   "Windows-1250 (Czech)": "Windows-1250 (čekų)",
   "Windows-1256 (Arabic)": "Windows-1256 (arabų)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (kinų, tradicinė)",
   "EUC-KR (Korean)": "EUC-KR (korėjiečių)",
   "Translate": "Versti",
-  "Showing": "Rodoma:",
   "Show original": "Rodyti originalą",
   "Download .srt": "Atsisiųsti .srt",
   "Download .vtt": "Atsisiųsti .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "DI nustatymai",
   "Improve": "Patobulinti",
   "Rewrites the lines with {model}, starting where the video is now.": "Perrašo eilutes su {model}, pradedant nuo vietos, kur dabar yra vaizdo įrašas.",
-  "Improve with {model}": "Patobulinti su {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google išverčia iš karto. Spustelėk Patobulinti ir Gemini perrašys vertimą atsižvelgdamas į visą sceną. Reikia API rakto.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google išverčia iš karto. Spustelėk Patobulinti ir Claude perrašys vertimą atsižvelgdamas į visą sceną. Reikia API rakto.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google išverčia iš karto. Spustelėk Patobulinti ir modelis šiame kompiuteryje perrašys vertimą. Nemokamai, ir perrašymas lieka tavo kompiuteryje, bet lėčiau. Reikia Ollama arba LM Studio.",
@@ -1046,5 +1043,10 @@
   "Showing {lang}": "Rodoma: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Nepavyksta pasiekti {name}. Patikrink interneto ryšį.",
   "Translate files in the background": "Versti failus fone",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Pasirinktas kalbos modelis šiame kompiuteryje nepasileido. Pasirink mažesnį skiltyje Garso nustatymai."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Pasirinktas kalbos modelis šiame kompiuteryje nepasileido. Pasirink mažesnį skiltyje Garso nustatymai.",
+  "Show subtitles": "Rodyti subtitrus",
+  "Encoding: change it if letters look wrong": "Koduotė: pakeiskite, jei raidės atrodo neteisingai",
+  "Improved with AI": "Patobulinta su DI",
+  "Already in your language": "Jau jūsų kalba",
+  "Original: {lang}": "Originalas: {lang}"
 }

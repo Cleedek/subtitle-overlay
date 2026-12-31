@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Suche nach Videos…",
   "On": "An auf",
-  "Encoding": "Zeichensatz",
   "Auto": "Automatisch",
   "Windows-1250 (Czech)": "Windows-1250 (Tschechisch)",
   "Windows-1256 (Arabic)": "Windows-1256 (Arabisch)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (Chinesisch, traditionell)",
   "EUC-KR (Korean)": "EUC-KR (Koreanisch)",
   "Translate": "Übersetzen",
-  "Showing": "Angezeigt:",
   "Show original": "Original zeigen",
   "Download .srt": ".srt herunterladen",
   "Download .vtt": ".vtt herunterladen",
@@ -370,7 +368,6 @@
   "AI settings": "KI-Einstellungen",
   "Improve": "Verbessern",
   "Rewrites the lines with {model}, starting where the video is now.": "Schreibt die Zeilen mit {model} neu, ab der Stelle, an der das Video gerade ist.",
-  "Improve with {model}": "Mit {model} verbessern",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google übersetzt sofort. Klicke auf Verbessern, und Gemini schreibt die Übersetzung mit Blick auf die ganze Szene neu. Braucht einen API-Schlüssel.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google übersetzt sofort. Klicke auf Verbessern, und Claude schreibt die Übersetzung mit Blick auf die ganze Szene neu. Braucht einen API-Schlüssel.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google übersetzt sofort. Klicke auf Verbessern, und ein Modell auf diesem Computer schreibt die Übersetzung neu. Kostenlos, und das Umschreiben bleibt auf deinem Computer, ist aber langsamer. Braucht Ollama oder LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Angezeigt: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} ist nicht erreichbar. Prüf deine Internetverbindung.",
   "Translate files in the background": "Dateien im Hintergrund übersetzen",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Das gewählte Sprachmodell konnte auf diesem Computer nicht starten. Wähle unter \"Audio-Einstellungen\" ein kleineres."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Das gewählte Sprachmodell konnte auf diesem Computer nicht starten. Wähle unter \"Audio-Einstellungen\" ein kleineres.",
+  "Show subtitles": "Untertitel anzeigen",
+  "Encoding: change it if letters look wrong": "Zeichenkodierung: ändern, wenn Buchstaben falsch aussehen",
+  "Improved with AI": "Mit KI verbessert",
+  "Already in your language": "Schon in deiner Sprache",
+  "Original: {lang}": "Original: {lang}"
 }

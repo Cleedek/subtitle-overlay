@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Iščem videoposnetke…",
   "On": "Vklopljeno na",
-  "Encoding": "Kodiranje",
   "Auto": "Samodejno",
   "Windows-1250 (Czech)": "Windows-1250 (češčina)",
   "Windows-1256 (Arabic)": "Windows-1256 (arabščina)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (kitajščina, tradicionalna)",
   "EUC-KR (Korean)": "EUC-KR (korejščina)",
   "Translate": "Prevedi",
-  "Showing": "Prikazano:",
   "Show original": "Prikaži izvirnik",
   "Download .srt": "Prenesi .srt",
   "Download .vtt": "Prenesi .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Nastavitve UI",
   "Improve": "Izboljšaj",
   "Rewrites the lines with {model}, starting where the video is now.": "Vrstice prepiše z {model}, od mesta, kjer je video zdaj.",
-  "Improve with {model}": "Izboljšaj z {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google prevede takoj. Klikni Izboljšaj in Gemini prevod prepiše z mislijo na celoten prizor. Potrebuje ključ API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google prevede takoj. Klikni Izboljšaj in Claude prevod prepiše z mislijo na celoten prizor. Potrebuje ključ API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google prevede takoj. Klikni Izboljšaj in model na tem računalniku prevod prepiše. Brezplačno in prepis ostane na tvojem računalniku, a počasneje. Potrebuje Ollamo ali LM Studio.",
@@ -1046,5 +1043,10 @@
   "Showing {lang}": "Prikazano: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} ni dosegljiv. Preveri internetno povezavo.",
   "Translate files in the background": "Prevajaj datoteke v ozadju",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izbrani govorni model se na tem računalniku ni mogel zagnati. Izberi manjšega pod Nastavitve zvoka."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izbrani govorni model se na tem računalniku ni mogel zagnati. Izberi manjšega pod Nastavitve zvoka.",
+  "Show subtitles": "Pokaži podnapise",
+  "Encoding: change it if letters look wrong": "Kodiranje: spremeni ga, če so črke videti napačne",
+  "Improved with AI": "Izboljšano z UI",
+  "Already in your language": "Že v tvojem jeziku",
+  "Original: {lang}": "Izvirnik: {lang}"
 }

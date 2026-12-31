@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "வீடியோக்களைத் தேடுகிறது…",
   "On": "இதில் ஆன்:",
-  "Encoding": "என்கோடிங்",
   "Auto": "தானியங்கி",
   "Windows-1250 (Czech)": "Windows-1250 (செக்)",
   "Windows-1256 (Arabic)": "Windows-1256 (அரபிக்)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (சீனம், பாரம்பரியம்)",
   "EUC-KR (Korean)": "EUC-KR (கொரியன்)",
   "Translate": "மொழிபெயர்",
-  "Showing": "காட்டப்படுவது:",
   "Show original": "அசலைக் காட்டு",
   "Download .srt": ".srt பதிவிறக்கு",
   "Download .vtt": ".vtt பதிவிறக்கு",
@@ -388,7 +386,6 @@
   "AI settings": "AI அமைப்புகள்",
   "Improve": "மேம்படுத்து",
   "Rewrites the lines with {model}, starting where the video is now.": "வீடியோ இப்போது இருக்கும் இடத்திலிருந்து தொடங்கி, {model} மூலம் வரிகளை மாற்றி எழுதும்.",
-  "Improve with {model}": "{model} மூலம் மேம்படுத்து",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google உடனே மொழிபெயர்க்கும். மேம்படுத்து என்பதைக் கிளிக் செய்தால், Gemini முழுக் காட்சியையும் கருத்தில் கொண்டு அதை மாற்றி எழுதும். API விசை தேவை.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google உடனே மொழிபெயர்க்கும். மேம்படுத்து என்பதைக் கிளிக் செய்தால், Claude முழுக் காட்சியையும் கருத்தில் கொண்டு அதை மாற்றி எழுதும். API விசை தேவை.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google உடனே மொழிபெயர்க்கும். மேம்படுத்து என்பதைக் கிளிக் செய்தால், இந்தக் கணினியில் உள்ள மாடல் அதை மாற்றி எழுதும். இலவசம், மாற்றி எழுதியது உங்கள் கணினியிலேயே இருக்கும், ஆனால் மெதுவானது. Ollama அல்லது LM Studio தேவை.",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "காட்டப்படுவது: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} ஐ அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.",
   "Translate files in the background": "ஃபைல்களைப் பின்னணியில் மொழிபெயர்",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "தேர்ந்தெடுத்த பேச்சு மாடலை இந்தக் கணினியில் தொடங்க முடியவில்லை. ஆடியோ அமைப்புகள் என்பதன் கீழ் சிறிய மாடலைத் தேர்வுசெய்யவும்."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "தேர்ந்தெடுத்த பேச்சு மாடலை இந்தக் கணினியில் தொடங்க முடியவில்லை. ஆடியோ அமைப்புகள் என்பதன் கீழ் சிறிய மாடலைத் தேர்வுசெய்யவும்.",
+  "Show subtitles": "சப்டைட்டிலைக் காட்டு",
+  "Encoding: change it if letters look wrong": "குறியாக்கம்: எழுத்துகள் தவறாகத் தெரிந்தால் மாற்றுங்கள்",
+  "Improved with AI": "AI மூலம் மேம்படுத்தப்பட்டது",
+  "Already in your language": "ஏற்கனவே உங்கள் மொழியில்",
+  "Original: {lang}": "அசல்: {lang}"
 }

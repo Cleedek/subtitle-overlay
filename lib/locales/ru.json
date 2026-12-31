@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Ищу видео…",
   "On": "Включено на",
-  "Encoding": "Кодировка",
   "Auto": "Автоматически",
   "Windows-1250 (Czech)": "Windows-1250 (чешский)",
   "Windows-1256 (Arabic)": "Windows-1256 (арабский)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (китайский традиционный)",
   "EUC-KR (Korean)": "EUC-KR (корейский)",
   "Translate": "Перевести",
-  "Showing": "Показано:",
   "Show original": "Показать оригинал",
   "Download .srt": "Скачать .srt",
   "Download .vtt": "Скачать .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Настройки ИИ",
   "Improve": "Улучшить",
   "Rewrites the lines with {model}, starting where the video is now.": "Переписывает строки с помощью {model}, начиная с текущего места видео.",
-  "Improve with {model}": "Улучшить с помощью {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google переводит сразу. Нажми «Улучшить», и Gemini перепишет текст с учётом всей сцены. Нужен ключ API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google переводит сразу. Нажми «Улучшить», и Claude перепишет текст с учётом всей сцены. Нужен ключ API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google переводит сразу. Нажми «Улучшить», и модель на этом компьютере перепишет текст. Бесплатно, и переписанный текст остаётся на твоём компьютере, но медленнее. Нужна Ollama или LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Показано: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Не удаётся связаться с {name}. Проверь подключение к интернету.",
   "Translate files in the background": "Переводить файлы в фоне",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Выбранная модель речи не смогла запуститься на этом компьютере. Выбери модель поменьше в разделе «Настройки звука»."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Выбранная модель речи не смогла запуститься на этом компьютере. Выбери модель поменьше в разделе «Настройки звука».",
+  "Show subtitles": "Показать субтитры",
+  "Encoding: change it if letters look wrong": "Кодировка: смените её, если буквы выглядят неправильно",
+  "Improved with AI": "Улучшено с помощью ИИ",
+  "Already in your language": "Уже на вашем языке",
+  "Original: {lang}": "Оригинал: {lang}"
 }

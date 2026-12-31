@@ -268,46 +268,44 @@
       <label for="videoSelect" class="label">Video</label>
       <select id="videoSelect"></select>
     </div>
-    <div id="loaded" class="loaded" hidden>
-      <div class="loaded-name"><strong id="loadedName"></strong> <span id="loadedCount" class="muted"></span></div>
-      <div class="row loaded-acts">
-        <button id="toggleSubs" class="wide">Show / hide subtitles</button>
-        <button id="clear" hidden>Remove</button>
-      </div>
-      <label class="inline">Encoding
-        <select id="encoding">
-          <option value="auto">Auto</option>
-          <option value="utf-8">UTF-8</option>
-          <option value="windows-1250">Windows-1250 (Czech)</option>
-          <option value="windows-1256">Windows-1256 (Arabic)</option>
-          <option value="windows-1258">Windows-1258 (Vietnamese)</option>
-          <option value="iso-8859-2">ISO-8859-2</option>
-          <option value="windows-1252">Windows-1252</option>
-          <option value="windows-1251">Windows-1251 (Cyrillic)</option>
-          <option value="windows-1253">Windows-1253 (Greek)</option>
-          <option value="windows-1254">Windows-1254 (Turkish)</option>
-          <option value="windows-1255">Windows-1255 (Hebrew)</option>
-          <option value="windows-874">Windows-874 (Thai)</option>
-          <option value="utf-16le">UTF-16</option>
-          <option value="shift_jis">Shift_JIS (Japanese)</option>
-          <option value="euc-jp">EUC-JP (Japanese)</option>
-          <option value="gbk">GBK (Chinese, simplified)</option>
-          <option value="big5">Big5 (Chinese, traditional)</option>
-          <option value="euc-kr">EUC-KR (Korean)</option>
+    <!-- What is on the video, built like the cards of Found on this page: the file and its encoding
+         in one line, then the next step (or a quiet line when there is none) and small buttons. -->
+    <div id="loaded" class="item loaded" hidden>
+      <div class="loaded-head"><strong id="loadedTitle" class="item-title"></strong><label class="toggle small"><input id="subsOn" type="checkbox" role="switch" aria-label="Show subtitles"><span></span></label></div>
+      <div class="item-meta loaded-meta"><span id="loadedFile"></span>
+        <select id="encoding" aria-label="Encoding: change it if letters look wrong">
+            <option value="auto">Auto</option>
+            <option value="utf-8">UTF-8</option>
+            <option value="windows-1250">Windows-1250 (Czech)</option>
+            <option value="windows-1256">Windows-1256 (Arabic)</option>
+            <option value="windows-1258">Windows-1258 (Vietnamese)</option>
+            <option value="iso-8859-2">ISO-8859-2</option>
+            <option value="windows-1252">Windows-1252</option>
+            <option value="windows-1251">Windows-1251 (Cyrillic)</option>
+            <option value="windows-1253">Windows-1253 (Greek)</option>
+            <option value="windows-1254">Windows-1254 (Turkish)</option>
+            <option value="windows-1255">Windows-1255 (Hebrew)</option>
+            <option value="windows-874">Windows-874 (Thai)</option>
+            <option value="utf-16le">UTF-16</option>
+            <option value="shift_jis">Shift_JIS (Japanese)</option>
+            <option value="euc-jp">EUC-JP (Japanese)</option>
+            <option value="gbk">GBK (Chinese, simplified)</option>
+            <option value="big5">Big5 (Chinese, traditional)</option>
+            <option value="euc-kr">EUC-KR (Korean)</option>
         </select>
-      </label>
-      <div class="translate-box">
-        <button id="translateBtn" class="primary wide">Translate</button>
-        <div id="translatedRow" class="row" hidden>
-          <span class="translated-note">Showing <strong id="translatedLang"></strong></span>
-          <button id="showOriginal">Show original</button>
-          <button id="downloadTranslated">Download .srt</button>
-        </div>
-        <button id="improveBtn" class="wide" hidden></button>
-        <p id="improveNote" class="improve-note" hidden></p>
-        <p id="translateMsg" class="error" hidden></p>
-        <p id="siteHidden" class="site-hidden" hidden></p>
       </div>
+      <div class="row">
+        <button id="translateBtn" class="primary">Translate</button>
+        <button id="improveBtn" class="improve" hidden></button>
+        <span id="loadedState" class="loaded-state" hidden></span>
+        <button id="showOriginal" class="icon" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h10M10 3l2.5 2.5L10 8M13.5 10.5h-10M6 8l-2.5 2.5L6 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="downloadLoaded" class="icon" aria-label="Download"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.8 7 8 10.2 11.2 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="clear" class="icon" aria-label="Remove"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.2 4.5V2.8h3.6v1.7M4.5 4.5l.6 8.7h5.8l.6-8.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div id="improveBar" class="improve-bar" hidden><i></i></div>
+      <p id="improveNote" class="improve-note" hidden></p>
+      <p id="translateMsg" class="error" hidden></p>
+      <p id="siteHidden" class="site-hidden" hidden></p>
     </div>
     <!-- Under the translation, from the 10th translated video on: how many, and a way
          to rate or share the extension (popup.js). -->

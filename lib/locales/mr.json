@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "व्हिडिओ शोधत आहे…",
   "On": "यावर सुरू:",
-  "Encoding": "एन्कोडिंग",
   "Auto": "ऑटो",
   "Windows-1250 (Czech)": "Windows-1250 (चेक)",
   "Windows-1256 (Arabic)": "Windows-1256 (अरबी)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (चिनी, पारंपरिक)",
   "EUC-KR (Korean)": "EUC-KR (कोरियन)",
   "Translate": "भाषांतर करा",
-  "Showing": "दाखवत आहे:",
   "Show original": "मूळ दाखवा",
   "Download .srt": ".srt डाउनलोड करा",
   "Download .vtt": ".vtt डाउनलोड करा",
@@ -388,7 +386,6 @@
   "AI settings": "AI सेटिंग्ज",
   "Improve": "सुधारा",
   "Rewrites the lines with {model}, starting where the video is now.": "व्हिडिओ आता जिथे आहे तिथून सुरुवात करून {model} वापरून ओळी पुन्हा लिहिते.",
-  "Improve with {model}": "{model} ने सुधारा",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google लगेच भाषांतर करते. \"सुधारा\" वर क्लिक करा आणि Gemini संपूर्ण सीन लक्षात घेऊन ते पुन्हा लिहिते. API की लागते.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google लगेच भाषांतर करते. \"सुधारा\" वर क्लिक करा आणि Claude संपूर्ण सीन लक्षात घेऊन ते पुन्हा लिहिते. API की लागते.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google लगेच भाषांतर करते. \"सुधारा\" वर क्लिक करा आणि या काँप्युटरवरील मॉडेल ते पुन्हा लिहिते. मोफत, आणि पुन्हा लिहिलेला मजकूर तुमच्या काँप्युटरवरच राहतो, पण हळू. Ollama किंवा LM Studio लागते.",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "दाखवत आहे: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} शी संपर्क होत नाही. तुमचे इंटरनेट कनेक्शन तपासा.",
   "Translate files in the background": "बॅकग्राउंडमध्ये फाइलचे भाषांतर करा",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "निवडलेले स्पीच मॉडेल या काँप्युटरवर सुरू होऊ शकले नाही. \"ऑडिओ सेटिंग्ज\" खाली लहान मॉडेल निवडा."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "निवडलेले स्पीच मॉडेल या काँप्युटरवर सुरू होऊ शकले नाही. \"ऑडिओ सेटिंग्ज\" खाली लहान मॉडेल निवडा.",
+  "Show subtitles": "सबटायटल्स दाखवा",
+  "Encoding: change it if letters look wrong": "एन्कोडिंग: अक्षरे चुकीची दिसत असतील तर बदला",
+  "Improved with AI": "AI ने सुधारले",
+  "Already in your language": "आधीच तुमच्या भाषेत",
+  "Original: {lang}": "मूळ: {lang}"
 }

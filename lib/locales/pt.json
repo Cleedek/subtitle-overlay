@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Procurando vídeos…",
   "On": "Ativado em",
-  "Encoding": "Codificação",
   "Auto": "Automática",
   "Windows-1250 (Czech)": "Windows-1250 (tcheco)",
   "Windows-1256 (Arabic)": "Windows-1256 (árabe)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (chinês tradicional)",
   "EUC-KR (Korean)": "EUC-KR (coreano)",
   "Translate": "Traduzir",
-  "Showing": "Exibindo:",
   "Show original": "Mostrar original",
   "Download .srt": "Baixar .srt",
   "Download .vtt": "Baixar .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Configurações de IA",
   "Improve": "Melhorar",
   "Rewrites the lines with {model}, starting where the video is now.": "Reescreve as linhas com {model}, a partir de onde o vídeo está agora.",
-  "Improve with {model}": "Melhorar com {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "O Google traduz na hora. Clique em Melhorar e o Gemini reescreve considerando a cena inteira. Requer uma chave de API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "O Google traduz na hora. Clique em Melhorar e o Claude reescreve considerando a cena inteira. Requer uma chave de API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "O Google traduz na hora. Clique em Melhorar e um modelo neste computador reescreve. Grátis, e a reescrita fica no seu computador, porém mais lenta. Requer Ollama ou LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Exibindo: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Não foi possível conectar com {name}. Confira sua conexão com a internet.",
   "Translate files in the background": "Traduzir arquivos em segundo plano",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "O modelo de fala escolhido não conseguiu iniciar neste computador. Escolha um menor em \"Configurações de áudio\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "O modelo de fala escolhido não conseguiu iniciar neste computador. Escolha um menor em \"Configurações de áudio\".",
+  "Show subtitles": "Mostrar legendas",
+  "Encoding: change it if letters look wrong": "Codificação: mude se as letras aparecerem erradas",
+  "Improved with AI": "Melhorado com IA",
+  "Already in your language": "Já está no seu idioma",
+  "Original: {lang}": "Original: {lang}"
 }

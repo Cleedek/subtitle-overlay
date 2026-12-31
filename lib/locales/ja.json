@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "動画を探しています…",
   "On": "有効なサイト：",
-  "Encoding": "文字コード",
   "Auto": "自動",
   "Windows-1250 (Czech)": "Windows-1250（チェコ語）",
   "Windows-1256 (Arabic)": "Windows-1256 (アラビア語)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5（繁体字中国語）",
   "EUC-KR (Korean)": "EUC-KR（韓国語）",
   "Translate": "翻訳",
-  "Showing": "表示中：",
   "Show original": "原文を表示",
   "Download .srt": ".srt をダウンロード",
   "Download .vtt": ".vtt をダウンロード",
@@ -370,7 +368,6 @@
   "AI settings": "AI の設定",
   "Improve": "改善",
   "Rewrites the lines with {model}, starting where the video is now.": "動画の現在の位置から、{model} で行を書き直します。",
-  "Improve with {model}": "{model} で改善",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google がすぐに翻訳します。「改善」をクリックすると、Gemini がシーン全体を踏まえて書き直します。API キーが必要です。",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google がすぐに翻訳します。「改善」をクリックすると、Claude がシーン全体を踏まえて書き直します。API キーが必要です。",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google がすぐに翻訳します。「改善」をクリックすると、このコンピュータ上のモデルが書き直します。無料で、書き直しはコンピュータの外に出ませんが、速度は遅めです。Ollama または LM Studio が必要です。",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "表示中：{lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} に接続できません。インターネット接続を確認してください。",
   "Translate files in the background": "ファイルをバックグラウンドで翻訳",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "選んだ音声モデルをこのコンピュータで起動できませんでした。「音声の設定」で小さいモデルを選んでください。"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "選んだ音声モデルをこのコンピュータで起動できませんでした。「音声の設定」で小さいモデルを選んでください。",
+  "Show subtitles": "字幕を表示",
+  "Encoding: change it if letters look wrong": "文字コード：文字化けしているときに変更",
+  "Improved with AI": "AIで改善済み",
+  "Already in your language": "すでにあなたの言語です",
+  "Original: {lang}": "原文：{lang}"
 }

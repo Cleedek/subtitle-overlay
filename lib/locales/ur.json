@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "ویڈیوز تلاش ہو رہی ہیں…",
   "On": "یہاں آن ہے:",
-  "Encoding": "انکوڈنگ",
   "Auto": "خودکار",
   "Windows-1250 (Czech)": "Windows-1250 (چیک)",
   "Windows-1256 (Arabic)": "Windows-1256 (عربی)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (چینی، روایتی)",
   "EUC-KR (Korean)": "EUC-KR (کوریائی)",
   "Translate": "ترجمہ کریں",
-  "Showing": "دکھایا جا رہا ہے",
   "Show original": "اصل دکھائیں",
   "Download .srt": ".srt ڈاؤن لوڈ کریں",
   "Download .vtt": ".vtt ڈاؤن لوڈ کریں",
@@ -388,7 +386,6 @@
   "AI settings": "AI کی ترتیبات",
   "Improve": "بہتر بنائیں",
   "Rewrites the lines with {model}, starting where the video is now.": "ویڈیو جہاں ہے وہیں سے {model} کے ساتھ لائنیں دوبارہ لکھتا ہے۔",
-  "Improve with {model}": "{model} سے بہتر بنائیں",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google فوراً ترجمہ کرتا ہے۔ بہتر بنائیں پر کلک کریں تاکہ Gemini پورے منظر کو ذہن میں رکھ کر اسے دوبارہ لکھے۔ API کلید درکار ہے۔",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google فوراً ترجمہ کرتا ہے۔ بہتر بنائیں پر کلک کریں تاکہ Claude پورے منظر کو ذہن میں رکھ کر اسے دوبارہ لکھے۔ API کلید درکار ہے۔",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google فوراً ترجمہ کرتا ہے۔ بہتر بنائیں پر کلک کریں تاکہ اس کمپیوٹر کا ماڈل اسے دوبارہ لکھے۔ مفت ہے اور دوبارہ لکھا متن آپ کے کمپیوٹر پر ہی رہتا ہے، لیکن سست ہے۔ Ollama یا LM Studio درکار ہے۔",
@@ -1085,5 +1082,10 @@
   "Showing {lang}": "دکھایا جا رہا ہے: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} سے رابطہ نہیں ہو رہا۔ اپنا انٹرنیٹ کنکشن دیکھیں۔",
   "Translate files in the background": "پس منظر میں فائلوں کا ترجمہ کریں",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "چنا ہوا ماڈل اس کمپیوٹر پر شروع نہیں ہو سکا۔ آڈیو کی ترتیبات کے تحت چھوٹا ماڈل چنیں۔"
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "چنا ہوا ماڈل اس کمپیوٹر پر شروع نہیں ہو سکا۔ آڈیو کی ترتیبات کے تحت چھوٹا ماڈل چنیں۔",
+  "Show subtitles": "سب ٹائٹلز دکھائیں",
+  "Encoding: change it if letters look wrong": "انکوڈنگ: حروف غلط نظر آئیں تو بدلیں",
+  "Improved with AI": "AI سے بہتر کیا گیا",
+  "Already in your language": "پہلے سے آپ کی زبان میں",
+  "Original: {lang}": "اصل: {lang}"
 }

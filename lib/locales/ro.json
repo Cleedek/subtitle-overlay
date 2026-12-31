@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Caut videoclipuri…",
   "On": "Activat pe",
-  "Encoding": "Codare",
   "Auto": "Automat",
   "Windows-1250 (Czech)": "Windows-1250 (cehă)",
   "Windows-1256 (Arabic)": "Windows-1256 (arabă)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (chineză tradițională)",
   "EUC-KR (Korean)": "EUC-KR (coreeană)",
   "Translate": "Tradu",
-  "Showing": "Afișat:",
   "Show original": "Arată originalul",
   "Download .srt": "Descarcă .srt",
   "Download .vtt": "Descarcă .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Setări AI",
   "Improve": "Îmbunătățește",
   "Rewrites the lines with {model}, starting where the video is now.": "Rescrie rândurile cu {model}, de unde se află acum videoclipul.",
-  "Improve with {model}": "Îmbunătățește cu {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google traduce imediat. Dă clic pe Îmbunătățește și Gemini rescrie ținând cont de toată scena. Necesită o cheie API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google traduce imediat. Dă clic pe Îmbunătățește și Claude rescrie ținând cont de toată scena. Necesită o cheie API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google traduce imediat. Dă clic pe Îmbunătățește și un model de pe acest computer rescrie. Gratuit, iar rescrierea rămâne pe computerul tău, dar mai lent. Necesită Ollama sau LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Afișat: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} nu poate fi accesat. Verifică conexiunea la internet.",
   "Translate files in the background": "Tradu fișiere în fundal",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modelul de vorbire ales nu a putut porni pe acest computer. Alege unul mai mic la \"Setări audio\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modelul de vorbire ales nu a putut porni pe acest computer. Alege unul mai mic la \"Setări audio\".",
+  "Show subtitles": "Afișează subtitrările",
+  "Encoding: change it if letters look wrong": "Codificare: schimb-o dacă literele arată greșit",
+  "Improved with AI": "Îmbunătățit cu AI",
+  "Already in your language": "Deja în limba ta",
+  "Original: {lang}": "Original: {lang}"
 }

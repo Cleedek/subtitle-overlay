@@ -367,11 +367,25 @@ input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px va
 .sync input { width: calc(7ch + 22px); padding-left: 4px; padding-right: 4px; text-align: center; } /* fits −60000 */
 .presets { margin-bottom: 14px; }
 
-.loaded { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-.loaded-name { word-break: break-all; margin-bottom: 8px; }
-/* Show / hide and Remove side by side; the row keeps them off the Encoding list under it. */
-.loaded-acts { margin-bottom: 8px; flex-wrap: nowrap; }
-.loaded-acts .wide { flex: 1; width: auto; }
+/* What is on the video: an .item like those of Found on this page. */
+.loaded { margin-bottom: 10px; }
+.loaded-head { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.loaded-head .item-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
+.loaded-head .on::before, .loaded-state.done::before { content: "\2713"; color: var(--success); font-weight: 700; margin-inline-end: 6px; }
+.loaded-meta { display: flex; align-items: center; overflow: visible; }
+#loadedFile { overflow: hidden; text-overflow: ellipsis; }
+/* The encoding reads as a part of the line until you point at it. */
+.item .loaded-meta select { field-sizing: content; flex: none; width: auto; max-width: 170px; margin: -3px 0; padding: 2px 20px 2px 5px; border-color: transparent; background-color: transparent; background-position: right 4px center; color: var(--text); font-size: 11.5px; }
+.item .loaded-meta select:is(:hover, :focus-visible) { border-color: var(--line-strong); background-color: var(--panel-hover); }
+[dir=rtl] .item .loaded-meta select { padding: 2px 5px 2px 20px; background-position: left 4px center; }
+.item .row > .improve { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.loaded-state { flex: 1; min-width: 0; align-self: center; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+.item .row > .icon[aria-pressed=true] { color: var(--accent-text); border-color: var(--accent-line); background: var(--accent-tint); }
+.improve-bar { height: 4px; margin-top: 8px; border-radius: 2px; background: var(--line-strong); overflow: hidden; }
+.improve-bar i { display: block; height: 100%; background: var(--accent); transition: width .3s var(--ease); }
+.improve-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.loaded > .error { margin: 8px 0 0; }
+.loaded > .site-hidden { margin-top: 8px; }
 label.inline { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 label.inline select { flex: 1; }
 
@@ -501,17 +515,6 @@ kbd {
 .combo-btn.unset { color: var(--muted); font-size: 11.5px; }
 .key-btn { padding: 1px 7px; font-size: 11px; margin-inline-end: 2px; color: var(--muted); }
 #keysResetAll { margin-top: 8px; }
-
-/* ---------- translation, inside the loaded-file card ---------- */
-
-.translate-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-.translate-box .row { flex-wrap: nowrap; }
-.translate-box .error { margin: 0; }
-.improve-note { margin: 0; color: var(--muted); font-size: 12px; }
-.translated-note { flex: 1; color: var(--muted); font-size: 12px; }
-.translated-note::before { content: "\2713"; color: var(--success); font-weight: 700; margin-inline-end: 5px; }
-.translated-note strong { color: var(--text); font-weight: 600; }
-#translatedRow button { padding: 3px 8px; font-size: 12px; }
 
 /* ---------- rating card, under the translation from the 10th video on ---------- */
 

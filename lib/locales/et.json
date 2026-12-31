@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Otsin videoid…",
   "On": "Sees",
-  "Encoding": "Kodeering",
   "Auto": "Automaatne",
   "Windows-1250 (Czech)": "Windows-1250 (tšehhi)",
   "Windows-1256 (Arabic)": "Windows-1256 (araabia)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (hiina, traditsiooniline)",
   "EUC-KR (Korean)": "EUC-KR (korea)",
   "Translate": "Tõlgi",
-  "Showing": "Näitan:",
   "Show original": "Näita originaali",
   "Download .srt": "Laadi alla .srt",
   "Download .vtt": "Laadi alla .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "TI seaded",
   "Improve": "Täiusta",
   "Rewrites the lines with {model}, starting where the video is now.": "Kirjutab read ümber mudeliga {model}, alates kohast, kus video praegu on.",
-  "Improve with {model}": "Täiusta mudeliga {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google tõlgib kohe. Klõpsa Täiusta ja Gemini kirjutab tõlke ümber, arvestades kogu stseeni. Vajab API-võtit.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google tõlgib kohe. Klõpsa Täiusta ja Claude kirjutab tõlke ümber, arvestades kogu stseeni. Vajab API-võtit.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google tõlgib kohe. Klõpsa Täiusta ja selles arvutis olev mudel kirjutab tõlke ümber. Tasuta ja ümberkirjutus jääb sinu arvutisse, aga aeglasemalt. Vajab Ollamat või LM Studiot.",
@@ -1046,5 +1043,10 @@
   "Showing {lang}": "Näitan: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Teenust {name} ei saa kätte. Kontrolli internetiühendust.",
   "Translate files in the background": "Tõlgi faile taustal",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valitud kõnemudel ei saanud selles arvutis käivituda. Vali jaotises Heli seaded väiksem."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valitud kõnemudel ei saanud selles arvutis käivituda. Vali jaotises Heli seaded väiksem.",
+  "Show subtitles": "Näita subtiitreid",
+  "Encoding: change it if letters look wrong": "Kodeering: muuda seda, kui tähed on valed",
+  "Improved with AI": "Tehisaruga täiustatud",
+  "Already in your language": "Juba sinu keeles",
+  "Original: {lang}": "Originaal: {lang}"
 }

@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Бейнелер ізделуде…",
   "On": "Қосулы:",
-  "Encoding": "Кодтау",
   "Auto": "Автоматты",
   "Windows-1250 (Czech)": "Windows-1250 (чех)",
   "Windows-1256 (Arabic)": "Windows-1256 (араб)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (қытай, дәстүрлі)",
   "EUC-KR (Korean)": "EUC-KR (корей)",
   "Translate": "Аудару",
-  "Showing": "Көрсетілуде",
   "Show original": "Түпнұсқаны көрсету",
   "Download .srt": ".srt жүктеп алу",
   "Download .vtt": ".vtt жүктеп алу",
@@ -388,7 +386,6 @@
   "AI settings": "AI параметрлері",
   "Improve": "Жақсарту",
   "Rewrites the lines with {model}, starting where the video is now.": "Бейненің қазіргі орнынан бастап жолдарды {model} арқылы қайта жазады.",
-  "Improve with {model}": "{model} арқылы жақсарту",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google бірден аударады. Жақсарту түймесін бассаңыз, Gemini бүкіл көріністі ескеріп қайта жазады. API кілті қажет.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google бірден аударады. Жақсарту түймесін бассаңыз, Claude бүкіл көріністі ескеріп қайта жазады. API кілті қажет.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google бірден аударады. Жақсарту түймесін бассаңыз, осы компьютердегі модель қайта жазады. Тегін, қайта жазылған мәтін компьютеріңізде қалады, бірақ баяуырақ. Ollama немесе LM Studio қажет.",
@@ -1145,5 +1142,10 @@
   "Showing {lang}": "Көрсетілуде: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name} қызметіне қосылу мүмкін болмады. Интернет байланысын тексеріңіз.",
   "Translate files in the background": "Файлдарды фонда аудару",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Таңдалған сөйлеу моделі бұл компьютерде іске қосылмады. Дыбыс параметрлері бөлімінен кішірегін таңдаңыз."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Таңдалған сөйлеу моделі бұл компьютерде іске қосылмады. Дыбыс параметрлері бөлімінен кішірегін таңдаңыз.",
+  "Show subtitles": "Субтитрлерді көрсету",
+  "Encoding: change it if letters look wrong": "Кодтау: әріптер дұрыс көрінбесе, өзгертіңіз",
+  "Improved with AI": "ЖИ көмегімен жақсартылды",
+  "Already in your language": "Сіздің тіліңізде",
+  "Original: {lang}": "Түпнұсқа: {lang}"
 }

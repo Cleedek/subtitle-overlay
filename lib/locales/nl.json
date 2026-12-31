@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Video’s zoeken…",
   "On": "Aan op",
-  "Encoding": "Tekenset",
   "Auto": "Automatisch",
   "Windows-1250 (Czech)": "Windows-1250 (Tsjechisch)",
   "Windows-1256 (Arabic)": "Windows-1256 (Arabisch)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (Chinees, traditioneel)",
   "EUC-KR (Korean)": "EUC-KR (Koreaans)",
   "Translate": "Vertalen",
-  "Showing": "Getoond:",
   "Show original": "Origineel tonen",
   "Download .srt": ".srt downloaden",
   "Download .vtt": ".vtt downloaden",
@@ -370,7 +368,6 @@
   "AI settings": "AI-instellingen",
   "Improve": "Verbeteren",
   "Rewrites the lines with {model}, starting where the video is now.": "Herschrijft de regels met {model}, vanaf het punt waar de video nu is.",
-  "Improve with {model}": "Verbeteren met {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google vertaalt meteen. Klik op Verbeteren en Gemini herschrijft het met de hele scène in gedachten. Vereist een API-sleutel.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google vertaalt meteen. Klik op Verbeteren en Claude herschrijft het met de hele scène in gedachten. Vereist een API-sleutel.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google vertaalt meteen. Klik op Verbeteren en een model op deze computer herschrijft het. Gratis, en de herschrijving blijft op je computer, maar het is trager. Vereist Ollama of LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Getoond: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Kan {name} niet bereiken. Controleer je internetverbinding.",
   "Translate files in the background": "Bestanden op de achtergrond vertalen",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Het gekozen spraakmodel kon niet starten op deze computer. Kies een kleiner model onder \"Geluidsinstellingen\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Het gekozen spraakmodel kon niet starten op deze computer. Kies een kleiner model onder \"Geluidsinstellingen\".",
+  "Show subtitles": "Ondertitels tonen",
+  "Encoding: change it if letters look wrong": "Codering: wijzig deze als letters er verkeerd uitzien",
+  "Improved with AI": "Verbeterd met AI",
+  "Already in your language": "Al in jouw taal",
+  "Original: {lang}": "Origineel: {lang}"
 }

@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Etsitään videoita…",
   "On": "Päällä sivustolla",
-  "Encoding": "Merkistö",
   "Auto": "Automaattinen",
   "Windows-1250 (Czech)": "Windows-1250 (tšekki)",
   "Windows-1256 (Arabic)": "Windows-1256 (arabia)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (kiina, perinteinen)",
   "EUC-KR (Korean)": "EUC-KR (korea)",
   "Translate": "Käännä",
-  "Showing": "Näytössä:",
   "Show original": "Näytä alkuperäinen",
   "Download .srt": "Lataa .srt",
   "Download .vtt": "Lataa .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Tekoälyasetukset",
   "Improve": "Paranna",
   "Rewrites the lines with {model}, starting where the video is now.": "Kirjoittaa rivit uudelleen mallilla {model} siitä kohdasta, jossa video nyt on.",
-  "Improve with {model}": "Paranna: {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google kääntää heti. Napsauta Paranna, niin Gemini kirjoittaa sen uudelleen koko kohtaus huomioiden. Vaatii API-avaimen.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google kääntää heti. Napsauta Paranna, niin Claude kirjoittaa sen uudelleen koko kohtaus huomioiden. Vaatii API-avaimen.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google kääntää heti. Napsauta Paranna, niin tämän tietokoneen malli kirjoittaa sen uudelleen. Ilmainen, ja uudelleenkirjoitus pysyy koneellasi, mutta hitaampi. Vaatii Ollaman tai LM Studion.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Näytössä: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Palveluun {name} ei saada yhteyttä. Tarkista internetyhteys.",
   "Translate files in the background": "Käännä tiedostoja taustalla",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valittu puhemalli ei käynnistynyt tällä tietokoneella. Valitse pienempi kohdasta \"Ääniasetukset\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valittu puhemalli ei käynnistynyt tällä tietokoneella. Valitse pienempi kohdasta \"Ääniasetukset\".",
+  "Show subtitles": "Näytä tekstitys",
+  "Encoding: change it if letters look wrong": "Merkistö: vaihda, jos kirjaimet näyttävät vääriltä",
+  "Improved with AI": "Paranneltu tekoälyllä",
+  "Already in your language": "Jo kielelläsi",
+  "Original: {lang}": "Alkuperäinen: {lang}"
 }

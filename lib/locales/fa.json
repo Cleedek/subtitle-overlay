@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "در حال جستجوی ویدیو…",
   "On": "روشن",
-  "Encoding": "رمزگذاری نویسه‌ها",
   "Auto": "خودکار",
   "Windows-1250 (Czech)": "Windows-1250 (چکی)",
   "Windows-1256 (Arabic)": "Windows-1256 (عربی)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (چینی سنتی)",
   "EUC-KR (Korean)": "EUC-KR (کره‌ای)",
   "Translate": "ترجمه",
-  "Showing": "در حال نمایش",
   "Show original": "نمایش متن اصلی",
   "Download .srt": "دانلود ‎.srt",
   "Download .vtt": "دانلود ‎.vtt",
@@ -370,7 +368,6 @@
   "AI settings": "تنظیمات هوش مصنوعی",
   "Improve": "بهبود",
   "Rewrites the lines with {model}, starting where the video is now.": "سطرها را با {model} بازنویسی می‌کند، از همان جایی که ویدیو الان هست.",
-  "Improve with {model}": "بهبود با {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google فوراً ترجمه می‌کند. روی «بهبود» کلیک کنید تا Gemini آن را با در نظر گرفتن کل صحنه بازنویسی کند. کلید API لازم است.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google فوراً ترجمه می‌کند. روی «بهبود» کلیک کنید تا Claude آن را با در نظر گرفتن کل صحنه بازنویسی کند. کلید API لازم است.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google فوراً ترجمه می‌کند. روی «بهبود» کلیک کنید تا مدلی روی همین رایانه آن را بازنویسی کند. رایگان است و بازنویسی روی رایانهٔ شما می‌ماند، ولی کندتر است. به Ollama یا LM Studio نیاز دارد.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "در حال نمایش: {lang}",
   "Can’t reach {name}. Check your internet connection.": "دسترسی به {name} ممکن نیست. اتصال اینترنت را بررسی کنید.",
   "Translate files in the background": "ترجمهٔ فایل‌ها در پس‌زمینه",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "مدل گفتار انتخاب‌شده روی این رایانه اجرا نشد. در \"تنظیمات صدا\" مدل کوچک‌تری انتخاب کنید."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "مدل گفتار انتخاب‌شده روی این رایانه اجرا نشد. در \"تنظیمات صدا\" مدل کوچک‌تری انتخاب کنید.",
+  "Show subtitles": "نمایش زیرنویس",
+  "Encoding: change it if letters look wrong": "کدگذاری: اگر حروف اشتباه دیده می‌شوند تغییرش دهید",
+  "Improved with AI": "بهبودیافته با هوش مصنوعی",
+  "Already in your language": "از قبل به زبان شماست",
+  "Original: {lang}": "اصل: {lang}"
 }

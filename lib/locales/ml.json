@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "വീഡിയോകൾ തിരയുന്നു…",
   "On": "ഇവിടെ ഓണാണ്:",
-  "Encoding": "എൻകോഡിംഗ്",
   "Auto": "സ്വയമേവ",
   "Windows-1250 (Czech)": "Windows-1250 (ചെക്ക്)",
   "Windows-1256 (Arabic)": "Windows-1256 (അറബിക്)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (ചൈനീസ്, പരമ്പരാഗതം)",
   "EUC-KR (Korean)": "EUC-KR (കൊറിയൻ)",
   "Translate": "വിവർത്തനം ചെയ്യുക",
-  "Showing": "കാണിക്കുന്നത്:",
   "Show original": "ഒറിജിനൽ കാണിക്കുക",
   "Download .srt": ".srt ഡൗൺലോഡ് ചെയ്യുക",
   "Download .vtt": ".vtt ഡൗൺലോഡ് ചെയ്യുക",
@@ -388,7 +386,6 @@
   "AI settings": "AI ക്രമീകരണം",
   "Improve": "മെച്ചപ്പെടുത്തുക",
   "Rewrites the lines with {model}, starting where the video is now.": "വീഡിയോ ഇപ്പോൾ എത്തിയ ഇടത്തുനിന്ന് തുടങ്ങി, {model} ഉപയോഗിച്ച് വരികൾ മാറ്റിയെഴുതുന്നു.",
-  "Improve with {model}": "{model} ഉപയോഗിച്ച് മെച്ചപ്പെടുത്തുക",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google ഉടൻ വിവർത്തനം ചെയ്യും. \"മെച്ചപ്പെടുത്തുക\" ക്ലിക്ക് ചെയ്താൽ മുഴുവൻ രംഗവും കണക്കിലെടുത്ത് Gemini അത് മാറ്റിയെഴുതും. API കീ ആവശ്യമാണ്.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google ഉടൻ വിവർത്തനം ചെയ്യും. \"മെച്ചപ്പെടുത്തുക\" ക്ലിക്ക് ചെയ്താൽ മുഴുവൻ രംഗവും കണക്കിലെടുത്ത് Claude അത് മാറ്റിയെഴുതും. API കീ ആവശ്യമാണ്.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google ഉടൻ വിവർത്തനം ചെയ്യും. \"മെച്ചപ്പെടുത്തുക\" ക്ലിക്ക് ചെയ്താൽ ഈ കമ്പ്യൂട്ടറിലെ ഒരു മോഡൽ അത് മാറ്റിയെഴുതും. സൗജന്യമാണ്, മാറ്റിയെഴുത്ത് നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ നിൽക്കും, പക്ഷേ വേഗം കുറവാണ്. Ollama അല്ലെങ്കിൽ LM Studio ആവശ്യമാണ്.",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "കാണിക്കുന്നത്: {lang}",
   "Can’t reach {name}. Check your internet connection.": "{name}-മായി ബന്ധപ്പെടാനാകുന്നില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.",
   "Translate files in the background": "ഫയലുകൾ പശ്ചാത്തലത്തിൽ വിവർത്തനം ചെയ്യുക",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "തിരഞ്ഞെടുത്ത സ്പീച്ച് മോഡൽ ഈ കമ്പ്യൂട്ടറിൽ തുടങ്ങാനായില്ല. \"ഓഡിയോ ക്രമീകരണം\" എന്നതിന് കീഴിൽ ചെറിയ ഒരെണ്ണം തിരഞ്ഞെടുക്കുക."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "തിരഞ്ഞെടുത്ത സ്പീച്ച് മോഡൽ ഈ കമ്പ്യൂട്ടറിൽ തുടങ്ങാനായില്ല. \"ഓഡിയോ ക്രമീകരണം\" എന്നതിന് കീഴിൽ ചെറിയ ഒരെണ്ണം തിരഞ്ഞെടുക്കുക.",
+  "Show subtitles": "സബ്ടൈറ്റിലുകൾ കാണിക്കുക",
+  "Encoding: change it if letters look wrong": "എൻകോഡിംഗ്: അക്ഷരങ്ങൾ തെറ്റായി കണ്ടാൽ മാറ്റുക",
+  "Improved with AI": "AI ഉപയോഗിച്ച് മെച്ചപ്പെടുത്തി",
+  "Already in your language": "ഇതിനകം നിങ്ങളുടെ ഭാഷയിൽ",
+  "Original: {lang}": "ഒറിജിനൽ: {lang}"
 }

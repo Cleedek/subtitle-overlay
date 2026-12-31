@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Inatafuta video…",
   "On": "Imewashwa",
-  "Encoding": "Usimbaji",
   "Auto": "Otomatiki",
   "Windows-1250 (Czech)": "Windows-1250 (Kicheki)",
   "Windows-1256 (Arabic)": "Windows-1256 (Kiarabu)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (Kichina, cha jadi)",
   "EUC-KR (Korean)": "EUC-KR (Kikorea)",
   "Translate": "Tafsiri",
-  "Showing": "Yanaonyeshwa:",
   "Show original": "Onyesha manukuu asili",
   "Download .srt": "Pakua .srt",
   "Download .vtt": "Pakua .vtt",
@@ -388,7 +386,6 @@
   "AI settings": "Mipangilio ya AI",
   "Improve": "Boresha",
   "Rewrites the lines with {model}, starting where the video is now.": "Huandika upya mistari kwa {model}, kuanzia mahali video ilipo sasa.",
-  "Improve with {model}": "Boresha kwa {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google hutafsiri papo hapo. Bofya Boresha na Gemini itaiandika upya kwa kuzingatia tukio zima. Inahitaji ufunguo wa API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google hutafsiri papo hapo. Bofya Boresha na Claude itaiandika upya kwa kuzingatia tukio zima. Inahitaji ufunguo wa API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google hutafsiri papo hapo. Bofya Boresha na modeli iliyo kwenye kompyuta hii itaiandika upya. Bila malipo, na maandishi mapya hubaki kwenye kompyuta yako, lakini ni ya polepole zaidi. Inahitaji Ollama au LM Studio.",
@@ -1088,5 +1085,10 @@
   "Showing {lang}": "Yanaonyeshwa: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Imeshindwa kufikia {name}. Angalia muunganisho wako wa intaneti.",
   "Translate files in the background": "Tafsiri faili chinichini",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modeli ya matamshi uliyochagua imeshindwa kuanza kwenye kompyuta hii. Chagua ndogo zaidi chini ya Mipangilio ya sauti."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modeli ya matamshi uliyochagua imeshindwa kuanza kwenye kompyuta hii. Chagua ndogo zaidi chini ya Mipangilio ya sauti.",
+  "Show subtitles": "Onyesha manukuu",
+  "Encoding: change it if letters look wrong": "Usimbaji: ubadilishe ikiwa herufi zinaonekana vibaya",
+  "Improved with AI": "Imeboreshwa kwa AI",
+  "Already in your language": "Tayari katika lugha yako",
+  "Original: {lang}": "Asili: {lang}"
 }

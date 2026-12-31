@@ -1,7 +1,6 @@
 {
   "Looking for videos…": "Mencari video…",
   "On": "Aktif di",
-  "Encoding": "Encoding",
   "Auto": "Otomatis",
   "Windows-1250 (Czech)": "Windows-1250 (Ceko)",
   "Windows-1256 (Arabic)": "Windows-1256 (Arab)",
@@ -17,7 +16,6 @@
   "Big5 (Chinese, traditional)": "Big5 (Mandarin, tradisional)",
   "EUC-KR (Korean)": "EUC-KR (Korea)",
   "Translate": "Terjemahkan",
-  "Showing": "Ditampilkan:",
   "Show original": "Tampilkan asli",
   "Download .srt": "Unduh .srt",
   "Download .vtt": "Unduh .vtt",
@@ -370,7 +368,6 @@
   "AI settings": "Pengaturan AI",
   "Improve": "Sempurnakan",
   "Rewrites the lines with {model}, starting where the video is now.": "Menulis ulang baris dengan {model}, mulai dari posisi video sekarang.",
-  "Improve with {model}": "Sempurnakan dengan {model}",
   "Google translates at once. Click Improve and Gemini rewrites it with the whole scene in mind. Needs an API key.": "Google langsung menerjemahkan. Klik Sempurnakan dan Gemini menulis ulang dengan memperhatikan seluruh adegan. Perlu kunci API.",
   "Google translates at once. Click Improve and Claude rewrites it with the whole scene in mind. Needs an API key.": "Google langsung menerjemahkan. Klik Sempurnakan dan Claude menulis ulang dengan memperhatikan seluruh adegan. Perlu kunci API.",
   "Google translates at once. Click Improve and a model on this computer rewrites it. Free, and the rewrite stays on your computer, but slower. Needs Ollama or LM Studio.": "Google langsung menerjemahkan. Klik Sempurnakan dan model di komputer ini menulis ulang. Gratis, dan hasilnya tetap di komputermu, tetapi lebih lambat. Perlu Ollama atau LM Studio.",
@@ -1045,5 +1042,10 @@
   "Showing {lang}": "Ditampilkan: {lang}",
   "Can’t reach {name}. Check your internet connection.": "Tidak dapat menjangkau {name}. Periksa koneksi internet kamu.",
   "Translate files in the background": "Terjemahkan file di latar belakang",
-  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model ucapan yang dipilih tidak bisa berjalan di komputer ini. Pilih yang lebih kecil di \"Pengaturan audio\"."
+  "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model ucapan yang dipilih tidak bisa berjalan di komputer ini. Pilih yang lebih kecil di \"Pengaturan audio\".",
+  "Show subtitles": "Tampilkan subtitle",
+  "Encoding: change it if letters look wrong": "Pengodean: ubah jika huruf terlihat salah",
+  "Improved with AI": "Ditingkatkan dengan AI",
+  "Already in your language": "Sudah dalam bahasa Anda",
+  "Original: {lang}": "Asli: {lang}"
 }
