@@ -327,6 +327,10 @@
   // These captions are for another video than this one (false when it can't be told).
   const notRedditOf = (name, v) => { const id = redditFile(name), on = id && redditOf(v); return !!on && on !== id; };
 
+  // You switched ours off on this video and its player then loads another caption file (it can
+  // on a press of CC): they stay off.
+  const redditKeptOff = (name) => !!cues.length && !anyOn() && !!redditFile(name) && redditFile(name) === redditFile(nameOfSubs());
+
   // The video the subtitles are on, unless it went away or hides (an ad that ended).
   const liveVideo = () => (video && video.isConnected && area(video) ? video : pickVideo());
   const isPlaying = (v) => !v.paused && !v.ended && v.readyState > 2;
@@ -1590,6 +1594,7 @@
     const v = targetVideo || pickVideo();
     if (!v) return { ok: false, error: t('No video found on this page.') };
     offsetHere(v, offsetGiven);
+    const keepOff = autoBusy && redditKeptOff(name); // switched off while this file was on its way
     cues = parsed;
     file = { name, b64, encoding: encoding || 'auto', usedEncoding: used };
     if (typeof asr === 'boolean') file.asr = asr; // missing: not known (a file from the queue)
@@ -1612,7 +1617,7 @@
     // the player has started (YouTube): then what it starts with is no new video.
     lastSrc = v.currentSrc || v.src || '';
     srcPending = !lastSrc;
-    afterLoad();
+    afterLoad(keepOff);
     rememberFile();
     notice(t('Loaded {n} lines', { n: parsed.length }) + (settings.offset ? ' · ' + t('Sync: {offset}', { offset: fmtOffset(settings.offset) }) : ''));
     if (file.made) showLangs(6000);
@@ -2018,11 +2023,13 @@
   // The main ones are off because of that, on a video you haven't touched: they show
   // after all when it turns out to have no second ones (render).
   let mainOffHabit = false;
-  function afterLoad() {
-    mainOffHabit = !offAfterLoad;
+  function afterLoad(keepOff) {
+    mainOffHabit = !offAfterLoad && !keepOff;
     const off = offAfterLoad || (cues.length && !shownBefore && langsOff && (langsOff.main || langsOff.second) && settings.dual ? langsOff : null);
     offAfterLoad = null;
-    if (off) {
+    if (keepOff) {
+      // Nothing shows until you switch them back on.
+    } else if (off) {
       // Switched off before a reload: they stay off (the main one only while there are second ones to switch it back on).
       shownBefore = null;
       visible = !(off.main && settings.dual);
@@ -6363,6 +6370,7 @@
     // on screen (brought back after a reload) aren't offered again: the card
     // would only cover the language switches for a while.
     const item = fresh.map((w) => w.item).reduce((a, b) => (betterFile(b, a) ? b : a));
+    if (redditKeptOff(item.file)) return;
     if (showing(item)) { if (!(video && adsOn(video).length)) send({ type: 'find-ads', id: item.id }); return; }
     // Our own press made the player download its default captions: not news,
     // and they must not replace the ones on screen.
@@ -6370,7 +6378,8 @@
     if (prefs.autoTranslate || askedToTranslate()) {
       // Subtitles you put on yourself (or brought back) stay, and no card asks
       // about the new file: its button waits in the language panel (offered).
-      if ((!cues.length || autoLoaded) && (!lastAuto || betterFile(item, lastAuto))) {
+      // Languages are compared within one video only: in Reddit's feed the last file may be another post's.
+      if ((!cues.length || autoLoaded) && (!lastAuto || redditFile(item.file) !== redditFile(lastAuto.file) || betterFile(item, lastAuto))) {
         lastAuto = item;
         autoBusy = true;
         const id = SubSettings.youTubeId(location.href);
