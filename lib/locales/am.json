@@ -1076,8 +1076,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "በዲስኩ ላይ በቂ ቦታ የለም። ቦታ ያስለቅቁና እንደገና ይሞክሩ።",
   "Audio settings": "የድምፅ ቅንብሮች",
   "Already in {lang}, shown as they are": "ቀድሞውኑ በ{lang} ናቸው፣ እንዳሉ ይታያሉ",
+  "The AI didn’t answer in time. Try again.": "AI በጊዜው አልመለሰም። እንደገና ይሞክሩ።",
+  "The chosen AI model isn’t available any more. Choose another one.": "የተመረጠው የAI ሞዴል ከእንግዲህ አይገኝም። ሌላ ይምረጡ።",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "ይህ ኮምፒውተር ለAI ሞዴሉ በቂ ነፃ ማህደረ ትውስታ የለውም። ሌሎች መተግበሪያዎችን ይዝጉ ወይም ትንሽ ሞዴል ይምረጡ።",
+  "No credit left with {name}. Add some on their website, then try again.": "በ{name} ላይ ያለው ሂሳብ አልቋል። በድረ-ገጻቸው ላይ ይሙሉና እንደገና ይሞክሩ።",
+  "{name} isn’t available in this country. Choose another AI.": "{name} በዚህ አገር አይገኝም። ሌላ AI ይምረጡ።",
+  "The AI found nothing to improve. Google’s version stays.": "AI የሚያሻሽለው ነገር አላገኘም። የGoogle ትርጉም ይቆያል።",
+  "The AI is busy. Trying again by itself…": "AI ሥራ በዝቶበታል። በራሱ እንደገና እየሞከረ ነው…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "በአሳሹ የመሣሪያ አሞሌ ላይ የSubtitle Overlay አዶን ጠቅ ያድርጉ። የAI ቅንብሮች እዚያ ይከፈታሉ።",
   "Pause the video and click Fix to change any translated line by hand.": "ቪዲዮውን ለአፍታ ያቁሙና ማንኛውንም የተተረጎመ መስመር በእጅ ለማረም \"አስተካክል\"ን ጠቅ ያድርጉ።",
   "Showing {lang}": "እየታየ ያለው፦ {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name}ን ማግኘት አልተቻለም። የበይነመረብ ግንኙነትዎን ይፈትሹ።",
   "Translate files in the background": "ፋይሎችን ከበስተጀርባ ተርጉም",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "የተመረጠው የንግግር ሞዴል በዚህ ኮምፒውተር ላይ መጀመር አልቻለም። \"የድምፅ ቅንብሮች\" ስር ትንሽ ሞዴል ይምረጡ።"
 }

@@ -1119,8 +1119,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "ဒစ်တွင် နေရာမလုံလောက်ပါ။ နေရာအနည်းငယ် ရှင်းပြီး ထပ်ကြိုးစားပါ။",
   "Audio settings": "အသံ ဆက်တင်များ",
   "Already in {lang}, shown as they are": "ဤဘာသာစကားဖြင့် ရှိပြီးသား ({lang})၊ မူလအတိုင်း ပြထားသည်",
+  "The AI didn’t answer in time. Try again.": "AI က အချိန်မီ မဖြေပါ။ ထပ်ကြိုးစားပါ။",
+  "The chosen AI model isn’t available any more. Choose another one.": "ရွေးထားသော AI မော်ဒယ် မရှိတော့ပါ။ အခြားတစ်ခု ရွေးပါ။",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "ဤကွန်ပျူတာတွင် AI မော်ဒယ်အတွက် လွတ်နေသော မှတ်ဉာဏ် မလုံလောက်ပါ။ အခြားအက်ပ်များကို ပိတ်ပါ သို့မဟုတ် ပိုသေးသည်ကို ရွေးပါ။",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} တွင် ခရက်ဒစ် ကုန်သွားပြီ။ ၎င်းတို့၏ ဝဘ်ဆိုက်တွင် ထပ်ဖြည့်ပြီး ထပ်ကြိုးစားပါ။",
+  "{name} isn’t available in this country. Choose another AI.": "{name} ကို ဤနိုင်ငံတွင် မရနိုင်ပါ။ အခြား AI ကို ရွေးပါ။",
+  "The AI found nothing to improve. Google’s version stays.": "AI က ပြုပြင်စရာ ဘာမှ မတွေ့ပါ။ Google ဗားရှင်း ဆက်ရှိနေမည်။",
+  "The AI is busy. Trying again by itself…": "AI အလုပ်များနေသည်။ အလိုအလျောက် ထပ်ကြိုးစားနေသည်…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "ဘရောက်ဇာ၏ ကိရိယာဘားရှိ Subtitle Overlay အိုင်ကွန်ကို နှိပ်ပါ။ AI ဆက်တင်များ ထိုနေရာတွင် ပွင့်လာမည်။",
   "Pause the video and click Fix to change any translated line by hand.": "ဗီဒီယိုကို ခဏရပ်ပြီး ဘာသာပြန်စာကြောင်းကို ကိုယ်တိုင်ပြောင်းရန် \"ပြင်ရန်\" ကို နှိပ်ပါ။",
   "Showing {lang}": "ပြထားသည်: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} နှင့် ချိတ်ဆက်၍မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။",
   "Translate files in the background": "နောက်ကွယ်တွင် ဖိုင်များ ဘာသာပြန်ရန်",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ရွေးထားသော အသံမှတ်သားမော်ဒယ်သည် ဤကွန်ပျူတာတွင် မစတင်နိုင်ပါ။ အသံ ဆက်တင်များ အောက်တွင် ပိုသေးသည်ကို ရွေးပါ။"
 }

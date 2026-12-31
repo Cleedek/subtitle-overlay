@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Ruang di disk tidak cukup. Kosongkan sebagian lalu coba lagi.",
   "Audio settings": "Pengaturan audio",
   "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), ditampilkan apa adanya",
+  "The AI didn’t answer in time. Try again.": "AI tidak menjawab tepat waktu. Coba lagi.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Model AI yang dipilih sudah tidak tersedia. Pilih yang lain.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Komputer ini tidak punya cukup memori kosong untuk model AI. Tutup aplikasi lain atau pilih yang lebih kecil.",
+  "No credit left with {name}. Add some on their website, then try again.": "Kredit kamu di {name} habis. Tambahkan di situs mereka, lalu coba lagi.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} tidak tersedia di negara ini. Pilih AI lain.",
+  "The AI found nothing to improve. Google’s version stays.": "AI tidak menemukan yang perlu diperbaiki. Versi Google tetap dipakai.",
+  "The AI is busy. Trying again by itself…": "AI sedang sibuk. Mencoba lagi dengan sendirinya…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klik ikon Subtitle Overlay di toolbar browser. Pengaturan AI akan terbuka di sana.",
   "Pause the video and click Fix to change any translated line by hand.": "Jeda video dan klik \"Perbaiki\" untuk mengubah baris terjemahan mana pun secara manual.",
   "Showing {lang}": "Ditampilkan: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Tidak dapat menjangkau {name}. Periksa koneksi internet kamu.",
   "Translate files in the background": "Terjemahkan file di latar belakang",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model ucapan yang dipilih tidak bisa berjalan di komputer ini. Pilih yang lebih kecil di \"Pengaturan audio\"."
 }

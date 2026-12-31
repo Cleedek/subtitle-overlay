@@ -1076,8 +1076,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "ഡിസ്കിൽ മതിയായ ഇടമില്ല. കുറച്ച് ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.",
   "Audio settings": "ഓഡിയോ ക്രമീകരണം",
   "Already in {lang}, shown as they are": "ഇതിനകം ഈ ഭാഷയിലാണ് ({lang}), ഉള്ളതുപോലെ കാണിക്കുന്നു",
+  "The AI didn’t answer in time. Try again.": "AI സമയത്തിന് മറുപടി നൽകിയില്ല. വീണ്ടും ശ്രമിക്കുക.",
+  "The chosen AI model isn’t available any more. Choose another one.": "തിരഞ്ഞെടുത്ത AI മോഡൽ ഇനി ലഭ്യമല്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "ഈ കമ്പ്യൂട്ടറിൽ AI മോഡലിന് മതിയായ ഒഴിഞ്ഞ മെമ്മറിയില്ല. മറ്റ് ആപ്പുകൾ അടയ്ക്കുക അല്ലെങ്കിൽ ചെറിയ ഒരെണ്ണം തിരഞ്ഞെടുക്കുക.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name}-ൽ ക്രെഡിറ്റ് തീർന്നു. അവരുടെ വെബ്സൈറ്റിൽ ചേർത്ത ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} ഈ രാജ്യത്ത് ലഭ്യമല്ല. മറ്റൊരു AI തിരഞ്ഞെടുക്കുക.",
+  "The AI found nothing to improve. Google’s version stays.": "മെച്ചപ്പെടുത്താൻ AI ഒന്നും കണ്ടെത്തിയില്ല. Google-ന്റെ പതിപ്പ് തുടരും.",
+  "The AI is busy. Trying again by itself…": "AI തിരക്കിലാണ്. തനിയെ വീണ്ടും ശ്രമിക്കുന്നു…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "ബ്രൗസർ ടൂൾബാറിലെ Subtitle Overlay ഐക്കണിൽ ക്ലിക്ക് ചെയ്യുക. AI ക്രമീകരണം അവിടെ തുറക്കും.",
   "Pause the video and click Fix to change any translated line by hand.": "വീഡിയോ താൽക്കാലികമായി നിർത്തി, വിവർത്തനം ചെയ്ത ഏത് വരിയും കൈകൊണ്ട് മാറ്റാൻ \"തിരുത്തുക\" ക്ലിക്ക് ചെയ്യുക.",
   "Showing {lang}": "കാണിക്കുന്നത്: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name}-മായി ബന്ധപ്പെടാനാകുന്നില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.",
   "Translate files in the background": "ഫയലുകൾ പശ്ചാത്തലത്തിൽ വിവർത്തനം ചെയ്യുക",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "തിരഞ്ഞെടുത്ത സ്പീച്ച് മോഡൽ ഈ കമ്പ്യൂട്ടറിൽ തുടങ്ങാനായില്ല. \"ഓഡിയോ ക്രമീകരണം\" എന്നതിന് കീഴിൽ ചെറിയ ഒരെണ്ണം തിരഞ്ഞെടുക്കുക."
 }

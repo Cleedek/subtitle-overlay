@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "พื้นที่ในดิสก์ไม่พอ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง",
   "Audio settings": "การตั้งค่าเสียง",
   "Already in {lang}, shown as they are": "เป็นภาษานี้อยู่แล้ว ({lang}) แสดงตามเดิม",
+  "The AI didn’t answer in time. Try again.": "AI ไม่ได้ตอบภายในเวลา ลองอีกครั้ง",
+  "The chosen AI model isn’t available any more. Choose another one.": "โมเดล AI ที่เลือกใช้ไม่ได้อีกแล้ว เลือกโมเดลอื่น",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "คอมพิวเตอร์เครื่องนี้มีหน่วยความจำว่างไม่พอสำหรับโมเดล AI ปิดแอปอื่นหรือเลือกโมเดลที่เล็กกว่า",
+  "No credit left with {name}. Add some on their website, then try again.": "เครดิตที่ {name} หมดแล้ว เติมในเว็บไซต์ของเขาแล้วลองอีกครั้ง",
+  "{name} isn’t available in this country. Choose another AI.": "{name} ใช้ไม่ได้ในประเทศนี้ เลือก AI อื่น",
+  "The AI found nothing to improve. Google’s version stays.": "AI ไม่พบอะไรที่ต้องปรับปรุง ใช้คำแปลของ Google ต่อไป",
+  "The AI is busy. Trying again by itself…": "AI ไม่ว่าง กำลังลองใหม่เอง…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "คลิกไอคอน Subtitle Overlay ในแถบเครื่องมือของเบราว์เซอร์ การตั้งค่า AI จะเปิดที่นั่น",
   "Pause the video and click Fix to change any translated line by hand.": "หยุดวิดีโอชั่วคราวแล้วคลิก \"แก้ไข\" เพื่อเปลี่ยนบรรทัดที่แปลแล้วด้วยตัวเอง",
   "Showing {lang}": "กำลังแสดง: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "เชื่อมต่อ {name} ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต",
   "Translate files in the background": "แปลไฟล์ในพื้นหลัง",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "โมเดลเสียงพูดที่เลือกเริ่มทำงานบนคอมพิวเตอร์เครื่องนี้ไม่ได้ เลือกโมเดลที่เล็กกว่าใน \"การตั้งค่าเสียง\""
 }

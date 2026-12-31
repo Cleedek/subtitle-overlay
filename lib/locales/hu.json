@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Nincs elég hely a lemezen. Szabadíts fel egy keveset, és próbáld újra.",
   "Audio settings": "Hangbeállítások",
   "Already in {lang}, shown as they are": "Már ezen a nyelven van ({lang}), változatlanul látható",
+  "The AI didn’t answer in time. Try again.": "Az MI nem válaszolt időben. Próbáld újra.",
+  "The chosen AI model isn’t available any more. Choose another one.": "A választott MI-modell már nem érhető el. Válassz másikat.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Ezen a gépen nincs elég szabad memória az MI-modellhez. Zárj be más alkalmazásokat, vagy válassz kisebbet.",
+  "No credit left with {name}. Add some on their website, then try again.": "Elfogyott az egyenleged itt: {name}. Töltsd fel a webhelyükön, majd próbáld újra.",
+  "{name} isn’t available in this country. Choose another AI.": "A(z) {name} nem érhető el ebben az országban. Válassz másik MI-t.",
+  "The AI found nothing to improve. Google’s version stays.": "Az MI nem talált javítanivalót. Marad a Google változata.",
+  "The AI is busy. Trying again by itself…": "Az MI most foglalt. Magától újrapróbálja…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Kattints a Subtitle Overlay ikonjára a böngésző eszköztárán. Az MI-beállítások ott nyílnak meg.",
   "Pause the video and click Fix to change any translated line by hand.": "Állítsd meg a videót, és kattints a \"Javítás\" gombra, ha kézzel módosítanál egy lefordított sort.",
   "Showing {lang}": "Megjelenítve: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "A(z) {name} nem érhető el. Ellenőrizd az internetkapcsolatot.",
   "Translate files in the background": "Fájlok fordítása a háttérben",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "A választott beszédmodell nem tudott elindulni ezen a gépen. Válassz kisebbet itt: \"Hangbeállítások\"."
 }

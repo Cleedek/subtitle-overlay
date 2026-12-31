@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Diskte yeterli yer yok. Biraz yer aç ve tekrar dene.",
   "Audio settings": "Ses ayarları",
   "Already in {lang}, shown as they are": "Zaten bu dilde ({lang}), olduğu gibi gösteriliyor",
+  "The AI didn’t answer in time. Try again.": "Yapay zekâ zamanında yanıt vermedi. Tekrar dene.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Seçilen yapay zekâ modeli artık kullanılamıyor. Başka birini seç.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Bu bilgisayarda yapay zekâ modeli için yeterli boş bellek yok. Diğer uygulamaları kapat veya daha küçük birini seç.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} hesabında kredi kalmadı. Web sitelerinden ekle, sonra tekrar dene.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} bu ülkede kullanılamıyor. Başka bir yapay zekâ seç.",
+  "The AI found nothing to improve. Google’s version stays.": "Yapay zekâ iyileştirecek bir şey bulamadı. Google'ın sürümü kalıyor.",
+  "The AI is busy. Trying again by itself…": "Yapay zekâ meşgul. Kendiliğinden tekrar deniyor…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Tarayıcının araç çubuğundaki Subtitle Overlay simgesine tıkla. Yapay zekâ ayarları orada açılır.",
   "Pause the video and click Fix to change any translated line by hand.": "Videoyu duraklat ve çevrilmiş herhangi bir satırı elle değiştirmek için \"Düzelt\"e tıkla.",
   "Showing {lang}": "Gösterilen: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} hizmetine ulaşılamıyor. İnternet bağlantını kontrol et.",
   "Translate files in the background": "Dosyaları arka planda çevir",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Seçilen konuşma modeli bu bilgisayarda başlatılamadı. \"Ses ayarları\" bölümünden daha küçük birini seç."
 }

@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Levyllä ei ole tarpeeksi tilaa. Vapauta tilaa ja yritä uudelleen.",
   "Audio settings": "Ääniasetukset",
   "Already in {lang}, shown as they are": "Valmiiksi tällä kielellä ({lang}), näytetään sellaisenaan",
+  "The AI didn’t answer in time. Try again.": "Tekoäly ei vastannut ajoissa. Yritä uudelleen.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Valittu tekoälymalli ei ole enää saatavilla. Valitse toinen.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Tällä tietokoneella ei ole tarpeeksi vapaata muistia tekoälymallille. Sulje muita sovelluksia tai valitse pienempi malli.",
+  "No credit left with {name}. Add some on their website, then try again.": "Saldosi on lopussa palvelussa {name}. Lisää sitä heidän sivustollaan ja yritä uudelleen.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} ei ole saatavilla tässä maassa. Valitse toinen tekoäly.",
+  "The AI found nothing to improve. Google’s version stays.": "Tekoäly ei löytänyt parannettavaa. Googlen versio jää.",
+  "The AI is busy. Trying again by itself…": "Tekoäly on varattu. Se yrittää itse uudelleen…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Napsauta selaimen työkalupalkissa Subtitle Overlay -kuvaketta. Tekoälyasetukset avautuvat siellä.",
   "Pause the video and click Fix to change any translated line by hand.": "Keskeytä video ja napsauta \"Korjaa\", niin voit muuttaa minkä tahansa käännetyn rivin käsin.",
   "Showing {lang}": "Näytössä: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Palveluun {name} ei saada yhteyttä. Tarkista internetyhteys.",
   "Translate files in the background": "Käännä tiedostoja taustalla",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valittu puhemalli ei käynnistynyt tällä tietokoneella. Valitse pienempi kohdasta \"Ääniasetukset\"."
 }

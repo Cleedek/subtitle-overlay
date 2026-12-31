@@ -1133,8 +1133,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Diskda joy yetarli emas. Biroz joy boʻshating va qayta urinib koʻring.",
   "Audio settings": "Audio sozlamalari",
   "Already in {lang}, shown as they are": "Allaqachon shu tilda ({lang}), oʻz holicha koʻrsatilmoqda",
+  "The AI didn’t answer in time. Try again.": "AI oʻz vaqtida javob bermadi. Qayta urinib koʻring.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Tanlangan AI modeli endi mavjud emas. Boshqasini tanlang.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Bu kompyuterda AI modeli uchun boʻsh xotira yetarli emas. Boshqa ilovalarni yoping yoki kichikrogʻini tanlang.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} hisobingizda kredit tugadi. Ularning saytida toʻldiring va qayta urinib koʻring.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} bu mamlakatda mavjud emas. Boshqa AI tanlang.",
+  "The AI found nothing to improve. Google’s version stays.": "AI yaxshilaydigan narsa topmadi. Google varianti qoladi.",
+  "The AI is busy. Trying again by itself…": "AI band. Oʻzi qayta urinmoqda…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Brauzer asboblar panelidagi Subtitle Overlay belgisini bosing. AI sozlamalari oʻsha yerda ochiladi.",
   "Pause the video and click Fix to change any translated line by hand.": "Videoni toʻxtating va istalgan tarjima qatorini qoʻlda oʻzgartirish uchun \"Tuzatish\" tugmasini bosing.",
   "Showing {lang}": "Koʻrsatilmoqda: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} xizmatiga ulanib boʻlmadi. Internet aloqangizni tekshiring.",
   "Translate files in the background": "Fayllarni orqa fonda tarjima qilish",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Tanlangan nutq modeli bu kompyuterda ishga tushmadi. Audio sozlamalari boʻlimida kichikrogʻini tanlang."
 }

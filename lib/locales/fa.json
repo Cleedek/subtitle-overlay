@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "فضای کافی روی دیسک نیست. کمی فضا آزاد کنید و دوباره امتحان کنید.",
   "Audio settings": "تنظیمات صدا",
   "Already in {lang}, shown as they are": "از قبل به این زبان است ({lang})، همان‌طور که هست نمایش داده می‌شود",
+  "The AI didn’t answer in time. Try again.": "هوش مصنوعی به‌موقع پاسخ نداد. دوباره امتحان کنید.",
+  "The chosen AI model isn’t available any more. Choose another one.": "مدل هوش مصنوعی انتخاب‌شده دیگر در دسترس نیست. یکی دیگر انتخاب کنید.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "این رایانه حافظهٔ آزاد کافی برای مدل هوش مصنوعی ندارد. برنامه‌های دیگر را ببندید یا مدل کوچک‌تری انتخاب کنید.",
+  "No credit left with {name}. Add some on their website, then try again.": "اعتبار شما در {name} تمام شده است. در وب‌سایت آن‌ها اعتبار اضافه کنید و دوباره امتحان کنید.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} در این کشور در دسترس نیست. هوش مصنوعی دیگری انتخاب کنید.",
+  "The AI found nothing to improve. Google’s version stays.": "هوش مصنوعی چیزی برای بهبود پیدا نکرد. نسخهٔ Google می‌ماند.",
+  "The AI is busy. Trying again by itself…": "هوش مصنوعی مشغول است. خودش دوباره امتحان می‌کند…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "در نوار ابزار مرورگر روی نماد Subtitle Overlay کلیک کنید. تنظیمات هوش مصنوعی آنجا باز می‌شود.",
   "Pause the video and click Fix to change any translated line by hand.": "ویدیو را متوقف کنید و روی \"اصلاح\" کلیک کنید تا هر خط ترجمه‌شده را با دست تغییر دهید.",
   "Showing {lang}": "در حال نمایش: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "دسترسی به {name} ممکن نیست. اتصال اینترنت را بررسی کنید.",
   "Translate files in the background": "ترجمهٔ فایل‌ها در پس‌زمینه",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "مدل گفتار انتخاب‌شده روی این رایانه اجرا نشد. در \"تنظیمات صدا\" مدل کوچک‌تری انتخاب کنید."
 }

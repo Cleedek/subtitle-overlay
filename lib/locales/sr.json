@@ -1034,8 +1034,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "На диску нема довољно места. Ослободи мало и покушај поново.",
   "Audio settings": "Подешавања звука",
   "Already in {lang}, shown as they are": "Већ су на овом језику ({lang}), приказани какви јесу",
+  "The AI didn’t answer in time. Try again.": "ВИ није одговорила на време. Покушај поново.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Изабрани ВИ модел више није доступан. Изабери други.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Овај рачунар нема довољно слободне меморије за ВИ модел. Затвори друге апликације или изабери мањи модел.",
+  "No credit left with {name}. Add some on their website, then try again.": "Немаш више кредита код {name}. Допуни га на њиховом сајту па покушај поново.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} није доступан у овој земљи. Изабери другу ВИ.",
+  "The AI found nothing to improve. Google’s version stays.": "ВИ није нашла ништа да поправи. Остаје Google верзија.",
+  "The AI is busy. Trying again by itself…": "ВИ је заузета. Сама покушава поново…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Кликни на иконицу Subtitle Overlay на траци са алаткама прегледача. ВИ подешавања ће се отворити тамо.",
   "Pause the video and click Fix to change any translated line by hand.": "Паузирај видео и кликни на \"Исправи\" да ручно промениш било који преведени ред.",
   "Showing {lang}": "Приказано: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} није доступан. Провери интернет везу.",
   "Translate files in the background": "Преводи датотеке у позадини",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Изабрани говорни модел није могао да се покрене на овом рачунару. Изабери мањи под Подешавања звука."
 }

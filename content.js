@@ -2853,6 +2853,25 @@
   const aiModel = () => (aiOf() && prefs[aiOf().model]) || '';
   // An AI translator with its key (if it needs one) and a model: Improve can start.
   const aiReady = () => { const ai = aiOf(); return !!ai && (!ai.key || !!prefs[ai.key]) && !!prefs[ai.model]; };
+  // Reasons that stop every request the same way (codes from background.js)…
+  const AI_BLOCKED = new Set(['no-key', 'bad-key', 'no-model', 'model-gone', 'no-credit', 'region', 'limit', 'offline', 'unreachable', 'refused', 'memory', 'unfit']);
+  // …and those fixed in the AI settings. The rest is worth another try.
+  const AI_SETTINGS = new Set(['no-key', 'bad-key', 'no-model', 'model-gone', 'region', 'memory', 'unfit', 'no-lines']);
+  function aiFailed(res) {
+    noteFail(res);
+    // plain: without what the server said. found: Ollama or LM Studio answers at its usual address instead.
+    return Object.assign(new Error((res && res.error) || t('Translation failed.')), { plain: res && res.plain, code: res && res.code, found: (res && res.found) || null });
+  }
+  const NOTHING_TO_IMPROVE = 'The AI found nothing to improve. Google’s version stays.';
+  // A model on your own computer is just "Local AI" over the video; its exact name is in the
+  // AI settings and in saved files. The makers' own names (Gemini, Claude, OpenAI) stay.
+  const shownModel = (model) => (!model || model === 'Google' || (MODEL_NAME.test(model) && !(prefs.translator === 'local' && model === aiModel())) ? model : t('Local AI'));
+  // Opens the popup at its AI settings.
+  async function openAiSettings() {
+    if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}); // the toolbar is hidden there
+    const res = await send({ type: 'open-ai-settings' });
+    if (!res || !res.ok) toast(t('Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.'), 10000);
+  }
   // The queue tab gives way to a pass started here and lists it, so it hears
   // how the pass goes. Files you moved above it there go first: the queue asks
   // for that again and again, so closing its tab lets the pass carry on by itself.
@@ -2872,7 +2891,7 @@
     if (busy && busy.file === base.file && busy.model === model) return;
     const prev = aiState.get(list);
     const state = prev && prev.model === model ? prev
-      : { model, done: 0, total: list.length, chunks: new Set(), running: false, error: '', stopped: false, ms: 0 };
+      : { model, done: 0, total: list.length, chunks: new Set(), running: false, error: '', stopped: false, ms: 0, changed: 0 };
     if (aiFinished(state) || (state.stopped && quiet)) return;
     state.stopped = false;
     const run = { file: base.file, model };
@@ -2880,6 +2899,7 @@
     aiState.set(list, state);
     state.running = true;
     state.error = '';
+    state.helped = false;
     // Two steps on the card (read all, then improve), unless it only cleans up captions in their own language.
     state.twoSteps = !clean;
     state.found = null;
@@ -2914,6 +2934,7 @@
         refreshLangs();
       }
       const sheetRes = clean ? null : await chrome.runtime.sendMessage({ type: 'ai-sheet', to, texts: src }).catch(() => null);
+      state.waiting = false;
       if (state.reading) {
         state.reading = false;
         if (sheetRes && sheetRes.sheet) {
@@ -2925,6 +2946,10 @@
       state.ms = (state.ms || 0) + Date.now() - t0;
       if (!stillWanted()) return;
       const sheet = (sheetRes && sheetRes.sheet) || '';
+      // The lines would fail the same way: said now, not after another round of waiting.
+      if (sheetRes && sheetRes.why && AI_BLOCKED.has(sheetRes.why.code)) throw aiFailed(sheetRes.why);
+      let answered = state.chunks.size > 0;
+      const unread = []; // pieces the model answered with something that isn't lines at all
       for (let k = 0; k < starts.length; k++) {
         const i = starts[k];
         if (state.chunks.has(i)) continue;
@@ -2950,13 +2975,16 @@
           texts: src.slice(i, i + AI_CHUNK), before: src.slice(Math.max(0, i - 4), i), sheet, clean })
           .catch((e) => ({ ok: false, error: e.message }))
           .finally(() => clearInterval(watch));
+        state.waiting = false;
         if (!stillWanted()) return;
         if (res && res.stopped && offMidway) { k--; continue; }
-        if (!res || !res.ok) {
-          noteFail(res);
-          const err = new Error(res ? res.error || t('Translation failed.') : t('Translation failed.'));
-          err.found = (res && res.found) || null; // Ollama or LM Studio answers at its usual address instead
-          throw err;
+        if (!res || !res.ok) throw aiFailed(res);
+        // Google's lines came back untouched because nothing the model said could be read. One such
+        // piece doesn't stop a film; a model that starts with two (or with the whole file) can't do it.
+        if (res.answered === false) unread.push(i); else answered = true;
+        if (!answered && (unread.length > 1 || k === starts.length - 1)) {
+          for (const u of unread) if (state.chunks.delete(u)) state.done -= Math.min(AI_CHUNK, src.length - u);
+          throw aiFailed({ code: 'no-lines', error: t('The model did not send back the translated lines.') });
         }
         noteWorked(false);
         state.ms += Date.now() - t0;
@@ -2967,12 +2995,13 @@
           const c = list[i + k];
           if (!c) return;
           const v = fromHtml(text) || (c.fixed ? c.machine : c.text);
+          if (state.changed === 0 && v !== (c.fixed ? c.machine : c.text)) state.changed = 1;
           if (c.fixed) c.machine = v; else c.text = v;
         });
         state.chunks.add(i);
         state.done += res.texts.length;
         // Said once the first chunk is back: said earlier, "Translated to …" would cover it.
-        if (!said && cues === list) { said = true; if (prefs.aiNotices) notice(t(clean ? 'Cleaning up the captions with {model}…' : 'Improving the translation with {model}…', { model }), 4000); }
+        if (!said && cues === list) { said = true; if (prefs.aiNotices) notice(t(clean ? 'Cleaning up the captions with {model}…' : 'Improving the translation with {model}…', { model: shownModel(model) }), 4000); }
         if (cues === list) { lastKey = ''; render(true); }
         // Every little while the remembered file gets the better lines, so a reload carries on from here.
         if (Date.now() - savedAt > 10000) { savedAt = Date.now(); if (shown()) showTranslation(to, list, true); else rememberFile(); }
@@ -2982,7 +3011,7 @@
       // Done: the saved and downloadable file gets the better lines too.
       if (shown()) {
         showTranslation(to, list, true);
-        if (prefs.aiNotices) notice(t(clean ? 'Captions cleaned up by {model}' : 'Translation improved by {model}', { model }), 3000);
+        if (prefs.aiNotices) notice(state.changed === 0 ? t(NOTHING_TO_IMPROVE) : t(clean ? 'Captions cleaned up by {model}' : 'Translation improved by {model}', { model: shownModel(model) }), 3000);
       } else rememberFile();
       if (prefs.aiSaveFile) saveImproved(to, list);
       // For the support card: background.js counts each improved page once.
@@ -2992,17 +3021,21 @@
       const keep = { name: improvedName(to), lang: to, model, page: loadedOn || location.href, ms: state.ms,
         title: window === window.top && location.href === loadedOn ? pageTitle() : '', srt: SubLib.toSRT(list) };
       srcKeyOf(base).then((src) => SubSettings.keepSubtitles(Object.assign({ src }, keep), prefs.keepFor)).catch(() => {});
-      afterImproved(to, list, state, base);
+      if (state.changed !== 0) afterImproved(to, list, state, base);
     } catch (e) {
       if (improving.get(to) !== run) return; // replaced by a pass with another model
-      state.error = e.message;
+      state.error = e.plain || e.message;
+      state.errorAll = e.message;
+      state.code = e.code || 'other';
       state.found = e.found || null;
-      // Said in the language card, next to Try again (a toast on top of it said it twice).
+      // Said in the language card, next to the button that helps (a toast on top of it said it twice).
       // The card opens by itself and stays a while, so it's seen without hovering.
-      if (cues === list) showLangs(10000);
+      const say = () => (list === cues || list === secondCues() ? showLangs(20000) : toast(t('Didn’t work: {error}', { error: state.error }), 8000));
+      if (!document.hidden) say();
+      else document.addEventListener('visibilitychange', () => { if (state.error) say(); }, { once: true });
     } finally {
       if (improving.get(to) === run) improving.delete(to);
-      state.running = state.paused = false;
+      state.running = state.paused = state.waiting = false;
       refreshLangs();
       if (!improving.has(to)) send({ type: 'ai-live', to, end: true });
     }
@@ -3028,6 +3061,8 @@
       const s = list && aiState.get(list);
       if (s && (!aiReady() || s.model !== aiModel())) stopImproving(to, list, true);
     }
+    // What failed before may work now: Continue instead of the old reason.
+    for (const list of translations.values()) { const s = aiState.get(list); if (s && s.error) s.error = ''; }
     refreshLangs();
   }
 
@@ -5445,9 +5480,11 @@
         button('lang-more', t('More languages…'), () => openLangMenu(Object.assign({}, langMenu, { all: true }))));
       return [box, menu];
     });
-    const progress = rows.filter((row) => row.list && row.lang && row.lang !== 'orig' && !nativeSite.has(row.list) && (aiState.has(row.list) || aiReady() || sharedOffer.has(row.list) || queueJobFor(row.lang)))
+    const progress = rows.filter((row) => row.list && row.lang && row.lang !== 'orig' && !nativeSite.has(row.list) && (aiState.has(row.list) || aiOf() || sharedOffer.has(row.list) || queueJobFor(row.lang)))
       .map((row) => aiRow(row.lang, row.list));
-    if (cleanable() && aiReady()) progress.push(cleanRow());
+    if (cleanable() && aiOf()) progress.push(aiReady() ? cleanRow() : notReadyRow(prefs.translateTo));
+    // The AI has no key yet: said once, not under each of the two subtitles.
+    progress.filter((e) => e.classList.contains('not-ready')).slice(1).forEach((e) => progress.splice(progress.indexOf(e), 1));
     if (!original && file && file.made) progress.push(madeRow(file.made));
     if (reviewOn() && review.count > 0) progress.push(reviewRow());
     // While Google translates: its bar, in place of the switch the new language gets when it's done.
@@ -5572,6 +5609,7 @@
     if (q && !(s && (s.running || q.status === 'error')) && !(q.status === 'done' && queueApplied.has(q.id) && s)) return queueRow(lang, list, q);
     if (s && s.shared && !s.running) return sharedRow(lang, list, s, null);
     if (!s && sharedOffer.has(list)) return sharedRow(lang, list, null, sharedOffer.get(list));
+    if (aiOf() && !aiReady() && !(s && (s.running || aiFinished(s)))) return notReadyRow(lang);
     if (!s || (aiReady() && s.model !== aiModel() && !s.running)) return offerRow(lang, list, s);
     // A finished pass is all of it, also for a count saved before the count went by lines gone through.
     const done = aiFinished(s) ? s.total : Math.min(s.done, s.total);
@@ -5599,16 +5637,30 @@
       bar.append(fill);
     }
     const fromQueue = finished && q && q.status === 'done' && queueApplied.has(q.id);
-    const note = s.error ? t('Stopped') + ': ' + s.error
+    const note = s.error ? s.error
+      : s.waiting ? t('The AI is busy. Trying again by itself…')
+      : finished && s.changed === 0 ? t(NOTHING_TO_IMPROVE)
       : fromQueue ? t('Done') + ' · ' + t('{n} lines', { n: s.total })
       : finished && s.kept ? t('Improved on this computer · {date}', { date: new Intl.DateTimeFormat(SubI18n.dates, { day: 'numeric', month: 'numeric' }).format(s.kept) })
       : s.running && s.reading ? t('Reading all the lines first') + ' · ' + t('{n} lines', { n: s.total })
       : t(s.running ? (s.paused ? 'Paused' : 'Improving') : aiFinished(s) ? 'Improved' : 'Stopped') + ' · ' + done + ' / ' + t('{n} lines', { n: s.total });
     const foot = el('div', 'ai-foot');
-    foot.append(steps ? stepLine(plan, prog, done + ' / ' + s.total) : el('div', 'ai-note', note));
+    foot.append(steps && !s.waiting ? stepLine(plan, prog, done + ' / ' + s.total) : el('div', 'ai-note', note));
+    if (s.error && s.errorAll !== s.error) foot.firstChild.title = s.errorAll; // what the server said, for whoever wants it
     // Stop a pass (a local model can keep the computer busy for minutes), or carry on with a stopped one.
-    if (!aiFinished(s) && (s.running || aiReady())) {
-      const b = el('button', 'ai-act', t(s.running ? 'Stop' : s.error ? 'Try again' : 'Continue'));
+    if (s.error) {
+      foot.append(s.found
+        // The address set doesn't answer, but the usual one does: fixed from here.
+        ? helpButton(t('Use {url}', { url: s.found.url.replace(/^https?:\/\//, '') }), async () => {
+          await chrome.storage.local.set({ localUrl: s.found.url });
+          improve(lang, baseOf(), list, false);
+          showLangs();
+        }, t('{name} is running at {url}', { name: s.found.name, url: s.found.url }))
+        // Once you've been there: another try.
+        : AI_SETTINGS.has(s.code) && !s.helped ? helpButton(t('Show settings'), () => { s.helped = true; openAiSettings(); showLangs(8000); })
+          : helpButton(t('Try again'), () => { improve(lang, baseOf(), list, false); showLangs(); }, t('Carries on improving from here.')));
+    } else if (!aiFinished(s) && (s.running || aiReady())) {
+      const b = el('button', 'ai-act', t(s.running ? 'Stop' : 'Continue'));
       b.title = s.running ? t('Stops improving. The lines done so far stay.') : t('Carries on improving from here.');
       b.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -5616,20 +5668,7 @@
         else improve(lang, baseOf(), list, false);
         showLangs();
       });
-      // The address set doesn't answer, but the usual one does: fixed from here.
-      if (s.error && s.found) {
-        const use = el('button', 'ai-act', t('Use {url}', { url: s.found.url.replace(/^https?:\/\//, '') }));
-        use.title = t('{name} is running at {url}', { name: s.found.name, url: s.found.url });
-        use.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          await chrome.storage.local.set({ localUrl: s.found.url });
-          improve(lang, baseOf(), list, false);
-          showLangs();
-        });
-        const acts = el('div', 'ai-acts');
-        acts.append(use, b);
-        foot.append(acts);
-      } else if (s.running) {
+      if (s.running) {
         // A running pass is in the translation queue too, where it can be moved ahead or behind.
         const open = el('button', 'ai-act', t('Open the queue') + ' ↗');
         open.addEventListener('click', (e) => { e.stopPropagation(); send({ type: 'open-queue' }); });
@@ -5645,8 +5684,6 @@
       foot.append(b);
     }
     row.append(head, bar, foot);
-    // The local model was deleted and no other is chosen yet: say why there's no button.
-    if (!finished && !s.running && aiOf() && !aiModel()) row.append(el('div', 'ai-eta', t('Choose a model in the extension popup.')));
     // How long it still takes (a pass in two steps says it at the top): the chunks left at the measured pace, plus the reading if it's still on.
     if (s.running && !s.paused && !steps) {
       const eta = SubSettings.etaText({ startsIn: null, left: s.msPer ? chunksLeft * s.msPer + readLeft : null }, t);
@@ -5655,7 +5692,28 @@
     return row;
   }
 
-  // "🇨🇿 gemma3:12b", then "Google · 640 lines" (or how far the previous model
+  // The one button next to what went wrong.
+  function helpButton(label, onClick, title) {
+    const b = el('button', 'ai-act main', label);
+    if (title) b.title = title;
+    b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+    return b;
+  }
+  // "🇨🇿 Gemini", "Add your Gemini API key in the extension popup.", Show settings: the AI is
+  // on but has no key or model yet, so there's nothing to improve with.
+  const NEED_KEY = { gemini: 'Add your Gemini API key in the extension popup.', claude: 'Add your Claude API key in the extension popup.', openai: 'Add your OpenAI API key in the extension popup.' };
+  function notReadyRow(lang) {
+    const ai = aiOf();
+    const row = el('div', 'ai not-ready');
+    const head = el('div', 'ai-head');
+    head.append(el('span', 'name', (SubSettings.flag(lang) + ' ' + (ai.key ? t(ai.name) : t('Local AI'))).trim()));
+    const foot = el('div', 'ai-foot stack');
+    foot.append(el('div', 'ai-note', t(ai.key && !prefs[ai.key] ? NEED_KEY[prefs.translator] : 'Choose a model in the extension popup.')), helpButton(t('Show settings'), openAiSettings));
+    row.append(head, foot);
+    return row;
+  }
+
+  // "🇨🇿 Local AI", then "Google · 640 lines" (or how far the previous model
   // got), then Improve and Add to queue. Nothing is sent to the AI before you click one.
   function offerRow(lang, list, prev) {
     const model = aiModel();
@@ -6886,6 +6944,12 @@
           refreshLangs();
         }
         return;
+      case 'ai-wait': {
+        // The AI asked to wait (too many requests): the card says so instead of standing still.
+        const s = translations.has(msg.to) && aiState.get(translations.get(msg.to));
+        if (s && s.running) { s.waiting = true; refreshLangs(); }
+        return;
+      }
       case 'item-progress':
         if (fetching && fetching.id === msg.id) { fetching.pct = msg.pct; refreshLangs(); }
         if (foundCard && foundCard.item.id === msg.id && (foundCard.busy || foundCard.saving)) {

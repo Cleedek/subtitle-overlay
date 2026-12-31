@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Det er ikke nok plass på disken. Frigjør litt og prøv igjen.",
   "Audio settings": "Lydinnstillinger",
   "Already in {lang}, shown as they are": "Er allerede på dette språket ({lang}), vises som de er",
+  "The AI didn’t answer in time. Try again.": "AI-en svarte ikke i tide. Prøv igjen.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Den valgte AI-modellen er ikke lenger tilgjengelig. Velg en annen.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Denne datamaskinen har ikke nok ledig minne til AI-modellen. Lukk andre programmer, eller velg en mindre modell.",
+  "No credit left with {name}. Add some on their website, then try again.": "Du har ikke mer kreditt hos {name}. Fyll på hos dem på nettsiden, og prøv igjen.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} er ikke tilgjengelig i dette landet. Velg en annen AI.",
+  "The AI found nothing to improve. Google’s version stays.": "AI-en fant ingenting å forbedre. Googles versjon blir stående.",
+  "The AI is busy. Trying again by itself…": "AI-en er opptatt. Den prøver igjen av seg selv…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klikk på Subtitle Overlay-ikonet i verktøylinjen i nettleseren. AI-innstillingene åpnes der.",
   "Pause the video and click Fix to change any translated line by hand.": "Sett videoen på pause og klikk på \"Rett\" for å endre en oversatt linje for hånd.",
   "Showing {lang}": "Vises: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Får ikke kontakt med {name}. Sjekk internettforbindelsen.",
   "Translate files in the background": "Oversett filer i bakgrunnen",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Den valgte talemodellen kunne ikke starte på denne datamaskinen. Velg en mindre under \"Lydinnstillinger\"."
 }

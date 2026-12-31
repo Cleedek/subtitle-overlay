@@ -1076,8 +1076,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "வட்டில் போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலவும்.",
   "Audio settings": "ஆடியோ அமைப்புகள்",
   "Already in {lang}, shown as they are": "ஏற்கனவே இந்த மொழியில் உள்ளது ({lang}), அப்படியே காட்டப்படுகிறது",
+  "The AI didn’t answer in time. Try again.": "AI சரியான நேரத்தில் பதிலளிக்கவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "The chosen AI model isn’t available any more. Choose another one.": "தேர்ந்தெடுத்த AI மாடல் இனி கிடைக்காது. வேறொன்றைத் தேர்வுசெய்யவும்.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "இந்தக் கணினியில் AI மாடலுக்குப் போதுமான காலி நினைவகம் இல்லை. பிற ஆப்ஸை மூடவும் அல்லது சிறிய மாடலைத் தேர்வுசெய்யவும்.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} இல் கிரெடிட் தீர்ந்துவிட்டது. அவர்களின் இணையதளத்தில் சேர்த்து, மீண்டும் முயற்சிக்கவும்.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} இந்த நாட்டில் கிடைக்காது. வேறு AI ஐத் தேர்வுசெய்யவும்.",
+  "The AI found nothing to improve. Google’s version stays.": "மேம்படுத்த AI எதையும் கண்டறியவில்லை. Google பதிப்பே இருக்கும்.",
+  "The AI is busy. Trying again by itself…": "AI பிஸியாக உள்ளது. தானாகவே மீண்டும் முயற்சிக்கிறது…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "உலாவியின் கருவிப்பட்டியில் Subtitle Overlay ஐகானைக் கிளிக் செய்யவும். AI அமைப்புகள் அங்கே திறக்கும்.",
   "Pause the video and click Fix to change any translated line by hand.": "வீடியோவை இடைநிறுத்தி, மொழிபெயர்த்த எந்த வரியையும் நீங்களே மாற்ற \"திருத்து\" என்பதைக் கிளிக் செய்யவும்.",
   "Showing {lang}": "காட்டப்படுவது: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} ஐ அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.",
   "Translate files in the background": "ஃபைல்களைப் பின்னணியில் மொழிபெயர்",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "தேர்ந்தெடுத்த பேச்சு மாடலை இந்தக் கணினியில் தொடங்க முடியவில்லை. ஆடியோ அமைப்புகள் என்பதன் கீழ் சிறிய மாடலைத் தேர்வுசெய்யவும்."
 }

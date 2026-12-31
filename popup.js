@@ -1449,6 +1449,22 @@
     setTimeout(() => b.classList.remove('nudge'), 3600); // also ends the still outline with reduced motion
   }, () => {});
 
+  // "Show settings" over the video, next to what went wrong with the AI (content.js openAiSettings):
+  // this window opens at the AI settings, or does so the next time it's opened within a few minutes.
+  chrome.storage.local.get('aiNudge').then(({ aiNudge }) => {
+    if (!aiNudge) return;
+    chrome.storage.local.remove('aiNudge').catch(() => {});
+    if (Date.now() - aiNudge > 5 * 60000) return;
+    showTab($('tabSubs'));
+    if (!$('aiDetails').hidden) $('aiDetails').open = true;
+    const row = $('translatorSetting');
+    row.style.scrollMarginTop = '84px'; // under the tabs, which stay in place
+    requestAnimationFrame(() => row.scrollIntoView({ block: 'start' }));
+    row.classList.add('flash');
+    const ai = SubSettings.AI[translator];
+    if (ai && ai.key && !$(ai.key).value.trim()) $(ai.key).focus({ preventScroll: true });
+  }, () => {});
+
   $('translateBtn').addEventListener('click', async () => {
     const lf = loadedFrame();
     if (!lf) return;

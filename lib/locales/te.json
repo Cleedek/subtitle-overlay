@@ -1076,8 +1076,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "డిస్క్‌లో తగినంత స్థలం లేదు. కొంత ఖాళీ చేసి మళ్లీ ప్రయత్నించండి.",
   "Audio settings": "ఆడియో సెట్టింగ్‌లు",
   "Already in {lang}, shown as they are": "ఇప్పటికే ఈ భాషలో ఉన్నాయి ({lang}), ఉన్నవి ఉన్నట్టే చూపిస్తోంది",
+  "The AI didn’t answer in time. Try again.": "AI సమయానికి సమాధానం ఇవ్వలేదు. మళ్లీ ప్రయత్నించండి.",
+  "The chosen AI model isn’t available any more. Choose another one.": "ఎంచుకున్న AI మోడల్ ఇప్పుడు అందుబాటులో లేదు. మరొకదాన్ని ఎంచుకోండి.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "ఈ కంప్యూటర్‌లో AI మోడల్‌కు సరిపడా ఖాళీ మెమరీ లేదు. ఇతర యాప్‌లను మూసివేయండి లేదా చిన్నదాన్ని ఎంచుకోండి.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name}లో క్రెడిట్ అయిపోయింది. వారి వెబ్‌సైట్‌లో యాడ్ చేసి, మళ్లీ ప్రయత్నించండి.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} ఈ దేశంలో అందుబాటులో లేదు. మరో AIని ఎంచుకోండి.",
+  "The AI found nothing to improve. Google’s version stays.": "మెరుగుపరచడానికి AIకి ఏమీ దొరకలేదు. Google వెర్షన్ అలాగే ఉంటుంది.",
+  "The AI is busy. Trying again by itself…": "AI బిజీగా ఉంది. దానంతట అదే మళ్లీ ప్రయత్నిస్తోంది…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "బ్రౌజర్ టూల్‌బార్‌లోని Subtitle Overlay ఐకాన్‌ను క్లిక్ చేయండి. AI సెట్టింగ్‌లు అక్కడ తెరుచుకుంటాయి.",
   "Pause the video and click Fix to change any translated line by hand.": "వీడియోను పాజ్ చేసి, అనువదించిన ఏ లైన్‌నైనా మీరే మార్చడానికి \"సరిచేయండి\"ని క్లిక్ చేయండి.",
   "Showing {lang}": "చూపిస్తున్నది: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name}ను చేరుకోలేకపోతోంది. మీ ఇంటర్నెట్ కనెక్షన్‌ను చెక్ చేయండి.",
   "Translate files in the background": "ఫైల్స్‌ను బ్యాక్‌గ్రౌండ్‌లో అనువదించండి",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ఎంచుకున్న స్పీచ్ మోడల్ ఈ కంప్యూటర్‌లో స్టార్ట్ కాలేదు. \"ఆడియో సెట్టింగ్‌లు\" కింద చిన్నదాన్ని ఎంచుకోండి."
 }

@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Na dysku brakuje miejsca. Zwolnij trochę i spróbuj ponownie.",
   "Audio settings": "Ustawienia dźwięku",
   "Already in {lang}, shown as they are": "Są już w tym języku ({lang}), pokazane bez zmian",
+  "The AI didn’t answer in time. Try again.": "AI nie odpowiedziała na czas. Spróbuj ponownie.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Wybrany model AI nie jest już dostępny. Wybierz inny.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Ten komputer nie ma dość wolnej pamięci na model AI. Zamknij inne aplikacje albo wybierz mniejszy model.",
+  "No credit left with {name}. Add some on their website, then try again.": "Środki w {name} się skończyły. Doładuj konto na ich stronie i spróbuj ponownie.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} nie działa w tym kraju. Wybierz inną AI.",
+  "The AI found nothing to improve. Google’s version stays.": "AI nie znalazła nic do poprawy. Zostaje wersja Google.",
+  "The AI is busy. Trying again by itself…": "AI jest zajęta. Sama próbuje ponownie…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Kliknij ikonę Subtitle Overlay na pasku przeglądarki. Tam otworzą się ustawienia AI.",
   "Pause the video and click Fix to change any translated line by hand.": "Zatrzymaj film i kliknij \"Popraw\", aby ręcznie zmienić dowolny przetłumaczony wiersz.",
   "Showing {lang}": "Wyświetlane: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Brak połączenia z {name}. Sprawdź połączenie z internetem.",
   "Translate files in the background": "Tłumacz pliki w tle",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Wybrany model mowy nie uruchomił się na tym komputerze. Wybierz mniejszy w sekcji \"Ustawienia dźwięku\"."
 }

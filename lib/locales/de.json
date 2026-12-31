@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Auf der Festplatte ist nicht genug Platz. Gib etwas frei und versuche es noch einmal.",
   "Audio settings": "Audio-Einstellungen",
   "Already in {lang}, shown as they are": "Schon in dieser Sprache ({lang}), unverändert angezeigt",
+  "The AI didn’t answer in time. Try again.": "Die KI hat nicht rechtzeitig geantwortet. Versuch es noch einmal.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Das gewählte KI-Modell ist nicht mehr verfügbar. Wähle ein anderes.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Dieser Computer hat nicht genug freien Arbeitsspeicher für das KI-Modell. Schließe andere Programme oder wähle ein kleineres.",
+  "No credit left with {name}. Add some on their website, then try again.": "Dein Guthaben bei {name} ist aufgebraucht. Lade es auf deren Website auf und versuch es noch einmal.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} ist in diesem Land nicht verfügbar. Wähle eine andere KI.",
+  "The AI found nothing to improve. Google’s version stays.": "Die KI hat nichts zu verbessern gefunden. Die Version von Google bleibt.",
+  "The AI is busy. Trying again by itself…": "Die KI ist ausgelastet. Sie versucht es von selbst noch einmal…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klicke in der Symbolleiste des Browsers auf das Symbol von Subtitle Overlay. Dort öffnen sich die KI-Einstellungen.",
   "Pause the video and click Fix to change any translated line by hand.": "Halte das Video an und klicke auf \"Korrigieren\", um eine übersetzte Zeile von Hand zu ändern.",
   "Showing {lang}": "Angezeigt: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} ist nicht erreichbar. Prüf deine Internetverbindung.",
   "Translate files in the background": "Dateien im Hintergrund übersetzen",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Das gewählte Sprachmodell konnte auf diesem Computer nicht starten. Wähle unter \"Audio-Einstellungen\" ein kleineres."
 }

@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Det finns inte tillräckligt med plats på disken. Frigör lite och försök igen.",
   "Audio settings": "Ljudinställningar",
   "Already in {lang}, shown as they are": "Är redan på det här språket ({lang}), visas som de är",
+  "The AI didn’t answer in time. Try again.": "AI:n svarade inte i tid. Försök igen.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Den valda AI-modellen finns inte längre. Välj en annan.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Den här datorn har inte tillräckligt med ledigt minne för AI-modellen. Stäng andra appar eller välj en mindre.",
+  "No credit left with {name}. Add some on their website, then try again.": "Din kredit hos {name} är slut. Fyll på via deras webbplats och försök igen.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} är inte tillgänglig i det här landet. Välj en annan AI.",
+  "The AI found nothing to improve. Google’s version stays.": "AI:n hittade inget att förbättra. Googles version ligger kvar.",
+  "The AI is busy. Trying again by itself…": "AI:n är upptagen. Den försöker igen av sig själv…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klicka på Subtitle Overlay-ikonen i webbläsarens verktygsfält. AI-inställningarna öppnas där.",
   "Pause the video and click Fix to change any translated line by hand.": "Pausa videon och klicka på \"Rätta\" för att ändra en översatt rad för hand.",
   "Showing {lang}": "Visas: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Når inte {name}. Kontrollera internetanslutningen.",
   "Translate files in the background": "Översätt filer i bakgrunden",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Den valda talmodellen kunde inte starta på den här datorn. Välj en mindre under \"Ljudinställningar\"."
 }

@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Er is niet genoeg ruimte op de schijf. Maak wat vrij en probeer het opnieuw.",
   "Audio settings": "Geluidsinstellingen",
   "Already in {lang}, shown as they are": "Al in deze taal ({lang}), getoond zoals ze zijn",
+  "The AI didn’t answer in time. Try again.": "De AI antwoordde niet op tijd. Probeer het opnieuw.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Het gekozen AI-model is niet meer beschikbaar. Kies een ander.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Deze computer heeft niet genoeg vrij geheugen voor het AI-model. Sluit andere apps of kies een kleiner model.",
+  "No credit left with {name}. Add some on their website, then try again.": "Je tegoed bij {name} is op. Vul het aan op hun website en probeer het opnieuw.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} is niet beschikbaar in dit land. Kies een andere AI.",
+  "The AI found nothing to improve. Google’s version stays.": "De AI vond niets om te verbeteren. De versie van Google blijft.",
+  "The AI is busy. Trying again by itself…": "De AI is bezig. Hij probeert het vanzelf opnieuw…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klik op het Subtitle Overlay-pictogram in de werkbalk van de browser. De AI-instellingen openen daar.",
   "Pause the video and click Fix to change any translated line by hand.": "Pauzeer de video en klik op \"Verbeteren\" om een vertaalde regel met de hand aan te passen.",
   "Showing {lang}": "Getoond: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Kan {name} niet bereiken. Controleer je internetverbinding.",
   "Translate files in the background": "Bestanden op de achtergrond vertalen",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Het gekozen spraakmodel kon niet starten op deze computer. Kies een kleiner model onder \"Geluidsinstellingen\"."
 }

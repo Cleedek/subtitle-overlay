@@ -1076,8 +1076,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "ડિસ્ક પર પૂરતી જગ્યા નથી. થોડી જગ્યા ખાલી કરો અને ફરી પ્રયાસ કરો.",
   "Audio settings": "ઑડિયો સેટિંગ",
   "Already in {lang}, shown as they are": "પહેલેથી જ આ ભાષામાં છે ({lang}), જેમ છે તેમ બતાવાય છે",
+  "The AI didn’t answer in time. Try again.": "AI એ સમયસર જવાબ આપ્યો નહીં. ફરી પ્રયાસ કરો.",
+  "The chosen AI model isn’t available any more. Choose another one.": "પસંદ કરેલું AI મોડલ હવે ઉપલબ્ધ નથી. બીજું પસંદ કરો.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "આ કમ્પ્યુટરમાં AI મોડલ માટે પૂરતી ખાલી મેમરી નથી. બીજી ઍપ બંધ કરો અથવા નાનું મોડલ પસંદ કરો.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} માં ક્રેડિટ પૂરી થઈ ગઈ છે. તેમની વેબસાઇટ પર ઉમેરો અને ફરી પ્રયાસ કરો.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} આ દેશમાં ઉપલબ્ધ નથી. બીજું AI પસંદ કરો.",
+  "The AI found nothing to improve. Google’s version stays.": "AI ને સુધારવા જેવું કંઈ મળ્યું નહીં. Google નું વર્ઝન રહેશે.",
+  "The AI is busy. Trying again by itself…": "AI વ્યસ્ત છે. તે જાતે ફરી પ્રયાસ કરે છે…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "બ્રાઉઝરના ટૂલબારમાં Subtitle Overlay ના આઇકન પર ક્લિક કરો. AI નાં સેટિંગ ત્યાં ખુલશે.",
   "Pause the video and click Fix to change any translated line by hand.": "વીડિયો થોભાવો અને અનુવાદ થયેલી કોઈપણ લાઇન જાતે બદલવા માટે \"સુધારો\" પર ક્લિક કરો.",
   "Showing {lang}": "દેખાય છે: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} સુધી પહોંચી શકાતું નથી. તમારું ઇન્ટરનેટ કનેક્શન તપાસો.",
   "Translate files in the background": "બૅકગ્રાઉન્ડમાં ફાઇલોનો અનુવાદ કરો",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "પસંદ કરેલું સ્પીચ મોડલ આ કમ્પ્યુટર પર શરૂ થઈ શક્યું નહીં. \"ઑડિયો સેટિંગ\" હેઠળ નાનું મોડલ પસંદ કરો."
 }

@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Non c’è abbastanza spazio sul disco. Liberane un po’ e riprova.",
   "Audio settings": "Impostazioni audio",
   "Already in {lang}, shown as they are": "Già in questa lingua ({lang}), mostrati così come sono",
+  "The AI didn’t answer in time. Try again.": "L’IA non ha risposto in tempo. Riprova.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Il modello IA scelto non è più disponibile. Scegline un altro.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Questo computer non ha abbastanza memoria libera per il modello IA. Chiudi altre app o scegline uno più piccolo.",
+  "No credit left with {name}. Add some on their website, then try again.": "Credito esaurito su {name}. Aggiungine sul loro sito, poi riprova.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} non è disponibile in questo paese. Scegli un’altra IA.",
+  "The AI found nothing to improve. Google’s version stays.": "L’IA non ha trovato nulla da migliorare. Resta la versione di Google.",
+  "The AI is busy. Trying again by itself…": "L’IA è occupata. Riprova da sola…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Clicca sull’icona di Subtitle Overlay nella barra del browser. Le impostazioni IA si apriranno lì.",
   "Pause the video and click Fix to change any translated line by hand.": "Metti in pausa il video e clicca su \"Correggi\" per modificare a mano qualsiasi riga tradotta.",
   "Showing {lang}": "Visualizzato: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Impossibile raggiungere {name}. Controlla la connessione a internet.",
   "Translate files in the background": "Traduci file in background",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Il modello vocale scelto non è riuscito ad avviarsi su questo computer. Scegline uno più piccolo in \"Impostazioni audio\"."
 }

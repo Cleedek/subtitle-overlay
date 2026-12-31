@@ -1034,8 +1034,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Kettal pole piisavalt ruumi. Vabasta seda ja proovi uuesti.",
   "Audio settings": "Heli seaded",
   "Already in {lang}, shown as they are": "On juba selles keeles ({lang}), näidatakse muutmata",
+  "The AI didn’t answer in time. Try again.": "TI ei vastanud õigel ajal. Proovi uuesti.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Valitud TI-mudel pole enam saadaval. Vali teine.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Selles arvutis pole TI-mudeli jaoks piisavalt vaba mälu. Sulge teised rakendused või vali väiksem mudel.",
+  "No credit left with {name}. Add some on their website, then try again.": "Krediit teenuses {name} on otsas. Lisa seda nende veebilehel ja proovi uuesti.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} pole selles riigis saadaval. Vali teine TI.",
+  "The AI found nothing to improve. Google’s version stays.": "TI ei leidnud midagi parandada. Jääb Google'i versioon.",
+  "The AI is busy. Trying again by itself…": "TI on hõivatud. Proovib ise uuesti…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klõpsa brauseri tööriistaribal Subtitle Overlay ikoonil. TI seaded avanevad seal.",
   "Pause the video and click Fix to change any translated line by hand.": "Pane video pausile ja klõpsa \"Paranda\", et muuta mis tahes tõlgitud rida käsitsi.",
   "Showing {lang}": "Näitan: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Teenust {name} ei saa kätte. Kontrolli internetiühendust.",
   "Translate files in the background": "Tõlgi faile taustal",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Valitud kõnemudel ei saanud selles arvutis käivituda. Vali jaotises Heli seaded väiksem."
 }

@@ -1034,8 +1034,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Diskā nepietiek vietas. Atbrīvo to un mēģini vēlreiz.",
   "Audio settings": "Skaņas iestatījumi",
   "Already in {lang}, shown as they are": "Jau ir šajā valodā ({lang}), rāda, kā ir",
+  "The AI didn’t answer in time. Try again.": "MI neatbildēja laikā. Mēģini vēlreiz.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Izvēlētais MI modelis vairs nav pieejams. Izvēlies citu.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Šajā datorā nepietiek brīvas atmiņas MI modelim. Aizver citas lietotnes vai izvēlies mazāku modeli.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} kontā beidzies kredīts. Papildini to viņu vietnē un mēģini vēlreiz.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} šajā valstī nav pieejams. Izvēlies citu MI.",
+  "The AI found nothing to improve. Google’s version stays.": "MI neatrada, ko uzlabot. Paliek Google versija.",
+  "The AI is busy. Trying again by itself…": "MI ir aizņemts. Pats mēģina vēlreiz…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Pārlūka rīkjoslā noklikšķini uz Subtitle Overlay ikonas. MI iestatījumi atvērsies tur.",
   "Pause the video and click Fix to change any translated line by hand.": "Nopauzē video un noklikšķini uz \"Labot\", lai ar roku mainītu jebkuru tulkoto rindu.",
   "Showing {lang}": "Rāda: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Nevar sasniegt {name}. Pārbaudi interneta savienojumu.",
   "Translate files in the background": "Tulkot failus fonā",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Izvēlētais runas modelis šajā datorā nevarēja startēt. Izvēlies mazāku sadaļā Skaņas iestatījumi."
 }

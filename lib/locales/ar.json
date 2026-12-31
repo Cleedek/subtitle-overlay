@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "لا توجد مساحة كافية على القرص. حرّر بعض المساحة وحاول مرة أخرى.",
   "Audio settings": "إعدادات الصوت",
   "Already in {lang}, shown as they are": "الترجمة بهذه اللغة أصلًا ({lang})، وتُعرض كما هي",
+  "The AI didn’t answer in time. Try again.": "لم يُجب الذكاء الاصطناعي في الوقت المحدد. حاول مرة أخرى.",
+  "The chosen AI model isn’t available any more. Choose another one.": "نموذج الذكاء الاصطناعي المختار لم يعد متاحًا. اختر نموذجًا آخر.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "لا توجد ذاكرة كافية على هذا الكمبيوتر لنموذج الذكاء الاصطناعي. أغلق التطبيقات الأخرى أو اختر نموذجًا أصغر.",
+  "No credit left with {name}. Add some on their website, then try again.": "نفد رصيدك لدى {name}. أضف رصيدًا من موقعهم ثم حاول مرة أخرى.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} غير متاح في هذا البلد. اختر ذكاءً اصطناعيًا آخر.",
+  "The AI found nothing to improve. Google’s version stays.": "لم يجد الذكاء الاصطناعي ما يحسّنه. تبقى نسخة Google.",
+  "The AI is busy. Trying again by itself…": "الذكاء الاصطناعي مشغول. ستُعاد المحاولة تلقائيًا…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "انقر على أيقونة Subtitle Overlay في شريط أدوات المتصفح. ستُفتح إعدادات الذكاء الاصطناعي هناك.",
   "Pause the video and click Fix to change any translated line by hand.": "أوقف الفيديو مؤقتًا وانقر على \"تصحيح\" لتعديل أي سطر مترجم بنفسك.",
   "Showing {lang}": "المعروض: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "تعذّر الوصول إلى {name}. تحقق من اتصالك بالإنترنت.",
   "Translate files in the background": "ترجمة الملفات في الخلفية",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "تعذّر تشغيل نموذج الكلام المختار على هذا الكمبيوتر. اختر نموذجًا أصغر في \"إعدادات الصوت\"."
 }

@@ -773,7 +773,8 @@ async function shareSend(job) {
 
 // Why a translation or the AI failed, as a short code for the problem report (content.js failLabel):
 // the message itself can quote the server, so it never goes out.
-const fail = (code, message) => Object.assign(new Error(message), { fail: code });
+// said: the server's own words, for the popup and the queue; the card over the video shows only the plain part.
+const fail = (code, message, said) => Object.assign(new Error(message + (said ? ' ' + said : '')), { fail: code, plain: message });
 const failOf = (e) => e.fail || (e.unreachable ? 'unreachable' : e.name === 'TimeoutError' ? 'timeout'
   : e instanceof TypeError && /fetch|network/i.test(e.message) ? 'offline' : 'other');
 
@@ -911,14 +912,14 @@ async function allowLocal(base) {
 // the queue stopped with "did not send back the translated lines". So Ollama
 // gets its own /api/chat with a bigger room (about 0.8 GB more for gemma3:12b).
 const OLLAMA_CTX = 16384;
-const ollamaAt = new Map(); // base -> true/false, asked once per worker
+const ollamaAt = new Map(); // base -> true/false (false: LM Studio or another server), asked until something answers
 async function isOllama(base) {
   if (!ollamaAt.has(base)) {
     let yes = false;
     try {
       const r = await fetch(base.replace(/\/v1$/, '') + '/api/version', { signal: AbortSignal.timeout(3000) });
-      yes = r.ok && typeof (await r.json()).version === 'string';
-    } catch (e) { /* LM Studio or another server: the OpenAI-style address */ }
+      yes = r.ok && typeof (await r.json().catch(() => ({}))).version === 'string';
+    } catch (e) { return false; } // nothing there yet: asked again next time, Ollama may start meanwhile
     ollamaAt.set(base, yes);
   }
   return ollamaAt.get(base);
@@ -953,12 +954,15 @@ function aiHeaders(cfg) {
   return h;
 }
 
+const aiName = (cfg) => tr((SubSettings.AI[cfg.kind] || {}).name || '');
 function aiError(cfg, e) {
   if (cfg.kind === 'local' && e instanceof TypeError) {
     const err = new Error(tr('Can’t reach the local model at {url}. Is Ollama or LM Studio running?', { url: cfg.base.replace(/\/v1$/, '') }));
     err.unreachable = true; // the address is what's wrong: the popup says it there
     return err;
   }
+  if (e.name === 'TimeoutError') return fail('timeout', tr('The AI didn’t answer in time. Try again.'));
+  if (e instanceof TypeError) return fail('offline', tr('Can’t reach {name}. Check your internet connection.', { name: aiName(cfg) }));
   return e;
 }
 
@@ -981,7 +985,7 @@ async function findLocal(base) {
 }
 // What a failed request tells the popup and the card over the video.
 async function aiFailure(e) {
-  if (!e.unreachable) return { ok: false, error: e.message, code: failOf(e) };
+  if (!e.unreachable) return { ok: false, error: e.message, plain: e.plain, code: failOf(e) };
   const p = await SubSettings.loadTranslation();
   return { ok: false, error: e.message, code: failOf(e), unreachable: true, found: await findLocal(p.localUrl) };
 }
@@ -1254,6 +1258,11 @@ const CLEAN_PROMPT = (lang, audio, notes) => [
 const NOT_SAID = '###';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function tellWaiting(signal, msg, sender) {
+  if (!sender.tab) return;
+  toldToWait.set(signal, () => chrome.tabs.sendMessage(sender.tab.id, { type: 'ai-wait', to: msg.to }, { frameId: sender.frameId || 0 }).catch(() => {}));
+}
+
 // The chunk each page is waiting for, so the page can stop it ("Stop" over the
 // video, or its subtitles switched off): "tab:frame:language" -> AbortController.
 const aiRuns = new Map();
@@ -1301,7 +1310,7 @@ async function readPieces(r, sse, info, signal, cfg) {
         try { j = JSON.parse(row); } catch (e) { continue; }
         if (j.error) {
           // Whatever the server calls it: with part of an answer written, that part counts.
-          if (!text.trim()) throw fail('http-500', tr('The model server answered HTTP {status}.', { status: 500 }) + ' ' + String(j.error.message || j.error).slice(0, 200));
+          if (!text.trim()) throw serverFail(cfg, 500, String(j.error.message || j.error).slice(0, 200));
           info.cut = info.loop = over = true;
           break;
         }
@@ -1322,10 +1331,30 @@ async function readPieces(r, sse, info, signal, cfg) {
     }
   } catch (e) {
     if (signal.aborted) throw STOPPED;
-    throw e instanceof TypeError ? aiError(cfg, e) : e;
+    throw aiError(cfg, e);
   }
   return text;
 }
+
+// What the server's refusal means for the person, as a code and a sentence.
+function serverFail(cfg, status, said) {
+  const local = cfg.kind === 'local', name = aiName(cfg);
+  if (/location is not supported|country, region/i.test(said)) return fail('region', tr('{name} isn’t available in this country. Choose another AI.', { name }), said);
+  // OpenAI's "billing" comes with 429, Claude's "credit balance" with 400.
+  if (cfg.kind !== 'gemini' && !local && /credit balance|billing/i.test(said)) return fail('no-credit', tr('No credit left with {name}. Add some on their website, then try again.', { name }), said);
+  if (status === 403 && cfg.ollama) return fail('refused', tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
+  if ((status === 401 || status === 403) && local && !cfg.key) return fail('no-key', tr('This server asks for an API key. Add it in the extension popup.'));
+  if (status === 401 || status === 403 || /api key/i.test(said)) return fail('bad-key', tr('The API key was not accepted.'), said);
+  if (status === 429 && cfg.kind === 'gemini') return fail('limit', tr('The free Gemini limit is used up for now. Try again later.'), said);
+  if (status === 429 || status === 529) return fail('limit', tr('The AI is busy or the limit is used up for now. Try again later.'), said);
+  // Deleted from Ollama meanwhile, or retired by its maker.
+  if (/model/i.test(said) && (status === 404 || /not found|does not exist|no longer available/i.test(said))) return fail('model-gone', tr('The chosen AI model isn’t available any more. Choose another one.'), said);
+  if (local && /(more|out of|not enough|insufficient)\b.*\bmemory|resource limitations/i.test(said)) return fail('memory', tr('This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.'), said);
+  const message = tr('The model server answered HTTP {status}.', { status }) + (said ? ' ' + said : '');
+  return fail('http-' + status, message);
+}
+// The signal of a page's request -> called when the server asks to wait, so the card can say why nothing moves.
+const toldToWait = new WeakMap();
 
 // info.cut is set when the answer ran out of room and stopped mid-way.
 async function aiChat(cfg, body, signal, info = {}) {
@@ -1365,6 +1394,7 @@ async function aiChat(cfg, body, signal, info = {}) {
     // 429 also means an account with no credit left ("billing"): waiting won't help.
     if ((r.status === 429 || r.status === 529) && attempt < 4 && !/limit: 0\b/.test(said) && !(cfg.kind === 'openai' && /billing/i.test(said))) {
       const wait = Number(r.headers.get('retry-after')) || 20;
+      if (toldToWait.has(signal)) toldToWait.get(signal)();
       await sleep(Math.min(wait, 60) * 1000);
       if (signal.aborted) throw STOPPED;
       continue;
@@ -1386,22 +1416,14 @@ async function aiChat(cfg, body, signal, info = {}) {
     // structured output (ollama#18597). Without the schema those models lose
     // the lines too, so say what helps instead of retrying.
     if (ollama && /structured output is unavailable/i.test(said)) {
-      throw Object.assign(new Error(tr('This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.', { model: (SubSettings.LOCAL_MODELS[body.model] || {}).name || body.model })), { unfit: true });
+      throw Object.assign(new Error(tr('This Ollama can’t run {model} in the format the extension needs. Install Ollama from ollama.com, or choose another model size.', { model: (SubSettings.LOCAL_MODELS[body.model] || {}).name || body.model })), { unfit: true, fail: 'unfit' });
     }
     if (r.status === 400 && body.response_format && /response_format|schema|structured/i.test(said)) {
       noSchema.add(body.model);
       delete body.response_format;
       continue;
     }
-    // For the problem report only: refused because of the country, or no credit on the account.
-    const why = /location is not supported|country, region/i.test(said) ? 'region'
-      : cfg.kind !== 'gemini' && /credit balance|billing/i.test(said) ? 'no-credit' : '';
-    if (r.status === 403 && ollama) throw fail('refused', tr('The local model refused the extension. Allow it in Ollama (OLLAMA_ORIGINS).'));
-    if ((r.status === 401 || r.status === 403) && cfg.kind === 'local' && !cfg.key) throw fail('no-key', tr('This server asks for an API key. Add it in the extension popup.'));
-    if (r.status === 401 || r.status === 403 || /api key/i.test(said)) throw fail(why || 'bad-key', tr('The API key was not accepted.') + (said ? ' ' + said : ''));
-    if (r.status === 429 && cfg.kind === 'gemini') throw fail('limit', tr('The free Gemini limit is used up for now. Try again later.') + (said ? ' ' + said : ''));
-    if (r.status === 429 || r.status === 529) throw fail(why || 'limit', tr('The AI is busy or the limit is used up for now. Try again later.') + (said ? ' ' + said : ''));
-    throw fail(why || 'http-' + r.status, tr('The model server answered HTTP {status}.', { status: r.status }) + (said ? ' ' + said : ''));
+    throw serverFail(cfg, r.status, said);
   }
 }
 
@@ -2368,6 +2390,14 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       addToQueue(msg, tabId).then(() => reply({ ok: true }), (e) => reply({ ok: false, error: e.message }));
       return true;
 
+    case 'open-ai-settings':
+      // "Show settings" over the video: the popup opens at its AI settings (popup.js aiNudge), or
+      // the page says where to click when Chrome doesn't open it (no toolbar in sight).
+      chrome.storage.local.set({ aiNudge: Date.now() })
+        .then(() => chrome.action.openPopup({ windowId: sender.tab.windowId }))
+        .then(() => reply({ ok: true }), () => reply({ ok: false }));
+      return true;
+
     case 'open-queue':
       openQueue(typeof msg.review === 'string' && msg.review.startsWith('lib:') ? msg.review : '').catch(() => {});
       return;
@@ -2408,6 +2438,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       const run = new AbortController();
       if (aiRuns.has(key)) aiRuns.get(key).abort();
       aiRuns.set(key, run);
+      tellWaiting(run.signal, msg, sender);
       aiTranslate(msg.texts, msg.before || [], msg.to, run.signal, msg.sheet || '', msg.clean === 'audio' ? 'audio' : !!msg.clean, Array.isArray(msg.doubt) ? msg.doubt : null)
         .then((r) => reply(Object.assign({ ok: true }, r)),
           (e) => (e === STOPPED ? reply({ ok: false, stopped: true }) : aiFailure(e).then(reply)))
@@ -2422,9 +2453,11 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       const run = new AbortController();
       if (aiRuns.has(key)) aiRuns.get(key).abort();
       aiRuns.set(key, run);
+      tellWaiting(run.signal, msg, sender);
       aiSheet(msg.texts, msg.to, run.signal, msg.earlier)
         .then((sheet) => reply({ ok: true, sheet }),
-          (e) => reply(e === STOPPED ? { ok: false, stopped: true } : { ok: true, sheet: '' }))
+          // why: the first chunk would fail the same way, so the page can say it at once.
+          (e) => (e === STOPPED ? reply({ ok: false, stopped: true }) : aiFailure(e).then((why) => reply({ ok: true, sheet: '', why }))))
         .finally(() => { if (aiRuns.get(key) === run) aiRuns.delete(key); });
       return true;
     }

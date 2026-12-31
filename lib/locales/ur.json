@@ -1073,8 +1073,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "ڈسک پر کافی جگہ نہیں ہے۔ کچھ جگہ خالی کریں اور دوبارہ کوشش کریں۔",
   "Audio settings": "آڈیو کی ترتیبات",
   "Already in {lang}, shown as they are": "پہلے ہی اسی زبان میں ہیں ({lang})، جیسے ہیں ویسے دکھائے جا رہے ہیں",
+  "The AI didn’t answer in time. Try again.": "AI نے وقت پر جواب نہیں دیا۔ دوبارہ کوشش کریں۔",
+  "The chosen AI model isn’t available any more. Choose another one.": "چنا ہوا AI ماڈل اب دستیاب نہیں۔ کوئی اور چنیں۔",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "اس کمپیوٹر میں AI ماڈل کے لیے کافی خالی میموری نہیں ہے۔ دوسری ایپس بند کریں یا چھوٹا ماڈل چنیں۔",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} پر کریڈٹ ختم ہو گیا ہے۔ ان کی ویب سائٹ پر شامل کریں، پھر دوبارہ کوشش کریں۔",
+  "{name} isn’t available in this country. Choose another AI.": "{name} اس ملک میں دستیاب نہیں۔ کوئی اور AI چنیں۔",
+  "The AI found nothing to improve. Google’s version stays.": "AI کو بہتر کرنے کے لیے کچھ نہیں ملا۔ Google کا ترجمہ برقرار ہے۔",
+  "The AI is busy. Trying again by itself…": "AI مصروف ہے۔ خود دوبارہ کوشش کر رہا ہے…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "براؤزر کے ٹول بار میں Subtitle Overlay کے آئیکن پر کلک کریں۔ AI کی ترتیبات وہیں کھلیں گی۔",
   "Pause the video and click Fix to change any translated line by hand.": "ویڈیو روکیں اور ترجمے کی کوئی بھی لائن ہاتھ سے بدلنے کے لیے \"درست کریں\" پر کلک کریں۔",
   "Showing {lang}": "دکھایا جا رہا ہے: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} سے رابطہ نہیں ہو رہا۔ اپنا انٹرنیٹ کنکشن دیکھیں۔",
   "Translate files in the background": "پس منظر میں فائلوں کا ترجمہ کریں",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "چنا ہوا ماڈل اس کمپیوٹر پر شروع نہیں ہو سکا۔ آڈیو کی ترتیبات کے تحت چھوٹا ماڈل چنیں۔"
 }

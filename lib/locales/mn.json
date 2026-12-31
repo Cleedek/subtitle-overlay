@@ -1137,8 +1137,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Диск дээр хангалттай зай алга. Зай гаргаад дахин оролдоно уу.",
   "Audio settings": "Дууны тохиргоо",
   "Already in {lang}, shown as they are": "Аль хэдийн энэ хэл дээр байна ({lang}), байгаагаар нь харуулж байна",
+  "The AI didn’t answer in time. Try again.": "AI цагтаа хариулсангүй. Дахин оролдоно уу.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Сонгосон AI модель байхгүй болсон. Өөрийг сонгоно уу.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Энэ компьютерт AI модельд хүрэлцэх сул санах ой алга. Бусад апп-аа хаах эсвэл илүү жижиг модель сонгоно уу.",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} дээрх кредит дууссан. Тэдний вэбсайт дээр нэмээд дахин оролдоно уу.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} энэ улсад боломжгүй. Өөр AI сонгоно уу.",
+  "The AI found nothing to improve. Google’s version stays.": "AI сайжруулах зүйл олсонгүй. Google-ийн хувилбар хэвээр үлдэнэ.",
+  "The AI is busy. Trying again by itself…": "AI завгүй байна. Өөрөө дахин оролдож байна…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Хөтчийн хэрэгслийн мөр дээрх Subtitle Overlay дүрсийг дарна уу. AI тохиргоо тэнд нээгдэнэ.",
   "Pause the video and click Fix to change any translated line by hand.": "Видеог түр зогсоож, орчуулсан дурын мөрийг гараар өөрчлөхийн тулд \"Засах\" дээр дарна уу.",
   "Showing {lang}": "Харуулж буй: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} үйлчилгээтэй холбогдож чадсангүй. Интернэт холболтоо шалгана уу.",
   "Translate files in the background": "Файлуудыг ар талд орчуулах",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Сонгосон ярианы модель энэ компьютер дээр ажиллаж чадсангүй. Дууны тохиргоо хэсгээс илүү жижиг модель сонгоно уу."
 }

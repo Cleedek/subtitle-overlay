@@ -1034,8 +1034,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "No hi ha prou espai al disc. Allibera’n una mica i torna-ho a provar.",
   "Audio settings": "Configuració de l'àudio",
   "Already in {lang}, shown as they are": "Ja són en aquest idioma ({lang}), es mostren tal com són",
+  "The AI didn’t answer in time. Try again.": "La IA no ha respost a temps. Torna-ho a provar.",
+  "The chosen AI model isn’t available any more. Choose another one.": "El model d'IA triat ja no està disponible. Tria'n un altre.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Aquest ordinador no té prou memòria lliure per al model d'IA. Tanca altres aplicacions o tria'n un de més petit.",
+  "No credit left with {name}. Add some on their website, then try again.": "No et queda crèdit a {name}. Afegeix-ne al seu lloc web i torna-ho a provar.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} no està disponible en aquest país. Tria una altra IA.",
+  "The AI found nothing to improve. Google’s version stays.": "La IA no ha trobat res per millorar. Es queda la versió de Google.",
+  "The AI is busy. Trying again by itself…": "La IA està ocupada. Ho torna a provar tota sola…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Fes clic a la icona de Subtitle Overlay de la barra d'eines del navegador. La configuració de la IA s'hi obrirà.",
   "Pause the video and click Fix to change any translated line by hand.": "Posa el vídeo en pausa i fes clic a \"Corregeix\" per canviar a mà qualsevol línia traduïda.",
   "Showing {lang}": "Es mostra: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "No es pot accedir a {name}. Comprova la connexió a internet.",
   "Translate files in the background": "Tradueix fitxers en segon pla",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "El model de veu triat no s'ha pogut iniciar en aquest ordinador. Tria'n un de més petit a Configuració de l'àudio."
 }

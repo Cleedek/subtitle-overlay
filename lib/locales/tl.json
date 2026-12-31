@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Kulang ang espasyo sa disk. Magbakante nang kaunti at subukan ulit.",
   "Audio settings": "Mga setting ng audio",
   "Already in {lang}, shown as they are": "Nasa wikang ito na ({lang}), ipinapakita nang walang binago",
+  "The AI didn’t answer in time. Try again.": "Hindi sumagot ang AI sa tamang oras. Subukan ulit.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Wala na ang napiling AI model. Pumili ng iba.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Kulang ang libreng memory ng computer na ito para sa AI model. Isara ang ibang app o pumili ng mas maliit na model.",
+  "No credit left with {name}. Add some on their website, then try again.": "Ubos na ang credit mo sa {name}. Magdagdag sa website nila, tapos subukan ulit.",
+  "{name} isn’t available in this country. Choose another AI.": "Hindi available ang {name} sa bansang ito. Pumili ng ibang AI.",
+  "The AI found nothing to improve. Google’s version stays.": "Walang nakitang mapapahusay ang AI. Mananatili ang bersyon ng Google.",
+  "The AI is busy. Trying again by itself…": "Abala ang AI. Kusa itong sumusubok ulit…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "I-click ang icon ng Subtitle Overlay sa toolbar ng browser. Doon magbubukas ang mga setting ng AI.",
   "Pause the video and click Fix to change any translated line by hand.": "I-pause ang video at i-click ang \"Ayusin\" para baguhin nang mano-mano ang kahit anong isinaling linya.",
   "Showing {lang}": "Ipinapakita: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Hindi maabot ang {name}. Tingnan ang internet connection mo.",
   "Translate files in the background": "Isalin ang mga file sa background",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Hindi nagsimula ang napiling speech model sa computer na ito. Pumili ng mas maliit na model sa \"Mga setting ng audio\"."
 }

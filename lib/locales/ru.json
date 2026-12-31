@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "На диске не хватает места. Освободите немного и попробуйте снова.",
   "Audio settings": "Настройки звука",
   "Already in {lang}, shown as they are": "Уже на этом языке ({lang}), показаны как есть",
+  "The AI didn’t answer in time. Try again.": "ИИ не ответил вовремя. Попробуй ещё раз.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Выбранная модель ИИ больше недоступна. Выбери другую.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "На этом компьютере не хватает свободной памяти для модели ИИ. Закрой другие приложения или выбери модель поменьше.",
+  "No credit left with {name}. Add some on their website, then try again.": "На счёте {name} закончились средства. Пополни его на их сайте и попробуй ещё раз.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} недоступен в этой стране. Выбери другой ИИ.",
+  "The AI found nothing to improve. Google’s version stays.": "ИИ не нашёл, что улучшить. Остаётся версия Google.",
+  "The AI is busy. Trying again by itself…": "ИИ занят. Он сам пробует ещё раз…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Нажми на значок Subtitle Overlay на панели браузера. Настройки ИИ откроются там.",
   "Pause the video and click Fix to change any translated line by hand.": "Поставь видео на паузу и нажми «Исправить», чтобы вручную изменить любую переведённую строку.",
   "Showing {lang}": "Показано: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Не удаётся связаться с {name}. Проверь подключение к интернету.",
   "Translate files in the background": "Переводить файлы в фоне",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Выбранная модель речи не смогла запуститься на этом компьютере. Выбери модель поменьше в разделе «Настройки звука»."
 }

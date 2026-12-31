@@ -1119,8 +1119,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "ថាសមិនមានទំហំគ្រប់គ្រាន់ទេ។ សូមសម្អាតទំហំខ្លះ ហើយព្យាយាមម្ដងទៀត។",
   "Audio settings": "ការកំណត់សំឡេង",
   "Already in {lang}, shown as they are": "ជាភាសានេះរួចហើយ ({lang}) បង្ហាញដូចដើម",
+  "The AI didn’t answer in time. Try again.": "AI មិនបានឆ្លើយទាន់ពេលទេ។ ព្យាយាមម្ដងទៀត។",
+  "The chosen AI model isn’t available any more. Choose another one.": "ម៉ូដែល AI ដែលបានជ្រើសមិនមានទៀតទេ។ ជ្រើសមួយផ្សេងទៀត។",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "កុំព្យូទ័រនេះមិនមានអង្គចងចាំទំនេរគ្រប់គ្រាន់សម្រាប់ម៉ូដែល AI ទេ។ បិទកម្មវិធីផ្សេងទៀត ឬជ្រើសម៉ូដែលតូចជាង។",
+  "No credit left with {name}. Add some on their website, then try again.": "ក្រេឌីតនៅ {name} អស់ហើយ។ បន្ថែមនៅលើគេហទំព័ររបស់ពួកគេ រួចព្យាយាមម្ដងទៀត។",
+  "{name} isn’t available in this country. Choose another AI.": "{name} មិនមាននៅក្នុងប្រទេសនេះទេ។ ជ្រើស AI ផ្សេងទៀត។",
+  "The AI found nothing to improve. Google’s version stays.": "AI រកមិនឃើញអ្វីត្រូវកែលម្អទេ។ កំណែរបស់ Google នៅដដែល។",
+  "The AI is busy. Trying again by itself…": "AI កំពុងរវល់។ កំពុងព្យាយាមម្ដងទៀតដោយខ្លួនឯង…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "ចុចរូបតំណាង Subtitle Overlay ក្នុងរបារឧបករណ៍របស់កម្មវិធីរុករក។ ការកំណត់ AI នឹងបើកនៅទីនោះ។",
   "Pause the video and click Fix to change any translated line by hand.": "ផ្អាកវីដេអូ ហើយចុច \"កែ\" ដើម្បីប្ដូរបន្ទាត់បកប្រែណាមួយដោយដៃ។",
   "Showing {lang}": "កំពុងបង្ហាញ: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "មិនអាចភ្ជាប់ទៅ {name} បានទេ។ ពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់អ្នក។",
   "Translate files in the background": "បកប្រែឯកសារនៅខាងក្រោយ",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "ម៉ូដែលសំឡេងដែលបានជ្រើសមិនអាចចាប់ផ្ដើមលើកុំព្យូទ័រនេះបានទេ។ ជ្រើសម៉ូដែលតូចជាងក្រោមការកំណត់សំឡេង។"
 }

@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Não há espaço suficiente no disco. Libere um pouco e tente de novo.",
   "Audio settings": "Configurações de áudio",
   "Already in {lang}, shown as they are": "Já estão neste idioma ({lang}), exibidas como são",
+  "The AI didn’t answer in time. Try again.": "A IA não respondeu a tempo. Tente de novo.",
+  "The chosen AI model isn’t available any more. Choose another one.": "O modelo de IA escolhido não está mais disponível. Escolha outro.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Este computador não tem memória livre suficiente para o modelo de IA. Feche outros aplicativos ou escolha um menor.",
+  "No credit left with {name}. Add some on their website, then try again.": "Seu crédito em {name} acabou. Adicione mais no site deles e tente de novo.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} não está disponível neste país. Escolha outra IA.",
+  "The AI found nothing to improve. Google’s version stays.": "A IA não encontrou nada para melhorar. A versão do Google fica.",
+  "The AI is busy. Trying again by itself…": "A IA está ocupada. Ela tenta de novo sozinha…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Clique no ícone do Subtitle Overlay na barra do navegador. As configurações de IA vão abrir lá.",
   "Pause the video and click Fix to change any translated line by hand.": "Pause o vídeo e clique em \"Corrigir\" para mudar à mão qualquer linha traduzida.",
   "Showing {lang}": "Exibindo: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Não foi possível conectar com {name}. Confira sua conexão com a internet.",
   "Translate files in the background": "Traduzir arquivos em segundo plano",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "O modelo de fala escolhido não conseguiu iniciar neste computador. Escolha um menor em \"Configurações de áudio\"."
 }

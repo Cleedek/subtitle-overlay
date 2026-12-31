@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Ruang cakera tidak mencukupi. Kosongkan sedikit dan cuba lagi.",
   "Audio settings": "Tetapan audio",
   "Already in {lang}, shown as they are": "Sudah dalam bahasa ini ({lang}), dipaparkan seadanya",
+  "The AI didn’t answer in time. Try again.": "AI tidak menjawab tepat pada masanya. Cuba lagi.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Model AI yang dipilih tidak lagi tersedia. Pilih yang lain.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Komputer ini tidak mempunyai cukup memori kosong untuk model AI. Tutup aplikasi lain atau pilih yang lebih kecil.",
+  "No credit left with {name}. Add some on their website, then try again.": "Kredit anda di {name} sudah habis. Tambah di laman web mereka, kemudian cuba lagi.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} tidak tersedia di negara ini. Pilih AI lain.",
+  "The AI found nothing to improve. Google’s version stays.": "AI tidak menemui apa-apa untuk diperbaiki. Versi Google kekal.",
+  "The AI is busy. Trying again by itself…": "AI sedang sibuk. Mencuba lagi dengan sendirinya…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klik ikon Subtitle Overlay pada bar alat pelayar. Tetapan AI akan dibuka di situ.",
   "Pause the video and click Fix to change any translated line by hand.": "Jeda video dan klik \"Betulkan\" untuk mengubah mana-mana baris terjemahan dengan tangan.",
   "Showing {lang}": "Dipaparkan: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Tidak dapat mencapai {name}. Semak sambungan internet anda.",
   "Translate files in the background": "Terjemah fail di latar belakang",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Model pertuturan yang dipilih tidak dapat dimulakan pada komputer ini. Pilih yang lebih kecil di bawah \"Tetapan audio\"."
 }

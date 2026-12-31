@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "ডিস্কে যথেষ্ট জায়গা নেই। কিছু জায়গা খালি করে আবার চেষ্টা করুন।",
   "Audio settings": "অডিও সেটিংস",
   "Already in {lang}, shown as they are": "আগে থেকেই {lang} ভাষায় আছে, যেমন আছে তেমনই দেখানো হচ্ছে",
+  "The AI didn’t answer in time. Try again.": "AI সময়মতো উত্তর দেয়নি। আবার চেষ্টা করুন।",
+  "The chosen AI model isn’t available any more. Choose another one.": "বেছে নেওয়া AI মডেলটি আর নেই। অন্য একটি বেছে নিন।",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "এই কম্পিউটারে AI মডেলের জন্য যথেষ্ট খালি মেমরি নেই। অন্য অ্যাপ বন্ধ করুন বা ছোট মডেল বেছে নিন।",
+  "No credit left with {name}. Add some on their website, then try again.": "{name}-এ ক্রেডিট শেষ। তাদের ওয়েবসাইটে ক্রেডিট যোগ করে আবার চেষ্টা করুন।",
+  "{name} isn’t available in this country. Choose another AI.": "{name} এই দেশে পাওয়া যায় না। অন্য AI বেছে নিন।",
+  "The AI found nothing to improve. Google’s version stays.": "AI উন্নত করার মতো কিছু পায়নি। Google-এর সংস্করণ থাকছে।",
+  "The AI is busy. Trying again by itself…": "AI ব্যস্ত। নিজে থেকেই আবার চেষ্টা করছে…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "ব্রাউজারের টুলবারে Subtitle Overlay আইকনে ক্লিক করুন। AI সেটিংস সেখানে খুলবে।",
   "Pause the video and click Fix to change any translated line by hand.": "ভিডিও পজ করে \"ঠিক করুন\"-এ ক্লিক করুন এবং যেকোনো অনূদিত লাইন নিজে বদলান।",
   "Showing {lang}": "দেখানো হচ্ছে: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name}-এ পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন।",
   "Translate files in the background": "ব্যাকগ্রাউন্ডে ফাইল অনুবাদ করুন",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "বেছে নেওয়া স্পিচ মডেলটি এই কম্পিউটারে চালু হতে পারেনি। \"অডিও সেটিংস\"-এ একটি ছোট মডেল বেছে নিন।"
 }

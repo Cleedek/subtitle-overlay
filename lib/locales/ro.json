@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Nu e destul spațiu pe disc. Eliberează puțin și încearcă din nou.",
   "Audio settings": "Setări audio",
   "Already in {lang}, shown as they are": "Sunt deja în această limbă ({lang}), afișate așa cum sunt",
+  "The AI didn’t answer in time. Try again.": "AI nu a răspuns la timp. Încearcă din nou.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Modelul AI ales nu mai este disponibil. Alege altul.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Acest computer nu are destulă memorie liberă pentru modelul AI. Închide alte aplicații sau alege unul mai mic.",
+  "No credit left with {name}. Add some on their website, then try again.": "Nu mai ai credit la {name}. Adaugă pe site-ul lor, apoi încearcă din nou.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} nu este disponibil în această țară. Alege alt AI.",
+  "The AI found nothing to improve. Google’s version stays.": "AI nu a găsit nimic de îmbunătățit. Rămâne versiunea Google.",
+  "The AI is busy. Trying again by itself…": "AI este ocupat. Încearcă din nou singur…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Dă clic pe pictograma Subtitle Overlay din bara browserului. Setările AI se deschid acolo.",
   "Pause the video and click Fix to change any translated line by hand.": "Pune videoclipul pe pauză și dă clic pe \"Corectează\" ca să schimbi de mână orice rând tradus.",
   "Showing {lang}": "Afișat: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} nu poate fi accesat. Verifică conexiunea la internet.",
   "Translate files in the background": "Tradu fișiere în fundal",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Modelul de vorbire ales nu a putut porni pe acest computer. Alege unul mai mic la \"Setări audio\"."
 }

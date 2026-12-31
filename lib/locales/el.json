@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Δεν υπάρχει αρκετός χώρος στον δίσκο. Ελευθέρωσε λίγο και δοκίμασε ξανά.",
   "Audio settings": "Ρυθμίσεις ήχου",
   "Already in {lang}, shown as they are": "Είναι ήδη σε αυτή τη γλώσσα ({lang}), εμφανίζονται όπως είναι",
+  "The AI didn’t answer in time. Try again.": "Το AI δεν απάντησε εγκαίρως. Δοκίμασε ξανά.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Το επιλεγμένο μοντέλο AI δεν είναι πια διαθέσιμο. Διάλεξε άλλο.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Αυτός ο υπολογιστής δεν έχει αρκετή ελεύθερη μνήμη για το μοντέλο AI. Κλείσε άλλες εφαρμογές ή διάλεξε μικρότερο.",
+  "No credit left with {name}. Add some on their website, then try again.": "Τελείωσε το υπόλοιπό σου στο {name}. Πρόσθεσε στον ιστότοπό τους και δοκίμασε ξανά.",
+  "{name} isn’t available in this country. Choose another AI.": "Το {name} δεν είναι διαθέσιμο σε αυτή τη χώρα. Διάλεξε άλλο AI.",
+  "The AI found nothing to improve. Google’s version stays.": "Το AI δεν βρήκε τίποτα να βελτιώσει. Μένει η έκδοση της Google.",
+  "The AI is busy. Trying again by itself…": "Το AI είναι απασχολημένο. Δοκιμάζει ξανά μόνο του…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Κάνε κλικ στο εικονίδιο του Subtitle Overlay στη γραμμή εργαλείων του προγράμματος περιήγησης. Οι ρυθμίσεις AI θα ανοίξουν εκεί.",
   "Pause the video and click Fix to change any translated line by hand.": "Πάτησε παύση στο βίντεο και κάνε κλικ στο \"Διόρθωση\" για να αλλάξεις με το χέρι οποιαδήποτε μεταφρασμένη γραμμή.",
   "Showing {lang}": "Εμφανίζεται: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Δεν είναι δυνατή η σύνδεση με το {name}. Έλεγξε τη σύνδεσή σου στο internet.",
   "Translate files in the background": "Μετάφραση αρχείων στο παρασκήνιο",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Το επιλεγμένο μοντέλο ομιλίας δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή. Διάλεξε μικρότερο στο \"Ρυθμίσεις ήχου\"."
 }

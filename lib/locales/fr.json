@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Il n’y a pas assez d’espace sur le disque. Libérez-en un peu et réessayez.",
   "Audio settings": "Réglages audio",
   "Already in {lang}, shown as they are": "Déjà dans cette langue ({lang}), affichés tels quels",
+  "The AI didn’t answer in time. Try again.": "L’IA n’a pas répondu à temps. Réessaie.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Le modèle d’IA choisi n’est plus disponible. Choisis-en un autre.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Cet ordinateur n’a pas assez de mémoire libre pour le modèle d’IA. Ferme d’autres applications ou choisis-en un plus petit.",
+  "No credit left with {name}. Add some on their website, then try again.": "Plus de crédit chez {name}. Ajoutes-en sur leur site, puis réessaie.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} n’est pas disponible dans ce pays. Choisis une autre IA.",
+  "The AI found nothing to improve. Google’s version stays.": "L’IA n’a rien trouvé à améliorer. La version de Google reste.",
+  "The AI is busy. Trying again by itself…": "L’IA est occupée. Elle réessaie toute seule…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Clique sur l’icône de Subtitle Overlay dans la barre d’outils du navigateur. Les réglages de l’IA s’y ouvriront.",
   "Pause the video and click Fix to change any translated line by hand.": "Mets la vidéo en pause et clique sur \"Corriger\" pour modifier à la main n’importe quelle ligne traduite.",
   "Showing {lang}": "Affiché : {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Impossible de joindre {name}. Vérifie ta connexion internet.",
   "Translate files in the background": "Traduire des fichiers en arrière-plan",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Le modèle vocal choisi n’a pas pu démarrer sur cet ordinateur. Choisissez-en un plus petit dans \"Réglages audio\"."
 }

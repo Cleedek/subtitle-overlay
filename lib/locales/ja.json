@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "ディスクの空き容量が足りません。空きを増やしてもう一度お試しください。",
   "Audio settings": "音声の設定",
   "Already in {lang}, shown as they are": "すでにこの言語（{lang}）なので、そのまま表示しています",
+  "The AI didn’t answer in time. Try again.": "AI から時間内に応答がありませんでした。もう一度お試しください。",
+  "The chosen AI model isn’t available any more. Choose another one.": "選んだ AI モデルは利用できなくなりました。別のモデルを選んでください。",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "このコンピュータには AI モデルに必要な空きメモリがありません。ほかのアプリを閉じるか、小さいモデルを選んでください。",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} のクレジットがなくなりました。公式サイトで追加してから、もう一度お試しください。",
+  "{name} isn’t available in this country. Choose another AI.": "{name} はこの国では利用できません。別の AI を選んでください。",
+  "The AI found nothing to improve. Google’s version stays.": "AI が直すところは見つかりませんでした。Google の翻訳のままです。",
+  "The AI is busy. Trying again by itself…": "AI が混み合っています。自動でもう一度試しています…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "ブラウザのツールバーにある Subtitle Overlay のアイコンをクリックしてください。AI の設定がそこで開きます。",
   "Pause the video and click Fix to change any translated line by hand.": "動画を一時停止して「修正」をクリックすると、翻訳された行を手で直せます。",
   "Showing {lang}": "表示中：{lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} に接続できません。インターネット接続を確認してください。",
   "Translate files in the background": "ファイルをバックグラウンドで翻訳",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "選んだ音声モデルをこのコンピュータで起動できませんでした。「音声の設定」で小さいモデルを選んでください。"
 }

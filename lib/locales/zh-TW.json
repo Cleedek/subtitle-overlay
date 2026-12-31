@@ -1035,8 +1035,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "磁碟空間不足。請騰出一些空間後再試一次。",
   "Audio settings": "音訊設定",
   "Already in {lang}, shown as they are": "已經是這個語言（{lang}），照原樣顯示",
+  "The AI didn’t answer in time. Try again.": "AI 沒有及時回應。請再試一次。",
+  "The chosen AI model isn’t available any more. Choose another one.": "所選的 AI 模型已無法使用。請選擇其他模型。",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "這台電腦的可用記憶體不足以執行 AI 模型。請關閉其他應用程式，或選擇較小的模型。",
+  "No credit left with {name}. Add some on their website, then try again.": "{name} 的額度已用完。請到他們的網站加值後再試一次。",
+  "{name} isn’t available in this country. Choose another AI.": "{name} 在這個國家或地區無法使用。請選擇其他 AI。",
+  "The AI found nothing to improve. Google’s version stays.": "AI 沒有找到需要改進的地方，保留 Google 的翻譯。",
+  "The AI is busy. Trying again by itself…": "AI 正忙，正在自動重試…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "點擊瀏覽器工具列上的 Subtitle Overlay 圖示，AI 設定會在那裡開啟。",
   "Pause the video and click Fix to change any translated line by hand.": "暫停影片，點擊「修改」，即可手動更改任何一行翻譯。",
   "Showing {lang}": "目前顯示：{lang}",
+  "Can’t reach {name}. Check your internet connection.": "無法連線到 {name}。檢查你的網路連線。",
   "Translate files in the background": "在背景翻譯檔案",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "所選語音模型無法在這台電腦上啟動。請在「音訊設定」中選擇較小的模型。"
 }

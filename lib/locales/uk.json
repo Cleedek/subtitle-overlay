@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "На диску бракує місця. Звільніть трохи й спробуйте ще раз.",
   "Audio settings": "Налаштування звуку",
   "Already in {lang}, shown as they are": "Уже цією мовою ({lang}), показано як є",
+  "The AI didn’t answer in time. Try again.": "ШІ не відповів вчасно. Спробуй ще раз.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Вибрана модель ШІ більше недоступна. Вибери іншу.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "На цьому комп’ютері бракує вільної пам’яті для моделі ШІ. Закрий інші програми або вибери меншу модель.",
+  "No credit left with {name}. Add some on their website, then try again.": "На рахунку {name} закінчилися кошти. Поповни його на їхньому сайті й спробуй ще раз.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} недоступний у цій країні. Вибери інший ШІ.",
+  "The AI found nothing to improve. Google’s version stays.": "ШІ не знайшов, що покращити. Залишається версія Google.",
+  "The AI is busy. Trying again by itself…": "ШІ зайнятий. Він сам пробує ще раз…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Натисни значок Subtitle Overlay на панелі інструментів браузера. Налаштування ШІ відкриються там.",
   "Pause the video and click Fix to change any translated line by hand.": "Постав відео на паузу й натисни \"Виправити\", щоб вручну змінити будь-який перекладений рядок.",
   "Showing {lang}": "Показано: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "Не вдається під'єднатися до {name}. Перевір підключення до інтернету.",
   "Translate files in the background": "Перекладати файли у фоні",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Вибрана модель мовлення не змогла запуститися на цьому комп’ютері. Вибери меншу в розділі \"Налаштування звуку\"."
 }

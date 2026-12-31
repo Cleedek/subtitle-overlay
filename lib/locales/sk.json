@@ -1033,8 +1033,17 @@
   "There isn’t enough space on the disk. Free some and try again.": "Na disku nie je dosť miesta. Uvoľni ho a skús to znova.",
   "Audio settings": "Nastavenia zvuku",
   "Already in {lang}, shown as they are": "Už sú v tomto jazyku ({lang}), zobrazené bez zmeny",
+  "The AI didn’t answer in time. Try again.": "AI neodpovedala včas. Skús to znova.",
+  "The chosen AI model isn’t available any more. Choose another one.": "Vybraný model AI už nie je k dispozícii. Vyber iný.",
+  "This computer doesn’t have enough free memory for the AI model. Close other apps or choose a smaller one.": "Tento počítač nemá dosť voľnej pamäte pre model AI. Zavri iné aplikácie alebo vyber menší model.",
+  "No credit left with {name}. Add some on their website, then try again.": "V {name} sa ti minul kredit. Dobi ho na ich webe a skús to znova.",
+  "{name} isn’t available in this country. Choose another AI.": "{name} nie je v tejto krajine k dispozícii. Vyber inú AI.",
+  "The AI found nothing to improve. Google’s version stays.": "AI nenašla nič, čo by vylepšila. Zostáva verzia od Googlu.",
+  "The AI is busy. Trying again by itself…": "AI je vyťažená. Sama to skúša znova…",
+  "Click the Subtitle Overlay icon in the browser toolbar. The AI settings open there.": "Klikni na ikonu Subtitle Overlay na lište prehliadača. Nastavenia AI sa otvoria tam.",
   "Pause the video and click Fix to change any translated line by hand.": "Pozastav video a tlačidlom Opraviť ručne uprav ktorýkoľvek preložený riadok.",
   "Showing {lang}": "Zobrazené: {lang}",
+  "Can’t reach {name}. Check your internet connection.": "{name} nie je dostupný. Skontroluj pripojenie na internet.",
   "Translate files in the background": "Preložiť súbory na pozadí",
   "The chosen speech model could not start on this computer. Pick a smaller one under Audio settings.": "Vybraný model reči sa na tomto počítači nepodarilo spustiť. Vyber menší v časti \"Nastavenia zvuku\"."
 }
