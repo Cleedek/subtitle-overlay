@@ -421,6 +421,9 @@ section > .settings:first-child > .group:first-child { padding-top: 0; border-to
 .item .row { flex-wrap: nowrap; }
 .item .row > button { min-height: 32px; padding: 4px 10px; font-size: 12.5px; }
 .item .row > .primary { flex: 1; min-width: 0; }
+/* What the button would do is on the video already: a line that says so. */
+.item .row > .on-video { flex: 1; min-width: 0; padding-inline: 0; border-color: transparent; background: none; color: var(--muted); text-align: start; opacity: 1; }
+.on-video::before { content: "\2713"; color: var(--success); font-weight: 700; margin-inline-end: 6px; }
 .item .row > .icon { flex: none; display: grid; place-items: center; width: 36px; padding: 0; font-size: 11px; font-variant-numeric: tabular-nums; }
 /* The name of a button with only a picture, and the formats under Download (placeBy). */
 .tip, .format-menu { position: fixed; inset: auto; margin: 0; border: 1px solid var(--line-strong); color: var(--text); background: var(--panel); box-shadow: 0 8px 24px -6px var(--shadow); }

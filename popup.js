@@ -411,8 +411,7 @@
     $('shareDelete').disabled = false;
     if (r && r.ok) showShare(); else $('shareCountText').textContent = t('Didn’t work: {error}', { error: (r && r.error) || t('Failed.') });
   });
-  // The same sentence as in What's new, without its bold marks.
-  $('fixLinesHint').textContent = t('Pause the video and **Fix** any translated line by hand').replace(/\*\*/g, '');
+  $('fixLinesHint').textContent = t('Pause the video and click Fix to change any translated line by hand.');
   // Lines fixed by hand over the video ('fix:<src>|<lang>', content.js saveFix).
   async function showFixes() {
     const all = await chrome.storage.local.get(null);
@@ -834,7 +833,7 @@
     await showLocal(res.models);
   }
 
-  // The "Subtitles from audio" fold: the translation and what was said (as a
+  // The "Audio settings" fold: the translation and what was said (as a
   // second line), each improved by the AI model or not (only with Improve with
   // AI on: Google alone can't fix a transcript), and the note when it's ready.
   const IMPROVE = { both: [true, true], translation: [true, false], transcript: [false, true], none: [false, false] };
@@ -1201,7 +1200,7 @@
     const better = !ai ? t('Google only') : main && orig ? t('AI: both') : main ? t('AI: translation') : orig ? t('AI: what was said') : t('no AI');
     $('audioSummary').textContent = [shown, better, $('audioNotify').checked && t('notification')].filter(Boolean).join(' · ');
   }
-  // "Show where ›" under Subtitles from audio: up to "Improve with AI", which lights up for a moment.
+  // "Show where ›" under Audio settings: up to "Improve with AI", which lights up for a moment.
   $('audioAiGo').addEventListener('click', () => {
     const row = $('translatorSetting');
     row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -1287,8 +1286,10 @@
   renderTranslator();
 
   function renderTranslate(l) {
-    const showing = l.translatedTo;
+    // Already in the picked language and shown as they are: that counts too, only there is no other version.
+    const showing = l.translatedTo || (l.already === lang ? lang : '');
     $('translatedRow').hidden = !showing;
+    $('showOriginal').hidden = $('downloadTranslated').hidden = !l.translatedTo;
     $('translatedLang').textContent = showing ? SubSettings.languageName(showing) : '';
     // Already showing the picked language: nothing to translate.
     $('translateBtn').hidden = showing === lang;
@@ -1446,6 +1447,22 @@
     requestAnimationFrame(() => b.scrollIntoView({ block: 'center' }));
     b.classList.add('nudge');
     setTimeout(() => b.classList.remove('nudge'), 3600); // also ends the still outline with reduced motion
+  }, () => {});
+
+  // "Show settings" over the video, next to what went wrong with the AI (content.js openAiSettings):
+  // this window opens at the AI settings, or does so the next time it's opened within a few minutes.
+  chrome.storage.local.get('aiNudge').then(({ aiNudge }) => {
+    if (!aiNudge) return;
+    chrome.storage.local.remove('aiNudge').catch(() => {});
+    if (Date.now() - aiNudge > 5 * 60000) return;
+    showTab($('tabSubs'));
+    if (!$('aiDetails').hidden) $('aiDetails').open = true;
+    const row = $('translatorSetting');
+    row.style.scrollMarginTop = '84px'; // under the tabs, which stay in place
+    requestAnimationFrame(() => row.scrollIntoView({ block: 'start' }));
+    row.classList.add('flash');
+    const ai = SubSettings.AI[translator];
+    if (ai && ai.key && !$(ai.key).value.trim()) $(ai.key).focus({ preventScroll: true });
   }, () => {});
 
   $('translateBtn').addEventListener('click', async () => {
@@ -1802,7 +1819,7 @@
       if (d && d.error) meta = d.error;
       else if (stream) meta = t('Streaming subtitles') + (d && d.count ? ' · ' + t('{n} lines', { n: d.count }) : d && d.pieces ? ' · ' + t('{n} pieces', { n: d.pieces }) : '') + start;
       else meta = file + ' · ' + (d ? t('{n} lines', { n: d.count }) + start : t('Checking…'));
-      list.push({ key: item.id, lang: item.lang, file, meta, tip: item.url, less: item.forced ? 3 : item.asr || !!item.cc !== !!settings.forDeaf ? 1 : 0,
+      list.push({ key: item.id, lang: d && d.lang || item.lang, file, loadedAs: item.file, meta, tip: item.url, less: item.forced ? 3 : item.asr || !!item.cc !== !!settings.forDeaf ? 1 : 0,
         getFile: (onProgress) => fetchNetworkItem(item, onProgress) });
     }
     const streamed = [...list];
@@ -1810,12 +1827,13 @@
       for (const tr of v.tracks) {
         // The player's own copy of a file listed above, often only the part it has read so far.
         if (tr.language && streamed.some((e) => e.lang && SubLib.langMatch(e.lang, tr.language))) continue;
-        list.push({ key: [v.frameId, v.index, tr.index].join(':'), lang: tr.language, file: tr.label || t('Player track {n}', { n: tr.index + 1 }), less: 0,
+        const loadedAs = (tr.label || tr.language || 'track') + '.vtt';
+        list.push({ key: [v.frameId, v.index, tr.index].join(':'), lang: tr.language, loadedAs, file: tr.label || t('Player track {n}', { n: tr.index + 1 }), less: 0,
           meta: t('{n} lines', { n: tr.count }) + (tr.preview ? ' · "' + tr.preview + '"' : '') + ' · ' + t('from the player'),
           getFile: async () => {
             const res = await chrome.tabs.sendMessage(tab.id, { type: 'track-vtt', videoIndex: v.index, trackIndex: tr.index }, { frameId: v.frameId }).catch(() => null);
             if (!res || !res.text) return { ok: false, error: t('The track has no lines yet.') };
-            return { ok: true, name: (tr.label || tr.language || 'track') + '.vtt', b64: SubLib.bytesToBase64(new TextEncoder().encode(res.text)) };
+            return { ok: true, name: loadedAs, b64: SubLib.bytesToBase64(new TextEncoder().encode(res.text)) };
           } });
       }
     }
@@ -1864,7 +1882,7 @@
       } catch (e) {
         err.textContent = e.message;
       }
-      b.disabled = false;
+      b.disabled = b === main && onVideo;
       face(shows || b.dataset.label); // the language may have changed meanwhile (update)
     };
     const overlay = async (file) => {
@@ -1879,6 +1897,7 @@
     };
 
     let own = false; // already in your language: nothing to translate, they go on the video as they are
+    let onVideo = false; // exactly what the main button would do is on the video now
     const main = document.createElement('button');
     main.className = 'primary';
     main.addEventListener('click', () => run(main, own ? overlay : translated));
@@ -1917,8 +1936,15 @@
       // As they are, named by their language: "Show English", like on the card over the video.
       const show = e.lang ? t('Show {lang}', { lang: SubSettings.languageName(e.lang) }) : t('Use as overlay');
       use.setAttribute('aria-label', show);
-      main.dataset.label = own ? show : t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
-      if (!main.disabled) main.textContent = main.dataset.label;
+      const lf = loadedFrame();
+      const l = lf && lf.report.loaded;
+      const was = onVideo;
+      onVideo = !!l && l.name === e.loadedAs && (l.translatedTo === lang || (!l.translatedTo && (own || l.already === lang)));
+      main.dataset.label = onVideo ? t('Showing {lang}', { lang: SubSettings.languageName(lang) })
+        : own ? show : t('Translate to {lang}', { lang: SubSettings.languageName(lang) });
+      // Then it's a quiet line with a check, not a button to press.
+      main.className = onVideo ? 'on-video' : 'primary';
+      if (!main.disabled || was) { main.disabled = onVideo; main.textContent = main.dataset.label; }
     };
     return { el: c, update };
   }
@@ -2383,7 +2409,6 @@
     btn.hidden = !p || !$('saveForm').hidden;
     if (p) btn.textContent = t('Update "{name}"', { name: p.name });
     // With Update on offer, a new preset is the second choice.
-    $('presetNew').classList.toggle('primary', btn.hidden);
     $('presetNew').classList.toggle('ghost', !btn.hidden);
   }
   $('presetUpdate').addEventListener('click', async () => {
@@ -2594,10 +2619,12 @@
   const keyRows = {};
 
   for (const { id, name } of SubSettings.SHORTCUTS) {
-    const row = document.createElement('tr');
+    // Two shortcuts for the same thing share a row, each with its own keys.
+    const twin = SubSettings.SHORTCUTS.find((s) => s.name === name && keyRows[s.id]);
+    const row = twin ? keyRows[twin.id].row : document.createElement('tr');
     const label = document.createElement('td');
     label.textContent = t(name);
-    const cell = document.createElement('td');
+    const cell = twin ? row.lastChild : document.createElement('td');
     const combo = document.createElement('button');
     combo.className = 'combo combo-btn';
     combo.addEventListener('click', () => (recording === id ? stopRecording() : startRecording(id)));
@@ -2607,9 +2634,11 @@
     reset.title = reset.ariaLabel = t('Reset');
     reset.addEventListener('click', () => saveShortcut(id, Object.assign({}, defaults[id])));
     cell.append(reset, combo);
-    row.append(label, cell);
-    $('keysTable').append(row);
-    keyRows[id] = { combo, reset };
+    if (!twin) {
+      row.append(label, cell);
+      $('keysTable').append(row);
+    }
+    keyRows[id] = { row, combo, reset };
   }
 
   function drawShortcuts() {
