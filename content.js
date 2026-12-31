@@ -3795,7 +3795,7 @@
     placeModel();
   }
   function placeModel() {
-    if (!modelEl.classList.contains('on')) return;
+    if (!modelEl || !modelEl.classList.contains('on')) return;
     const under = [langsEl, askEl, shareEl].filter((e) => e && e.classList.contains('on') && getComputedStyle(e).display !== 'none');
     modelEl.style.top = under.reduce((y, e) => Math.max(y, e.offsetTop + e.offsetHeight + 8), cornerTop()) + 'px';
   }
@@ -3842,6 +3842,7 @@
     } else if (pull.state === 'done') {
       parts.push(says('✓ ' + t('Now translating with {model}.', { model: to.name }),
         pull.freed ? t('Deleted, {size} free.', { size: gb(pull.freed / 1e9) + ' GB' }) : ''));
+      setTimeout(hide, 10000); // said and gone: nothing to do here
     } else if (pull.state === 'error') {
       parts.push(says(t('The model wasn’t replaced'), pull.error), el('p', 'facts', t('{model} keeps working meanwhile.', { model: from.name })), replace(t('Try again')));
     } else {
@@ -5557,6 +5558,7 @@
     keepLangs(ms);
     updateAsk();
     placeRate();
+    placeModel();
   }
   // Keeps the card up a while longer, without building it again.
   function keepLangs(ms) {
