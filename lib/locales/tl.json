@@ -1052,5 +1052,16 @@
   "Select all": "Piliin lahat",
   "Select none": "Alisin ang lahat ng pili",
   "{n} selected": "Napili: {n}",
-  "{n} deleted": "Nabura: {n}"
+  "{n} deleted": "Nabura: {n}",
+  "Over the video": "Sa ibabaw ng video",
+  "Card": "Card",
+  "Button": "Button",
+  "Nothing": "Wala",
+  "Make it small": "Paliitin",
+  "Make it a card": "Gawing card",
+  "Left": "Kaliwa",
+  "Right": "Kanan",
+  "Hidden. It’s under the extension’s icon now.": "Nakatago na. Nasa ilalim na ito ng icon ng extension.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Puwede mo rin itong i-drag sa ibabaw ng video. Hindi nito tinatakpan ang mga button ng player.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Magpalit ng subtitles sa window na ito o gamit ang keyboard. Lalabas pa rin ang maiikling mensahe at ang fullscreen button."
 }

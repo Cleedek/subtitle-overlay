@@ -1152,5 +1152,16 @@
   "Select all": "Hamısını seç",
   "Select none": "Seçimi götür",
   "{n} selected": "Seçilib: {n}",
-  "{n} deleted": "Silinib: {n}"
+  "{n} deleted": "Silinib: {n}",
+  "Over the video": "Videonun üzərində",
+  "Card": "Kart",
+  "Button": "Düymə",
+  "Nothing": "Heç nə",
+  "Make it small": "Kiçilt",
+  "Make it a card": "Karta çevir",
+  "Left": "Solda",
+  "Right": "Sağda",
+  "Hidden. It’s under the extension’s icon now.": "Gizlədildi. İndi genişlənmənin ikonu altındadır.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Onu videonun üzərində sürükləyə də bilərsən. Pleyerin düymələrini örtmür.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Subtitrləri bu pəncərədə və ya klaviatura ilə dəyiş. Qısa mesajlar və tam ekran düyməsi yenə görünür."
 }

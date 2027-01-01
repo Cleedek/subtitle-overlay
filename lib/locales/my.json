@@ -1138,5 +1138,16 @@
   "Select all": "အားလုံး ရွေးရန်",
   "Select none": "ရွေးထားသည်များ ဖြုတ်ရန်",
   "{n} selected": "ရွေးထားသည်: {n}",
-  "{n} deleted": "ဖျက်ပြီး: {n}"
+  "{n} deleted": "ဖျက်ပြီး: {n}",
+  "Over the video": "ဗီဒီယိုပေါ်တွင်",
+  "Card": "ကတ်",
+  "Button": "ခလုတ်",
+  "Nothing": "ဘာမျှမပြ",
+  "Make it small": "သေးအောင်လုပ်ရန်",
+  "Make it a card": "ကတ်အဖြစ်ပြောင်းရန်",
+  "Left": "ဘယ်",
+  "Right": "ညာ",
+  "Hidden. It’s under the extension’s icon now.": "ဝှက်ထားပြီး။ ယခု တိုးချဲ့ဆော့ဖ်ဝဲ၏ အိုင်ကွန်အောက်တွင် ရှိသည်။",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "ဗီဒီယိုပေါ်တွင် ဆွဲရွှေ့နိုင်သည်။ ပလေယာ၏ ခလုတ်များကို မဖုံးပါ။",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "စာတန်းထိုးကို ဤဝင်းဒိုး သို့မဟုတ် ကီးဘုတ်ဖြင့် ပြောင်းပါ။ မက်ဆေ့ချ်တိုများနှင့် မျက်နှာပြင်အပြည့်ခလုတ်ကို ဆက်ပြပါမည်။"
 }

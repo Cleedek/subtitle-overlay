@@ -1052,5 +1052,16 @@
   "Select all": "Selectează tot",
   "Select none": "Deselectează tot",
   "{n} selected": "Selectate: {n}",
-  "{n} deleted": "Șterse: {n}"
+  "{n} deleted": "Șterse: {n}",
+  "Over the video": "Peste videoclip",
+  "Card": "Card",
+  "Button": "Buton",
+  "Nothing": "Nimic",
+  "Make it small": "Micșorează",
+  "Make it a card": "Transformă în card",
+  "Left": "Stânga",
+  "Right": "Dreapta",
+  "Hidden. It’s under the extension’s icon now.": "Ascuns. Acum se află sub pictograma extensiei.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Îl poți și trage peste videoclip. Nu acoperă butoanele playerului.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Schimbă subtitrările în această fereastră sau de la tastatură. Mesajele scurte și butonul de ecran complet apar în continuare."
 }

@@ -1052,5 +1052,16 @@
   "Select all": "Tümünü seç",
   "Select none": "Seçimi kaldır",
   "{n} selected": "Seçilen: {n}",
-  "{n} deleted": "Silinen: {n}"
+  "{n} deleted": "Silinen: {n}",
+  "Over the video": "Videonun üzerinde",
+  "Card": "Kart",
+  "Button": "Düğme",
+  "Nothing": "Hiçbir şey",
+  "Make it small": "Küçült",
+  "Make it a card": "Karta dönüştür",
+  "Left": "Sol",
+  "Right": "Sağ",
+  "Hidden. It’s under the extension’s icon now.": "Gizlendi. Artık uzantının simgesinin altında.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Videonun üzerinde sürükleyebilirsin de. Oynatıcının düğmelerini kapatmaz.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Altyazıları bu pencereden veya klavyeyle değiştir. Kısa mesajlar ve tam ekran düğmesi yine görünür."
 }

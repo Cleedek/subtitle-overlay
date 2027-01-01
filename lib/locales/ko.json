@@ -1052,5 +1052,16 @@
   "Select all": "모두 선택",
   "Select none": "모두 선택 해제",
   "{n} selected": "선택됨: {n}",
-  "{n} deleted": "삭제됨: {n}"
+  "{n} deleted": "삭제됨: {n}",
+  "Over the video": "동영상 위 표시",
+  "Card": "카드",
+  "Button": "버튼",
+  "Nothing": "없음",
+  "Make it small": "작게 만들기",
+  "Make it a card": "카드로 바꾸기",
+  "Left": "왼쪽",
+  "Right": "오른쪽",
+  "Hidden. It’s under the extension’s icon now.": "숨겼어요. 이제 확장 프로그램 아이콘에서 쓸 수 있어요.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "동영상 위에서 끌어 옮길 수도 있어요. 플레이어 버튼은 가리지 않아요.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "자막은 이 창이나 키보드로 바꿀 수 있어요. 짧은 메시지와 전체 화면 버튼은 계속 표시돼요."
 }

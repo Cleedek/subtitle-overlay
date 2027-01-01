@@ -1052,5 +1052,16 @@
   "Select all": "Chọn tất cả",
   "Select none": "Bỏ chọn tất cả",
   "{n} selected": "Đã chọn: {n}",
-  "{n} deleted": "Đã xóa: {n}"
+  "{n} deleted": "Đã xóa: {n}",
+  "Over the video": "Trên video",
+  "Card": "Thẻ",
+  "Button": "Nút",
+  "Nothing": "Không hiện gì",
+  "Make it small": "Thu nhỏ",
+  "Make it a card": "Chuyển thành thẻ",
+  "Left": "Trái",
+  "Right": "Phải",
+  "Hidden. It’s under the extension’s icon now.": "Đã ẩn. Giờ nó nằm dưới biểu tượng của tiện ích.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Bạn cũng có thể kéo nó trên video. Nó không che các nút của trình phát.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Đổi phụ đề trong cửa sổ này hoặc bằng bàn phím. Thông báo ngắn và nút toàn màn hình vẫn hiện."
 }

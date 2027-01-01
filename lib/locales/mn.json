@@ -1156,5 +1156,16 @@
   "Select all": "Бүгдийг сонгох",
   "Select none": "Сонголтыг арилгах",
   "{n} selected": "Сонгосон: {n}",
-  "{n} deleted": "Устгасан: {n}"
+  "{n} deleted": "Устгасан: {n}",
+  "Over the video": "Видеоны дээр",
+  "Card": "Карт",
+  "Button": "Товч",
+  "Nothing": "Юу ч үгүй",
+  "Make it small": "Жижиг болгох",
+  "Make it a card": "Карт болгох",
+  "Left": "Зүүн",
+  "Right": "Баруун",
+  "Hidden. It’s under the extension’s icon now.": "Нуулаа. Одоо өргөтгөлийн дүрсэн доор байгаа.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Видеоны дээр чирж зөөж бас болно. Тоглуулагчийн товчийг халхлахгүй.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Хадмалыг энэ цонхноос эсвэл товчлуураар солино уу. Богино мэдэгдэл болон бүтэн дэлгэцийн товч харагдсаар байна."
 }

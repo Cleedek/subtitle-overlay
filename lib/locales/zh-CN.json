@@ -1054,5 +1054,16 @@
   "Select all": "全选",
   "Select none": "取消全选",
   "{n} selected": "已选择：{n}",
-  "{n} deleted": "已删除：{n}"
+  "{n} deleted": "已删除：{n}",
+  "Over the video": "视频上方显示",
+  "Card": "卡片",
+  "Button": "按钮",
+  "Nothing": "不显示",
+  "Make it small": "缩小",
+  "Make it a card": "变成卡片",
+  "Left": "左",
+  "Right": "右",
+  "Hidden. It’s under the extension’s icon now.": "已隐藏。现在可以在扩展程序图标下找到。",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "你也可以在视频上拖动它。它不会挡住播放器的按钮。",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "在此窗口或用键盘切换字幕。简短消息和全屏按钮仍会显示。"
 }

@@ -1052,5 +1052,16 @@
   "Select all": "すべて選択",
   "Select none": "選択をすべて解除",
   "{n} selected": "選択中: {n}",
-  "{n} deleted": "削除済み: {n}"
+  "{n} deleted": "削除済み: {n}",
+  "Over the video": "動画の上の表示",
+  "Card": "カード",
+  "Button": "ボタン",
+  "Nothing": "なし",
+  "Make it small": "小さくする",
+  "Make it a card": "カードにする",
+  "Left": "左",
+  "Right": "右",
+  "Hidden. It’s under the extension’s icon now.": "非表示にしました。今後は拡張機能のアイコンから使えます。",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "動画の上でドラッグして動かすこともできます。プレーヤーのボタンには重なりません。",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "字幕はこのウィンドウかキーボードで切り替えられます。短いメッセージと全画面ボタンは引き続き表示されます。"
 }

@@ -1052,5 +1052,16 @@
   "Select all": "Vybrať všetko",
   "Select none": "Odznačiť všetko",
   "{n} selected": "Vybrané: {n}",
-  "{n} deleted": "Vymazané: {n}"
+  "{n} deleted": "Vymazané: {n}",
+  "Over the video": "Cez video",
+  "Card": "Karta",
+  "Button": "Tlačidlo",
+  "Nothing": "Nič",
+  "Make it small": "Zmenšiť",
+  "Make it a card": "Zmeniť na kartu",
+  "Left": "Vľavo",
+  "Right": "Vpravo",
+  "Hidden. It’s under the extension’s icon now.": "Skryté. Teraz to nájdeš pod ikonou rozšírenia.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Môžeš ju aj presunúť priamo vo videu. Tlačidlám prehrávača sa vyhne.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Titulky prepínaj v tomto okne alebo klávesnicou. Krátke správy a tlačidlo celej obrazovky sa ukazujú ďalej."
 }

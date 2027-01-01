@@ -1052,5 +1052,16 @@
   "Select all": "Pilih semua",
   "Select none": "Nyahpilih semua",
   "{n} selected": "Dipilih: {n}",
-  "{n} deleted": "Dipadam: {n}"
+  "{n} deleted": "Dipadam: {n}",
+  "Over the video": "Di atas video",
+  "Card": "Kad",
+  "Button": "Butang",
+  "Nothing": "Tiada",
+  "Make it small": "Kecilkan",
+  "Make it a card": "Jadikan kad",
+  "Left": "Kiri",
+  "Right": "Kanan",
+  "Hidden. It’s under the extension’s icon now.": "Disembunyikan. Kini ada di bawah ikon sambungan.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Anda juga boleh menyeretnya di atas video. Ia tidak menutup butang pemain.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Tukar sari kata dalam tetingkap ini atau dengan papan kekunci. Mesej ringkas dan butang skrin penuh masih dipaparkan."
 }

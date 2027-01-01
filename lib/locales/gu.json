@@ -1095,5 +1095,16 @@
   "Select all": "બધું પસંદ કરો",
   "Select none": "બધી પસંદગી દૂર કરો",
   "{n} selected": "પસંદ કરેલ: {n}",
-  "{n} deleted": "ડિલીટ કરેલ: {n}"
+  "{n} deleted": "ડિલીટ કરેલ: {n}",
+  "Over the video": "વીડિયો ઉપર",
+  "Card": "કાર્ડ",
+  "Button": "બટન",
+  "Nothing": "કંઈ નહીં",
+  "Make it small": "નાનું કરો",
+  "Make it a card": "કાર્ડ બનાવો",
+  "Left": "ડાબે",
+  "Right": "જમણે",
+  "Hidden. It’s under the extension’s icon now.": "છુપાવ્યું. હવે તે એક્સ્ટેંશનના આઇકન નીચે છે.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "તમે તેને વીડિયો ઉપર ખેંચી પણ શકો છો. તે પ્લેયરનાં બટન ઢાંકતું નથી.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "આ વિંડોમાં અથવા કીબોર્ડથી સબટાઇટલ બદલો. ટૂંકા સંદેશા અને પૂર્ણ સ્ક્રીનનું બટન હજી દેખાશે."
 }

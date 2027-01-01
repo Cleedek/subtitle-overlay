@@ -1095,5 +1095,16 @@
   "Select all": "ሁሉንም ምረጥ",
   "Select none": "ምርጫውን አጥፋ",
   "{n} selected": "የተመረጡ፦ {n}",
-  "{n} deleted": "የተሰረዙ፦ {n}"
+  "{n} deleted": "የተሰረዙ፦ {n}",
+  "Over the video": "በቪዲዮው ላይ",
+  "Card": "ካርድ",
+  "Button": "አዝራር",
+  "Nothing": "ምንም",
+  "Make it small": "ትንሽ አድርገው",
+  "Make it a card": "ካርድ አድርገው",
+  "Left": "ግራ",
+  "Right": "ቀኝ",
+  "Hidden. It’s under the extension’s icon now.": "ተደብቋል። አሁን በቅጥያው አዶ ስር ነው።",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "በቪዲዮው ላይ መጎተትም ይችላሉ። የማጫወቻውን አዝራሮች አይሸፍንም።",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "ሰብታይትሎችን በዚህ መስኮት ወይም በቁልፍ ሰሌዳ ይቀይሩ። አጫጭር መልዕክቶች እና የሙሉ ማያ ገጽ አዝራሩ አሁንም ይታያሉ።"
 }

@@ -1168,5 +1168,16 @@
   "Select all": "Odaberi sve",
   "Select none": "Poništi odabir",
   "{n} selected": "Odabrano: {n}",
-  "{n} deleted": "Izbrisano: {n}"
+  "{n} deleted": "Izbrisano: {n}",
+  "Over the video": "Preko videa",
+  "Card": "Kartica",
+  "Button": "Dugme",
+  "Nothing": "Ništa",
+  "Make it small": "Smanji",
+  "Make it a card": "Pretvori u karticu",
+  "Left": "Lijevo",
+  "Right": "Desno",
+  "Hidden. It’s under the extension’s icon now.": "Sakriveno. Sada je ispod ikone ekstenzije.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Možeš je i prevući preko videa. Ne prekriva dugmad plejera.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Mijenjaj titlove u ovom prozoru ili tastaturom. Kratke poruke i dugme za cijeli ekran i dalje se prikazuju."
 }

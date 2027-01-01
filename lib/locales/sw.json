@@ -1095,5 +1095,16 @@
   "Select all": "Chagua zote",
   "Select none": "Ondoa uteuzi wote",
   "{n} selected": "Zilizochaguliwa: {n}",
-  "{n} deleted": "Zilizofutwa: {n}"
+  "{n} deleted": "Zilizofutwa: {n}",
+  "Over the video": "Juu ya video",
+  "Card": "Kadi",
+  "Button": "Kitufe",
+  "Nothing": "Hakuna",
+  "Make it small": "Fanya iwe ndogo",
+  "Make it a card": "Fanya iwe kadi",
+  "Left": "Kushoto",
+  "Right": "Kulia",
+  "Hidden. It’s under the extension’s icon now.": "Imefichwa. Sasa iko chini ya aikoni ya kiendelezi.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Unaweza pia kuiburuta juu ya video. Haifuniki vitufe vya kichezaji.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Badilisha manukuu kwenye dirisha hili au kwa kibodi. Ujumbe mfupi na kitufe cha skrini nzima bado huonekana."
 }

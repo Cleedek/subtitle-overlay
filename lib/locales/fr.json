@@ -1052,5 +1052,16 @@
   "Select all": "Tout sélectionner",
   "Select none": "Tout désélectionner",
   "{n} selected": "Sélection : {n}",
-  "{n} deleted": "Supprimés : {n}"
+  "{n} deleted": "Supprimés : {n}",
+  "Over the video": "Sur la vidéo",
+  "Card": "Carte",
+  "Button": "Bouton",
+  "Nothing": "Rien",
+  "Make it small": "Réduire",
+  "Make it a card": "Transformer en carte",
+  "Left": "À gauche",
+  "Right": "À droite",
+  "Hidden. It’s under the extension’s icon now.": "Masqué. Tu le retrouves sous l’icône de l’extension.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Tu peux aussi faire glisser l’élément sur la vidéo. Il ne cache pas les boutons du lecteur.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Change les sous-titres dans cette fenêtre ou au clavier. Les messages courts et le bouton plein écran restent affichés."
 }

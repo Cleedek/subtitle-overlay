@@ -1052,5 +1052,16 @@
   "Select all": "انتخاب همه",
   "Select none": "برداشتن انتخاب‌ها",
   "{n} selected": "انتخاب‌شده: {n}",
-  "{n} deleted": "حذف‌شده: {n}"
+  "{n} deleted": "حذف‌شده: {n}",
+  "Over the video": "روی ویدیو",
+  "Card": "کارت",
+  "Button": "دکمه",
+  "Nothing": "هیچ‌چیز",
+  "Make it small": "کوچک کردن",
+  "Make it a card": "تبدیل به کارت",
+  "Left": "چپ",
+  "Right": "راست",
+  "Hidden. It’s under the extension’s icon now.": "پنهان شد. حالا زیر نماد افزونه است.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "می‌توانید آن را روی ویدیو هم بکشید. روی دکمه‌های پخش‌کننده را نمی‌گیرد.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "زیرنویس را در همین پنجره یا با صفحه‌کلید عوض کنید. پیام‌های کوتاه و دکمهٔ تمام‌صفحه همچنان نشان داده می‌شوند."
 }

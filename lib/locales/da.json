@@ -1052,5 +1052,16 @@
   "Select all": "Vælg alle",
   "Select none": "Fravælg alle",
   "{n} selected": "Valgt: {n}",
-  "{n} deleted": "Slettet: {n}"
+  "{n} deleted": "Slettet: {n}",
+  "Over the video": "Over videoen",
+  "Card": "Kort",
+  "Button": "Knap",
+  "Nothing": "Intet",
+  "Make it small": "Gør det lille",
+  "Make it a card": "Gør det til et kort",
+  "Left": "Venstre",
+  "Right": "Højre",
+  "Hidden. It’s under the extension’s icon now.": "Skjult. Det ligger nu under udvidelsens ikon.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Du kan også trække det hen over videoen. Det dækker ikke afspillerens knapper.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Skift undertekster i dette vindue eller med tastaturet. Korte beskeder og fuldskærmsknappen vises stadig."
 }

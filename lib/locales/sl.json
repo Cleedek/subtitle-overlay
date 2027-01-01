@@ -1053,5 +1053,16 @@
   "Select all": "Izberi vse",
   "Select none": "Počisti izbor",
   "{n} selected": "Izbrano: {n}",
-  "{n} deleted": "Izbrisano: {n}"
+  "{n} deleted": "Izbrisano: {n}",
+  "Over the video": "Čez video",
+  "Card": "Kartica",
+  "Button": "Gumb",
+  "Nothing": "Nič",
+  "Make it small": "Pomanjšaj",
+  "Make it a card": "Spremeni v kartico",
+  "Left": "Levo",
+  "Right": "Desno",
+  "Hidden. It’s under the extension’s icon now.": "Skrito. Zdaj je pod ikono razširitve.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Lahko jo tudi povlečeš po videu. Gumbov predvajalnika ne prekriva.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Podnapise preklapljaj v tem oknu ali s tipkovnico. Kratka sporočila in gumb za celoten zaslon se še vedno prikazujejo."
 }

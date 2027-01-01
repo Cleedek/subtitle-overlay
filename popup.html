@@ -839,7 +839,21 @@
   <div id="panelBehaviour" class="panel" role="tabpanel" aria-labelledby="tabBehaviour">
   <section>
     <div class="settings">
+      <!-- The language card over the video: as it is, as a small button, or not at all (content.js setOver). -->
       <div class="setting first">
+        <span id="overLabel" class="setting-label">Over the video</span>
+        <div id="overTiles" class="over-tiles" role="radiogroup" aria-labelledby="overLabel">
+            <button type="button" role="radio" data-over="card"><span class="over-pic" aria-hidden="true"><i class="over-card"></i></span><span>Card</span></button>
+            <button type="button" role="radio" data-over="button"><span class="over-pic" aria-hidden="true"><i class="over-button"></i></span><span>Button</span></button>
+            <button type="button" role="radio" data-over="off"><span class="over-pic" aria-hidden="true"></span><span>Nothing</span></button>
+        </div>
+        <div id="overPlace" class="over-place">
+          <span id="overSpotLabel" class="setting-label">Position</span>
+          <div id="overSpots" class="over-spots" role="radiogroup" aria-labelledby="overSpotLabel"></div>
+        </div>
+        <p class="hint" id="overHint"></p>
+      </div>
+      <div class="setting">
         <div class="setting-head">
           <span class="setting-label">On pause</span>
           <select data-key="onPause" class="compact" aria-label="On pause">

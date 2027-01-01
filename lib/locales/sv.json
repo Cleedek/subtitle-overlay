@@ -1052,5 +1052,16 @@
   "Select all": "Välj alla",
   "Select none": "Avmarkera alla",
   "{n} selected": "Valda: {n}",
-  "{n} deleted": "Raderade: {n}"
+  "{n} deleted": "Raderade: {n}",
+  "Over the video": "Över videon",
+  "Card": "Kort",
+  "Button": "Knapp",
+  "Nothing": "Inget",
+  "Make it small": "Gör det litet",
+  "Make it a card": "Gör det till ett kort",
+  "Left": "Vänster",
+  "Right": "Höger",
+  "Hidden. It’s under the extension’s icon now.": "Dolt. Du hittar det nu under tilläggets ikon.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Du kan också dra det över videon. Det täcker inte spelarens knappar.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Byt undertexter i det här fönstret eller med tangentbordet. Korta meddelanden och helskärmsknappen visas fortfarande."
 }

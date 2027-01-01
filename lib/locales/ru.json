@@ -1052,5 +1052,16 @@
   "Select all": "Выбрать все",
   "Select none": "Снять выделение",
   "{n} selected": "Выбрано: {n}",
-  "{n} deleted": "Удалено: {n}"
+  "{n} deleted": "Удалено: {n}",
+  "Over the video": "Поверх видео",
+  "Card": "Карточка",
+  "Button": "Кнопка",
+  "Nothing": "Ничего",
+  "Make it small": "Уменьшить",
+  "Make it a card": "Сделать карточкой",
+  "Left": "Слева",
+  "Right": "Справа",
+  "Hidden. It’s under the extension’s icon now.": "Скрыто. Теперь всё под значком расширения.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Можно и перетащить прямо на видео. Кнопки плеера останутся открытыми.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Переключай субтитры в этом окне или с клавиатуры. Короткие сообщения и кнопка полного экрана останутся."
 }

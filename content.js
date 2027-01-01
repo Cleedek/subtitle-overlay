@@ -64,6 +64,7 @@
   let askEl = null;       // the one-time support card under the language switches
   let modelEl = null;     // the card about a better local AI model near the end of a video
   let rateEl = null;      // the one-time "write a review" card near the end of a video
+  let dotEl = null;       // the small round button, in place of the language card (overVideo)
   let shareEl = null;     // the one-time "share it with others?" card, in the same place
 
   // The site is the tab's address, also inside a player frame from another domain.
@@ -71,7 +72,22 @@
     : (location.ancestorOrigins && location.ancestorOrigins.length ? location.ancestorOrigins[location.ancestorOrigins.length - 1] : location.href);
   const site = SubSettings.siteOf(topUrl);
 
+  // "Over the video" in the popup, or changed by dragging (dragOver): card | button | off, and the
+  // corner or side both keep to. The fullscreen button and messages that go away by themselves stay.
+  const CARD_SPOTS = ['tl', 'tr', 'ml', 'mr', 'bl', 'br'], CARD_GAP = 12, DOT = 36;
+  let overVideo = 'card', cardSpot = 'tr';
+  let cardOpen = false;   // the card opened from the small button
+  let dotNews = '';       // on the button until it's opened: 'done' or 'error' of an AI pass
+  let overDrag = false;   // being dragged now
+  let controls = { key: '', list: [] }; // the player's buttons (measureControls)
+  let controlsTimer = 0;
+
   // ---------- storage ----------
+
+  chrome.storage.local.get(['overVideo', 'cardSpot']).then((v) => {
+    if (['card', 'button', 'off'].includes(v.overVideo)) overVideo = v.overVideo;
+    if (CARD_SPOTS.includes(v.cardSpot)) cardSpot = v.cardSpot;
+  }).catch(unlessOrphaned);
 
   SubSettings.load().then((s) => { settings = s; refreshStyle(); }).catch(unlessOrphaned);
   SubSettings.loadRecentLangs().then((l) => { recentLangs = l; }).catch(unlessOrphaned);
@@ -79,6 +95,10 @@
   SubSettings.loadShortcuts().then((k) => { shortcuts = k; refreshFsKey(); }).catch(unlessOrphaned);
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && (changes.shortcuts || changes.toggleKey || changes.keyLayout)) SubSettings.loadShortcuts(!!changes.keyLayout).then((k) => { shortcuts = k; refreshFsKey(); });
+    if (area === 'local' && (changes.overVideo || changes.cardSpot)) {
+      const mode = changes.overVideo ? changes.overVideo.newValue || 'card' : overVideo, spot = changes.cardSpot ? changes.cardSpot.newValue || 'tr' : cardSpot;
+      if (mode !== overVideo || spot !== cardSpot) setOver(mode, spot, true); // not the change made here
+    }
     if (area === 'local' && changes.recentLangs) recentLangs = changes.recentLangs.newValue || [];
     if (area === 'local' && changes.offSites) setOff(SubSettings.isOff(changes.offSites.newValue, site));
     if (area === 'local') {
@@ -386,7 +406,7 @@
     style.textContent = hoverCss(SubRender.CSS + `
       :host { all: initial; }
       .found button.main, .langs .ai-act.main, .langs .ai.error .ai-acts .ai-act:first-child, .ask .main, .ask.share .pair button.main { color: var(--so-ink); }
-      :host([data-rtl]) :is(.toast, .hint, .fs, .drop, .found, .langs, .ask) { direction: rtl; }
+      :host([data-rtl]) :is(.toast, .hint, .fs, .drop, .found, .langs, .ask, .bins) { direction: rtl; }
       :host([data-rtl]) .langs button[aria-checked=true] .sw::after { transform: translateX(-12px); }
       .toast, .hint, .fs, .drop { font: 600 14px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; }
       .toast {
@@ -517,6 +537,39 @@
         font: 600 13px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
       }
       .langs.on { display: flex; }
+      /* It can be dragged (dragOver): the short line at the top says so. */
+      .langs, .dot { user-select: none; touch-action: none; cursor: grab; }
+      .langs::before { content: ""; flex: none; align-self: center; width: 28px; height: 3px; margin: 3px 0 2px; border-radius: 3px; background: rgba(255,255,255,.38); }
+      .langs.from-dot { cursor: auto; }
+      .langs.from-dot::before { display: none; }
+      .langs .lang-list { touch-action: pan-y; cursor: auto; }
+      .langs.dragging, .dot.dragging, .langs.dragging button { cursor: grabbing; }
+      .langs.dragging { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+      .dot {
+        position: absolute; display: none; place-items: center; box-sizing: border-box; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+        pointer-events: auto; background: rgba(20,20,20,.88); color: #fff; font: 600 17px/1 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .dot.on { display: grid; }
+      .dot:hover { background: #000; }
+      .dot:focus-visible { outline: 2px solid var(--so-focus); outline-offset: 2px; }
+      .dot.none > span { opacity: .4; }
+      .dot.letters { font-size: 12px; }
+      .dot:is(.working, .done, .error)::after { content: ""; position: absolute; right: -2px; bottom: -2px; box-sizing: border-box; width: 15px; height: 15px; border-radius: 50%; font: 700 10px/15px system-ui, sans-serif; text-align: center; }
+      .dot.done::after { content: "\\2713"; background: #86efac; color: #10301c; }
+      .dot.error::after { content: "!"; background: #fca5a5; color: #450a0a; }
+      .dot.working::after { background: rgba(20,20,20,.9); border: 2px solid var(--so-soft); border-inline-end-color: transparent; animation: found-spin .9s linear infinite; }
+      @media (prefers-reduced-motion: reduce) { .dot.working::after { animation-duration: 3s; } }
+      .found.on ~ .dot { display: none; }
+      /* While dragging: where it can go, and the two places that change or hide it. */
+      .spots { position: absolute; inset: 0; pointer-events: none; }
+      .spot { position: absolute; box-sizing: border-box; border: 2px dashed rgba(255,255,255,.6); border-radius: 12px; }
+      .spot.round { border-radius: 50%; }
+      .spot.near { border: 2px solid #fff; background: color-mix(in srgb, var(--so-acc) 45%, transparent); }
+      .bins { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+      .bins div { padding: 11px 18px; border-radius: 999px; background: rgba(20,20,20,.94); color: #fff; font: 600 14px/1.3 "SO Flags", system-ui, -apple-system, "Segoe UI", sans-serif; white-space: nowrap; }
+      .bins .near { background: var(--so-acc); color: var(--so-ink); }
+      .bins .off.near { background: #c93a40; color: #fff; }
+      .hidden-note { top: max(10%, 56px); }
       .found.on ~ .langs { display: none; } /* the found card uses the same corner */
       .langs button {
         display: flex; align-items: center; gap: 8px; font: inherit; color: inherit; background: transparent;
@@ -722,7 +775,8 @@
          a bit smaller; the AI rows and the report link unfold when you point at it. */
       :host([data-small]) .langs { zoom: .9; }
       :host([data-small]) .langs:not(:hover, :focus-within) > :is(.ai, .report) { display: none; }
-      :host([data-narrow]) .langs, :host([data-narrow]) .found { top: max(56px, var(--so-corner, 12px)); max-height: max(calc(100% - max(56px, var(--so-corner, 12px)) - 12px), 180px); overflow: auto; }
+      :host([data-narrow]) .langs { overflow: auto; }
+      :host([data-narrow]) .found { top: max(56px, var(--so-corner, 12px)); max-height: max(calc(100% - max(56px, var(--so-corner, 12px)) - 12px), 180px); overflow: auto; }
     `);
     picEl = el('div', 'pic');
     subsEl = el('div', 'subs');
@@ -780,10 +834,19 @@
     rateEl.setAttribute('role', 'dialog');
     modelEl = el('div', 'ask rate model'); // filled when it shows (fillModel)
     modelEl.setAttribute('role', 'dialog');
-    for (const node of [langsEl, askEl, shareEl, rateEl, modelEl]) {
+    dotEl = button('dot', '', () => {
+      cardOpen = !cardOpen;
+      dotNews = '';
+      showLangs(cardOpen ? 6000 : 0);
+    });
+    dotEl.append(el('span'));
+    dotEl.setAttribute('aria-label', t('Subtitles'));
+    dotEl.setAttribute('aria-expanded', 'false');
+    for (const node of [langsEl, dotEl]) node.addEventListener('pointerdown', dragOver);
+    for (const node of [langsEl, dotEl, askEl, shareEl, rateEl, modelEl]) {
       for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick']) node.addEventListener(type, (e) => e.stopPropagation());
     }
-    shadow.append(style, picEl, toastEl, hintEl, restoreEl, fsBtn, dropEl, foundEl, siteNoteEl, langsEl, askEl, shareEl, rateEl, modelEl);
+    shadow.append(style, picEl, toastEl, hintEl, restoreEl, fsBtn, dropEl, foundEl, siteNoteEl, langsEl, dotEl, askEl, shareEl, rateEl, modelEl);
     placeHost();
     useFont();
   }
@@ -935,7 +998,7 @@
     const small = smallPlayer(video) || box.width < 40 || box.height < 40;
     host.style.setProperty('display', small ? 'none' : 'block', 'important');
     syncSiteSubs(); // also while paused
-    if (small) { lastGeom = ''; fsBtn.classList.remove('on'); langsEl.classList.remove('on'); return; }
+    if (small) { lastGeom = ''; fsBtn.classList.remove('on'); hideLangs(); return; }
     const s = visibleBox(box);
     const r = pictureRect(video);
     const geom = [s.left, s.top, s.width, s.height, r.left, r.top, r.width, r.height].map(Math.round).join(',');
@@ -951,6 +1014,7 @@
     host.style.setProperty('--so-corner', cornerTop() + 'px');
     // A small video (a page's 640 × 360 player): the language card keeps to its switches.
     host.toggleAttribute('data-small', s.width < 800 || s.height < 450);
+    placeLangs();
     const ps = picEl.style;
     ps.left = Math.round(r.left - s.left) + 'px';
     ps.top = Math.round(r.top - s.top) + 'px';
@@ -1310,10 +1374,10 @@
   function checkCovered() {
     if (!host || !video || !host.isConnected) return;
     coverAt = performance.now();
-    for (const el of [subsEl, dualEl, langsEl, askEl, shareEl, rateEl, modelEl, fsBtn, foundEl, hintEl, restoreEl, siteNoteEl, toastEl, helpEl, noSubsEl]) {
+    for (const el of [subsEl, dualEl, langsEl, dotEl, askEl, shareEl, rateEl, modelEl, fsBtn, foundEl, hintEl, restoreEl, siteNoteEl, toastEl, helpEl, noSubsEl]) {
       // The notice only fades out and keeps its size: testing it while gone costs as much as shown.
       if (!el || (el === toastEl && !el.classList.contains('on'))) continue;
-      el.classList.toggle('covered', !document.fullscreenElement && covered(el));
+      el.classList.toggle('covered', (!document.fullscreenElement && covered(el)) || ((el === langsEl || el === dotEl) && !overDrag && menuUnder(el)));
     }
   }
   // Each point tested costs a big page like YouTube about a millisecond, and a
@@ -2066,7 +2130,7 @@
     if (dualEl) dualEl.replaceChildren();
     enableMouse(!!offered);
     if (fsBtn) fsBtn.classList.remove('on');
-    if (langsEl) langsEl.classList.remove('on');
+    hideLangs();
     send({ type: 'subs-state', has: false });
   }
 
@@ -2753,6 +2817,7 @@
   // again after 3 more, until you say yes or "Don't ask again".
   let shareAsking = null; // the finished pass the card asks about: { src, lang, model, lines, ms, srt, tag }
   async function afterImproved(to, list, state, base) {
+    dotNews = 'done';
     try {
       // Shared copies are looked up only when translating: a cleaned-up copy would never be found.
       if (cleaned.has(list)) return;
@@ -3040,7 +3105,8 @@
       state.found = e.found || null;
       // Said in the language card, next to the button that helps (a toast on top of it said it twice).
       // The card opens by itself and stays a while, so it's seen without hovering.
-      const say = () => (list === cues || list === secondCues() ? showLangs(20000) : toast(t('Didn’t work: {error}', { error: state.error }), 8000));
+      dotNews = 'error';
+      const say = () => (overVideo !== 'off' && (list === cues || list === secondCues()) ? showLangs(20000) : toast(t('Didn’t work: {error}', { error: state.error }), 8000));
       if (!document.hidden) say();
       else document.addEventListener('visibilitychange', () => { if (state.error) say(); }, { once: true });
     } finally {
@@ -3601,8 +3667,8 @@
         clearTimeout(fsTimer);
         fsTimer = setTimeout(() => { fsBtn.classList.remove('on'); liftForControls(); }, 2000);
       }
-      if (langsEl.classList.contains('on')) keepLangs();
-      else { showLangs(); appeared = langsEl.classList.contains('on'); }
+      if (langsUp()) keepLangs();
+      else { showLangs(); appeared = langsUp(); }
       // Something that just appeared is checked at once, the rest a few times a second.
       if (fsAppeared || appeared) checkCovered(); else checkCoveredSoon();
       if (fsAppeared) liftForControls(); // subtitles at the top step below the button
@@ -3680,13 +3746,13 @@
     const shareOn = langsEl.classList.contains('on') && !!shareAsking && !!video;
     if (shareOn && !shareEl.firstChild) fillShareAsk();
     shareEl.classList.toggle('on', shareOn);
-    if (shareOn) shareEl.style.top = (langsEl.offsetTop + langsEl.offsetHeight + 8) + 'px';
+    if (shareOn) stackCard(shareEl, []);
     const pick = langsEl.classList.contains('on') && !shareOn ? askWanted() : null;
     if (pick && (!askNow || askNow.key !== pick.key || askNow.look !== pick.look || !askEl.firstChild)) fillAsk(pick);
     askEl.classList.toggle('on', !!pick);
     if (!pick) return;
     // The switches step down below the fullscreen button at times: right under wherever they are.
-    askEl.style.top = (langsEl.offsetTop + langsEl.offsetHeight + 8) + 'px';
+    stackCard(askEl, []);
     askEl.classList.toggle('compact', stageOf(video).getBoundingClientRect().height < 500);
   }
 
@@ -3831,7 +3897,7 @@
     if (now - rateCheckAt < 1000) return;
     const gap = now - rateCheckAt;
     rateCheckAt = now;
-    if (!video || !rateEl || !askData) return;
+    if (!video || !rateEl || !askData || overVideo === 'off') return;
     const page = SubSettings.fingerprint(String(pageOfSubs()));
     if (rateWatch.page !== page) rateWatch = { page, ms: 0 };
     // Played with the translation on screen (a gap over 2 s: the tab slept or the video was paused).
@@ -3873,15 +3939,12 @@
     return stageOf(video).getBoundingClientRect().height >= 300;
   }
 
-  // Where the cards in the top right corner start: on Netflix below its
-  // "Report a problem" flag (30 to 74 px from the top), elsewhere 12 px.
-  function cornerTop() { return onNetflix || onDisney ? 84 : 12; } // a declaration: position() may call it before this line
+  // Where the cards in the top right corner start: below the player's own buttons there.
+  function cornerTop() { return topClear(false, 300); } // a declaration: position() may call it before this line
 
   function placeRate() {
     if (!rateEl || !rateEl.classList.contains('on')) return;
-    const under = [langsEl, askEl, shareEl].filter((e) => e && e.classList.contains('on') && getComputedStyle(e).display !== 'none');
-    const low = under.reduce((y, e) => Math.max(y, e.offsetTop + e.offsetHeight + 8), cornerTop());
-    rateEl.style.top = low + 'px';
+    stackCard(rateEl, [askEl, shareEl]);
   }
 
   // via: what ended it ('review', 'problem', 'close', 'auto').
@@ -3963,7 +4026,7 @@
     const now = performance.now();
     if (now - modelCheckAt < 1000) return;
     modelCheckAt = now;
-    if (!video || !modelEl || !askData) return;
+    if (!video || !modelEl || !askData || overVideo === 'off') return;
     const page = SubSettings.fingerprint(String(pageOfSubs()));
     if (modelShown === page) { placeModel(); return; }
     if (modelShown) { modelShown = ''; modelEl.classList.remove('on'); } // another video now
@@ -3994,8 +4057,7 @@
   }
   function placeModel() {
     if (!modelEl || !modelEl.classList.contains('on')) return;
-    const under = [langsEl, askEl, shareEl].filter((e) => e && e.classList.contains('on') && getComputedStyle(e).display !== 'none');
-    modelEl.style.top = under.reduce((y, e) => Math.max(y, e.offsetTop + e.offsetHeight + 8), cornerTop()) + 'px';
+    stackCard(modelEl, [askEl, shareEl]);
   }
   function endModel(via) {
     askData.modelAsk = Object.assign({}, askData.modelAsk, { done: true, via, doneAt: Date.now() });
@@ -4279,7 +4341,7 @@
     position(true);
     enableHelpMouse(true);
     const st = await chrome.storage.local.get(['helpSites', 'helpOff']).catch(() => ({}));
-    if (hasSubs() || helpMode) return;
+    if (hasSubs() || helpMode || overVideo === 'off') return;
     const sites = Array.isArray(st.helpSites) ? st.helpSites : [];
     if (st.helpOff || !site || sites.includes(site)) return;
     if (noSubsUp || await noSubsKind(v)) return; // the "no subtitles" card says it
@@ -4292,7 +4354,7 @@
     document[on ? 'addEventListener' : 'removeEventListener']('mousemove', onHelpMouse, { passive: true, capture: true });
   }
   function onHelpMouse(e) {
-    if (helpMouseQueued || !helpArmed || helpMode || noSubsUp || hasSubs() || !helpVideo || off) return;
+    if (helpMouseQueued || overVideo === 'off' || !helpArmed || helpMode || noSubsUp || hasSubs() || !helpVideo || off) return;
     if (pillShown >= PILL_MAX || Date.now() < pillRestUntil) return;
     helpMouseQueued = true;
     requestAnimationFrame(() => {
@@ -4430,7 +4492,7 @@
   function noSubsMay(v) {
     const d = lengthOf(v), page = noSubsPage();
     const asked = !!audioAsked && audioAsked === SubSettings.pageOf(location.href);
-    if (off || !prefsLoaded || !site || !noSubsSites || (!asked && (!prefs.autoTranslate || noSubsSites.includes(site)))) return false;
+    if (off || (overVideo === 'off' && !asked) || !prefsLoaded || !site || !noSubsSites || (!asked && (!prefs.autoTranslate || noSubsSites.includes(site)))) return false;
     if (hasSubs() || waiting.length || liveOn || restorePending || helpMode) return false;
     if (!(d >= 60 && d < 12 * 3600) || v.loop || v.webkitAudioDecodedByteCount === 0 || !v.isConnected || !area(v) || smallPlayer(v)) return false;
     if (v.closest('.ad-showing, .jw-flag-ads, .vjs-ad-playing') || /(^|\.)(imasdk\.googleapis|doubleclick)\./.test(location.hostname)) return false;
@@ -4929,7 +4991,7 @@
   function noSubsAt(spot) {
     const W = host.clientWidth, H = host.clientHeight, w = noSubsEl.offsetWidth, h = noSubsEl.offsetHeight;
     return { x: spot[1] === 'l' ? NO_SUBS_GAP : W - w - NO_SUBS_GAP,
-      y: spot[0] === 't' ? NO_SUBS_GAP : Math.max(NO_SUBS_GAP, spot[0] === 'b' ? H - h - noSubsBar : Math.min((H - h) / 2, H - h - noSubsBar)) };
+      y: spot[0] === 't' ? topClear(spot[1] === 'l', w) : Math.max(NO_SUBS_GAP, spot[0] === 'b' ? H - h - noSubsBar : Math.min((H - h) / 2, H - h - noSubsBar)) };
   }
   const moveNoSubs = () => { noSubsEl.style.transform = `translate(${Math.round(noSubsPos.x)}px, ${Math.round(noSubsPos.y)}px)`; };
   function placeNoSubs(glide) {
@@ -5500,7 +5562,7 @@
     // While Google translates: its bar, in place of the switch the new language gets when it's done.
     if (translating) progress.unshift(translatingRow(translating));
     const report = el('button', 'report', t('Report a problem'));
-    report.addEventListener('click', () => { langsEl.classList.remove('on'); openWizard(''); });
+    report.addEventListener('click', () => { hideLangs(); openWizard(''); });
     langsEl.replaceChildren(...switches, ...progress, report);
     return switches.length + progress.length > 0;
   }
@@ -5969,28 +6031,296 @@
     return line;
   }
 
+  const langsUp = () => !!langsEl && (langsEl.classList.contains('on') || dotEl.classList.contains('on'));
+  function hideLangs() {
+    cardOpen = false;
+    if (langsEl) { langsEl.classList.remove('on'); dotEl.classList.remove('on'); }
+  }
   function showLangs(ms) {
     if (!langsEl) return;
     if (!langsEl.classList.contains('on') && langMenu && langMenu.drawn) langMenu = null; // the card went away with it open
-    if (!fillLangs()) { langsEl.classList.remove('on'); return; }
-    langsEl.classList.add('on');
+    if (overVideo === 'off' || !fillLangs()) { hideLangs(); return; }
+    const was = langsUp();
+    langsEl.classList.toggle('on', overVideo === 'card' || cardOpen);
+    langsEl.classList.toggle('from-dot', overVideo === 'button');
+    dotEl.classList.toggle('on', overVideo === 'button');
+    drawDot();
     keepLangs(ms);
+    placeLangs();
     updateAsk();
     placeRate();
     placeModel();
+    if (!was) controlsSoon();
   }
   // Keeps the card up a while longer, without building it again.
   function keepLangs(ms) {
     clearTimeout(langsTimer);
     const hideLater = (wait) => {
-      langsTimer = setTimeout(() => (hovered(langsEl) || hovered(askEl) || hovered(shareEl) || hovered(rateEl) || (askHold && askEl.classList.contains('on')) ? hideLater(askHold ? 500 : 2500) : langsEl.classList.remove('on')), wait);
+      langsTimer = setTimeout(() => (overDrag || [langsEl, dotEl, askEl, shareEl, rateEl].some(hovered) || (askHold && askEl.classList.contains('on')) ? hideLater(askHold ? 500 : 2500) : hideLangs()), wait);
     };
     hideLater(ms || 2500);
   }
   // New progress while the card is open (it stays as long as it would anyway).
   function refreshLangs() {
-    if (langsEl && langsEl.classList.contains('on') && !fillLangs()) langsEl.classList.remove('on');
+    if (!langsUp()) return;
+    if (!fillLangs()) return hideLangs();
+    drawDot();
+    placeLangs();
   }
+  // The flag of the language on screen; faint when all are switched off.
+  function drawDot() {
+    if (overVideo !== 'button') return;
+    const code = cues.length ? (original ? file.translatedTo : origLang) : prefs.translateTo;
+    const flag = SubSettings.flag(code || '');
+    dotEl.firstChild.textContent = flag || String(code || 'CC').slice(0, 2).toUpperCase();
+    const working = improving.size > 0 || !!fetching || !!translating;
+    for (const [name, on] of Object.entries({ letters: !flag, none: cues.length && !visible && !(dualVisible && secondCues()), working, done: !working && dotNews === 'done', error: !working && dotNews === 'error' })) dotEl.classList.toggle(name, !!on);
+    dotEl.setAttribute('aria-expanded', String(cardOpen));
+  }
+
+  // ---------- where the card sits, clear of the player's own buttons ----------
+
+  // The player's buttons and sliders, in the overlay's own pixels. They keep their place while faded
+  // out; the ones a player adds only when the mouse moves are found a moment later (controlsSoon).
+  const CONTROL_KINDS = 'button, a[href], input, progress, select, [role=button], [role=slider], [role=switch], [tabindex="0"]';
+  const MENUS = '[role=menu], [role=listbox], [role=dialog]';
+  // In a menu or dialog of the player's, not the dialog a site opened the whole player in.
+  const inMenu = (n) => { const m = n.closest(MENUS); return !!m && !containsDeep(m, video); };
+  function measureControls() {
+    const b = host.getBoundingClientRect(), list = [];
+    const walk = (root) => {
+      for (const n of root.querySelectorAll(CONTROL_KINDS)) {
+        const r = n.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        // Not what is laid over the whole picture to catch clicks, nor a link only screen readers see.
+        if (r.width < 8 || r.height < 3 || r.height > 90 || (r.width > b.width * 0.45 && r.height > 40)) continue;
+        if (x < b.left || x > b.right || y < b.top || y > b.bottom || inMenu(n)) continue;
+        list.push({ l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, b: r.bottom - b.top });
+      }
+      for (const n of root.querySelectorAll('*')) if (n.shadowRoot) walk(n.shadowRoot);
+    };
+    const root = playerRoot();
+    walk(root === video ? document : root);
+    const same = JSON.stringify(list) === JSON.stringify(controls.list);
+    controls = { key: controlsKey(), list };
+    return !same;
+  }
+  const controlsKey = () => host.clientWidth + 'x' + host.clientHeight + (document.fullscreenElement ? 'f' : '');
+  function controlsNow() {
+    if (controls.key !== controlsKey()) measureControls();
+    return controls.list;
+  }
+  // The player's bar came up with the same mouse move: looked at again once it's there.
+  function controlsSoon() {
+    clearTimeout(controlsTimer);
+    controlsTimer = setTimeout(() => {
+      // Never from under the mouse.
+      if (!host || !video || !langsUp() || overDrag || hovered(langsEl) || hovered(dotEl)) return;
+      if (!measureControls()) return;
+      position(true);
+      placeLangs(true);
+    }, 350);
+  }
+  // How far down the buttons above a card of this width reach, in the left or right corner.
+  function topClear(left, w) {
+    const W = host.clientWidth, H = host.clientHeight, x = left ? CARD_GAP : W - w - CARD_GAP;
+    // Netflix's "Report a problem" flag (30 to 74 px from the top) and Disney+'s buttons come later than we look.
+    return controlsNow().reduce((y, c) => (c.b < H * 0.35 && c.r > x - 8 && c.l < x + w + 8 ? Math.max(y, Math.round(c.b) + 8) : y), onNetflix || onDisney ? 84 : CARD_GAP);
+  }
+  // How much of the bottom the player's bar takes: all of it, as its times and titles aren't buttons.
+  function bottomClear() {
+    const H = host.clientHeight;
+    return controlsNow().reduce((h, c) => (c.t > H - 130 && c.t > H / 2 ? Math.max(h, Math.round(H - c.t) + 8) : h), video && video.controls ? 84 : 64);
+  }
+  function cardAt(spot, w, h) {
+    const W = host.clientWidth, H = host.clientHeight, left = spot[1] === 'l';
+    // On a narrow player also below our fullscreen button.
+    const top = Math.max(topClear(left, w), host.hasAttribute('data-narrow') && w > DOT ? 56 : 0), low = H - bottomClear() - h;
+    return { x: left ? CARD_GAP : W - w - CARD_GAP, y: spot[0] === 't' ? top : spot[0] === 'b' ? Math.max(CARD_GAP, low) : Math.max(top, Math.min((H - h) / 2, low)) };
+  }
+  // The small button joins the player's own in a top corner; elsewhere it keeps clear of them like the card.
+  function dotAt(spot) {
+    const W = host.clientWidth, left = spot[1] === 'l', p = cardAt(spot, DOT, DOT);
+    if (spot[0] !== 't' || onNetflix || onDisney) return p;
+    const row = controlsNow().filter((c) => c.t < 60 && c.b < 90 && (left ? c.r < W / 2 : c.l > W / 2));
+    if (!row.length) return p;
+    const x = left ? Math.max(...row.map((c) => c.r)) + 8 : Math.min(...row.map((c) => c.l)) - DOT - 8;
+    if (Math.abs(x + DOT / 2 - W / 2) < 160) return p; // our fullscreen button is there
+    return { x, y: Math.max(4, (row[0].t + row[0].b - DOT) / 2) };
+  }
+  // glide: it slides there from where it is.
+  function placeLangs(glide) {
+    if (!langsUp() || overDrag) return;
+    const H = host.clientHeight, W = host.clientWidth, [v, side] = cardSpot;
+    const put = (node, at, z) => {
+      const from = glide && node.getBoundingClientRect();
+      const st = node.style, px = (n) => Math.round(n / z) + 'px', r = node.getBoundingClientRect();
+      // Held by its nearest edges, so it grows away from them.
+      st.left = side === 'l' ? px(at.x) : 'auto';
+      st.right = side === 'l' ? 'auto' : px(W - at.x - r.width);
+      st.top = v === 'b' ? 'auto' : px(at.y);
+      st.bottom = v === 'b' ? px(H - at.y - r.height) : 'auto';
+      if (from) slideFrom(node, from);
+    };
+    const d = dotAt(cardSpot);
+    if (dotEl.classList.contains('on')) put(dotEl, d, 1);
+    if (!langsEl.classList.contains('on')) return;
+    const z = host.hasAttribute('data-small') ? 0.9 : 1; // .langs has that zoom, its own px too
+    langsEl.style.maxHeight = 'none';
+    const r = langsEl.getBoundingClientRect();
+    const at = cardAt(cardSpot, r.width, r.height);
+    let room = v === 'b' ? H - bottomClear() - CARD_GAP : H - at.y - CARD_GAP;
+    if (overVideo === 'button') {
+      if (v === 't') at.y = Math.max(at.y, d.y + DOT + 8);
+      else if (v === 'b') { at.y = d.y - 8 - r.height; room = d.y - 8 - CARD_GAP; }
+      else at.x += (side === 'l' ? 1 : -1) * (DOT + 8);
+    }
+    langsEl.style.maxHeight = Math.round(Math.max(room, 170) / z) + 'px';
+    const tall = r.height - langsEl.getBoundingClientRect().height;
+    if (tall > 0 && v === 'b') at.y += tall;
+    put(langsEl, at, z);
+  }
+  function slideFrom(node, from) {
+    const to = node.getBoundingClientRect(), x = from.left - to.left, y = from.top - to.top;
+    if ((!x && !y) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    node.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.25, 1, .5, 1)' });
+  }
+  // A menu of the player open where our card is (its settings, its languages): the card steps aside.
+  function menuUnder(node) {
+    const b = node.getBoundingClientRect();
+    if (!b.width) return false;
+    for (const x of [b.left + 4, (b.left + b.right) / 2, b.right - 4]) for (const y of [b.top + 4, (b.top + b.bottom) / 2, b.bottom - 4]) {
+      if (document.elementsFromPoint(x, y).some((e) => e !== host && inMenu(e) && e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) return true;
+    }
+    return false;
+  }
+  // The one-time cards: under the language card in the top right corner. With it lower on that
+  // side, where they would meet, they go to the left.
+  function stackCard(node, others) {
+    const left = cardSpot === 'mr' || cardSpot === 'br';
+    node.style.left = left ? '12px' : '';
+    node.style.right = left ? 'auto' : '';
+    const top = host.getBoundingClientRect().top;
+    let y = topClear(left, 300);
+    if (cardSpot === 'tr') {
+      if (overVideo === 'button') y = Math.max(y, dotAt('tr').y + DOT + 8);
+      others = [langsEl, ...others];
+    }
+    for (const e of others) if (e && e.classList.contains('on') && getComputedStyle(e).display !== 'none') y = Math.max(y, e.getBoundingClientRect().bottom - top + 8);
+    node.style.top = Math.round(y) + 'px';
+  }
+
+  // here: changed in the popup or another tab, so nothing to save. It shows for a moment, to see where it is.
+  function setOver(mode, spot, here) {
+    overVideo = mode;
+    cardSpot = CARD_SPOTS.includes(spot) ? spot : 'tr';
+    langMenu = null;
+    hideLangs();
+    if (!here) chrome.storage.local.set({ overVideo, cardSpot }).catch(unlessOrphaned);
+    if (mode === 'off') {
+      for (const e of [askEl, shareEl, rateEl, modelEl]) if (e) e.classList.remove('on');
+      if (foundCard && !foundCard.busy) hideFound();
+    } else if (langsEl && video && !document.hidden) { position(true); showLangs(4000); }
+  }
+
+  // Drag and snap from Stage (stage-ui.js draggable), as for the no-subtitles card: a quick flick counts
+  // where it was heading. Under 5 px it's still a click on the switch under the mouse.
+  function dragOver(e) {
+    const node = e.currentTarget, isDot = node === dotEl;
+    if (e.button !== 0 || (!isDot && overVideo !== 'card') || e.target.closest('input, .lang-list')) return;
+    const r = node.getBoundingClientRect(), hb = host.getBoundingClientRect();
+    const start = { x: r.left - hb.left, y: r.top - hb.top };
+    const at = (spot) => (isDot ? dotAt(spot) : cardAt(spot, r.width, r.height));
+    const z = !isDot && host.hasAttribute('data-small') ? 0.9 : 1;
+    const nearest = (p) => CARD_SPOTS.reduce((m, k) => { const far = (q) => { const o = at(q); return Math.hypot(o.x - p.x, o.y - p.y); }; return far(k) < far(m) ? k : m; }, cardSpot);
+    const trail = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }];
+    let layer = null, marks = {}, bins = [], pos = start, near = '';
+    const begin = () => {
+      overDrag = true;
+      try { node.setPointerCapture(e.pointerId); } catch (err) { /* let go meanwhile */ }
+      if (isDot && cardOpen) { cardOpen = false; langsEl.classList.remove('on'); }
+      for (const c of [askEl, shareEl]) c.classList.remove('on');
+      node.classList.add('dragging');
+      layer = el('div', 'spots');
+      for (const k of CARD_SPOTS) {
+        const m = marks[k] = el('div', 'spot' + (isDot ? ' round' : '')), p = at(k);
+        Object.assign(m.style, { left: p.x + 'px', top: p.y + 'px', width: r.width + 'px', height: r.height + 'px' });
+        layer.append(m);
+      }
+      const box = el('div', 'bins');
+      box.style.bottom = bottomClear() + 16 + 'px';
+      const other = el('div', '', t(isDot ? 'Make it a card' : 'Make it small')), off = el('div', 'off', t('Hide'));
+      other.dataset.to = isDot ? 'card' : 'button';
+      off.dataset.to = 'off';
+      bins = [other, off];
+      box.append(...bins);
+      layer.append(box);
+      shadow.append(layer);
+      picEl.style.opacity = 0; // the subtitles are where the two places come up
+    };
+    const move = (ev) => {
+      if (!layer) {
+        if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return;
+        begin();
+      }
+      ev.preventDefault();
+      pos = { x: start.x + ev.clientX - e.clientX, y: start.y + ev.clientY - e.clientY };
+      node.style.transform = `translate(${(pos.x - start.x) / z}px, ${(pos.y - start.y) / z}px)`;
+      trail.push({ x: ev.clientX, y: ev.clientY, t: ev.timeStamp });
+      if (trail.length > 6) trail.shift();
+      const bin = bins.find((n) => { const q = n.getBoundingClientRect(); return ev.clientX > q.left - 4 && ev.clientX < q.right + 4 && ev.clientY > q.top - 12 && ev.clientY < q.bottom + 12; });
+      near = bin ? bin.dataset.to : nearest(pos);
+      for (const n of bins) n.classList.toggle('near', n === bin);
+      for (const k of CARD_SPOTS) marks[k].classList.toggle('near', k === near);
+    };
+    const up = (ev) => {
+      window.removeEventListener('pointermove', move, true);
+      for (const type of ['pointerup', 'pointercancel']) window.removeEventListener(type, up, true);
+      if (!layer) return;
+      // The click that follows belongs to the drag.
+      const swallow = (c) => { c.stopPropagation(); c.preventDefault(); };
+      node.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => node.removeEventListener('click', swallow, true), 0);
+      const from = node.getBoundingClientRect();
+      layer.remove();
+      picEl.style.opacity = '';
+      node.classList.remove('dragging');
+      node.style.transform = '';
+      overDrag = false;
+      if (ev.type === 'pointerup' && bins.some((n) => n.dataset.to === near)) {
+        const was = overVideo;
+        setOver(near, cardSpot);
+        if (near === 'off') hiddenNote(was);
+        return;
+      }
+      if (ev.type === 'pointerup') {
+        const a = trail[0], b = trail[trail.length - 1];
+        const flick = trail.length < 2 || ev.timeStamp - b.t > 90 ? 0 : 180 / Math.max(1, b.t - a.t); // stopped before letting go: no flick
+        cardSpot = nearest({ x: pos.x + (b.x - a.x) * flick, y: pos.y + (b.y - a.y) * flick });
+        chrome.storage.local.set({ cardSpot }).catch(unlessOrphaned);
+      }
+      placeLangs();
+      slideFrom(node, from);
+      keepLangs();
+      updateAsk();
+      placeRate();
+      placeModel();
+    };
+    window.addEventListener('pointermove', move, true);
+    for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, up, true);
+  }
+  // "Hidden…" with Undo, gone after 7 seconds.
+  function hiddenNote(was) {
+    const note = el('div', 'hint hidden-note on');
+    const undo = button('', t('Undo'), () => { note.remove(); setOver(was, cardSpot); });
+    for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick']) note.addEventListener(type, (e) => e.stopPropagation());
+    note.append(el('span', '', t('Hidden. It’s under the extension’s icon now.')), undo);
+    shadow.append(note);
+    setTimeout(() => note.remove(), 7000);
+  }
+  // The card opened from the small button closes on a click elsewhere.
+  window.addEventListener('pointerdown', (e) => {
+    if (cardOpen && e.target !== host && !e.composedPath().includes(host)) { cardOpen = false; langsEl.classList.remove('on'); drawDot(); updateAsk(); }
+  }, true);
   function enableMouse(on) {
     document[on ? 'addEventListener' : 'removeEventListener']('mousemove', onMouseMove, { passive: true, capture: true });
   }
@@ -6112,13 +6442,13 @@
       lastKey = '';
       position(true);
       render(true);
-      if (langsEl && langsEl.classList.contains('on')) showLangs();
+      if (langsUp()) showLangs();
       toast(t(on ? 'Subtitles on' : 'Subtitles off'));
     } else if (a.kind === 'toggle-one') {
       // Just the main or just the second subtitles, like their switch over the video.
       if (a.second && !secondLanguage()) return toast(t('No second subtitles. Turn them on in the popup.'));
       const on = flipLang(a.second);
-      if (langsEl && langsEl.classList.contains('on')) showLangs();
+      if (langsUp()) showLangs();
       const labels = langLabels();
       toast(t(on ? '{lang}: on' : '{lang}: off', { lang: a.second ? labels.second : labels.main }));
     } else if (a.kind === 'move') {
@@ -6647,12 +6977,14 @@
 
   async function offerFound(item) {
     await foundMemReady;
+    if (overVideo === 'off') return; // offered in the popup, under Found on this page
     if (off || foundCard && foundCard.busy || (foundMem.quiet || []).includes(site)) return;
     showFoundCard(item, foundMem.seen ? 'pill' : 'full');
     if (!foundMem.seen) saveFoundMem({ seen: true });
   }
 
   function showFoundCard(item, look, error) {
+    if (overVideo === 'off') { if (look === 'fail') toast(t('Didn’t work: {error}', { error }), 8000); return; }
     ensureHost();
     const card = foundCard = { item, look, error: error || '', others: [] };
     drawFound();
