@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Pengodean: ubah jika huruf terlihat salah",
   "Improved with AI": "Ditingkatkan dengan AI",
   "Already in your language": "Sudah dalam bahasa Anda",
-  "Original: {lang}": "Asli: {lang}"
+  "Original: {lang}": "Asli: {lang}",
+  "Select": "Pilih",
+  "Select all": "Pilih semua",
+  "Select none": "Kosongkan pilihan",
+  "{n} selected": "Dipilih: {n}",
+  "{n} deleted": "Dihapus: {n}"
 }

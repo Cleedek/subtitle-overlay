@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Kódolás: módosítsd, ha hibásak a betűk",
   "Improved with AI": "MI-vel javítva",
   "Already in your language": "Már a te nyelveden van",
-  "Original: {lang}": "Eredeti: {lang}"
+  "Original: {lang}": "Eredeti: {lang}",
+  "Select": "Kijelölés",
+  "Select all": "Összes kijelölése",
+  "Select none": "Kijelölés törlése",
+  "{n} selected": "Kijelölve: {n}",
+  "{n} deleted": "Törölve: {n}"
 }

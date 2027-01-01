@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Codering: wijzig deze als letters er verkeerd uitzien",
   "Improved with AI": "Verbeterd met AI",
   "Already in your language": "Al in jouw taal",
-  "Original: {lang}": "Origineel: {lang}"
+  "Original: {lang}": "Origineel: {lang}",
+  "Select": "Selecteren",
+  "Select all": "Alles selecteren",
+  "Select none": "Alles deselecteren",
+  "{n} selected": "Geselecteerd: {n}",
+  "{n} deleted": "Verwijderd: {n}"
 }

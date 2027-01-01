@@ -1133,5 +1133,10 @@
   "Encoding: change it if letters look wrong": "ការអ៊ិនកូដ៖ ប្ដូរវា បើអក្សរមើលទៅខុស",
   "Improved with AI": "បានកែលម្អដោយ AI",
   "Already in your language": "ជាភាសារបស់អ្នករួចហើយ",
-  "Original: {lang}": "ច្បាប់ដើម៖ {lang}"
+  "Original: {lang}": "ច្បាប់ដើម៖ {lang}",
+  "Select": "ជ្រើស",
+  "Select all": "ជ្រើសទាំងអស់",
+  "Select none": "ដោះការជ្រើសទាំងអស់",
+  "{n} selected": "បានជ្រើស៖ {n}",
+  "{n} deleted": "បានលុប៖ {n}"
 }

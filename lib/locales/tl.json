@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Encoding: palitan kung mali ang itsura ng mga letra",
   "Improved with AI": "Pinahusay gamit ang AI",
   "Already in your language": "Nasa wika mo na",
-  "Original: {lang}": "Orihinal: {lang}"
+  "Original: {lang}": "Orihinal: {lang}",
+  "Select": "Pumili",
+  "Select all": "Piliin lahat",
+  "Select none": "Alisin ang lahat ng pili",
+  "{n} selected": "Napili: {n}",
+  "{n} deleted": "Nabura: {n}"
 }

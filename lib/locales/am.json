@@ -1090,5 +1090,10 @@
   "Encoding: change it if letters look wrong": "ኢንኮዲንግ፦ ፊደላት የተሳሳቱ ከመሰሉ ይቀይሩት",
   "Improved with AI": "በAI ተሻሽሏል",
   "Already in your language": "አስቀድሞ በእርስዎ ቋንቋ ነው",
-  "Original: {lang}": "ዋናው፦ {lang}"
+  "Original: {lang}": "ዋናው፦ {lang}",
+  "Select": "ምረጥ",
+  "Select all": "ሁሉንም ምረጥ",
+  "Select none": "ምርጫውን አጥፋ",
+  "{n} selected": "የተመረጡ፦ {n}",
+  "{n} deleted": "የተሰረዙ፦ {n}"
 }

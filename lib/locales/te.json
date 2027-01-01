@@ -1090,5 +1090,10 @@
   "Encoding: change it if letters look wrong": "ఎన్‌కోడింగ్: అక్షరాలు తప్పుగా కనిపిస్తే మార్చండి",
   "Improved with AI": "AIతో మెరుగుపరచబడింది",
   "Already in your language": "ఇప్పటికే మీ భాషలో ఉంది",
-  "Original: {lang}": "అసలు: {lang}"
+  "Original: {lang}": "అసలు: {lang}",
+  "Select": "ఎంచుకోండి",
+  "Select all": "అన్నీ ఎంచుకోండి",
+  "Select none": "అన్ని ఎంపికలు తీసివేయండి",
+  "{n} selected": "ఎంచుకున్నవి: {n}",
+  "{n} deleted": "తొలగించినవి: {n}"
 }

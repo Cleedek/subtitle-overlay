@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "کدگذاری: اگر حروف اشتباه دیده می‌شوند تغییرش دهید",
   "Improved with AI": "بهبودیافته با هوش مصنوعی",
   "Already in your language": "از قبل به زبان شماست",
-  "Original: {lang}": "اصل: {lang}"
+  "Original: {lang}": "اصل: {lang}",
+  "Select": "انتخاب",
+  "Select all": "انتخاب همه",
+  "Select none": "برداشتن انتخاب‌ها",
+  "{n} selected": "انتخاب‌شده: {n}",
+  "{n} deleted": "حذف‌شده: {n}"
 }

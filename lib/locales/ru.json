@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Кодировка: смените её, если буквы выглядят неправильно",
   "Improved with AI": "Улучшено с помощью ИИ",
   "Already in your language": "Уже на вашем языке",
-  "Original: {lang}": "Оригинал: {lang}"
+  "Original: {lang}": "Оригинал: {lang}",
+  "Select": "Выбрать",
+  "Select all": "Выбрать все",
+  "Select none": "Снять выделение",
+  "{n} selected": "Выбрано: {n}",
+  "{n} deleted": "Удалено: {n}"
 }

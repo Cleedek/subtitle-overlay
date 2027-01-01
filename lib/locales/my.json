@@ -1133,5 +1133,10 @@
   "Encoding: change it if letters look wrong": "ကုဒ်စနစ်- စာလုံးများ မှားနေပါက ပြောင်းပါ",
   "Improved with AI": "AI ဖြင့် ပိုကောင်းအောင် ပြင်ပြီး",
   "Already in your language": "သင့်ဘာသာစကားဖြင့် ရှိပြီးသား",
-  "Original: {lang}": "မူရင်း- {lang}"
+  "Original: {lang}": "မူရင်း- {lang}",
+  "Select": "ရွေးရန်",
+  "Select all": "အားလုံး ရွေးရန်",
+  "Select none": "ရွေးထားသည်များ ဖြုတ်ရန်",
+  "{n} selected": "ရွေးထားသည်: {n}",
+  "{n} deleted": "ဖျက်ပြီး: {n}"
 }

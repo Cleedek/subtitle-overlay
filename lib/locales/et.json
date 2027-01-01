@@ -1048,5 +1048,10 @@
   "Encoding: change it if letters look wrong": "Kodeering: muuda seda, kui tähed on valed",
   "Improved with AI": "Tehisaruga täiustatud",
   "Already in your language": "Juba sinu keeles",
-  "Original: {lang}": "Originaal: {lang}"
+  "Original: {lang}": "Originaal: {lang}",
+  "Select": "Vali",
+  "Select all": "Vali kõik",
+  "Select none": "Eemalda valik",
+  "{n} selected": "Valitud: {n}",
+  "{n} deleted": "Kustutatud: {n}"
 }

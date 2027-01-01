@@ -1151,5 +1151,10 @@
   "Encoding: change it if letters look wrong": "Кодчилол: үсэг буруу харагдвал солино уу",
   "Improved with AI": "AI-аар сайжруулсан",
   "Already in your language": "Аль хэдийн таны хэл дээр",
-  "Original: {lang}": "Эх хувь: {lang}"
+  "Original: {lang}": "Эх хувь: {lang}",
+  "Select": "Сонгох",
+  "Select all": "Бүгдийг сонгох",
+  "Select none": "Сонголтыг арилгах",
+  "{n} selected": "Сонгосон: {n}",
+  "{n} deleted": "Устгасан: {n}"
 }

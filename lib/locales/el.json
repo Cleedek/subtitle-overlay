@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Κωδικοποίηση: άλλαξέ την αν τα γράμματα φαίνονται λάθος",
   "Improved with AI": "Βελτιώθηκε με AI",
   "Already in your language": "Ήδη στη γλώσσα σου",
-  "Original: {lang}": "Πρωτότυπο: {lang}"
+  "Original: {lang}": "Πρωτότυπο: {lang}",
+  "Select": "Επιλογή",
+  "Select all": "Επιλογή όλων",
+  "Select none": "Αποεπιλογή όλων",
+  "{n} selected": "Επιλεγμένα: {n}",
+  "{n} deleted": "Διαγράφηκαν: {n}"
 }

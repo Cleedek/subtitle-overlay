@@ -1147,5 +1147,10 @@
   "Encoding: change it if letters look wrong": "इन्कोडिङ: अक्षर गलत देखिए बदल्नुहोस्",
   "Improved with AI": "AI ले सुधारिएको",
   "Already in your language": "पहिल्यै तपाईंको भाषामा",
-  "Original: {lang}": "मूल: {lang}"
+  "Original: {lang}": "मूल: {lang}",
+  "Select": "छान्नुहोस्",
+  "Select all": "सबै छान्नुहोस्",
+  "Select none": "सबै छनोट हटाउनुहोस्",
+  "{n} selected": "छानिएका: {n}",
+  "{n} deleted": "मेटाइएका: {n}"
 }

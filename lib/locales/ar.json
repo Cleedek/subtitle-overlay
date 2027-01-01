@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "الترميز: غيّره إذا ظهرت الحروف بشكل خاطئ",
   "Improved with AI": "تم تحسينها بالذكاء الاصطناعي",
   "Already in your language": "بلغتك بالفعل",
-  "Original: {lang}": "الأصل: {lang}"
+  "Original: {lang}": "الأصل: {lang}",
+  "Select": "تحديد",
+  "Select all": "تحديد الكل",
+  "Select none": "إزالة التحديد",
+  "{n} selected": "المحدد: {n}",
+  "{n} deleted": "المحذوف: {n}"
 }

@@ -1087,5 +1087,10 @@
   "Encoding: change it if letters look wrong": "انکوڈنگ: حروف غلط نظر آئیں تو بدلیں",
   "Improved with AI": "AI سے بہتر کیا گیا",
   "Already in your language": "پہلے سے آپ کی زبان میں",
-  "Original: {lang}": "اصل: {lang}"
+  "Original: {lang}": "اصل: {lang}",
+  "Select": "منتخب کریں",
+  "Select all": "سب منتخب کریں",
+  "Select none": "سب کا انتخاب ختم کریں",
+  "{n} selected": "منتخب: {n}",
+  "{n} deleted": "حذف شدہ: {n}"
 }

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved subtitles: download all</title>
+<link rel="stylesheet" href="../popup.css">
+<link rel="stylesheet" href="../batch.css">
+<style>
+  body { max-width: 1560px; padding: 32px 24px 64px; }
+  .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 40px 32px; align-items: start; }
+  .version { padding: 0; min-width: 0; border: 0; }
+  .intro { min-height: 112px; }
+  .intro h3 { margin: 0 0 4px; font-size: 15px; color: var(--text); text-transform: none; letter-spacing: 0; }
+  .intro p { margin: 0 0 6px; font-size: 13px; color: var(--muted); max-width: 62ch; }
+  .tag { display: inline-block; margin-inline-start: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--accent-tint); color: var(--accent-text); vertical-align: 2px; }
+  .reset { padding: 0; border: 0; background: none; font-size: 12.5px; color: var(--link); }
+  .reset:hover { background: none; text-decoration: underline; }
+  .frame { border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .queue-head h2 { font-variant-numeric: tabular-nums; }
+  .told { min-height: 19px; margin: -4px 0 10px; font-size: 12.5px; color: var(--success); }
+  .told:empty { display: none; }
+  /* B: the whole card picks the file, the tick's place holds the box. */
+  .pick { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .selecting .job { cursor: pointer; }
+  .selecting .job.on { border-color: var(--accent-line); background: var(--accent-tint); }
+  .del { color: var(--danger); }
+  .row-line { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .row-line .sort-sub { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .part { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 9px; }
+</style>
+<script src="../lib/theme.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Saved subtitles: download all of them</h1>
+    <p class="lede">Three versions, all clickable. Downloads are only pretended here. In all three, several files arrive as one ZIP, so the browser doesn't ask about many downloads.</p>
+  </header>
+  <main class="versions" id="versions"></main>
+
+<script>
+const INFO = {
+  A: ['One button', 'recommended', 'The same "Download all" as the queue has, in the same place. One click and everything is in Downloads. Nothing new to learn.'],
+  B: ['Select', '', '"Select" turns the ticks into boxes. Then download or delete only the chosen ones, or press "Select all". Also solves deleting many at once.'],
+  C: ['Download menu', '', 'One button with a short menu: everything, only what was added today, or one language. Good when old files pile up.'],
+};
+const DATA = [1, 2, 3, 4, 5].map((n) => ({ title: 'The Lighthouse, episode ' + n, file: 'the-lighthouse-e0' + n + '.cs.srt', lang: 'Czech', flag: '🇨🇿', when: 'Jan 1, 2027, ' + (6 + n) + ':20 AM', today: true }))
+  .concat([['Harbour Lights', 'harbour-lights', 'Czech', '🇨🇿'], ['Night Train', 'night-train', 'English', '🇬🇧'], ['Night Train, part 2', 'night-train-2', 'English', '🇬🇧']]
+    .map(([title, f, lang, flag]) => ({ title, file: f + (lang === 'Czech' ? '.cs' : '.en') + '.srt', lang, flag, when: 'Dec 28, 2026, 8:05 PM', today: false })));
+const el = (tag, cls = '', text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+const button = (text, cls, fn) => { const b = el('button', cls, text); b.addEventListener('click', fn); return b; };
+const files = (n) => n + (n === 1 ? ' file' : ' files');
+
+function version(key) {
+  const [name, tag, why] = INFO[key];
+  let items = DATA.slice(), on = new Set(), selecting = false, told = '';
+  const box = el('section', 'version');
+  const intro = el('div', 'intro');
+  const h = el('h3', '', key + ' · ' + name);
+  if (tag) h.append(el('span', 'tag', tag));
+  intro.append(h, el('p', '', why), button('Start over', 'reset', () => { items = DATA.slice(); on.clear(); selecting = false; told = ''; list.style.minHeight = ''; draw(); }));
+  const frame = el('div', 'frame');
+  const head = el('div', 'queue-head'), note = el('p', 'told'), empty = el('p', 'hint', 'Improved subtitles you keep show up here.'), list = el('ul', 'jobs');
+  note.setAttribute('role', 'status');
+  frame.append(head, note, empty, list);
+  box.append(intro, frame);
+
+  const save = (some) => {
+    told = some.length === 1 ? '✓ In Downloads: ' + some[0].file : '✓ In Downloads: subtitles-2027-01-01.zip, ' + files(some.length);
+    selecting = false; on.clear(); draw();
+  };
+  // The list keeps its height, so the next × comes under the mouse.
+  const remove = (gone) => { list.style.minHeight = list.offsetHeight + 'px'; items = items.filter((i) => !gone.includes(i)); told = ''; draw(); };
+
+  let menu;
+  if (key === 'C') {
+    menu = el('div', 'tab-menu sort-menu');
+    menu.popover = 'auto';
+    document.body.append(menu);
+  }
+  function openMenu(b) {
+    const row = (label, some, cls = '') => {
+      const r = button(label, 'sort-row row-line ' + cls, () => { menu.hidePopover(); save(some); });
+      r.append(el('span', 'sort-sub', files(some.length)));
+      return r;
+    };
+    const today = items.filter((i) => i.today), langs = [...new Set(items.map((i) => i.lang))];
+    menu.replaceChildren(row('Everything', items));
+    if (today.length && today.length < items.length) menu.append(row('Added today', today));
+    if (langs.length > 1) {
+      const part = el('div', 'part');
+      part.append(...langs.map((l) => row('Only ' + l, items.filter((i) => i.lang === l))));
+      menu.append(part);
+    }
+    menu.showPopover();
+    const r = b.getBoundingClientRect();
+    menu.style.top = scrollY + r.bottom + 6 + 'px';
+    menu.style.left = Math.max(12, r.right - menu.offsetWidth) + 'px';
+  }
+
+  function draw() {
+    const acts = el('div', 'queue-actions');
+    if (items.length) {
+      if (key === 'A') acts.append(button('Download all', 'ghost', () => save(items)));
+      if (key === 'B' && !selecting) acts.append(button('Select', 'ghost', () => { selecting = true; told = ''; draw(); }));
+      if (key === 'B' && selecting) {
+        const all = on.size === items.length;
+        const del = button('Delete', 'ghost del', () => { const gone = [...on]; on.clear(); selecting = false; remove(gone); });
+        const down = button('Download', 'primary', () => save(items.filter((i) => on.has(i))));
+        del.disabled = down.disabled = !on.size;
+        acts.append(button(all ? 'Select none' : 'Select all', 'ghost', () => { on = new Set(all ? [] : items); draw(); }), del, down, button('Cancel', 'ghost', () => { selecting = false; on.clear(); draw(); }));
+      }
+      if (key === 'C') {
+        const b = button('Download', 'ghost show-on', () => openMenu(b));
+        b.insertAdjacentHTML('beforeend', '<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+        b.setAttribute('aria-haspopup', 'menu');
+        acts.append(b);
+      }
+    }
+    head.replaceChildren(el('h2', '', selecting ? on.size + ' selected' : 'Saved subtitles'), acts);
+    note.textContent = told;
+    empty.hidden = items.length > 0;
+    list.classList.toggle('selecting', selecting);
+    list.replaceChildren(...items.map((item) => {
+      const li = el('li', 'job saved done' + (on.has(item) ? ' on' : ''));
+      const top = el('div', 'job-head');
+      let mark = el('span', 'job-check', '✓');
+      if (selecting) {
+        mark = el('input', 'pick');
+        mark.type = 'checkbox';
+        mark.checked = on.has(item);
+        mark.setAttribute('aria-label', item.title);
+        li.addEventListener('click', () => { if (on.has(item)) on.delete(item); else on.add(item); draw(); });
+      }
+      top.append(mark, el('span', 'job-name', item.title), el('span', 'job-lang', item.flag + ' ' + item.lang));
+      if (!selecting) {
+        const x = button('×', 'ghost job-x', () => remove([item]));
+        x.title = 'Delete';
+        x.setAttribute('aria-label', 'Delete');
+        top.append(x);
+      }
+      li.append(top, el('div', 'saved-meta', item.when + ' · Gemma · Kept forever'), el('div', 'saved-meta saved-file', item.file));
+      if (!selecting) {
+        const foot = el('div', 'job-foot');
+        foot.append(button('Play', '', () => {}), button('Show on…', '', () => {}), button('Download .srt', '', () => save([item])));
+        li.append(foot);
+      }
+      return li;
+    }));
+  }
+  draw();
+  return box;
+}
+document.getElementById('versions').append(...Object.keys(INFO).map(version));
+</script>
+</body>
+</html>

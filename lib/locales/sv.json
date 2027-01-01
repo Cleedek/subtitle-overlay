@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Teckenkodning: ändra den om bokstäverna ser fel ut",
   "Improved with AI": "Förbättrad med AI",
   "Already in your language": "Redan på ditt språk",
-  "Original: {lang}": "Original: {lang}"
+  "Original: {lang}": "Original: {lang}",
+  "Select": "Välj",
+  "Select all": "Välj alla",
+  "Select none": "Avmarkera alla",
+  "{n} selected": "Valda: {n}",
+  "{n} deleted": "Raderade: {n}"
 }

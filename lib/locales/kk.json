@@ -1147,5 +1147,10 @@
   "Encoding: change it if letters look wrong": "Кодтау: әріптер дұрыс көрінбесе, өзгертіңіз",
   "Improved with AI": "ЖИ көмегімен жақсартылды",
   "Already in your language": "Сіздің тіліңізде",
-  "Original: {lang}": "Түпнұсқа: {lang}"
+  "Original: {lang}": "Түпнұсқа: {lang}",
+  "Select": "Таңдау",
+  "Select all": "Барлығын таңдау",
+  "Select none": "Таңдауды алып тастау",
+  "{n} selected": "Таңдалды: {n}",
+  "{n} deleted": "Жойылды: {n}"
 }

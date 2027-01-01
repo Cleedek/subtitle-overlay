@@ -1048,6 +1048,42 @@
     return note;
   }
 
+  // ---------- × after × ----------
+
+  // Removing a card makes the page shorter, and near its end the browser would then
+  // push everything down, away from the mouse. The page keeps its height instead, and
+  // the next card's × comes to where the last one was (after the last card, the one
+  // above it), so several can go without moving the mouse. Scrolling up gives the spare height back.
+  let removing = null;
+  let held = false;
+  function holdPage(top) {
+    held = top > 0;
+    document.body.style.minHeight = held ? Math.ceil(top + innerHeight) + 'px' : '';
+  }
+  addEventListener('scroll', () => { if (held && scrollY + innerHeight < parseFloat(document.body.style.minHeight)) holdPage(scrollY); }, { passive: true });
+  for (const id of ['jobs', 'savedList']) {
+    $(id).addEventListener('click', (e) => {
+      const x = e.target.closest('.job-x');
+      if (!x) return;
+      const rows = [...$(id).children];
+      // detail 0 = pressed with the keyboard: the focus goes on to the next × as well.
+      removing = { id, at: rows.indexOf(x.closest('.job')), count: rows.length, top: x.getBoundingClientRect().top, keys: e.detail === 0 };
+      holdPage(scrollY);
+    }, true);
+  }
+  function keepPlace(id) {
+    const rows = $(id).children;
+    if (!removing || removing.id !== id || rows.length >= removing.count) return;
+    const { at, top, keys } = removing;
+    removing = null;
+    const x = rows.length && rows[Math.min(at, rows.length - 1)].querySelector('.job-x');
+    if (!x) return;
+    const to = Math.max(0, scrollY + x.getBoundingClientRect().top - top);
+    holdPage(to);
+    scrollTo(0, to);
+    if (keys) x.focus({ preventScroll: true });
+  }
+
   // ---------- list ----------
 
   function render() {
@@ -1092,6 +1128,7 @@
       const b = li && (li.querySelector(`.job-move[data-move="${focus.move}"]:enabled`) || li.querySelector('.job-move:enabled'));
       if (b) b.focus();
     }
+    keepPlace('jobs');
   }
 
   // Subtitles written down from the video's sound (the popup's "Make subtitles
@@ -1422,19 +1459,164 @@
 
   // ---------- saved subtitles ----------
 
+  // "Select" in the heading: boxes instead of ticks, then Download or Delete for the chosen ones.
+  let selecting = false;
+  const chosen = new Set(); // keys
+  let savedItems = [];
+  let stay = null; // the card to keep in its place when the cards change height
+  const picked = () => savedItems.filter((i) => chosen.has(i.key));
+
+  function setSelecting(on) {
+    const rows = [...$('savedList').children];
+    const under = on ? 0 : $('savedActions').getBoundingClientRect().bottom;
+    const first = rows.findIndex((li) => li.getBoundingClientRect().bottom > under);
+    if (first >= 0) stay = { keys: rows.slice(first).map((li) => li.dataset.key), top: rows[first].getBoundingClientRect().top };
+    holdPage(scrollY);
+    selecting = on;
+    chosen.clear();
+  }
+  function keepStay() {
+    if (!stay) return;
+    const { keys, top } = stay;
+    stay = null;
+    const li = [...$('savedList').children].find((r) => keys.includes(r.dataset.key));
+    if (!li) return;
+    const to = Math.max(0, scrollY + li.getBoundingClientRect().top - top);
+    holdPage(to);
+    scrollTo(0, to);
+  }
+
+  let undo = null; // what the last Delete took, until the next action or a reload
+  function savedNote(text, records) {
+    undo = records || null;
+    $('savedNote').textContent = text;
+    if (!undo) return;
+    const b = el('button', '', t('Undo'));
+    b.addEventListener('click', async () => { const back = undo; savedNote(''); if (back) await chrome.storage.local.set(back); });
+    $('savedNote').append(b);
+  }
+
+  function savedHead() {
+    $('saved').classList.toggle('selecting', selecting);
+    $('savedTitle').textContent = selecting ? t('{n} selected', { n: chosen.size }) : t('Saved subtitles');
+    const add = (text, cls, fn) => {
+      const b = el('button', cls, t(text));
+      b.addEventListener('click', fn);
+      return b;
+    };
+    const had = document.activeElement && document.activeElement.closest('#savedActions button');
+    const at = had ? [...$('savedActions').children].indexOf(had) : -1;
+    if (!savedItems.length) return $('savedActions').replaceChildren();
+    if (!selecting) {
+      $('savedActions').replaceChildren(add('Select', 'ghost', () => { savedNote(''); setSelecting(true); renderSaved(); }));
+    } else {
+      const all = chosen.size === savedItems.length;
+      const del = add('Delete', 'ghost delete', deletePicked);
+      const down = add('Download', 'primary', downloadPicked);
+      del.disabled = down.disabled = !chosen.size;
+      $('savedActions').replaceChildren(
+        add(all ? 'Select none' : 'Select all', 'ghost', () => {
+          chosen.clear();
+          if (!all) for (const i of savedItems) chosen.add(i.key);
+          for (const li of $('savedList').children) markPicked(li);
+          savedHead();
+        }), del, down,
+        add('Cancel', 'ghost', () => { setSelecting(false); renderSaved(); }));
+    }
+    // Drawn anew: the button that had the focus keeps it.
+    const b = at >= 0 && $('savedActions').children[at];
+    if (b) b.focus({ preventScroll: true });
+  }
+  function markPicked(li) {
+    const on = chosen.has(li.dataset.key);
+    li.classList.toggle('on', on);
+    li.querySelector('.job-pick').checked = on;
+  }
+
+  // One file as it is, more as one ZIP: the browser would ask about a row of downloads.
+  async function downloadPicked() {
+    const items = picked();
+    if (!items.length) return;
+    const d = new Date();
+    const name = items.length === 1 ? items[0].name
+      : 'subtitles-' + [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-') + '.zip';
+    SubLib.saveText(items.length === 1 ? items[0].srt : zip(items.map((i) => ({ name: i.name, text: i.srt, t: i.t }))), name);
+    setSelecting(false);
+    savedNote('✓ ' + t('Saved to Downloads') + ' · ' + name);
+    await renderSaved();
+  }
+  async function deletePicked() {
+    const keys = picked().map((i) => i.key);
+    if (!keys.length) return;
+    const records = await chrome.storage.local.get(keys);
+    setSelecting(false);
+    await SubSettings.forgetSaved(keys);
+    savedNote(t('{n} deleted', { n: keys.length }), records);
+    await renderSaved();
+  }
+
+  // A plain ZIP, not compressed (subtitles are small): each file after its header, then the list of them.
+  function zip(files) {
+    const crc = (bytes) => {
+      let c = -1;
+      for (const b of bytes) { c ^= b; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xEDB88320 : 0); }
+      return ~c >>> 0;
+    };
+    const enc = new TextEncoder();
+    const used = new Set();
+    const parts = [], list = [];
+    let at = 0;
+    for (const f of files) {
+      // No folders and no characters Windows refuses; a name that is there already gets " (2)".
+      const clean = f.name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_');
+      let name = clean;
+      for (let n = 2; used.has(name.toLowerCase()); n++) name = clean.replace(/(\.[^.]*)?$/, (ext) => ' (' + n + ')' + ext);
+      used.add(name.toLowerCase());
+      const nameBytes = enc.encode(name), data = enc.encode(f.text);
+      const d = new Date(f.t || Date.now());
+      // Version 2.0, names in UTF-8, stored, time, date, checksum, size twice, length of the name, nothing extra.
+      const info = new DataView(new ArrayBuffer(26));
+      info.setUint16(0, 20, true);
+      info.setUint16(2, 0x0800, true);
+      info.setUint16(6, d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, true);
+      info.setUint16(8, d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate(), true);
+      info.setUint32(10, crc(data), true);
+      info.setUint32(14, data.length, true);
+      info.setUint32(18, data.length, true);
+      info.setUint16(22, nameBytes.length, true);
+      const where = new DataView(new ArrayBuffer(14)); // comment, disk and attributes stay 0
+      where.setUint32(10, at, true);
+      parts.push(Uint8Array.of(0x50, 0x4B, 3, 4), info, nameBytes, data);
+      list.push(Uint8Array.of(0x50, 0x4B, 1, 2, 20, 0), info, where, nameBytes);
+      at += 30 + nameBytes.length + data.length;
+    }
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054B50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, list.reduce((n, p) => n + p.byteLength, 0), true);
+    end.setUint32(16, at, true);
+    return new Blob([...parts, ...list, end]);
+  }
+
   async function renderSaved() {
-    const items = await SubSettings.loadSaved().catch(() => []);
+    const items = savedItems = await SubSettings.loadSaved().catch(() => []);
     $('savedEmpty').hidden = items.length > 0;
+    for (const key of chosen) if (!items.some((i) => i.key === key)) chosen.delete(key);
+    if (!items.length) selecting = false;
+    savedHead();
     const when = new Intl.DateTimeFormat(SubI18n.dates, { dateStyle: 'medium', timeStyle: 'short' });
     $('savedList').replaceChildren(...items.map((item) => {
       const li = el('li', 'job saved done');
+      li.dataset.key = item.key;
       const head = el('div', 'job-head');
       // The video's name leads, as in the queue; the file name (often "youtube-<id>.en.vi.srt") goes underneath.
       // Its name links back to where it was watched (the subtitles come back there by themselves).
       const title = item.title || item.name;
-      const name = el(item.page ? 'a' : 'span', 'job-name', title);
+      const link = item.page && !selecting;
+      const name = el(link ? 'a' : 'span', 'job-name', title);
       name.title = title;
-      if (item.page) {
+      if (link) {
         name.href = item.page;
         name.target = '_blank';
         name.rel = 'noopener';
@@ -1442,14 +1624,28 @@
       const x = el('button', 'ghost job-x', '×');
       x.title = t('Delete');
       x.setAttribute('aria-label', t('Delete'));
-      x.addEventListener('click', () => SubSettings.forgetSaved(item.key));
-      head.append(el('span', 'job-check', '✓'), name, ...(item.audio ? [audioChip()] : []), el('span', 'job-lang', (SubSettings.flag(item.lang) + ' ' + SubSettings.languageName(item.lang)).trim()), x);
+      x.addEventListener('click', () => { savedNote(''); SubSettings.forgetSaved(item.key); });
+      const box = el('input', 'job-pick');
+      box.type = 'checkbox';
+      box.setAttribute('aria-label', title);
+      box.addEventListener('change', () => {
+        if (box.checked) chosen.add(item.key); else chosen.delete(item.key);
+        markPicked(li);
+        savedHead();
+      });
+      head.append(selecting ? box : el('span', 'job-check', '✓'), name, ...(item.audio ? [audioChip()] : []), el('span', 'job-lang', (SubSettings.flag(item.lang) + ' ' + SubSettings.languageName(item.lang)).trim()), ...(selecting ? [] : [x]));
       const meta = el('div', 'saved-meta');
       const day = new Intl.DateTimeFormat(SubI18n.dates, { dateStyle: 'medium' });
       const life = item.until ? t('Deleted on {date}', { date: day.format(item.until) }) : t('Kept forever');
       meta.append([when.format(item.t), item.model, life].filter(Boolean).join(' · '));
       const file = el('div', 'saved-meta saved-file', item.name);
       file.title = item.name;
+      if (selecting) {
+        li.append(head, meta, ...(title !== item.name ? [file] : []));
+        li.addEventListener('click', (e) => { if (e.target !== box) box.click(); });
+        markPicked(li);
+        return li;
+      }
       const foot = el('div', 'job-foot');
       foot.append(shownNote('saved:' + item.key, el('span', 'job-note', '')));
       const made = { lang: item.lang, model: item.model || 'Google', from: 'saved', audio: !!item.audio };
@@ -1463,7 +1659,13 @@
       if (removed) li.append(removed);
       return li;
     }));
+    keepPlace('savedList');
+    keepStay();
   }
+
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && selecting && !e.defaultPrevented) { setSelecting(false); renderSaved(); }
+  });
 
   // Unfinished files first: whoever comes back to them sees how far they got, above the
   // settings. Decided once, as the page opens; it never moves under your hands.

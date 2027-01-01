@@ -1163,5 +1163,10 @@
   "Encoding: change it if letters look wrong": "Kodiranje: promijeni ga ako slova izgledaju pogrešno",
   "Improved with AI": "Poboljšano pomoću AI-ja",
   "Already in your language": "Već na tvom jeziku",
-  "Original: {lang}": "Original: {lang}"
+  "Original: {lang}": "Original: {lang}",
+  "Select": "Odaberi",
+  "Select all": "Odaberi sve",
+  "Select none": "Poništi odabir",
+  "{n} selected": "Odabrano: {n}",
+  "{n} deleted": "Izbrisano: {n}"
 }

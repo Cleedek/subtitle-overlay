@@ -1090,5 +1090,10 @@
   "Encoding: change it if letters look wrong": "എൻകോഡിംഗ്: അക്ഷരങ്ങൾ തെറ്റായി കണ്ടാൽ മാറ്റുക",
   "Improved with AI": "AI ഉപയോഗിച്ച് മെച്ചപ്പെടുത്തി",
   "Already in your language": "ഇതിനകം നിങ്ങളുടെ ഭാഷയിൽ",
-  "Original: {lang}": "ഒറിജിനൽ: {lang}"
+  "Original: {lang}": "ഒറിജിനൽ: {lang}",
+  "Select": "തിരഞ്ഞെടുക്കുക",
+  "Select all": "എല്ലാം തിരഞ്ഞെടുക്കുക",
+  "Select none": "എല്ലാ തിരഞ്ഞെടുപ്പും ഒഴിവാക്കുക",
+  "{n} selected": "തിരഞ്ഞെടുത്തവ: {n}",
+  "{n} deleted": "ഇല്ലാതാക്കിയവ: {n}"
 }

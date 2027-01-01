@@ -1147,5 +1147,10 @@
   "Encoding: change it if letters look wrong": "Kodlash: harflar notoʻgʻri koʻrinsa, oʻzgartiring",
   "Improved with AI": "AI bilan yaxshilangan",
   "Already in your language": "Allaqachon sizning tilingizda",
-  "Original: {lang}": "Asl nusxa: {lang}"
+  "Original: {lang}": "Asl nusxa: {lang}",
+  "Select": "Tanlash",
+  "Select all": "Hammasini tanlash",
+  "Select none": "Tanlovni tozalash",
+  "{n} selected": "Tanlandi: {n}",
+  "{n} deleted": "Oʻchirildi: {n}"
 }

@@ -1048,5 +1048,10 @@
   "Encoding: change it if letters look wrong": "Codificació: canvia-la si les lletres es veuen malament",
   "Improved with AI": "Millorat amb IA",
   "Already in your language": "Ja és en el teu idioma",
-  "Original: {lang}": "Original: {lang}"
+  "Original: {lang}": "Original: {lang}",
+  "Select": "Selecciona",
+  "Select all": "Selecciona-ho tot",
+  "Select none": "Desselecciona-ho tot",
+  "{n} selected": "Seleccionats: {n}",
+  "{n} deleted": "Suprimits: {n}"
 }

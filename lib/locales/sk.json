@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Kódovanie: zmeň ho, keď písmená vyzerajú zle",
   "Improved with AI": "Vylepšené pomocou AI",
   "Already in your language": "Už v tvojom jazyku",
-  "Original: {lang}": "Originál: {lang}"
+  "Original: {lang}": "Originál: {lang}",
+  "Select": "Vybrať",
+  "Select all": "Vybrať všetko",
+  "Select none": "Odznačiť všetko",
+  "{n} selected": "Vybrané: {n}",
+  "{n} deleted": "Vymazané: {n}"
 }

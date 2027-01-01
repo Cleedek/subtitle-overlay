@@ -1048,5 +1048,10 @@
   "Encoding: change it if letters look wrong": "Kodējums: maini to, ja burti izskatās nepareizi",
   "Improved with AI": "Uzlabots ar MI",
   "Already in your language": "Jau tavā valodā",
-  "Original: {lang}": "Oriģināls: {lang}"
+  "Original: {lang}": "Oriģināls: {lang}",
+  "Select": "Atlasīt",
+  "Select all": "Atlasīt visus",
+  "Select none": "Noņemt atlasi",
+  "{n} selected": "Atlasīti: {n}",
+  "{n} deleted": "Dzēsti: {n}"
 }

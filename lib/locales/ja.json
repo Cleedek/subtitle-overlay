@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "文字コード：文字化けしているときに変更",
   "Improved with AI": "AIで改善済み",
   "Already in your language": "すでにあなたの言語です",
-  "Original: {lang}": "原文：{lang}"
+  "Original: {lang}": "原文：{lang}",
+  "Select": "選択",
+  "Select all": "すべて選択",
+  "Select none": "選択をすべて解除",
+  "{n} selected": "選択中: {n}",
+  "{n} deleted": "削除済み: {n}"
 }

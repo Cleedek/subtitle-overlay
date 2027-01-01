@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Bảng mã: đổi nếu chữ hiển thị sai",
   "Improved with AI": "Đã cải thiện bằng AI",
   "Already in your language": "Đã bằng ngôn ngữ của bạn",
-  "Original: {lang}": "Bản gốc: {lang}"
+  "Original: {lang}": "Bản gốc: {lang}",
+  "Select": "Chọn",
+  "Select all": "Chọn tất cả",
+  "Select none": "Bỏ chọn tất cả",
+  "{n} selected": "Đã chọn: {n}",
+  "{n} deleted": "Đã xóa: {n}"
 }

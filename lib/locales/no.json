@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Tegnkoding: endre den hvis bokstavene ser feil ut",
   "Improved with AI": "Forbedret med KI",
   "Already in your language": "Allerede på språket ditt",
-  "Original: {lang}": "Original: {lang}"
+  "Original: {lang}": "Original: {lang}",
+  "Select": "Velg",
+  "Select all": "Velg alle",
+  "Select none": "Fjern alle valg",
+  "{n} selected": "Valgt: {n}",
+  "{n} deleted": "Slettet: {n}"
 }

@@ -1048,5 +1048,10 @@
   "Encoding: change it if letters look wrong": "קידוד: כדאי לשנות אם האותיות נראות שגויות",
   "Improved with AI": "שופר בעזרת AI",
   "Already in your language": "כבר בשפה שלך",
-  "Original: {lang}": "מקור: {lang}"
+  "Original: {lang}": "מקור: {lang}",
+  "Select": "בחירה",
+  "Select all": "בחירת הכול",
+  "Select none": "ניקוי הבחירה",
+  "{n} selected": "נבחרו: {n}",
+  "{n} deleted": "נמחקו: {n}"
 }

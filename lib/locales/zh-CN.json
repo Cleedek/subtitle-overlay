@@ -1049,5 +1049,10 @@
   "Encoding: change it if letters look wrong": "编码：文字显示不正确时更改",
   "Improved with AI": "已用 AI 改进",
   "Already in your language": "已经是你的语言",
-  "Original: {lang}": "原文：{lang}"
+  "Original: {lang}": "原文：{lang}",
+  "Select": "选择",
+  "Select all": "全选",
+  "Select none": "取消全选",
+  "{n} selected": "已选择：{n}",
+  "{n} deleted": "已删除：{n}"
 }

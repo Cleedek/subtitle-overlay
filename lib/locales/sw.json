@@ -1090,5 +1090,10 @@
   "Encoding: change it if letters look wrong": "Usimbaji: ubadilishe ikiwa herufi zinaonekana vibaya",
   "Improved with AI": "Imeboreshwa kwa AI",
   "Already in your language": "Tayari katika lugha yako",
-  "Original: {lang}": "Asili: {lang}"
+  "Original: {lang}": "Asili: {lang}",
+  "Select": "Chagua",
+  "Select all": "Chagua zote",
+  "Select none": "Ondoa uteuzi wote",
+  "{n} selected": "Zilizochaguliwa: {n}",
+  "{n} deleted": "Zilizofutwa: {n}"
 }

@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "การเข้ารหัส: เปลี่ยนเมื่อตัวอักษรแสดงผิด",
   "Improved with AI": "ปรับปรุงด้วย AI แล้ว",
   "Already in your language": "เป็นภาษาของคุณอยู่แล้ว",
-  "Original: {lang}": "ต้นฉบับ: {lang}"
+  "Original: {lang}": "ต้นฉบับ: {lang}",
+  "Select": "เลือก",
+  "Select all": "เลือกทั้งหมด",
+  "Select none": "ยกเลิกการเลือกทั้งหมด",
+  "{n} selected": "เลือกแล้ว: {n}",
+  "{n} deleted": "ลบแล้ว: {n}"
 }

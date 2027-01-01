@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Zeichenkodierung: ändern, wenn Buchstaben falsch aussehen",
   "Improved with AI": "Mit KI verbessert",
   "Already in your language": "Schon in deiner Sprache",
-  "Original: {lang}": "Original: {lang}"
+  "Original: {lang}": "Original: {lang}",
+  "Select": "Auswählen",
+  "Select all": "Alle auswählen",
+  "Select none": "Auswahl aufheben",
+  "{n} selected": "Ausgewählt: {n}",
+  "{n} deleted": "Gelöscht: {n}"
 }

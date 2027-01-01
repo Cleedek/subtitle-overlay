@@ -1147,5 +1147,10 @@
   "Encoding: change it if letters look wrong": "Kodlaşdırma: hərflər səhv görünürsə, dəyiş",
   "Improved with AI": "Süni intellektlə yaxşılaşdırılıb",
   "Already in your language": "Artıq sənin dilindədir",
-  "Original: {lang}": "Orijinal: {lang}"
+  "Original: {lang}": "Orijinal: {lang}",
+  "Select": "Seç",
+  "Select all": "Hamısını seç",
+  "Select none": "Seçimi götür",
+  "{n} selected": "Seçilib: {n}",
+  "{n} deleted": "Silinib: {n}"
 }

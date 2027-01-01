@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Merkistö: vaihda, jos kirjaimet näyttävät vääriltä",
   "Improved with AI": "Paranneltu tekoälyllä",
   "Already in your language": "Jo kielelläsi",
-  "Original: {lang}": "Alkuperäinen: {lang}"
+  "Original: {lang}": "Alkuperäinen: {lang}",
+  "Select": "Valitse",
+  "Select all": "Valitse kaikki",
+  "Select none": "Poista valinnat",
+  "{n} selected": "Valittu: {n}",
+  "{n} deleted": "Poistettu: {n}"
 }

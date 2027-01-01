@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Kodlama: harfler yanlış görünüyorsa değiştir",
   "Improved with AI": "Yapay zekâ ile iyileştirildi",
   "Already in your language": "Zaten senin dilinde",
-  "Original: {lang}": "Orijinal: {lang}"
+  "Original: {lang}": "Orijinal: {lang}",
+  "Select": "Seç",
+  "Select all": "Tümünü seç",
+  "Select none": "Seçimi kaldır",
+  "{n} selected": "Seçilen: {n}",
+  "{n} deleted": "Silinen: {n}"
 }

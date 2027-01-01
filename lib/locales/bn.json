@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "এনকোডিং: অক্ষর ভুল দেখালে বদলান",
   "Improved with AI": "AI দিয়ে উন্নত করা হয়েছে",
   "Already in your language": "আগে থেকেই আপনার ভাষায়",
-  "Original: {lang}": "মূল: {lang}"
+  "Original: {lang}": "মূল: {lang}",
+  "Select": "বেছে নিন",
+  "Select all": "সব বেছে নিন",
+  "Select none": "সব বাছাই সরান",
+  "{n} selected": "বাছাই করা হয়েছে: {n}",
+  "{n} deleted": "মুছে ফেলা হয়েছে: {n}"
 }

@@ -88,6 +88,19 @@ a.job-name { color: inherit; text-decoration: none; }
 a.job-name:hover { text-decoration: underline; }
 .saved-file { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .job.saved .job-foot { margin-top: 6px; }
+/* Stays in sight when the files were chosen far down the list: Undo is in it. */
+.saved-note { position: sticky; top: 0; z-index: 1; margin: -8px 0 6px; padding: 6px 0; background: var(--bg); font-size: 12.5px; color: var(--success); overflow-wrap: anywhere; }
+.saved-note:empty { display: none; }
+.saved-note button { margin-inline-start: 10px; padding: 0; border: 0; background: none; color: var(--accent-text); font-size: inherit; }
+.saved-note button:hover { background: none; text-decoration: underline; }
+/* "Select": a box in place of the tick, the whole card picks the file, and the buttons stay in sight down a long list. */
+.selecting .queue-head { position: sticky; top: 0; z-index: 1; margin-bottom: 4px; padding: 8px 0; background: var(--bg); }
+.selecting .job { cursor: pointer; }
+.selecting .job:hover { border-color: var(--line-strong); }
+.selecting .job.on { border-color: var(--accent-line); background: var(--accent-tint); }
+.selecting .job.on .saved-meta, .selecting .job.on .job-lang { color: var(--accent-text); }
+.job-pick { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#savedActions .delete { color: var(--danger); }
 /* A finished file: its note on a line of its own, the buttons below it sharing the width. */
 .job.done .job-foot { flex-wrap: wrap; row-gap: 8px; }
 .job.done .job-foot .job-note { flex-basis: 100%; }

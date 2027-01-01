@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "Codificare: schimb-o dacă literele arată greșit",
   "Improved with AI": "Îmbunătățit cu AI",
   "Already in your language": "Deja în limba ta",
-  "Original: {lang}": "Original: {lang}"
+  "Original: {lang}": "Original: {lang}",
+  "Select": "Selectează",
+  "Select all": "Selectează tot",
+  "Select none": "Deselectează tot",
+  "{n} selected": "Selectate: {n}",
+  "{n} deleted": "Șterse: {n}"
 }

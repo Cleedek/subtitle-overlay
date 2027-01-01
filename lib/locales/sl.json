@@ -1048,5 +1048,10 @@
   "Encoding: change it if letters look wrong": "Kodiranje: spremeni ga, če so črke videti napačne",
   "Improved with AI": "Izboljšano z UI",
   "Already in your language": "Že v tvojem jeziku",
-  "Original: {lang}": "Izvirnik: {lang}"
+  "Original: {lang}": "Izvirnik: {lang}",
+  "Select": "Izberi",
+  "Select all": "Izberi vse",
+  "Select none": "Počisti izbor",
+  "{n} selected": "Izbrano: {n}",
+  "{n} deleted": "Izbrisano: {n}"
 }

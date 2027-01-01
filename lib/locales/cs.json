@@ -1063,5 +1063,10 @@
   "Encoding: change it if letters look wrong": "Kódování: změň ho, když písmena vypadají špatně",
   "Improved with AI": "Vylepšeno pomocí AI",
   "Already in your language": "Už ve tvém jazyce",
-  "Original: {lang}": "Originál: {lang}"
+  "Original: {lang}": "Originál: {lang}",
+  "Select": "Vybrat",
+  "Select all": "Vybrat vše",
+  "Select none": "Odznačit vše",
+  "{n} selected": "Vybráno: {n}",
+  "{n} deleted": "Smazáno: {n}"
 }

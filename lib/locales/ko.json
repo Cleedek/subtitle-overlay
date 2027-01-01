@@ -1047,5 +1047,10 @@
   "Encoding: change it if letters look wrong": "인코딩: 글자가 깨지면 바꾸세요",
   "Improved with AI": "AI로 개선됨",
   "Already in your language": "이미 내 언어예요",
-  "Original: {lang}": "원본: {lang}"
+  "Original: {lang}": "원본: {lang}",
+  "Select": "선택",
+  "Select all": "모두 선택",
+  "Select none": "모두 선택 해제",
+  "{n} selected": "선택됨: {n}",
+  "{n} deleted": "삭제됨: {n}"
 }

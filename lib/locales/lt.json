@@ -1048,5 +1048,10 @@
   "Encoding: change it if letters look wrong": "Koduotė: pakeiskite, jei raidės atrodo neteisingai",
   "Improved with AI": "Patobulinta su DI",
   "Already in your language": "Jau jūsų kalba",
-  "Original: {lang}": "Originalas: {lang}"
+  "Original: {lang}": "Originalas: {lang}",
+  "Select": "Pasirinkti",
+  "Select all": "Pasirinkti visus",
+  "Select none": "Nuimti žymėjimą",
+  "{n} selected": "Pasirinkta: {n}",
+  "{n} deleted": "Ištrinta: {n}"
 }
