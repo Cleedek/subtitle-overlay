@@ -1053,5 +1053,16 @@
   "Select all": "Изабери све",
   "Select none": "Поништи избор",
   "{n} selected": "Изабрано: {n}",
-  "{n} deleted": "Обрисано: {n}"
+  "{n} deleted": "Обрисано: {n}",
+  "Over the video": "Преко видеа",
+  "Card": "Картица",
+  "Button": "Дугме",
+  "Nothing": "Ништа",
+  "Make it small": "Смањи",
+  "Make it a card": "Претвори у картицу",
+  "Left": "Лево",
+  "Right": "Десно",
+  "Hidden. It’s under the extension’s icon now.": "Сакривено. Сада је испод иконе екстензије.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Можеш и да је превучеш преко видеа. Не прекрива дугмад плејера.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Мењај титлове у овом прозору или тастатуром. Кратке поруке и дугме за цео екран се и даље приказују."
 }

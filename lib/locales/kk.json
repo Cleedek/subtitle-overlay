@@ -1152,5 +1152,16 @@
   "Select all": "Барлығын таңдау",
   "Select none": "Таңдауды алып тастау",
   "{n} selected": "Таңдалды: {n}",
-  "{n} deleted": "Жойылды: {n}"
+  "{n} deleted": "Жойылды: {n}",
+  "Over the video": "Бейне үстінде",
+  "Card": "Карта",
+  "Button": "Түйме",
+  "Nothing": "Ештеңе",
+  "Make it small": "Кішірейту",
+  "Make it a card": "Картаға айналдыру",
+  "Left": "Сол жақта",
+  "Right": "Оң жақта",
+  "Hidden. It’s under the extension’s icon now.": "Жасырылды. Енді ол кеңейтім белгішесінің астында.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Оны бейне үстінде сүйреп жылжытуға да болады. Ол ойнатқыштың түймелерін жаппайды.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Субтитрлерді осы терезеде немесе пернетақтамен ауыстырыңыз. Қысқа хабарлар мен толық экран түймесі көрсетіле береді."
 }

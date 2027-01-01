@@ -1095,5 +1095,16 @@
   "Select all": "എല്ലാം തിരഞ്ഞെടുക്കുക",
   "Select none": "എല്ലാ തിരഞ്ഞെടുപ്പും ഒഴിവാക്കുക",
   "{n} selected": "തിരഞ്ഞെടുത്തവ: {n}",
-  "{n} deleted": "ഇല്ലാതാക്കിയവ: {n}"
+  "{n} deleted": "ഇല്ലാതാക്കിയവ: {n}",
+  "Over the video": "വീഡിയോയ്ക്ക് മുകളിൽ",
+  "Card": "കാർഡ്",
+  "Button": "ബട്ടൺ",
+  "Nothing": "ഒന്നുമില്ല",
+  "Make it small": "ചെറുതാക്കുക",
+  "Make it a card": "കാർഡ് ആക്കുക",
+  "Left": "ഇടത്",
+  "Right": "വലത്",
+  "Hidden. It’s under the extension’s icon now.": "മറച്ചു. ഇപ്പോൾ അത് എക്സ്റ്റൻഷന്റെ ഐക്കണിന് കീഴിലാണ്.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "വീഡിയോയ്ക്ക് മുകളിൽ അത് വലിച്ചുനീക്കാനും കഴിയും. അത് പ്ലെയറിന്റെ ബട്ടണുകൾ മറയ്ക്കില്ല.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "ഈ വിൻഡോയിലോ കീബോർഡ് ഉപയോഗിച്ചോ സബ്ടൈറ്റിലുകൾ മാറ്റുക. ചെറിയ സന്ദേശങ്ങളും പൂർണ്ണസ്ക്രീൻ ബട്ടണും തുടർന്നും കാണിക്കും."
 }

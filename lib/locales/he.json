@@ -1053,5 +1053,16 @@
   "Select all": "בחירת הכול",
   "Select none": "ניקוי הבחירה",
   "{n} selected": "נבחרו: {n}",
-  "{n} deleted": "נמחקו: {n}"
+  "{n} deleted": "נמחקו: {n}",
+  "Over the video": "מעל הסרטון",
+  "Card": "כרטיס",
+  "Button": "כפתור",
+  "Nothing": "כלום",
+  "Make it small": "הקטנה",
+  "Make it a card": "הפיכה לכרטיס",
+  "Left": "שמאל",
+  "Right": "ימין",
+  "Hidden. It’s under the extension’s icon now.": "הוסתר. עכשיו זה נמצא מתחת לסמל התוסף.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "אפשר גם לגרור מעל הסרטון. הכפתורים של הנגן נשארים גלויים.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "החליפו כתוביות בחלון הזה או במקלדת. הודעות קצרות וכפתור המסך המלא עדיין יופיעו."
 }

@@ -1095,5 +1095,16 @@
   "Select all": "எல்லாம் தேர்வுசெய்",
   "Select none": "தேர்வை நீக்கு",
   "{n} selected": "தேர்ந்தெடுத்தவை: {n}",
-  "{n} deleted": "நீக்கியவை: {n}"
+  "{n} deleted": "நீக்கியவை: {n}",
+  "Over the video": "வீடியோவின் மேல்",
+  "Card": "கார்டு",
+  "Button": "பொத்தான்",
+  "Nothing": "எதுவுமில்லை",
+  "Make it small": "சிறிதாக்கு",
+  "Make it a card": "கார்டாக்கு",
+  "Left": "இடது",
+  "Right": "வலது",
+  "Hidden. It’s under the extension’s icon now.": "மறைக்கப்பட்டது. இப்போது அது நீட்டிப்பின் ஐகானின் கீழ் உள்ளது.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "அதை வீடியோவின் மேல் இழுத்தும் நகர்த்தலாம். பிளேயரின் பொத்தான்களை அது மறைக்காது.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "சப்டைட்டிலை இந்தச் சாளரத்தில் அல்லது விசைப்பலகையால் மாற்றவும். குறுஞ்செய்திகளும் முழுத்திரை பொத்தானும் தொடர்ந்து தெரியும்."
 }

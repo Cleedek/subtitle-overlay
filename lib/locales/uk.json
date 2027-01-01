@@ -1052,5 +1052,16 @@
   "Select all": "Вибрати всі",
   "Select none": "Зняти виділення",
   "{n} selected": "Вибрано: {n}",
-  "{n} deleted": "Видалено: {n}"
+  "{n} deleted": "Видалено: {n}",
+  "Over the video": "Поверх відео",
+  "Card": "Картка",
+  "Button": "Кнопка",
+  "Nothing": "Нічого",
+  "Make it small": "Зменшити",
+  "Make it a card": "Зробити карткою",
+  "Left": "Ліворуч",
+  "Right": "Праворуч",
+  "Hidden. It’s under the extension’s icon now.": "Приховано. Тепер усе під значком розширення.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Можна й перетягнути просто на відео. Кнопки плеєра залишаться відкритими.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Перемикай субтитри в цьому вікні або з клавіатури. Короткі повідомлення й кнопка повного екрана залишаться."
 }

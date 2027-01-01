@@ -1052,5 +1052,16 @@
   "Select all": "সব বেছে নিন",
   "Select none": "সব বাছাই সরান",
   "{n} selected": "বাছাই করা হয়েছে: {n}",
-  "{n} deleted": "মুছে ফেলা হয়েছে: {n}"
+  "{n} deleted": "মুছে ফেলা হয়েছে: {n}",
+  "Over the video": "ভিডিওর ওপরে",
+  "Card": "কার্ড",
+  "Button": "বোতাম",
+  "Nothing": "কিছুই না",
+  "Make it small": "ছোট করুন",
+  "Make it a card": "কার্ড করুন",
+  "Left": "বাঁয়ে",
+  "Right": "ডানে",
+  "Hidden. It’s under the extension’s icon now.": "লুকানো হয়েছে। এখন এটি এক্সটেনশনের আইকনের নিচে আছে।",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "ভিডিওর ওপরে এটি টেনে সরাতেও পারেন। এটি প্লেয়ারের বোতাম ঢাকে না।",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "এই উইন্ডোতে বা কীবোর্ড দিয়ে সাবটাইটেল বদলান। ছোট বার্তা ও ফুলস্ক্রিন বোতাম তবু দেখা যাবে।"
 }

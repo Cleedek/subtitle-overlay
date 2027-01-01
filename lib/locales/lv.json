@@ -1053,5 +1053,16 @@
   "Select all": "Atlasīt visus",
   "Select none": "Noņemt atlasi",
   "{n} selected": "Atlasīti: {n}",
-  "{n} deleted": "Dzēsti: {n}"
+  "{n} deleted": "Dzēsti: {n}",
+  "Over the video": "Virs video",
+  "Card": "Kartīte",
+  "Button": "Poga",
+  "Nothing": "Nekas",
+  "Make it small": "Samazināt",
+  "Make it a card": "Pārvērst par kartīti",
+  "Left": "Pa kreisi",
+  "Right": "Pa labi",
+  "Hidden. It’s under the extension’s icon now.": "Paslēpts. Tagad tas ir zem paplašinājuma ikonas.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Vari to arī vilkt virs video. Tas neaizsedz atskaņotāja pogas.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Pārslēdz subtitrus šajā logā vai ar tastatūru. Īsi ziņojumi un pilnekrāna poga joprojām tiek rādīti."
 }

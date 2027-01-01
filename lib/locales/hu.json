@@ -1052,5 +1052,16 @@
   "Select all": "Összes kijelölése",
   "Select none": "Kijelölés törlése",
   "{n} selected": "Kijelölve: {n}",
-  "{n} deleted": "Törölve: {n}"
+  "{n} deleted": "Törölve: {n}",
+  "Over the video": "A videó felett",
+  "Card": "Kártya",
+  "Button": "Gomb",
+  "Nothing": "Semmi",
+  "Make it small": "Legyen kicsi",
+  "Make it a card": "Legyen kártya",
+  "Left": "Balra",
+  "Right": "Jobbra",
+  "Hidden. It’s under the extension’s icon now.": "Elrejtve. Mostantól a bővítmény ikonja alatt találod.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "A videó felett is arrébb húzhatod. Nem takarja el a lejátszó gombjait.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Ebben az ablakban vagy billentyűzettel válthatsz feliratot. A rövid üzenetek és a teljes képernyő gombja továbbra is megjelennek."
 }

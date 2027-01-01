@@ -1052,5 +1052,16 @@
   "Select all": "Alles selecteren",
   "Select none": "Alles deselecteren",
   "{n} selected": "Geselecteerd: {n}",
-  "{n} deleted": "Verwijderd: {n}"
+  "{n} deleted": "Verwijderd: {n}",
+  "Over the video": "Over de video",
+  "Card": "Kaart",
+  "Button": "Knop",
+  "Nothing": "Niets",
+  "Make it small": "Klein maken",
+  "Make it a card": "Kaart van maken",
+  "Left": "Links",
+  "Right": "Rechts",
+  "Hidden. It’s under the extension’s icon now.": "Verborgen. Je vindt het nu onder het pictogram van de extensie.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Je kunt dit ook over de video slepen. De knoppen van de speler blijven vrij.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Wissel van ondertitels in dit venster of met het toetsenbord. Korte meldingen en de knop voor volledig scherm blijven zichtbaar."
 }

@@ -1152,5 +1152,16 @@
   "Select all": "Hammasini tanlash",
   "Select none": "Tanlovni tozalash",
   "{n} selected": "Tanlandi: {n}",
-  "{n} deleted": "Oʻchirildi: {n}"
+  "{n} deleted": "Oʻchirildi: {n}",
+  "Over the video": "Video ustida",
+  "Card": "Karta",
+  "Button": "Tugma",
+  "Nothing": "Hech narsa",
+  "Make it small": "Kichraytirish",
+  "Make it a card": "Kartaga aylantirish",
+  "Left": "Chapda",
+  "Right": "Oʻngda",
+  "Hidden. It’s under the extension’s icon now.": "Yashirildi. Endi u kengaytma belgisi ostida.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Uni video ustida sudrab koʻchirish ham mumkin. U pleyer tugmalarini toʻsmaydi.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Subtitrlarni shu oynada yoki klaviatura bilan almashtiring. Qisqa xabarlar va toʻliq ekran tugmasi baribir koʻrinadi."
 }

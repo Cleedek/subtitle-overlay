@@ -1052,5 +1052,16 @@
   "Select all": "Избери всички",
   "Select none": "Премахни избора",
   "{n} selected": "Избрани: {n}",
-  "{n} deleted": "Изтрити: {n}"
+  "{n} deleted": "Изтрити: {n}",
+  "Over the video": "Върху видеото",
+  "Card": "Карта",
+  "Button": "Бутон",
+  "Nothing": "Нищо",
+  "Make it small": "Направи го малък",
+  "Make it a card": "Направи го карта",
+  "Left": "Вляво",
+  "Right": "Вдясно",
+  "Hidden. It’s under the extension’s icon now.": "Скрито. Вече е под иконата на разширението.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Можеш и да местиш с плъзгане върху видеото. Бутоните на плейъра остават открити.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Превключвай субтитрите в този прозорец или с клавиатурата. Кратките съобщения и бутонът за цял екран остават."
 }

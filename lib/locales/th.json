@@ -1052,5 +1052,16 @@
   "Select all": "เลือกทั้งหมด",
   "Select none": "ยกเลิกการเลือกทั้งหมด",
   "{n} selected": "เลือกแล้ว: {n}",
-  "{n} deleted": "ลบแล้ว: {n}"
+  "{n} deleted": "ลบแล้ว: {n}",
+  "Over the video": "บนวิดีโอ",
+  "Card": "การ์ด",
+  "Button": "ปุ่ม",
+  "Nothing": "ไม่แสดง",
+  "Make it small": "ทำให้เล็กลง",
+  "Make it a card": "เปลี่ยนเป็นการ์ด",
+  "Left": "ซ้าย",
+  "Right": "ขวา",
+  "Hidden. It’s under the extension’s icon now.": "ซ่อนแล้ว ตอนนี้อยู่ใต้ไอคอนของส่วนขยาย",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "ลากไปมาบนวิดีโอได้ด้วย โดยจะไม่บังปุ่มของเครื่องเล่น",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "เปลี่ยนคำบรรยายในหน้าต่างนี้หรือด้วยแป้นพิมพ์ ข้อความสั้นๆ และปุ่มเต็มหน้าจอยังแสดงอยู่"
 }

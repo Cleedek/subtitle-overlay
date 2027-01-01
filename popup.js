@@ -412,6 +412,50 @@
     $('shareDelete').disabled = false;
     if (r && r.ok) showShare(); else $('shareCountText').textContent = t('Didn’t work: {error}', { error: (r && r.error) || t('Failed.') });
   });
+  // ---------- "Over the video": the language card, a small button, or nothing ----------
+  // Also changed by dragging it over the video (content.js dragOver), so it follows the storage.
+  const over = { mode: 'card', spot: 'tr' };
+  const overSpots = [['tl', 'Top', 'Left'], ['tr', 'Top', 'Right'], ['ml', 'Middle', 'Left'], ['mr', 'Middle', 'Right'], ['bl', 'Bottom', 'Left'], ['br', 'Bottom', 'Right']].map(([spot, v, side]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.dataset.spot = spot;
+    b.title = t(v) + ', ' + t(side);
+    b.setAttribute('aria-label', b.title);
+    b.addEventListener('click', () => { over.spot = spot; showOver(); chrome.storage.local.set({ cardSpot: spot }); });
+    return b;
+  });
+  const overTiles = [...$('overTiles').children];
+  $('overSpots').append(...overSpots);
+  for (const b of overTiles) b.addEventListener('click', () => { over.mode = b.dataset.over; showOver(); chrome.storage.local.set({ overVideo: over.mode }); });
+  // One stop for Tab, the arrows pick, as in any group of choices.
+  for (const list of [overTiles, overSpots]) {
+    for (const b of list) b.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: list === overSpots ? 2 : 1, ArrowLeft: -1, ArrowUp: list === overSpots ? -2 : -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = list[(list.indexOf(b) + step + list.length) % list.length];
+      next.focus();
+      next.click();
+    });
+  }
+  function showOver() {
+    const pick = (list, on) => list.forEach((b) => { b.setAttribute('aria-checked', String(on(b))); b.tabIndex = on(b) ? 0 : -1; });
+    pick(overTiles, (b) => b.dataset.over === over.mode);
+    pick(overSpots, (b) => b.dataset.spot === over.spot);
+    $('overSpots').classList.toggle('round', over.mode === 'button');
+    $('overPlace').hidden = over.mode === 'off'; // nothing there to place
+    $('overHint').textContent = t(over.mode === 'off' ? 'Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.'
+      : 'You can also drag it over the video. It keeps clear of the player’s buttons.');
+  }
+  const readOver = async () => {
+    const v = await chrome.storage.local.get(['overVideo', 'cardSpot']);
+    over.mode = v.overVideo || 'card';
+    over.spot = v.cardSpot || 'tr';
+    showOver();
+  };
+  chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && (changes.overVideo || changes.cardSpot)) readOver(); });
+  readOver();
   $('fixLinesHint').textContent = t('Pause the video and click Fix to change any translated line by hand.');
   // Lines fixed by hand over the video ('fix:<src>|<lang>', content.js saveFix).
   async function showFixes() {

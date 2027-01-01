@@ -1095,5 +1095,16 @@
   "Select all": "అన్నీ ఎంచుకోండి",
   "Select none": "అన్ని ఎంపికలు తీసివేయండి",
   "{n} selected": "ఎంచుకున్నవి: {n}",
-  "{n} deleted": "తొలగించినవి: {n}"
+  "{n} deleted": "తొలగించినవి: {n}",
+  "Over the video": "వీడియో పైన",
+  "Card": "కార్డ్",
+  "Button": "బటన్",
+  "Nothing": "ఏదీ వద్దు",
+  "Make it small": "చిన్నదిగా చేయండి",
+  "Make it a card": "కార్డ్‌గా చేయండి",
+  "Left": "ఎడమ",
+  "Right": "కుడి",
+  "Hidden. It’s under the extension’s icon now.": "దాచబడింది. ఇప్పుడు అది ఎక్స్‌టెన్షన్ ఐకాన్ కింద ఉంది.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "దాన్ని వీడియో పైన లాగి కూడా జరపవచ్చు. అది ప్లేయర్ బటన్‌లను కప్పదు.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "సబ్‌టైటిల్స్‌ను ఈ విండోలో లేదా కీబోర్డ్‌తో మార్చండి. చిన్న సందేశాలు, ఫుల్ స్క్రీన్ బటన్ ఇంకా కనిపిస్తాయి."
 }

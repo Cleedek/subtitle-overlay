@@ -1138,5 +1138,16 @@
   "Select all": "ជ្រើសទាំងអស់",
   "Select none": "ដោះការជ្រើសទាំងអស់",
   "{n} selected": "បានជ្រើស៖ {n}",
-  "{n} deleted": "បានលុប៖ {n}"
+  "{n} deleted": "បានលុប៖ {n}",
+  "Over the video": "លើវីដេអូ",
+  "Card": "កាត",
+  "Button": "ប៊ូតុង",
+  "Nothing": "គ្មានអ្វី",
+  "Make it small": "ធ្វើឱ្យតូច",
+  "Make it a card": "ប្ដូរជាកាត",
+  "Left": "ឆ្វេង",
+  "Right": "ស្ដាំ",
+  "Hidden. It’s under the extension’s icon now.": "បានលាក់។ ឥឡូវវានៅក្រោមរូបតំណាងផ្នែកបន្ថែម។",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "អ្នកក៏អាចអូសវានៅលើវីដេអូបានដែរ។ វាមិនបាំងប៊ូតុងរបស់កម្មវិធីចាក់ទេ។",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "ប្ដូរអក្សររត់ក្នុងផ្ទាំងនេះ ឬដោយក្ដារចុច។ សារខ្លីៗ និងប៊ូតុងពេញអេក្រង់នៅតែបង្ហាញ។"
 }

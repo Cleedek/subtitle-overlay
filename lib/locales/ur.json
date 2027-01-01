@@ -1092,5 +1092,16 @@
   "Select all": "سب منتخب کریں",
   "Select none": "سب کا انتخاب ختم کریں",
   "{n} selected": "منتخب: {n}",
-  "{n} deleted": "حذف شدہ: {n}"
+  "{n} deleted": "حذف شدہ: {n}",
+  "Over the video": "ویڈیو کے اوپر",
+  "Card": "کارڈ",
+  "Button": "بٹن",
+  "Nothing": "کچھ نہیں",
+  "Make it small": "چھوٹا کریں",
+  "Make it a card": "کارڈ بنائیں",
+  "Left": "بائیں",
+  "Right": "دائیں",
+  "Hidden. It’s under the extension’s icon now.": "چھپا دیا گیا۔ اب یہ ایکسٹینشن کے آئیکن کے نیچے ہے۔",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "آپ اسے ویڈیو کے اوپر گھسیٹ بھی سکتے ہیں۔ یہ پلیئر کے بٹن نہیں ڈھانپتا۔",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "سب ٹائٹلز اس ونڈو میں یا کی بورڈ سے بدلیں۔ مختصر پیغامات اور فل اسکرین بٹن پھر بھی نظر آئیں گے۔"
 }

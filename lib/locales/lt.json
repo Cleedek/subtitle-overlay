@@ -1053,5 +1053,16 @@
   "Select all": "Pasirinkti visus",
   "Select none": "Nuimti žymėjimą",
   "{n} selected": "Pasirinkta: {n}",
-  "{n} deleted": "Ištrinta: {n}"
+  "{n} deleted": "Ištrinta: {n}",
+  "Over the video": "Ant vaizdo įrašo",
+  "Card": "Kortelė",
+  "Button": "Mygtukas",
+  "Nothing": "Nieko",
+  "Make it small": "Sumažinti",
+  "Make it a card": "Paversti kortele",
+  "Left": "Kairėje",
+  "Right": "Dešinėje",
+  "Hidden. It’s under the extension’s icon now.": "Paslėpta. Dabar tai rasi po plėtinio piktograma.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Gali ir nuvilkti ant vaizdo įrašo. Grotuvo mygtukai lieka neuždengti.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Subtitrus keisk šiame lange arba klaviatūra. Trumpi pranešimai ir viso ekrano mygtukas vis tiek rodomi."
 }

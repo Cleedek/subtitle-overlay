@@ -426,6 +426,27 @@ section > .settings:first-child > .group:first-child { padding-top: 0; border-to
 /* Effect switched off: its fine-tuning stays usable but steps back. */
 .setting:has(.toggle input:not(:checked)) .setting-body { opacity: .4; }
 
+/* "Over the video": what each choice looks like, and where it sits. */
+.over-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.over-tiles button { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 6px 6px 7px; border: 1px solid var(--line-strong); border-radius: 10px; background: transparent; color: var(--muted); font-size: 12px; line-height: 1.25; text-align: center; }
+.over-tiles button:hover { background: var(--panel-hover); color: var(--text); }
+.over-tiles button[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--text); font-weight: 600; }
+.over-pic { position: relative; width: 100%; height: 46px; border-radius: 6px; background: linear-gradient(160deg, #47606f, #26343f 55%, #12181d); }
+.over-pic::after { content: ""; position: absolute; left: 27%; right: 27%; bottom: 7px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .8); }
+.over-pic i { position: absolute; top: 5px; right: 5px; }
+.over-card { width: 32px; height: 21px; border-radius: 4px; background: linear-gradient(#b9a5f5 0 0) 50% 6px / 24px 3px no-repeat, linear-gradient(#b9a5f5 0 0) 50% 12px / 24px 3px no-repeat, #0d0c10; }
+.over-button { width: 13px; height: 13px; border-radius: 50%; background: #b9a5f5; }
+.over-place { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.over-place[hidden] { display: none; }
+/* The picture of a player: left is left in every language. */
+.over-spots { direction: ltr; position: relative; display: grid; grid-template-columns: 64px 64px; justify-content: space-between; gap: 10px 0; padding: 10px 10px 18px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--panel); }
+.over-spots::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 8px; height: 3px; border-radius: 3px; background: var(--line-strong); }
+.over-spots button { height: 26px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; }
+.over-spots button:hover { background: var(--panel-hover); }
+.over-spots button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.over-spots.round button { width: 26px; border-radius: 50%; }
+.over-spots.round button:nth-child(even) { justify-self: end; }
+
 /* ---------- found subtitles ---------- */
 
 .item { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }

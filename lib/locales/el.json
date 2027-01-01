@@ -1052,5 +1052,16 @@
   "Select all": "Επιλογή όλων",
   "Select none": "Αποεπιλογή όλων",
   "{n} selected": "Επιλεγμένα: {n}",
-  "{n} deleted": "Διαγράφηκαν: {n}"
+  "{n} deleted": "Διαγράφηκαν: {n}",
+  "Over the video": "Πάνω στο βίντεο",
+  "Card": "Κάρτα",
+  "Button": "Κουμπί",
+  "Nothing": "Τίποτα",
+  "Make it small": "Κάνε το μικρό",
+  "Make it a card": "Κάνε το κάρτα",
+  "Left": "Αριστερά",
+  "Right": "Δεξιά",
+  "Hidden. It’s under the extension’s icon now.": "Κρύφτηκε. Τώρα βρίσκεται κάτω από το εικονίδιο της επέκτασης.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Μπορείς και να το σύρεις πάνω στο βίντεο. Δεν καλύπτει τα κουμπιά του player.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Άλλαξε υπότιτλους σε αυτό το παράθυρο ή με το πληκτρολόγιο. Τα σύντομα μηνύματα και το κουμπί πλήρους οθόνης εμφανίζονται ακόμα."
 }

@@ -1052,5 +1052,16 @@
   "Select all": "Valitse kaikki",
   "Select none": "Poista valinnat",
   "{n} selected": "Valittu: {n}",
-  "{n} deleted": "Poistettu: {n}"
+  "{n} deleted": "Poistettu: {n}",
+  "Over the video": "Videon päällä",
+  "Card": "Kortti",
+  "Button": "Painike",
+  "Nothing": "Ei mitään",
+  "Make it small": "Pienennä",
+  "Make it a card": "Muuta kortiksi",
+  "Left": "Vasemmalla",
+  "Right": "Oikealla",
+  "Hidden. It’s under the extension’s icon now.": "Piilotettu. Löydät sen nyt laajennuksen kuvakkeen alta.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "Voit myös vetää sitä videon päällä. Se ei peitä soittimen painikkeita.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Vaihda tekstitystä tässä ikkunassa tai näppäimistöllä. Lyhyet viestit ja koko näytön painike näkyvät edelleen."
 }

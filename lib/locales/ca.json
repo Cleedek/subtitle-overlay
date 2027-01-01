@@ -1053,5 +1053,16 @@
   "Select all": "Selecciona-ho tot",
   "Select none": "Desselecciona-ho tot",
   "{n} selected": "Seleccionats: {n}",
-  "{n} deleted": "Suprimits: {n}"
+  "{n} deleted": "Suprimits: {n}",
+  "Over the video": "Sobre el vídeo",
+  "Card": "Targeta",
+  "Button": "Botó",
+  "Nothing": "Res",
+  "Make it small": "Fes-ho petit",
+  "Make it a card": "Fes-ne una targeta",
+  "Left": "Esquerra",
+  "Right": "Dreta",
+  "Hidden. It’s under the extension’s icon now.": "Amagat. Ara és sota la icona de l’extensió.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "També ho pots arrossegar sobre el vídeo. No tapa els botons del reproductor.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "Canvia els subtítols en aquesta finestra o amb el teclat. Els missatges curts i el botó de pantalla completa es continuen mostrant."
 }

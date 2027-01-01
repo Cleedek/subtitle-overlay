@@ -1052,5 +1052,16 @@
   "Select all": "تحديد الكل",
   "Select none": "إزالة التحديد",
   "{n} selected": "المحدد: {n}",
-  "{n} deleted": "المحذوف: {n}"
+  "{n} deleted": "المحذوف: {n}",
+  "Over the video": "فوق الفيديو",
+  "Card": "بطاقة",
+  "Button": "زر",
+  "Nothing": "لا شيء",
+  "Make it small": "تصغير",
+  "Make it a card": "تحويل إلى بطاقة",
+  "Left": "يسار",
+  "Right": "يمين",
+  "Hidden. It’s under the extension’s icon now.": "تم الإخفاء. تجدها الآن تحت أيقونة الإضافة.",
+  "You can also drag it over the video. It keeps clear of the player’s buttons.": "يمكنك أيضًا سحبها فوق الفيديو. لا تغطي أزرار المشغّل.",
+  "Switch subtitles in this window or with the keyboard. Short messages and the fullscreen button still show.": "بدّل الترجمة من هذه النافذة أو بلوحة المفاتيح. تبقى الرسائل القصيرة وزر ملء الشاشة ظاهرة."
 }
